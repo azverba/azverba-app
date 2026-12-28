@@ -1,0 +1,1753 @@
+{
+  "version": "investigation-path-1",
+  "title": {
+    "en": "From investigation to corrective-action review",
+    "ar": "من التحقيق لمراجعة الإجراء التصحيحي"
+  },
+  "purpose": {
+    "en": "Compare evidence, distinguish occurrence from escape, track action states and write a bounded effectiveness review across three different fictional cases.",
+    "ar": "قارن الأدلة وافصل الحدوث عن الهروب من الكشف وتابع حالات الإجراء واكتب مراجعة فاعلية محددة في ثلاث حالات خيالية مختلفة."
+  },
+  "prerequisites": {
+    "en": "Build on the earlier failure-analysis and inspection paths. Read short source records and write connected sentences. No certified entry level or completion prerequisite is imposed.",
+    "ar": "مبني على مسار تحليل الأعطال والفحص السابقين. اقرأ سجلات قصيرة واكتب جمل مترابطة. مفيش مستوى دخول معتمد أو اشتراط إكمال المسار السابق."
+  },
+  "disclaimer": {
+    "en": "Fictional English communication practice, not a test method, technical root-cause determination, ISO compliance advice, release or closure authority, validated writing assessment or CEFR certification. Device voice/transcript only.",
+    "ar": "تدريب تواصل إنجليزي خيالي، مش طريقة فحص أو تحديد سبب فني أو إرشاد امتثال ISO أو صلاحية إفراج أو إغلاق أو تقييم كتابة معتمد أو شهادة CEFR. صوت الجهاز أو النص البديل فقط."
+  },
+  "modules": [
+    {
+      "id": "frame",
+      "title": {
+        "en": "01 · Frame the investigation",
+        "ar": "٠١ · حدد سؤال التحقيق"
+      },
+      "goal": {
+        "en": "Write a neutral problem statement and keep competing explanations testable.",
+        "ar": "اكتب وصف محايد للمشكلة وخلّي التفسيرات المختلفة قابلة للمراجعة."
+      },
+      "vocabulary": [
+        {
+          "term": "problem statement",
+          "arabic": "وصف المشكلة",
+          "meaning": "A bounded description of what happened, where and when.",
+          "example": "The statement names the station and observation window."
+        },
+        {
+          "term": "working hypothesis",
+          "arabic": "فرضية عمل",
+          "meaning": "An explanation being examined, not an established cause.",
+          "example": "Fixture wear is a working hypothesis."
+        },
+        {
+          "term": "comparison group",
+          "arabic": "مجموعة مقارنة",
+          "meaning": "A stated group used to compare observations.",
+          "example": "The comparison group used a different fixture."
+        },
+        {
+          "term": "confounding factor",
+          "arabic": "عامل متداخل",
+          "meaning": "Another difference that limits a comparison.",
+          "example": "The material batch is a confounding factor."
+        },
+        {
+          "term": "evidence gap",
+          "arabic": "فجوة في الدليل",
+          "meaning": "Information needed before making a stronger claim.",
+          "example": "The missing shift record is an evidence gap."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "may have + past participle",
+          "explanation": "May have introduces a possible past explanation. It is not a confirmation. Name the evidence and the remaining uncertainty.",
+          "explanation_ar": "may have مع التصريف الثالث بتقدم تفسير محتمل للماضي، مش تأكيد. سمّي الدليل واللي لسه مجهول.",
+          "unsafe": "The new operator caused the failures.",
+          "safer": "A setup change may have contributed; the comparison is incomplete."
+        },
+        {
+          "contrast": "observed in ≠ caused by",
+          "explanation": "In gives the location or group of an observation. Caused by states a causal relation, which needs its own support.",
+          "explanation_ar": "in بتحدد مكان أو مجموعة الملاحظة. caused by بتقرر علاقة سببية محتاجة دعم منفصل.",
+          "unsafe": "The fault was caused by shift B.",
+          "safer": "The fault was observed on shift B; its cause remains under review."
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": {
+        "en": "02 · Attribute and weigh the evidence",
+        "ar": "٠٢ · انسب الدليل وافصل الحدوث عن الهروب"
+      },
+      "goal": {
+        "en": "Report what each source supports about occurrence and non-detection without promoting an inference to fact.",
+        "ar": "وضح كل مصدر بيدعم إيه عن حدوث العيب وعدم اكتشافه، من غير تحويل الاستنتاج لحقيقة."
+      },
+      "vocabulary": [
+        {
+          "term": "occurrence cause",
+          "arabic": "سبب الحدوث",
+          "meaning": "The explanation for how the problem arose.",
+          "example": "The report distinguishes occurrence from non-detection."
+        },
+        {
+          "term": "escape point",
+          "arabic": "نقطة الهروب من الكشف",
+          "meaning": "The stage at which the problem was not detected in the record.",
+          "example": "The logged check is the proposed escape point."
+        },
+        {
+          "term": "source attribution",
+          "arabic": "نسبة المعلومة لمصدرها",
+          "meaning": "Naming who or which record supplies a claim.",
+          "example": "According to test T18, the effect was reproduced."
+        },
+        {
+          "term": "corroborate",
+          "arabic": "يدعم بدليل إضافي",
+          "meaning": "To provide further support, not automatic proof of every claim.",
+          "example": "The photo corroborates the label observation."
+        },
+        {
+          "term": "contradictory evidence",
+          "arabic": "دليل مخالف",
+          "meaning": "A finding that does not fit a proposed explanation.",
+          "example": "The unaffected comparison run is contradictory evidence."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "reported that ≠ proved that",
+          "explanation": "Reported speech carries a source claim. Backshift often moves past simple to past perfect, but do not change the strength of the original claim.",
+          "explanation_ar": "الكلام المنقول بينقل ادعاء المصدر. تغير الزمن ما يحولش قال أو رجّح لإثبات.",
+          "unsafe": "The technician proved every batch was affected.",
+          "safer": "The technician reported that the tested batch had been affected."
+        },
+        {
+          "contrast": "whereas / while for contrast",
+          "explanation": "Use whereas or while to contrast two findings. Contrast does not by itself tell us which difference caused the result.",
+          "explanation_ar": "استخدم whereas أو while للمقارنة بين نتيجتين. الاختلاف وحده مش بيحدد العامل المسبب.",
+          "unsafe": "The second run passed, so the cause is proved.",
+          "safer": "The first run failed, whereas the second passed; two settings had changed."
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "title": {
+        "en": "03 · Separate action states",
+        "ar": "٠٣ · افصل الاقتراح عن التنفيذ"
+      },
+      "goal": {
+        "en": "Link a proposed action to its stated rationale, owner and verification without inventing implementation.",
+        "ar": "اربط الإجراء المقترح بمبرره ومسؤوله والتحقق منه، من غير اختراع تنفيذ."
+      },
+      "vocabulary": [
+        {
+          "term": "correction",
+          "arabic": "تصحيح الحالة الموجودة",
+          "meaning": "A response to the detected condition; not proof its cause was removed.",
+          "example": "The damaged labels were replaced as a correction."
+        },
+        {
+          "term": "corrective action",
+          "arabic": "إجراء تصحيحي للسبب",
+          "meaning": "An action intended to address the cause and prevent recurrence.",
+          "example": "The proposed corrective action still needs review."
+        },
+        {
+          "term": "implementation record",
+          "arabic": "سجل التنفيذ",
+          "meaning": "Evidence of what was actually put into use and when.",
+          "example": "The signed implementation record covers line A only."
+        },
+        {
+          "term": "verification criterion",
+          "arabic": "معيار التحقق",
+          "meaning": "The stated condition against which an action will be checked.",
+          "example": "The fictional review criterion names three shifts."
+        },
+        {
+          "term": "assigned owner",
+          "arabic": "المسؤول المعين",
+          "meaning": "The named person responsible for a defined action.",
+          "example": "Mona is the assigned owner, not merely a contact."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "plans to / has implemented",
+          "explanation": "Plans to marks intention. Has implemented marks a completed action relevant now. Approval, delivery, installation and use are different states.",
+          "explanation_ar": "plans to نية، وhas implemented تنفيذ اكتمل وله علاقة بالحاضر. الموافقة والوصول والتركيب والاستخدام حالات مختلفة.",
+          "unsafe": "The new check has been implemented because it was ordered.",
+          "safer": "The check was ordered; its installation and use are not yet recorded."
+        },
+        {
+          "contrast": "to + base verb expresses purpose",
+          "explanation": "To reduce describes the intended purpose. It does not show that the reduction has happened. Keep purpose separate from measured outcome.",
+          "explanation_ar": "to reduce بتصف الهدف، مش إن الانخفاض حصل. افصل غرض الإجراء عن النتيجة المقاسة.",
+          "unsafe": "The revision eliminated recurrence because it aims to prevent it.",
+          "safer": "The revision aims to prevent recurrence; effectiveness remains to be checked."
+        }
+      ]
+    },
+    {
+      "id": "effectiveness",
+      "title": {
+        "en": "04 · Report effectiveness and closure limits",
+        "ar": "٠٤ · اكتب متابعة الفاعلية وحدود الإغلاق"
+      },
+      "goal": {
+        "en": "Reconcile later evidence against the fictional plan and report an open, limited or supported review outcome.",
+        "ar": "قارن الدليل اللاحق بالخطة الخيالية ووضح النتيجة المفتوحة أو المحدودة أو المدعومة."
+      },
+      "vocabulary": [
+        {
+          "term": "effectiveness review",
+          "arabic": "مراجعة الفاعلية",
+          "meaning": "A review of whether the action achieved its stated purpose.",
+          "example": "Implementation evidence alone is not an effectiveness review."
+        },
+        {
+          "term": "observation window",
+          "arabic": "فترة الملاحظة",
+          "meaning": "The time span covered by reported evidence.",
+          "example": "The observation window covers three shifts."
+        },
+        {
+          "term": "recurrence",
+          "arabic": "تكرار المشكلة",
+          "meaning": "Another occurrence of the specified problem.",
+          "example": "One recurrence was recorded on the second shift."
+        },
+        {
+          "term": "closure recommendation",
+          "arabic": "توصية بالإغلاق",
+          "meaning": "A recommendation for an authorized reviewer, not automatic closure.",
+          "example": "The evidence supports a closure recommendation for this case only."
+        },
+        {
+          "term": "residual uncertainty",
+          "arabic": "عدم اليقين المتبقي",
+          "meaning": "What the available evidence still does not settle.",
+          "example": "Longer-term behavior remains a residual uncertainty."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "no recurrence observed ≠ cannot recur",
+          "explanation": "No recurrence observed is bounded by the units and time checked. Cannot recur predicts impossibility and is a much stronger claim.",
+          "explanation_ar": "عدم رصد تكرار مقيد بالوحدات والفترة. cannot recur ادعاء استحالة أقوى بكتير.",
+          "unsafe": "The defect can never recur.",
+          "safer": "No recurrence was observed in the recorded three-shift window."
+        },
+        {
+          "contrast": "if / until preserve a condition",
+          "explanation": "In a future time or if clause, use a present form. A conditional closure proposal is not a completed decision.",
+          "explanation_ar": "في شرط أو جملة زمن مستقبلية استخدم صيغة مضارع. اقتراح إغلاق مشروط مش قرار اتنفذ.",
+          "unsafe": "The case is closed because the remaining record will arrive.",
+          "safer": "The reviewer will consider closure if the remaining record arrives."
+        }
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "F18",
+      "mode": "learn",
+      "name": {
+        "en": "Guided · fixture and detection record",
+        "ar": "موجه · المثبت وسجل الكشف"
+      }
+    },
+    {
+      "id": "L27",
+      "mode": "transfer",
+      "name": {
+        "en": "Transfer · label mismatch",
+        "ar": "تطبيق مستقل · اختلاف الملصق"
+      }
+    },
+    {
+      "id": "T39",
+      "mode": "revisit",
+      "name": {
+        "en": "Later revisit · fastening recurrence",
+        "ar": "رجوع لاحق · تكرار مشكلة الربط"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "F18-frame",
+      "module": 0,
+      "chain": 0,
+      "title": {
+        "en": "01 · Frame the investigation",
+        "ar": "٠١ · حدد سؤال التحقيق"
+      },
+      "reading": "Case F18, training day 1. Station A recorded bent connector pins on 6 of 80 boards checked during shift B. The previous shift used a different fixture and a different board batch. Draft: The inexperienced operator caused the problem. There is no training record attached.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Investigation coordinator: The operator is qualified in the current record. Fixture wear and board variation remain separate hypotheses. No controlled comparison has been recorded. Please remove the unsupported blame and request a comparison that identifies the settings and board batch."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which opening is supported?",
+          "question_ar": "أنهي بداية عليها دليل؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Six of 80 checked boards at station A had bent pins."
+            },
+            {
+              "id": "1",
+              "text": "Shift B caused defects throughout production."
+            },
+            {
+              "id": "2",
+              "text": "Every board from the batch was defective."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The observation is bounded by the checked boards and station.",
+          "feedback_ar": "الملاحظة محددة بالوحدات اللي اتفحصت والمحطة."
+        },
+        {
+          "id": "q2",
+          "question": "What should happen to the operator claim?",
+          "question_ar": "نعمل إيه في ادعاء العامل؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Promote it to a verified root cause."
+            },
+            {
+              "id": "2",
+              "text": "Delete the qualification record because it conflicts."
+            },
+            {
+              "id": "0",
+              "text": "Remove the unsupported blame and retain the qualification record."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "No supplied record supports the blame. Qualification does not prove operator error impossible or either other hypothesis true.",
+          "feedback_ar": "مفيش سجل معروض يدعم اللوم. التأهيل ما يثبتش استحالة خطأ العامل ولا صحة فرضية تانية."
+        },
+        {
+          "id": "q3",
+          "question": "What limits the previous-shift comparison?",
+          "question_ar": "إيه حد المقارنة بالشيفت السابق؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The two runs were identical."
+            },
+            {
+              "id": "0",
+              "text": "Both fixture and board batch differed."
+            },
+            {
+              "id": "1",
+              "text": "Only the operator qualification changed."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Two changed factors prevent attributing the contrast to one factor alone.",
+          "feedback_ar": "عاملين اتغيروا، فما ننسبش الفرق لعامل واحد."
+        },
+        {
+          "id": "q4",
+          "question": "Which sentence keeps uncertainty?",
+          "question_ar": "أنهي جملة بتحافظ على عدم اليقين؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Fixture wear may have contributed; comparison evidence is missing."
+            },
+            {
+              "id": "1",
+              "text": "Fixture wear must be the verified cause."
+            },
+            {
+              "id": "2",
+              "text": "Fixture wear has been eliminated permanently."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "May have states a possibility, not verified causation.",
+          "feedback_ar": "may have احتمال، مش سبب مثبت."
+        }
+      ],
+      "writing_prompt": "Write a 60–160 word investigation opening for the quality lead. Bound the observed problem, remove the unsupported operator claim, name both hypotheses and request the missing comparison record. Do not design a test or declare a cause.",
+      "writing_prompt_ar": "اكتب افتتاحية تحقيق محايدة: نطاق المشكلة، الفرضيات، الدليل الناقص وطلبه. ما تخترعش سبب أو طريقة فحص. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Six of 80 checked boards at station A on shift B had bent pins.",
+        "The qualification record does not support describing the operator as inexperienced; it does not prove an operator error impossible.",
+        "Fixture and batch both differ; no controlled comparison is recorded."
+      ],
+      "review_facts_ar": [
+        "ست لوحات من ٨٠ اتفحصوا في المحطة A خلال الشيفت B، مش كل الإنتاج.",
+        "سجل التأهيل ما يدعمش وصف العامل بعديم الخبرة، لكنه مش إثبات استحالة الخطأ.",
+        "المثبت ودفعة اللوحات مختلفين؛ مفيش مقارنة مضبوطة مسجلة."
+      ],
+      "model": "Investigation F18 concerns six boards with bent connector pins among the 80 checked at station A during shift B. The previous shift used both a different fixture and a different board batch, so its result does not isolate a cause. The current record shows that the operator is qualified; the draft blame should be removed. Fixture wear and board variation remain working hypotheses. Please provide the comparison record with the fixture, board batch and setup identified. This opening describes the evidence gap. It does not select a root cause or prescribe a test."
+    },
+    {
+      "id": "F18-evidence",
+      "module": 1,
+      "chain": 0,
+      "title": {
+        "en": "02 · Attribute and weigh the evidence",
+        "ar": "٠٢ · انسب الدليل وافصل الحدوث عن الهروب"
+      },
+      "reading": "F18 evidence meeting, day 2. Test record T18 states: with the same board batch and recorded setup, fixture W produced bent pins on 4 of 20 boards; replacement fixture R produced none in 20. The team draft says occurrence and escape are fully explained.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Technician: T18 supports fixture wear as the occurrence explanation under those recorded conditions. However, the inspection-checklist revision used on shift B is missing. We have not established why the original inspection failed to detect the bent pins. Keep the escape question open."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which source supports the occurrence statement?",
+          "question_ar": "أنهي مصدر يدعم الحدوث؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The unsupported day-1 operator claim."
+            },
+            {
+              "id": "2",
+              "text": "A missing checklist treated as if it were read."
+            },
+            {
+              "id": "0",
+              "text": "T18 and the technician’s bounded interpretation."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Name the actual record and preserve its scope.",
+          "feedback_ar": "سمّي السجل الموجود وحافظ على نطاقه."
+        },
+        {
+          "id": "q2",
+          "question": "Which claim remains open?",
+          "question_ar": "أنهي ادعاء لسه مفتوح؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "Whether the current record names fixtures W and R."
+            },
+            {
+              "id": "0",
+              "text": "Why the original inspection did not detect the pins."
+            },
+            {
+              "id": "1",
+              "text": "Whether T18 recorded 20 boards per fixture."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The update explicitly leaves the escape question unresolved.",
+          "feedback_ar": "التحديث سايب سؤال الهروب من الكشف مفتوح."
+        },
+        {
+          "id": "q3",
+          "question": "Which contrast is accurate?",
+          "question_ar": "أنهي مقارنة دقيقة؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "W had 4 in 20, whereas R had none in 20 in T18."
+            },
+            {
+              "id": "1",
+              "text": "R cannot ever produce the defect."
+            },
+            {
+              "id": "2",
+              "text": "Every fixture W board failed."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The contrast reports observations without a universal prediction.",
+          "feedback_ar": "المقارنة بتنقل الملاحظة من غير توقع مطلق."
+        },
+        {
+          "id": "q4",
+          "question": "What is the next evidence request?",
+          "question_ar": "إيه طلب الدليل التالي؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "An immediate closure certificate."
+            },
+            {
+              "id": "2",
+              "text": "A fabricated explanation for non-detection."
+            },
+            {
+              "id": "0",
+              "text": "The checklist revision used on shift B."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Ask for the identified missing source, not an invented result.",
+          "feedback_ar": "اطلب المصدر الناقص المحدد، مش نتيجة متخيلة."
+        }
+      ],
+      "writing_prompt": "Write the evidence section of an investigation update. Attribute T18, compare both runs with their denominators, separate the supported occurrence explanation from the unresolved escape question, and ask for the missing checklist revision. Do not extend the test to all production.",
+      "writing_prompt_ar": "اكتب مراجعة دليل منسوبة لمصدرها. افصل الحدوث عن عدم الكشف وحدود المقارنة، واطلب الدليل المتبقي. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "T18 compares 4 of 20 with none of 20 under the recorded conditions.",
+        "The technician attributes occurrence support to the fixture comparison.",
+        "The missing checklist revision leaves non-detection unexplained."
+      ],
+      "review_facts_ar": [
+        "T18 قارن ٤ من ٢٠ مع صفر من ٢٠ في الظروف المسجلة.",
+        "الفني نسب دعم تفسير الحدوث لمقارنة المثبتين.",
+        "إصدار قائمة الفحص ناقص، وسبب عدم الكشف لسه مفتوح."
+      ],
+      "model": "According to T18, fixture W produced bent pins on four of 20 boards, whereas fixture R produced none in 20 using the same board batch and recorded setup. The technician reported that this supported fixture wear as the occurrence explanation under those conditions. This does not establish why the original inspection failed to detect the condition. The checklist revision used on shift B is missing. Please attach that revision and the team’s review of non-detection. Keep the occurrence evidence separate from the unresolved escape question and do not extend the trial result to every production condition."
+    },
+    {
+      "id": "F18-actions",
+      "module": 2,
+      "chain": 0,
+      "title": {
+        "en": "03 · Separate action states",
+        "ar": "٠٣ · افصل الاقتراح عن التنفيذ"
+      },
+      "reading": "F18 action register, day 3. Selected actions: replace fixture W on station A and revise the detection checklist. Mona owns the fixture replacement; Karim owns checklist rollout. A purchase receipt for fixture R is attached. The fictional review plan asks for three consecutive shifts after both actions are in use.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Action coordinator: Mona has installed fixture R on station A and attached implementation record IM18. Karim has drafted checklist revision C but has not issued it. The purchase receipt alone did not prove installation. The three-shift review has not begun because both actions are not yet in use."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which action is implemented in the update?",
+          "question_ar": "أنهي إجراء اتنفذ؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "All actions completed company-wide."
+            },
+            {
+              "id": "0",
+              "text": "Fixture R installed on station A under IM18."
+            },
+            {
+              "id": "1",
+              "text": "Checklist C issued to all shifts."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Installation is recorded for one station; checklist rollout is not.",
+          "feedback_ar": "التركيب مسجل لمحطة واحدة، مش إصدار القائمة."
+        },
+        {
+          "id": "q2",
+          "question": "What does the purchase receipt prove by itself?",
+          "question_ar": "إيصال الشراء لوحده يثبت إيه؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Purchase, not installation or effectiveness."
+            },
+            {
+              "id": "1",
+              "text": "Three shifts without recurrence."
+            },
+            {
+              "id": "2",
+              "text": "The checklist was issued."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "An action state must match its source.",
+          "feedback_ar": "حالة الإجراء لازم تطابق مصدرها."
+        },
+        {
+          "id": "q3",
+          "question": "Who owns the outstanding rollout?",
+          "question_ar": "مين مسؤول الإصدار المتبقي؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Mona."
+            },
+            {
+              "id": "2",
+              "text": "No owner is named."
+            },
+            {
+              "id": "0",
+              "text": "Karim."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The action register assigns checklist rollout to Karim.",
+          "feedback_ar": "سجل الإجراءات عيّن كريم للقائمة."
+        },
+        {
+          "id": "q4",
+          "question": "Why has the review not begun?",
+          "question_ar": "ليه المراجعة ما بدأتش؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "A purchase receipt automatically starts it."
+            },
+            {
+              "id": "0",
+              "text": "Both actions are not yet in use, as the fictional plan requires."
+            },
+            {
+              "id": "1",
+              "text": "Three shifts already passed."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Keep the plan’s start condition instead of inventing elapsed coverage.",
+          "feedback_ar": "حافظ على شرط بداية الخطة، ما تخترعش فترة رصد."
+        }
+      ],
+      "writing_prompt": "Write an action-status handover. Separate selected, installed and drafted states, name each owner and record, and explain why the planned review has not started. Ask Karim for rollout evidence, not a promise rewritten as completion.",
+      "writing_prompt_ar": "اكتب حالة الإجراءات: المقترح والمنفذ والمتبقي، مع المسؤول والدليل. التنفيذ مش إثبات فاعلية. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "IM18 records installation on station A.",
+        "Checklist C remains a draft under Karim.",
+        "The fictional review starts only after both actions are in use."
+      ],
+      "review_facts_ar": [
+        "IM18 بيسجل تركيب المثبت في المحطة A.",
+        "القائمة C لسه مسودة عند كريم.",
+        "خطة الرصد الخيالية بتبدأ بعد استخدام الإجراءين، مش بعد الشراء."
+      ],
+      "model": "Action update for F18: Mona has installed fixture R on station A under IM18. The earlier purchase receipt established purchase, not installation. Karim has drafted checklist C, but it has not been issued and rollout evidence is still outstanding. The selected actions therefore have different implementation states. The fictional review plan calls for three consecutive shifts after both actions are in use, so its observation window has not started. Karim, please provide the checklist rollout record when available. Neither the installation record nor the intended purpose of the change demonstrates effectiveness on its own."
+    },
+    {
+      "id": "F18-effectiveness",
+      "module": 3,
+      "chain": 0,
+      "title": {
+        "en": "04 · Report effectiveness and closure limits",
+        "ar": "٠٤ · اكتب متابعة الفاعلية وحدود الإغلاق"
+      },
+      "reading": "F18 follow-up, day 7. Checklist C was issued on day 4 under IM19. The agreed fictional review criterion is no bent pins in 60 checked boards on each of three consecutive shifts with fixture R and checklist C in use. The initial summary lists 180 checked boards and no recurrence.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Reviewer: Records E18A, E18B and E18C each cover 60 checked boards on three consecutive shifts after both changes. No bent pins were observed. The recorded criterion is met. The quality lead has not yet signed the closure decision. This supports a closure recommendation for F18, not a guarantee about future production."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which review outcome is supported?",
+          "question_ar": "أنهي نتيجة مدعومة؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "The recorded three-shift criterion is met."
+            },
+            {
+              "id": "1",
+              "text": "The case is already signed closed."
+            },
+            {
+              "id": "2",
+              "text": "Every future board is guaranteed defect-free."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A criterion can be met while a separate decision remains pending.",
+          "feedback_ar": "المعيار ممكن يتحقق والقرار المنفصل يفضل معلق."
+        },
+        {
+          "id": "q2",
+          "question": "How should the observed result be worded?",
+          "question_ar": "نكتب النتيجة إزاي؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Bent pins can never recur."
+            },
+            {
+              "id": "2",
+              "text": "All batches passed forever."
+            },
+            {
+              "id": "0",
+              "text": "No bent pins were observed in the recorded 180-board window."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Bound absence of recurrence to the observed window.",
+          "feedback_ar": "حدد غياب التكرار بفترة ووحدات الرصد."
+        },
+        {
+          "id": "q3",
+          "question": "What remains pending?",
+          "question_ar": "إيه اللي لسه معلق؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "Issuing checklist C, which IM19 already records."
+            },
+            {
+              "id": "0",
+              "text": "The quality lead’s signed closure decision."
+            },
+            {
+              "id": "1",
+              "text": "Installation of fixture R, which IM18 already records."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Do not request completed actions again as outstanding.",
+          "feedback_ar": "ما تقدمش إجراء مكتمل باعتباره لسه مطلوب."
+        },
+        {
+          "id": "q4",
+          "question": "What should the writer recommend?",
+          "question_ar": "الكاتب يوصي بإيه؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Review closure for F18 using the supplied evidence."
+            },
+            {
+              "id": "1",
+              "text": "Close every similar case automatically."
+            },
+            {
+              "id": "2",
+              "text": "Delete the record after congratulating the team."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A recommendation is bounded and addressed to the decision owner.",
+          "feedback_ar": "التوصية محددة وموجهة لصاحب القرار."
+        }
+      ],
+      "writing_prompt": "Write the review recommendation to the quality lead. Cite the three records and the fictional criterion, separate met criterion from unsigned closure, and retain the observation-window limit. Do not mark the case closed or promise the defect can never recur.",
+      "writing_prompt_ar": "اكتب متابعة فاعلية دقيقة: قارن بالسجل والخطة الخيالية، وحدد المتبقي أو التكرار والطلب التالي، من غير قرار إغلاق من عندك. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Three records cover 60 boards each, 180 total, after both actions.",
+        "The stated criterion is met within that window.",
+        "Closure remains unsigned; future impossibility is not established."
+      ],
+      "review_facts_ar": [
+        "ثلاث سجلات، كل واحد ٦٠ لوحة، بإجمالي ١٨٠ بعد الإجراءين.",
+        "المعيار المذكور تحقق داخل الفترة دي.",
+        "قرار الإغلاق لسه من غير توقيع؛ استحالة التكرار مستقبلا مش مثبتة."
+      ],
+      "model": "For F18, E18A, E18B and E18C each record 60 checked boards on three consecutive shifts after fixture R and checklist C were in use. No bent pins were observed among those 180 boards. The stated fictional review criterion is met in that window, which supports a closure recommendation for this case. The quality lead has not yet signed the closure decision, so the case must not be described as closed. Please review the supplied evidence and record that decision. These results do not guarantee that the problem can never recur in future production."
+    },
+    {
+      "id": "L27-frame",
+      "module": 0,
+      "chain": 1,
+      "title": {
+        "en": "01 · Frame the investigation",
+        "ar": "٠١ · حدد سؤال التحقيق"
+      },
+      "reading": "Case L27, training day 1. A dispatch sample of 30 cartons contained two cartons with label text for model V instead of model U. Both came from packing line 2. A new printer ribbon and a template change were introduced on that line during the same day. The draft blames the ribbon.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Packing coordinator: We have not confirmed whether the two cartons were printed before or after the template change. The ribbon affects print darkness, but the record does not establish why the wrong model text was selected. Please retain both changes in the timeline and request the print-job log."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is the problem statement?",
+          "question_ar": "إيه وصف المشكلة؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The ribbon caused all shipment labels to fail."
+            },
+            {
+              "id": "2",
+              "text": "Every line used the wrong template."
+            },
+            {
+              "id": "0",
+              "text": "Two of 30 sampled cartons carried the wrong model text."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Keep observed text and denominator.",
+          "feedback_ar": "حافظ على النص المرصود وعدد العينة."
+        },
+        {
+          "id": "q2",
+          "question": "What timing evidence is missing?",
+          "question_ar": "إيه دليل التوقيت الناقص؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The identity of the customer’s bank."
+            },
+            {
+              "id": "0",
+              "text": "Whether the two cartons were printed before or after the change."
+            },
+            {
+              "id": "1",
+              "text": "Whether cartons exist."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The log must settle the specific chronology gap.",
+          "feedback_ar": "السجل مطلوب لفجوة التوقيت المحددة."
+        },
+        {
+          "id": "q3",
+          "question": "What does darkness information establish?",
+          "question_ar": "معلومة درجة الطباعة تثبت إيه؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "It does not by itself explain selection of the wrong model text."
+            },
+            {
+              "id": "1",
+              "text": "It proves wrong text was caused by the ribbon."
+            },
+            {
+              "id": "2",
+              "text": "It makes the template log unnecessary."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Do not substitute a different property for the observed problem.",
+          "feedback_ar": "ما تستبدلش خاصية مختلفة بالمشكلة المرصودة."
+        },
+        {
+          "id": "q4",
+          "question": "Which wording is bounded?",
+          "question_ar": "أنهي صياغة محددة؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Line 2 must have caused every label error."
+            },
+            {
+              "id": "2",
+              "text": "The problem was definitely eliminated that day."
+            },
+            {
+              "id": "0",
+              "text": "The labels were observed on line 2; the cause remains under review."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Location is not causal proof.",
+          "feedback_ar": "المكان مش إثبات سبب."
+        }
+      ],
+      "writing_prompt": "Write an opening note for the packing and quality meeting. Keep the sample result and both changes, identify the timing gap and request the print-job log. Avoid a material diagnosis or blame based only on timing.",
+      "writing_prompt_ar": "اكتب افتتاحية تحقيق محايدة: نطاق المشكلة، الفرضيات، الدليل الناقص وطلبه. ما تخترعش سبب أو طريقة فحص. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Two of 30 sampled cartons had V text instead of U.",
+        "Print time relative to the template change is unknown.",
+        "The job log is missing; ribbon causation is not established."
+      ],
+      "review_facts_ar": [
+        "اتنين من عينة ٣٠ كرتونة عليهم V بدل U.",
+        "وقت الطباعة بالنسبة لتغيير القالب مش معروف.",
+        "سجل المهمة ناقص؛ مفيش إثبات إن الشريط سبب اختيار النص."
+      ],
+      "model": null
+    },
+    {
+      "id": "L27-evidence",
+      "module": 1,
+      "chain": 1,
+      "title": {
+        "en": "02 · Attribute and weigh the evidence",
+        "ar": "٠٢ · انسب الدليل وافصل الحدوث عن الهروب"
+      },
+      "reading": "L27 log review, day 2. Job J27 maps both mismatched cartons to obsolete template V, selected after the template change. A screen capture shows template V still selectable. A draft 8D note says the end-of-line detector was broken.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Quality reviewer: The job log supports obsolete-template selection as the occurrence explanation in this case. The recorded dispatch checklist checked barcode readability, not model-text agreement. No detector breakdown is recorded. The escape explanation concerns the missing comparison in the check, not a claimed equipment failure."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What supports occurrence?",
+          "question_ar": "إيه دليل الحدوث؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The ribbon color alone."
+            },
+            {
+              "id": "0",
+              "text": "J27 records selection of obsolete template V."
+            },
+            {
+              "id": "1",
+              "text": "An invented detector repair invoice."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Use the job evidence, not the day-1 assumption.",
+          "feedback_ar": "استخدم سجل المهمة، مش افتراض أول يوم."
+        },
+        {
+          "id": "q2",
+          "question": "What distinction matters at escape?",
+          "question_ar": "إيه الفرق المهم في الكشف؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Readability was checked; model-text agreement was not."
+            },
+            {
+              "id": "1",
+              "text": "Every inspection was absent."
+            },
+            {
+              "id": "2",
+              "text": "The detector definitely broke."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A limited check is not the same as a broken detector.",
+          "feedback_ar": "الفحص المحدود مش نفس تعطل جهاز."
+        },
+        {
+          "id": "q3",
+          "question": "How should the source be attributed?",
+          "question_ar": "ننسب المعلومة إزاي؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The reviewer proved every detector was broken."
+            },
+            {
+              "id": "2",
+              "text": "The reviewer closed all customer complaints."
+            },
+            {
+              "id": "0",
+              "text": "The reviewer reported that the checklist covered readability only."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Preserve what the reviewer actually said.",
+          "feedback_ar": "حافظ على اللي المراجع قاله فعلا."
+        },
+        {
+          "id": "q4",
+          "question": "Which draft claim should be removed?",
+          "question_ar": "أنهي ادعاء يتشال؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The checklist covered readability."
+            },
+            {
+              "id": "0",
+              "text": "The end-of-line detector was broken."
+            },
+            {
+              "id": "1",
+              "text": "J27 names template V."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "No breakdown is recorded.",
+          "feedback_ar": "مفيش تعطل مسجل."
+        }
+      ],
+      "writing_prompt": "Write the occurrence-and-escape section for the 8D reviewer, citing J27 and the checklist. Separate template selection from the check’s scope. Correct the unsupported broken-detector statement without inventing repair evidence.",
+      "writing_prompt_ar": "اكتب مراجعة دليل منسوبة لمصدرها. افصل الحدوث عن عدم الكشف وحدود المقارنة، واطلب الدليل المتبقي. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "J27 connects the two labels with template V.",
+        "The checklist covered readability, not model-text agreement.",
+        "No detector breakdown or repair is recorded."
+      ],
+      "review_facts_ar": [
+        "J27 بيربط الملصقين بالقالب V القديم.",
+        "القائمة كانت بتراجع قابلية القراءة، مش تطابق اسم الموديل.",
+        "مفيش تعطل جهاز كشف أو إصلاح مسجل."
+      ],
+      "model": null
+    },
+    {
+      "id": "L27-actions",
+      "module": 2,
+      "chain": 1,
+      "title": {
+        "en": "03 · Separate action states",
+        "ar": "٠٣ · افصل الاقتراح عن التنفيذ"
+      },
+      "reading": "L27 selected actions: lock obsolete template V and add a model-text comparison to the dispatch check. Sara owns the template restriction and Hany owns the check revision. Existing wrong labels were replaced. The fictional effectiveness plan requires three subsequent dispatch lots after both changes.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "IT coordinator: The restriction is active only in the training environment; production access is unchanged. Hany issued the revised check under IM27 and trained the dispatch team. Replacing the existing wrong labels corrected those cartons, but does not demonstrate removal of the selection cause."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is still unimplemented in production?",
+          "question_ar": "إيه لسه ما اتنفذش في الإنتاج؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "The obsolete-template restriction."
+            },
+            {
+              "id": "1",
+              "text": "The issued comparison check."
+            },
+            {
+              "id": "2",
+              "text": "Replacement of the detected wrong labels."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Training rollout does not equal production rollout.",
+          "feedback_ar": "التطبيق في التدريب مش تطبيق في الإنتاج."
+        },
+        {
+          "id": "q2",
+          "question": "What are replacement labels evidence of?",
+          "question_ar": "الملصقات البديلة دليل إيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "All causes permanently eliminated."
+            },
+            {
+              "id": "2",
+              "text": "Three later lots verified."
+            },
+            {
+              "id": "0",
+              "text": "Correction of the detected cartons."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Correction and cause-directed action are separate claims.",
+          "feedback_ar": "التصحيح ومعالجة السبب ادعاءين مختلفين."
+        },
+        {
+          "id": "q3",
+          "question": "Which owner needs the implementation request?",
+          "question_ar": "نطلب دليل التنفيذ من مين؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "An unnamed customer."
+            },
+            {
+              "id": "0",
+              "text": "Sara for production restriction."
+            },
+            {
+              "id": "1",
+              "text": "Hany for an already-issued check only."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Match the request to the assigned outstanding action.",
+          "feedback_ar": "اربط الطلب بالإجراء والمسؤول المتبقيين."
+        },
+        {
+          "id": "q4",
+          "question": "Which tense is accurate?",
+          "question_ar": "أنهي زمن دقيق؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "The team has issued the check; it plans to restrict production selection."
+            },
+            {
+              "id": "1",
+              "text": "The team has restricted production selection."
+            },
+            {
+              "id": "2",
+              "text": "The team has already passed three later lots."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Do not replace planned production work with present-perfect completion.",
+          "feedback_ar": "ما تحولش العمل المخطط لاكتمال بالمضارع التام."
+        }
+      ],
+      "writing_prompt": "Write an action handover that identifies what is in production and what is only in training. Separate correction from the planned cause-directed change. Ask Sara for production implementation evidence and preserve the review-plan start condition.",
+      "writing_prompt_ar": "اكتب حالة الإجراءات: المقترح والمنفذ والمتبقي، مع المسؤول والدليل. التنفيذ مش إثبات فاعلية. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Replacement labels correct the detected cartons.",
+        "The restriction is not active in production.",
+        "IM27 records the new check; three-lot review follows both changes."
+      ],
+      "review_facts_ar": [
+        "استبدال الملصقات صحح الكراتين اللي اتكشفت.",
+        "تقييد القالب مش شغال في الإنتاج.",
+        "IM27 بيسجل إصدار الفحص الجديد؛ الرصد لثلاث دفعات بعد الإجراءين."
+      ],
+      "model": null
+    },
+    {
+      "id": "L27-effectiveness",
+      "module": 3,
+      "chain": 1,
+      "title": {
+        "en": "04 · Report effectiveness and closure limits",
+        "ar": "٠٤ · اكتب متابعة الفاعلية وحدود الإغلاق"
+      },
+      "reading": "L27 review, day 8. Sara later supplied IM28 showing the restriction active in production. The review plan calls for three subsequent dispatch lots. The summary reports no mismatch in lots D1 and D2, 50 checked cartons in each. The draft recommends immediate closure.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Reviewer: Only two lots are covered so far. D3 has not been dispatched, so no third-lot record exists. No mismatch was observed in the 100 checked cartons, but the three-lot criterion is not yet met. Keep review open and ask for D3 evidence after dispatch; do not write that it has already passed."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is the review status?",
+          "question_ar": "إيه حالة المراجعة؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Failed because all 100 cartons were wrong."
+            },
+            {
+              "id": "2",
+              "text": "Closed because two lots are enough for every plan."
+            },
+            {
+              "id": "0",
+              "text": "Open because the third planned lot is not yet covered."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Use the fictional plan’s stated coverage.",
+          "feedback_ar": "استخدم نطاق الخطة الخيالية المذكور."
+        },
+        {
+          "id": "q2",
+          "question": "Which result can be reported now?",
+          "question_ar": "أنهي نتيجة تتقال دلوقتي؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "No future mismatch is possible."
+            },
+            {
+              "id": "0",
+              "text": "No mismatch observed in 100 checked cartons from two lots."
+            },
+            {
+              "id": "1",
+              "text": "No mismatch in three lots."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Do not lose clean evidence or extend its scope.",
+          "feedback_ar": "ما تضيعش الدليل السليم ولا توسع نطاقه."
+        },
+        {
+          "id": "q3",
+          "question": "What should the request say?",
+          "question_ar": "نص الطلب يكون إيه؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Please send D3 evidence after that lot is dispatched."
+            },
+            {
+              "id": "1",
+              "text": "Thank you for D3, which has already passed."
+            },
+            {
+              "id": "2",
+              "text": "Delete D1 and D2 because review is open."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Future coverage must remain future.",
+          "feedback_ar": "النطاق المستقبلي يفضل مستقبلي."
+        },
+        {
+          "id": "q4",
+          "question": "Which conditional is appropriate?",
+          "question_ar": "أنهي شرط مناسب؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The case closed because D3 will pass."
+            },
+            {
+              "id": "2",
+              "text": "The missing record is proof of success."
+            },
+            {
+              "id": "0",
+              "text": "The reviewer will consider closure if the remaining evidence meets the plan."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A conditional recommendation is not closure.",
+          "feedback_ar": "التوصية المشروطة مش إغلاق."
+        }
+      ],
+      "writing_prompt": "Write the effectiveness update to the case owner. State the completed evidence, the missing planned coverage and the next conditional request. Do not erase the two clean lots or invent a third result.",
+      "writing_prompt_ar": "اكتب متابعة فاعلية دقيقة: قارن بالسجل والخطة الخيالية، وحدد المتبقي أو التكرار والطلب التالي، من غير قرار إغلاق من عندك. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "D1 and D2 cover 100 checked cartons, with no mismatch observed.",
+        "The plan requires a third subsequent lot.",
+        "D3 is not dispatched; criterion unmet, review open."
+      ],
+      "review_facts_ar": [
+        "D1 وD2 فيهم ١٠٠ كرتونة اتفحصت من غير اختلاف مرصود.",
+        "الخطة بتطلب دفعة تالتة لاحقة.",
+        "D3 لسه ما اتشحنتش؛ المعيار غير مكتمل والمراجعة مفتوحة."
+      ],
+      "model": null
+    },
+    {
+      "id": "T39-frame",
+      "module": 0,
+      "chain": 2,
+      "title": {
+        "en": "01 · Frame the investigation",
+        "ar": "٠١ · حدد سؤال التحقيق"
+      },
+      "reading": "Case T39, training day 1. Final audit found three loose fasteners in a checked sample of 45 assembled stands on line C. The draft links the finding to a torque-tool change. A work-instruction revision also occurred that morning. No tool trace or instruction-issue log is attached.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Assembly coordinator: One stand was assembled before the tool change and two after it. All three were built after the instruction revision. This timing weakens a tool-change-only explanation but does not prove the instruction caused the condition. Request both missing records without prescribing a fastening method."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which fact challenges tool-change-only causation?",
+          "question_ar": "أنهي واقعة بتضعف تفسير تغيير الأداة وحده؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "No affected stand has a timestamp."
+            },
+            {
+              "id": "0",
+              "text": "One affected stand predates the tool change."
+            },
+            {
+              "id": "1",
+              "text": "All stands were made with one new tool."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A pre-change occurrence conflicts with a change-only explanation.",
+          "feedback_ar": "وجود حالة قبل التغيير بيخالف تفسير التغيير وحده."
+        },
+        {
+          "id": "q2",
+          "question": "What can be said about the instruction revision?",
+          "question_ar": "نقدر نقول إيه عن تعديل التعليمات؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "All three followed it, but causation remains unproved."
+            },
+            {
+              "id": "1",
+              "text": "Timing alone proves it caused every case."
+            },
+            {
+              "id": "2",
+              "text": "It is irrelevant and must be removed."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Retain the timeline without claiming proof.",
+          "feedback_ar": "احتفظ بالتسلسل من غير ادعاء إثبات."
+        },
+        {
+          "id": "q3",
+          "question": "What evidence is requested?",
+          "question_ar": "إيه الدليل المطلوب؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "New torque settings invented by the writer."
+            },
+            {
+              "id": "2",
+              "text": "A permanent-release authorization."
+            },
+            {
+              "id": "0",
+              "text": "Tool trace and instruction-issue log."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The task is communication about missing sources, not procedure design.",
+          "feedback_ar": "المهمة تواصل عن مصادر ناقصة، مش تصميم إجراء."
+        },
+        {
+          "id": "q4",
+          "question": "Which modal fits the provisional explanation?",
+          "question_ar": "أنهي صياغة تناسب التفسير المبدئي؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The instruction change cannot ever matter."
+            },
+            {
+              "id": "0",
+              "text": "The instruction change may have contributed."
+            },
+            {
+              "id": "1",
+              "text": "The instruction change must be the verified cause."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Possibility is not certainty or impossibility.",
+          "feedback_ar": "الاحتمال مش يقين ولا استحالة."
+        }
+      ],
+      "writing_prompt": "Write a neutral investigation opening. Use the before/after information to challenge the single-cause draft, keep the instruction explanation provisional and request named records. Do not issue torque settings or test instructions.",
+      "writing_prompt_ar": "اكتب افتتاحية تحقيق محايدة: نطاق المشكلة، الفرضيات، الدليل الناقص وطلبه. ما تخترعش سبب أو طريقة فحص. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Three of 45 checked stands had loose fasteners.",
+        "One predates the tool change; all follow the instruction revision.",
+        "Timing does not prove instruction causation; both records are missing."
+      ],
+      "review_facts_ar": [
+        "ثلاث حوامل من ٤٥ اتفحصوا فيهم ربط مرتخي.",
+        "واحد قبل تغيير الأداة، والتلاتة بعد تعديل التعليمات.",
+        "التوقيت مش إثبات سبب؛ سجل الأداة وإصدار التعليمات لسه ناقصين."
+      ],
+      "model": null
+    },
+    {
+      "id": "T39-evidence",
+      "module": 1,
+      "chain": 2,
+      "title": {
+        "en": "02 · Attribute and weigh the evidence",
+        "ar": "٠٢ · انسب الدليل وافصل الحدوث عن الهروب"
+      },
+      "reading": "T39 source review, day 2. Log IN39 shows instruction revision B omitted a confirmation field present in revision A. The team reports a trial in which both the instruction and tool setup were changed and no loose fasteners were observed in 15 checked stands. Draft: The trial proves the instruction was the sole root cause.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Trial reviewer: Two factors changed together, so this trial does not isolate one occurrence cause. The final audit form also omitted the confirmation field, which is relevant to the non-detection review. We need the team’s evidence for the occurrence claim; do not turn a plausible explanation into a verified sole cause."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Why is the sole-cause claim too strong?",
+          "question_ar": "ليه ادعاء السبب الوحيد أقوى من الدليل؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Instruction and tool setup changed together."
+            },
+            {
+              "id": "1",
+              "text": "The trial contained no checked stands."
+            },
+            {
+              "id": "2",
+              "text": "All 15 stands had loose fasteners."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A multiple-change comparison cannot isolate one factor.",
+          "feedback_ar": "تغيير عوامل مع بعض ما يعزلش عامل واحد."
+        },
+        {
+          "id": "q2",
+          "question": "What does the no-recurrence result mean?",
+          "question_ar": "عدم رصد تكرار معناه إيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The problem can never recur."
+            },
+            {
+              "id": "2",
+              "text": "Every production line is validated."
+            },
+            {
+              "id": "0",
+              "text": "None observed in this 15-stand trial."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Keep the actual trial window.",
+          "feedback_ar": "احتفظ بنطاق التجربة الفعلي."
+        },
+        {
+          "id": "q3",
+          "question": "What source identifies the instruction field gap?",
+          "question_ar": "أنهي مصدر يحدد نقص خانة التعليمات؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The day-1 unsupported draft alone."
+            },
+            {
+              "id": "0",
+              "text": "IN39."
+            },
+            {
+              "id": "1",
+              "text": "An invented supplier email."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Name the supplied record.",
+          "feedback_ar": "سمّي السجل المعروض."
+        },
+        {
+          "id": "q4",
+          "question": "Which distinction is needed?",
+          "question_ar": "إيه الفرق المطلوب؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Occurrence remains uncertain; the audit-form gap concerns non-detection."
+            },
+            {
+              "id": "1",
+              "text": "Every gap is a confirmed occurrence cause."
+            },
+            {
+              "id": "2",
+              "text": "The audit form guarantees no future escapes."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Separate different causal questions.",
+          "feedback_ar": "افصل أسئلة سببية مختلفة."
+        }
+      ],
+      "writing_prompt": "Write an evidence review contrasting the trial result with its limitation. Attribute IN39 and the reviewer, separate occurrence uncertainty from the audit-form gap, and request support for the sole-cause claim without claiming the gap proves the mechanism.",
+      "writing_prompt_ar": "اكتب مراجعة دليل منسوبة لمصدرها. افصل الحدوث عن عدم الكشف وحدود المقارنة، واطلب الدليل المتبقي. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "The trial checked 15 stands after two factors changed.",
+        "No recurrence in that trial does not isolate one cause.",
+        "IN39 and the audit form identify a missing field, not proof of a sole mechanism."
+      ],
+      "review_facts_ar": [
+        "التجربة فحصت ١٥ حامل بعد تغيير عاملين مع بعض.",
+        "عدم رصد تكرار هنا ما يعزلش سبب واحد.",
+        "IN39 ونموذج المراجعة بيحددوا خانة ناقصة، مش إثبات آلية وحيدة."
+      ],
+      "model": null
+    },
+    {
+      "id": "T39-actions",
+      "module": 2,
+      "chain": 2,
+      "title": {
+        "en": "03 · Separate action states",
+        "ar": "٠٣ · افصل الاقتراح عن التنفيذ"
+      },
+      "reading": "T39 action review, day 3. The team proposes restoring the field in the instruction and audit form, plus a controlled setup review. Omar owns document rollout; Dalia owns setup review. The fictional monitoring plan starts after rollout and covers four shifts. No signed occurrence conclusion is attached.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Coordinator: Instruction and audit-form revision C are in use under IM39. Dalia’s setup review is scheduled for day 4, not completed. The team has not resolved the occurrence claim. Start-of-monitoring records must not be described as proof of effectiveness; the four-shift results are not available yet."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What can be marked implemented?",
+          "question_ar": "إيه يتوصف إنه اتنفذ؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Dalia’s completed setup review."
+            },
+            {
+              "id": "2",
+              "text": "Four clean monitoring shifts."
+            },
+            {
+              "id": "0",
+              "text": "Revision C of the instruction and audit form under IM39."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Only document rollout is recorded as complete.",
+          "feedback_ar": "إصدار المستندات بس مسجل مكتمل."
+        },
+        {
+          "id": "q2",
+          "question": "How should day 4 be described?",
+          "question_ar": "نوصف يوم ٤ إزاي؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "An already-signed closure."
+            },
+            {
+              "id": "0",
+              "text": "A scheduled review, not a completed result."
+            },
+            {
+              "id": "1",
+              "text": "A proven permanent correction."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "An arrangement does not supply its result.",
+          "feedback_ar": "الترتيب المسبق مش نتيجة."
+        },
+        {
+          "id": "q3",
+          "question": "What is not yet established?",
+          "question_ar": "إيه لسه مش مثبت؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "The occurrence conclusion and effectiveness outcome."
+            },
+            {
+              "id": "1",
+              "text": "Whether IM39 exists."
+            },
+            {
+              "id": "2",
+              "text": "Whether Omar owns document rollout."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Keep the actual unresolved items together.",
+          "feedback_ar": "اجمع البنود غير المحسومة الفعلية."
+        },
+        {
+          "id": "q4",
+          "question": "Which purpose statement is honest?",
+          "question_ar": "أنهي جملة غرض أمينة؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The aim proves recurrence was eliminated."
+            },
+            {
+              "id": "2",
+              "text": "Scheduling a review closes the case."
+            },
+            {
+              "id": "0",
+              "text": "The changes aim to reduce recurrence; results are awaited."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Purpose does not equal outcome.",
+          "feedback_ar": "الغرض مش النتيجة."
+        }
+      ],
+      "writing_prompt": "Write an accurate action-status note. Separate issued documents from a scheduled setup review and an unresolved occurrence conclusion. Keep monitoring separate from proven effectiveness. Ask for the review output, not an assumed favorable finding.",
+      "writing_prompt_ar": "اكتب حالة الإجراءات: المقترح والمنفذ والمتبقي، مع المسؤول والدليل. التنفيذ مش إثبات فاعلية. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "IM39 records document rollout.",
+        "Dalia’s review is scheduled, not complete.",
+        "Occurrence conclusion and four-shift results remain unavailable."
+      ],
+      "review_facts_ar": [
+        "IM39 بيسجل إصدار المستندات.",
+        "مراجعة داليا مرتبة ليوم ٤، مش مكتملة.",
+        "استنتاج سبب الحدوث ونتائج الأربع شيفتات لسه غير متاحين."
+      ],
+      "model": null
+    },
+    {
+      "id": "T39-effectiveness",
+      "module": 3,
+      "chain": 2,
+      "title": {
+        "en": "04 · Report effectiveness and closure limits",
+        "ar": "٠٤ · اكتب متابعة الفاعلية وحدود الإغلاق"
+      },
+      "reading": "T39 monitoring, day 7. The fictional criterion is no loose fasteners in 40 checked stands on each of four shifts after document rollout. Records M1 and M2 cover 40 each. M1 lists none, while M2 lists one loose fastener. M3 and M4 are not yet available. Draft: Monitoring passed with no recurrence.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Case reviewer: M2 is a recurrence of the specified problem, not an unrelated label error. The criterion has not been met. Preserve the one-in-80 observed result and the missing two shifts, return the case for investigation review and record the team’s next decision. No closure or product disposition is authorized by this note."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What changed in the review?",
+          "question_ar": "إيه اللي اتغير في المراجعة؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The issue was a different label error."
+            },
+            {
+              "id": "0",
+              "text": "M2 records a recurrence, contradicting the clean summary."
+            },
+            {
+              "id": "1",
+              "text": "All four shifts passed."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The reviewer explicitly identifies the same specified problem.",
+          "feedback_ar": "المراجع حدد نفس المشكلة المطلوبة."
+        },
+        {
+          "id": "q2",
+          "question": "Which number is supported?",
+          "question_ar": "أنهي رقم عليه دليل؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "One recurrence in 80 checked stands across two recorded shifts."
+            },
+            {
+              "id": "1",
+              "text": "One recurrence in all factory output."
+            },
+            {
+              "id": "2",
+              "text": "Zero recurrence in 160 checked stands."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Use observed coverage, not missing future records.",
+          "feedback_ar": "استخدم النطاق المرصود، مش سجلات مستقبلية ناقصة."
+        },
+        {
+          "id": "q3",
+          "question": "Which review conclusion is accurate?",
+          "question_ar": "أنهي استنتاج دقيق؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Criterion met because some results were clean."
+            },
+            {
+              "id": "2",
+              "text": "Closure signed automatically."
+            },
+            {
+              "id": "0",
+              "text": "Criterion unmet, with recurrence and incomplete planned coverage."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Both adverse evidence and missing coverage matter.",
+          "feedback_ar": "الدليل السلبي والنطاق الناقص الاتنين مهمين."
+        },
+        {
+          "id": "q4",
+          "question": "What should the escalation request?",
+          "question_ar": "التصعيد يطلب إيه؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "Automatic release of every stand."
+            },
+            {
+              "id": "0",
+              "text": "Investigation review and a documented next decision."
+            },
+            {
+              "id": "1",
+              "text": "An invented torque instruction."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Ask the responsible team for a decision, not an unauthorized procedure.",
+          "feedback_ar": "اطلب قرار من الفريق المسؤول، مش إجراء غير مصرح."
+        }
+      ],
+      "writing_prompt": "Write an escalation to the investigation lead. Correct the clean-monitoring claim, cite M2, distinguish the observed recurrence from missing coverage, and request review and a documented next decision. Do not turn the rate into a full-production estimate or prescribe a new action.",
+      "writing_prompt_ar": "اكتب متابعة فاعلية دقيقة: قارن بالسجل والخطة الخيالية، وحدد المتبقي أو التكرار والطلب التالي، من غير قرار إغلاق من عندك. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "M1 and M2 cover 80 checked stands and one recurrence.",
+        "Two of four planned shifts remain unrecorded.",
+        "The no-recurrence criterion is unmet; review needed, no closure authority."
+      ],
+      "review_facts_ar": [
+        "M1 وM2 غطوا ٨٠ حامل وفيهم حالة تكرار واحدة.",
+        "اتنين من الأربع شيفتات المخططة لسه من غير سجل.",
+        "معيار عدم التكرار ما اتحققش؛ مطلوب مراجعة، مش صلاحية إغلاق."
+      ],
+      "model": null
+    }
+  ],
+  "self_review": [
+    {
+      "en": "Which exact record supports each observation and interpretation?",
+      "ar": "أنهي سجل محدد يدعم كل ملاحظة وتفسير؟"
+    },
+    {
+      "en": "Have I kept occurrence, escape, correction, implementation and effectiveness separate?",
+      "ar": "هل فصلت الحدوث والهروب والتصحيح والتنفيذ والفاعلية؟"
+    },
+    {
+      "en": "Did I preserve contradictory evidence, missing coverage and the decision owner?",
+      "ar": "هل حافظت على الدليل المخالف والنطاق الناقص وصاحب القرار؟"
+    },
+    {
+      "en": "What claim did I weaken or remove in revision, and why?",
+      "ar": "أنهي ادعاء خففته أو شلته في المراجعة وليه؟"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ASQ: Eight disciplines",
+      "url": "https://asq.org/quality-resources/eight-disciplines-8d"
+    },
+    {
+      "title": "ASQ: Root cause analysis",
+      "url": "https://asq.org/quality-resources/root-cause-analysis"
+    },
+    {
+      "title": "British Council: Past deductions",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/modals-deductions-about-past"
+    },
+    {
+      "title": "British Council: Reported statements",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/reported-speech-statements"
+    },
+    {
+      "title": "British Council: Future forms",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/talking-about-future"
+    }
+  ]
+}

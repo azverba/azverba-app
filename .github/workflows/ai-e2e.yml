@@ -1,0 +1,118 @@
+name: AI end to end
+
+# Runs the live AI checks in backend/tests/e2e against the deployed API.
+#
+# Two shapes, because every provider call is money and the free tier is 100 requests a day:
+#
+#   gate - every pull request into main: the checks that cost nothing, plus one real provider
+#          call (the interview grade, the feature that actually broke on 23 December).
+#   live - the whole suite: nightly, on a merge to main that touches AI code, on demand, or on
+#          a pull request carrying the ai-e2e-full label.
+#
+# The suite spends the same daily allowance the app itself draws on, so it is not on every push.
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'API to test. Leave empty for production.'
+        required: false
+        default: ''
+  schedule:
+    - cron: '17 3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'backend/app/ai/**'
+      - 'backend/app/routers/writing.py'
+      - 'backend/app/routers/interview.py'
+      - 'backend/app/routers/conversations.py'
+      - 'backend/app/routers/assessments.py'
+      - 'backend/app/routers/speech.py'
+      - 'backend/tests/e2e/**'
+      - '.github/workflows/ai-e2e.yml'
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: AI gate (free checks + interview grade)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: ai-gate-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install what the checks need
+        run: pip install --quiet requests pytest pytest-asyncio
+
+      - name: Run the free checks and one real AI call
+        env:
+          E2E_BASE_URL: 'https://qenglish-api.onrender.com'
+          E2E_EMAIL: ${{ secrets.E2E_EMAIL }}
+          E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+          E2E_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
+          E2E_SUPABASE_ANON_KEY: ${{ secrets.E2E_SUPABASE_ANON_KEY }}
+        run: bash backend/tests/e2e/run_live.sh "free or smoke"
+
+      - name: Put the result on the run page
+        if: always()
+        run: |
+          {
+            echo "### AI gate (free checks + interview grade)"
+            echo ""
+            echo '```'
+            tail -30 /tmp/e2e.log 2>/dev/null || echo 'no log'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  live:
+    name: Live AI checks
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ai-e2e-full')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: ai-live-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install what the checks need
+        run: pip install --quiet requests pytest pytest-asyncio
+
+      - name: Run the live checks
+        env:
+          E2E_BASE_URL: ${{ github.event.inputs.base_url || 'https://qenglish-api.onrender.com' }}
+          E2E_EMAIL: ${{ secrets.E2E_EMAIL }}
+          E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+          E2E_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
+          E2E_SUPABASE_ANON_KEY: ${{ secrets.E2E_SUPABASE_ANON_KEY }}
+        run: bash backend/tests/e2e/run_live.sh "free or live"
+
+      - name: Put the result on the run page
+        if: always()
+        run: |
+          {
+            echo "### Live AI checks"
+            echo ""
+            echo "- API tested: \`${{ github.event.inputs.base_url || 'https://qenglish-api.onrender.com' }}\`"
+            echo ""
+            echo '```'
+            tail -30 /tmp/e2e.log 2>/dev/null || echo 'no log'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

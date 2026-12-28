@@ -1,0 +1,122 @@
+QEnglish Work 0.4.3 executed acceptance
+22 November 2026
+Application ID: com.qenglish.work
+Version code: 1; version name: 0.4.3-work
+Release APK SHA-256: 74f0948adf2729cc68e6d04e07fb9843815803b26769cb320e9e8c71e6bba96a
+
+NATIVE TESTS
+com.qenglish.app.ContractTest: 3 passed; 0 skipped
+PASS jsonHelpersHandleNullAndEmpty
+PASS dynamicUrlPreservesAuthQueryAndHeaders
+PASS speechQueryKeepsEncodedTarget
+com.qenglish.app.EvidenceTextTest: 3 passed; 0 skipped
+PASS legacyTextIsKeptAndMissingEvidenceDoesNotInventAccuracy
+PASS singleCheckDoesNotClaimBelowLevelWithoutFlag
+PASS structuredEvidenceIsReadableAndKeepsItsValues
+com.qenglish.app.LiveStandaloneAcceptanceTest: 1 passed; 0 skipped
+PASS disposableLoginSaveAndReopenNativeProgress
+com.qenglish.app.NativeStartupTest: 1 passed; 0 skipped
+PASS freshRealApplicationLaunchesToOnboardingThenNativeLogin
+com.qenglish.app.NativeUiTest: 14 passed; 0 skipped
+PASS localReportSelectionSendsOnlyDictionaryIds
+PASS offlineQueuePersistsAndRetriesWithoutCrossingAccounts
+PASS sparseProgressShowsEvidenceLimits
+PASS loginEnglishAndArabicRender
+PASS roomQueueIsAccountScopedAndPersistent
+PASS learningPathBandsRenderWithoutAssignedLevel
+PASS insightsRenderWithoutInventedTime
+PASS contextualWritingRendersFictionalExample
+PASS dailyBriefingQuestionsRenderWithoutStartingAi
+PASS staticScenarioStudyRendersBeforeAnyAiSession
+PASS arabicInsightsRenderWithRtl
+PASS presentationConceptRendersInArabicWithoutChangingEnglishDirection
+PASS arabicLoginRenders
+PASS reminderIsOptInAndCanBeTurnedOff
+com.qenglish.app.Onboarding042Test: 6 passed; 0 skipped
+PASS signedInUsersAreNotInterruptedAndCanReplayFromSettings[arabic=false]
+PASS completeBackAndSignOutKeepDeviceIntroductionSeen[arabic=false]
+PASS skipPersistsAcrossCompositionRestart[arabic=false]
+PASS signedInUsersAreNotInterruptedAndCanReplayFromSettings[arabic=true]
+PASS completeBackAndSignOutKeepDeviceIntroductionSeen[arabic=true]
+PASS skipPersistsAcrossCompositionRestart[arabic=true]
+com.qenglish.app.ProductVisual042Test: 48 passed; 0 skipped
+PASS screenRendersWithoutLiveAccounts[today-false]
+PASS screenRendersWithoutLiveAccounts[today-true]
+PASS screenRendersWithoutLiveAccounts[learn-false]
+PASS screenRendersWithoutLiveAccounts[learn-true]
+PASS screenRendersWithoutLiveAccounts[practice-false]
+PASS screenRendersWithoutLiveAccounts[practice-true]
+PASS screenRendersWithoutLiveAccounts[progress-false]
+PASS screenRendersWithoutLiveAccounts[progress-true]
+PASS screenRendersWithoutLiveAccounts[lessons-false]
+PASS screenRendersWithoutLiveAccounts[lessons-true]
+PASS screenRendersWithoutLiveAccounts[lesson-false]
+PASS screenRendersWithoutLiveAccounts[lesson-true]
+PASS screenRendersWithoutLiveAccounts[vocab-false]
+PASS screenRendersWithoutLiveAccounts[vocab-true]
+PASS screenRendersWithoutLiveAccounts[writing-false]
+PASS screenRendersWithoutLiveAccounts[writing-true]
+PASS screenRendersWithoutLiveAccounts[conversation-false]
+PASS screenRendersWithoutLiveAccounts[conversation-true]
+PASS screenRendersWithoutLiveAccounts[speaking-false]
+PASS screenRendersWithoutLiveAccounts[speaking-true]
+PASS screenRendersWithoutLiveAccounts[assessment-false]
+PASS screenRendersWithoutLiveAccounts[assessment-true]
+PASS screenRendersWithoutLiveAccounts[report-false]
+PASS screenRendersWithoutLiveAccounts[report-true]
+PASS screenRendersWithoutLiveAccounts[roadmap-false]
+PASS screenRendersWithoutLiveAccounts[roadmap-true]
+PASS screenRendersWithoutLiveAccounts[settings-false]
+PASS screenRendersWithoutLiveAccounts[settings-true]
+PASS screenRendersWithoutLiveAccounts[login-false]
+PASS screenRendersWithoutLiveAccounts[login-true]
+PASS screenRendersWithoutLiveAccounts[welcome0-false]
+PASS screenRendersWithoutLiveAccounts[welcome0-true]
+PASS screenRendersWithoutLiveAccounts[welcome1-false]
+PASS screenRendersWithoutLiveAccounts[welcome1-true]
+PASS screenRendersWithoutLiveAccounts[welcome2-false]
+PASS screenRendersWithoutLiveAccounts[welcome2-true]
+PASS screenRendersWithoutLiveAccounts[empty-report-false]
+PASS screenRendersWithoutLiveAccounts[empty-report-true]
+PASS screenRendersWithoutLiveAccounts[empty-today-false]
+PASS screenRendersWithoutLiveAccounts[empty-today-true]
+PASS screenRendersWithoutLiveAccounts[failed-today-false]
+PASS screenRendersWithoutLiveAccounts[failed-today-true]
+PASS screenRendersWithoutLiveAccounts[dark-today-false]
+PASS screenRendersWithoutLiveAccounts[dark-today-true]
+PASS screenRendersWithoutLiveAccounts[large-settings-false]
+PASS screenRendersWithoutLiveAccounts[large-settings-true]
+PASS screenRendersWithoutLiveAccounts[status-false]
+PASS screenRendersWithoutLiveAccounts[status-true]
+com.qenglish.app.ReminderTimeTest: 3 passed; 0 skipped
+PASS nextReminderFollowsLocalDay
+PASS reminderAcrossDstUsesWallClock
+PASS chunksRespectProviderLimitAndKeepWords
+com.qenglish.app.ReportPatternsTest: 5 passed; 0 skipped
+PASS sharedEnglishArabicAndBoundaryCases
+PASS onlyFirstTwentyNumberTokensAreReturned
+PASS longInputIsRejectedNotSilentlyTruncated
+PASS numberContextRemainsUnchangedAndLocal
+PASS suggestionsDoNotTurnNegationIntoVerifiedClaims
+com.qenglish.app.StandaloneIdentityTest: 4 passed; 0 skipped
+PASS explicitComponentsBelongToTheNewInstallation
+PASS independentApplicationIdAndVersion
+PASS existingServiceAndIdentityContractRemainUnchanged
+PASS launcherLabelDistinguishesTheNewApp
+com.qenglish.app.WritingChecksTest: 1 passed; 0 skipped
+PASS formatHintsAreLocalAndNotAGrammarScore
+
+TOTAL: 89 passed.
+Actual release APK built, signature verified, uploaded privately and downloaded again with identical hash/signature.
+The encrypted signing-keystore backup was also downloaded and used for the release build.
+Release APK uses v2 signing, RSA-4096, target SDK 35, min SDK 26, and is not debuggable.
+
+LIVE DISPOSABLE LEARNER, NO PROTECTED ACCOUNT
+{"passed": true, "catalogue_units": 224, "lesson_id": "3b5d24a6-6227-5c45-9bfc-23165175ec92", "exercise_checks": 2, "fresh_password_login": true, "native_repository_completion_retrieved": true, "today_available": false, "analytics_available": true, "uses_physical_android_keystore": false, "ai_calls": 0}
+{"passed": true, "live_website": "https://qenglish-web.vercel.app/", "disposable_account_only": true, "completed_units": 1, "catalogue_units": 224, "homepage_completion": "1 / 224", "same_cloud_record_visible_in_web": true, "errors": [], "ai_calls": 0}
+{"disposable_user_deleted": true, "protected_users_untouched": true, "route": "existing authenticated account deletion; identity checked before request"}
+
+The first live-test run correctly reached save/retrieve but expected a plan for a new learner. The test was corrected to accept the existing HTTP 404 before a diagnostic, then passed. No production workaround was added.
+The live native test uses the production network interfaces/repository with an in-memory authenticated session after real password authentication. It does not prove Android Keystore persistence on hardware. A separate test starts the real Hilt application/activity and reaches native login in the host Android test runtime.
+Physical installation, microphone/audio, notification delivery, real AI-provider calls, full accessibility and phone lifecycle acceptance remain unverified.
+Existing web verification remains 103 regression plus 31 homepage checks. Additional deployed-web disposable sign-in proved the native-saved cloud completion appears on its homepage.

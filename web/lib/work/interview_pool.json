@@ -1,0 +1,1910 @@
+{
+ "iqc": [
+  {
+   "id": "iqc-open",
+   "role": "iqc",
+   "thread": "docs",
+   "text": "It is 7:40 in the morning and a truck is at your gate. Walk me through your first ten minutes.",
+   "points": [
+    {
+     "label": "checks the documents first",
+     "words": [
+      "invoice",
+      "packing list",
+      "certificate",
+      "coa",
+      "documents",
+      "paperwork"
+     ]
+    },
+    {
+     "label": "names the sampling plan",
+     "words": [
+      "aql",
+      "sampling",
+      "sample",
+      "iso 2859",
+      "inspection level"
+     ]
+    },
+    {
+     "label": "separates the defect classes",
+     "words": [
+      "critical",
+      "major",
+      "minor",
+      "class"
+     ]
+    },
+    {
+     "label": "records the result",
+     "words": [
+      "record",
+      "log",
+      "report",
+      "system",
+      "form"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "iqc-sample",
+   "role": "iqc",
+   "thread": "sampling",
+   "text": "How do you decide how many units to inspect when a lot arrives?",
+   "points": [
+    {
+     "label": "names the sampling plan",
+     "words": [
+      "aql",
+      "sampling plan",
+      "iso 2859",
+      "sample size",
+      "inspection level"
+     ]
+    },
+    {
+     "label": "says what the lot size does to the sample",
+     "words": [
+      "lot size",
+      "batch",
+      "quantity",
+      "units"
+     ]
+    },
+    {
+     "label": "separates critical from major and minor",
+     "words": [
+      "critical",
+      "major",
+      "minor",
+      "class"
+     ]
+    },
+    {
+     "label": "says the lot status while he inspects",
+     "words": [
+      "hold",
+      "quarantine",
+      "pending",
+      "not released"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "iqc-repeat",
+   "role": "iqc",
+   "thread": "supplier",
+   "text": "The same scratch comes back three lots in a row from one supplier. What do you do?",
+   "points": [
+    {
+     "label": "contains the lot first",
+     "words": [
+      "contain",
+      "hold",
+      "quarantine",
+      "sort",
+      "stop"
+     ]
+    },
+    {
+     "label": "asks for the root cause",
+     "words": [
+      "root cause",
+      "8d",
+      "why",
+      "corrective",
+      "action plan"
+     ]
+    },
+    {
+     "label": "puts a number on the rate",
+     "words": [
+      "ppm",
+      "%",
+      "pieces",
+      "lots",
+      "rate"
+     ]
+    },
+    {
+     "label": "verifies the fix",
+     "words": [
+      "verify",
+      "effectiveness",
+      "re-inspect",
+      "three lots",
+      "trend"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "iqc-cost",
+   "role": "iqc",
+   "thread": "cost",
+   "text": "Your manager says stopping the line costs money. What do you tell him?",
+   "points": [
+    {
+     "label": "puts a cost or a number on it",
+     "words": [
+      "cost",
+      "money",
+      "egp",
+      "usd",
+      "per hour",
+      "%",
+      "ppm"
+     ]
+    },
+    {
+     "label": "compares the risk",
+     "words": [
+      "escape",
+      "customer",
+      "risk",
+      "warranty",
+      "recall"
+     ]
+    },
+    {
+     "label": "offers a decision, not a complaint",
+     "words": [
+      "i recommend",
+      "i propose",
+      "we can",
+      "sort",
+      "rework",
+      "deviation"
+     ]
+    },
+    {
+     "label": "says who decides",
+     "words": [
+      "manager",
+      "quality manager",
+      "plant",
+      "customer",
+      "approved"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "iqc-ncr",
+   "role": "iqc",
+   "thread": "docs",
+   "text": "Write me the NCR for that lot, out loud. What goes in it?",
+   "points": [
+    {
+     "label": "identifies the lot and the part",
+     "words": [
+      "lot",
+      "part",
+      "model",
+      "supplier",
+      "date"
+     ]
+    },
+    {
+     "label": "states the defect against the standard",
+     "words": [
+      "against",
+      "spec",
+      "limit",
+      "drawing",
+      "wi",
+      "standard"
+     ]
+    },
+    {
+     "label": "says the disposition",
+     "words": [
+      "reject",
+      "return",
+      "sort",
+      "rework",
+      "use as is",
+      "deviation"
+     ]
+    },
+    {
+     "label": "says who signs it",
+     "words": [
+      "sign",
+      "approve",
+      "manager",
+      "engineer"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "iqc-data",
+   "role": "iqc",
+   "thread": "data",
+   "text": "How do you know your inspection is actually catching anything?",
+   "points": [
+    {
+     "label": "names a measure",
+     "words": [
+      "escape",
+      "ppm",
+      "defect rate",
+      "first pass",
+      "trend",
+      "data"
+     ]
+    },
+    {
+     "label": "says where the data comes from",
+     "words": [
+      "report",
+      "system",
+      "excel",
+      "power bi",
+      "record"
+     ]
+    },
+    {
+     "label": "compares over time",
+     "words": [
+      "month",
+      "week",
+      "trend",
+      "before",
+      "after"
+     ]
+    },
+    {
+     "label": "acts on it",
+     "words": [
+      "change",
+      "increase the sample",
+      "audit",
+      "training",
+      "supplier"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "iqc-audit",
+   "role": "iqc",
+   "thread": "audit",
+   "text": "An auditor asks you to prove your measurement is trustworthy. What do you show?",
+   "points": [
+    {
+     "label": "names calibration",
+     "words": [
+      "calibration",
+      "calibrated",
+      "certificate",
+      "due date"
+     ]
+    },
+    {
+     "label": "names the method",
+     "words": [
+      "wi",
+      "procedure",
+      "work instruction",
+      "method",
+      "standard"
+     ]
+    },
+    {
+     "label": "names the record",
+     "words": [
+      "record",
+      "log",
+      "sheet",
+      "system"
+     ]
+    },
+    {
+     "label": "says what happens when it is out",
+     "words": [
+      "quarantine",
+      "re-measure",
+      "re-inspect",
+      "recall",
+      "hold"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "iqc-shift",
+   "role": "iqc",
+   "thread": "team",
+   "text": "You have seven technicians and three lines. How do you run the shift?",
+   "points": [
+    {
+     "label": "plans the work",
+     "words": [
+      "plan",
+      "priority",
+      "schedule",
+      "start of shift",
+      "briefing"
+     ]
+    },
+    {
+     "label": "says how he checks them",
+     "words": [
+      "check",
+      "audit",
+      "verify",
+      "spot check",
+      "review"
+     ]
+    },
+    {
+     "label": "says what he does about a mistake",
+     "words": [
+      "retrain",
+      "correct",
+      "coach",
+      "escalate",
+      "re-inspect"
+     ]
+    },
+    {
+     "label": "puts a number on the load",
+     "words": [
+      "lots",
+      "pieces",
+      "per day",
+      "per shift",
+      "%"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "iqc-newmodel",
+   "role": "iqc",
+   "thread": "docs",
+   "text": "A new model arrives with no approved first sample. What do you do?",
+   "points": [
+    {
+     "label": "stops it",
+     "words": [
+      "stop",
+      "hold",
+      "not accept",
+      "quarantine"
+     ]
+    },
+    {
+     "label": "names what is missing",
+     "words": [
+      "first sample",
+      "approval",
+      "drawing",
+      "spec",
+      "ppap",
+      "sample"
+     ]
+    },
+    {
+     "label": "escalates",
+     "words": [
+      "escalate",
+      "tell",
+      "manager",
+      "engineering",
+      "project"
+     ]
+    },
+    {
+     "label": "records the decision",
+     "words": [
+      "record",
+      "ncr",
+      "email",
+      "report",
+      "deviation"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "iqc-why",
+   "role": "iqc",
+   "thread": "why",
+   "text": "Why this plant, and why incoming inspection, out of everything you could do?",
+   "points": [
+    {
+     "label": "a reason about the work",
+     "words": [
+      "inspection",
+      "supplier",
+      "quality",
+      "line",
+      "product"
+     ]
+    },
+    {
+     "label": "what he brings",
+     "words": [
+      "experience",
+      "years",
+      "i can",
+      "i bring",
+      "my strength"
+     ]
+    },
+    {
+     "label": "where he wants to go",
+     "words": [
+      "senior",
+      "engineer",
+      "manager",
+      "two years",
+      "grow"
+     ]
+    },
+    {
+     "label": "says it with a number",
+     "words": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ]
+    }
+   ],
+   "minutes": 2
+  }
+ ],
+ "sqe": [
+  {
+   "id": "sqe-open",
+   "role": "sqe",
+   "thread": "supplier",
+   "text": "Tell me about the supplier you had to push hardest. What was the problem and what did you do?",
+   "points": [
+    {
+     "label": "names the defect and the part",
+     "words": [
+      "defect",
+      "scratch",
+      "dent",
+      "label",
+      "pcba",
+      "cover",
+      "frame"
+     ]
+    },
+    {
+     "label": "puts a number on it",
+     "words": [
+      "%",
+      "ppm",
+      "rate",
+      "per lot",
+      "pieces",
+      "lots"
+     ]
+    },
+    {
+     "label": "says what he asked for",
+     "words": [
+      "root cause",
+      "8d",
+      "corrective",
+      "containment",
+      "action plan"
+     ]
+    },
+    {
+     "label": "says how he verified it",
+     "words": [
+      "verify",
+      "check",
+      "audit",
+      "re-inspect",
+      "follow up",
+      "effectiveness"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "sqe-audit",
+   "role": "sqe",
+   "thread": "audit",
+   "text": "You are auditing a supplier on Monday. What do you prepare, and what makes you refuse to sign?",
+   "points": [
+    {
+     "label": "prepares before he goes",
+     "words": [
+      "checklist",
+      "last audit",
+      "findings",
+      "history",
+      "plan"
+     ]
+    },
+    {
+     "label": "names the finding",
+     "words": [
+      "finding",
+      "nonconformity",
+      "ncr",
+      "observation",
+      "clause"
+     ]
+    },
+    {
+     "label": "asks for evidence",
+     "words": [
+      "evidence",
+      "photo",
+      "record",
+      "certificate",
+      "calibration",
+      "training"
+     ]
+    },
+    {
+     "label": "sets a deadline",
+     "words": [
+      "date",
+      "days",
+      "week",
+      "deadline"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "sqe-8d",
+   "role": "sqe",
+   "thread": "rootcause",
+   "text": "The supplier sends you an 8D that says human error. What do you do with it?",
+   "points": [
+    {
+     "label": "rejects the cause",
+     "words": [
+      "reject",
+      "not accept",
+      "send it back",
+      "not enough",
+      "again"
+     ]
+    },
+    {
+     "label": "asks for the why chain",
+     "words": [
+      "5 why",
+      "five why",
+      "why",
+      "fishbone",
+      "ishikawa"
+     ]
+    },
+    {
+     "label": "separates occurrence from escape",
+     "words": [
+      "occurrence",
+      "escape",
+      "detection",
+      "why it escaped"
+     ]
+    },
+    {
+     "label": "asks for proof of the fix",
+     "words": [
+      "verify",
+      "effectiveness",
+      "trial",
+      "three lots",
+      "data"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "sqe-cost",
+   "role": "sqe",
+   "thread": "cost",
+   "text": "Purchasing wants to move the part to a cheaper supplier. What is your answer?",
+   "points": [
+    {
+     "label": "puts numbers on the risk",
+     "words": [
+      "cost",
+      "ppm",
+      "scrap",
+      "sort",
+      "rework",
+      "egp",
+      "usd",
+      "%"
+     ]
+    },
+    {
+     "label": "says what he would check first",
+     "words": [
+      "capability",
+      "audit",
+      "sample",
+      "trial",
+      "first sample",
+      "process"
+     ]
+    },
+    {
+     "label": "offers a condition",
+     "words": [
+      "if",
+      "only if",
+      "condition",
+      "trial run",
+      "approval"
+     ]
+    },
+    {
+     "label": "says who decides",
+     "words": [
+      "purchasing",
+      "manager",
+      "committee",
+      "plant",
+      "customer"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "sqe-capability",
+   "role": "sqe",
+   "thread": "data",
+   "text": "How do you tell whether a supplier's process is capable, not just lucky?",
+   "points": [
+    {
+     "label": "names a capability measure",
+     "words": [
+      "cpk",
+      "ppk",
+      "cp",
+      "sigma",
+      "capability"
+     ]
+    },
+    {
+     "label": "says what data he wants",
+     "words": [
+      "data",
+      "measurements",
+      "30 pieces",
+      "sample",
+      "control chart"
+     ]
+    },
+    {
+     "label": "says what he does with a low number",
+     "words": [
+      "improve",
+      "action",
+      "reject",
+      "100%",
+      "sort"
+     ]
+    },
+    {
+     "label": "says how he follows up",
+     "words": [
+      "month",
+      "trend",
+      "audit",
+      "review",
+      "next lots"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "sqe-repeat",
+   "role": "sqe",
+   "thread": "containment",
+   "text": "A defect escapes to the customer from a supplier part. What is the first hour?",
+   "points": [
+    {
+     "label": "contains at the customer",
+     "words": [
+      "customer",
+      "stock",
+      "transit",
+      "sort",
+      "100%",
+      "screen"
+     ]
+    },
+    {
+     "label": "contains in house",
+     "words": [
+      "line",
+      "warehouse",
+      "wip",
+      "hold",
+      "quarantine"
+     ]
+    },
+    {
+     "label": "names who he tells",
+     "words": [
+      "tell",
+      "inform",
+      "manager",
+      "customer",
+      "purchasing",
+      "supplier"
+     ]
+    },
+    {
+     "label": "says how he knows it worked",
+     "words": [
+      "no more",
+      "zero",
+      "verified",
+      "next lots",
+      "checked"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "sqe-team",
+   "role": "sqe",
+   "thread": "team",
+   "text": "You said \"we\" a lot. What did you do yourself in the last supplier problem?",
+   "points": [
+    {
+     "label": "his own action",
+     "words": [
+      "i checked",
+      "i asked",
+      "i stopped",
+      "i wrote",
+      "i measured",
+      "i decided"
+     ]
+    },
+    {
+     "label": "the decision he made",
+     "words": [
+      "i decided",
+      "i rejected",
+      "i approved",
+      "i signed",
+      "i chose"
+     ]
+    },
+    {
+     "label": "who he moved",
+     "words": [
+      "i told",
+      "i asked the",
+      "i convinced",
+      "i escalated"
+     ]
+    },
+    {
+     "label": "the result he owns",
+     "words": [
+      "result",
+      "closed",
+      "reduced",
+      "zero",
+      "no repeat"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "sqe-data",
+   "role": "sqe",
+   "thread": "data",
+   "text": "Give me the numbers: what was the defect rate before, what is it now, and over what period?",
+   "points": [
+    {
+     "label": "the before",
+     "words": [
+      "before",
+      "was",
+      "%",
+      "ppm",
+      "pieces",
+      "per lot"
+     ]
+    },
+    {
+     "label": "the after",
+     "words": [
+      "after",
+      "now",
+      "went to",
+      "down to",
+      "reduced to",
+      "zero"
+     ]
+    },
+    {
+     "label": "the period",
+     "words": [
+      "month",
+      "week",
+      "year",
+      "lots",
+      "days",
+      "quarter"
+     ]
+    },
+    {
+     "label": "how it was measured",
+     "words": [
+      "measured",
+      "counted",
+      "report",
+      "system",
+      "inspection",
+      "data"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "sqe-development",
+   "role": "sqe",
+   "thread": "supplier",
+   "text": "What does a good supplier look like in a year, and what do you do to get them there?",
+   "points": [
+    {
+     "label": "a concrete target",
+     "words": [
+      "ppm",
+      "%",
+      "zero",
+      "on time",
+      "audit score",
+      "capability"
+     ]
+    },
+    {
+     "label": "a plan",
+     "words": [
+      "plan",
+      "training",
+      "audit",
+      "review",
+      "meeting",
+      "improvement"
+     ]
+    },
+    {
+     "label": "his role in it",
+     "words": [
+      "i run",
+      "i lead",
+      "i review",
+      "i train",
+      "i follow"
+     ]
+    },
+    {
+     "label": "how he measures it",
+     "words": [
+      "measure",
+      "kpi",
+      "monthly",
+      "score",
+      "data"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "sqe-why",
+   "role": "sqe",
+   "thread": "why",
+   "text": "Why supplier quality, and why in an electronics plant?",
+   "points": [
+    {
+     "label": "a reason about the work",
+     "words": [
+      "supplier",
+      "quality",
+      "electronics",
+      "pcba",
+      "plant",
+      "line"
+     ]
+    },
+    {
+     "label": "what he brings",
+     "words": [
+      "experience",
+      "years",
+      "i can",
+      "i bring",
+      "audit",
+      "iqc"
+     ]
+    },
+    {
+     "label": "where he wants to go",
+     "words": [
+      "manager",
+      "lead",
+      "senior",
+      "two years",
+      "grow"
+     ]
+    },
+    {
+     "label": "a number",
+     "words": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ]
+    }
+   ],
+   "minutes": 2
+  }
+ ],
+ "qm": [
+  {
+   "id": "qm-open",
+   "role": "qm",
+   "thread": "team",
+   "text": "You are the quality manager of this plant. What are the first three things you change?",
+   "points": [
+    {
+     "label": "names three concrete things",
+     "words": [
+      "first",
+      "second",
+      "third",
+      "1",
+      "2",
+      "3"
+     ]
+    },
+    {
+     "label": "says why each one",
+     "words": [
+      "because",
+      "why",
+      "the reason",
+      "cost",
+      "escape",
+      "repeat"
+     ]
+    },
+    {
+     "label": "puts a number on the problem",
+     "words": [
+      "ppm",
+      "%",
+      "cost",
+      "pieces",
+      "per month",
+      "lots"
+     ]
+    },
+    {
+     "label": "says how he would know it worked",
+     "words": [
+      "measure",
+      "kpi",
+      "trend",
+      "month",
+      "data"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "qm-capa",
+   "role": "qm",
+   "thread": "corrective",
+   "text": "A CAPA has been open for three months. What do you do?",
+   "points": [
+    {
+     "label": "asks for the real cause",
+     "words": [
+      "root cause",
+      "why",
+      "occurrence",
+      "escape"
+     ]
+    },
+    {
+     "label": "sets a deadline and an owner",
+     "words": [
+      "owner",
+      "date",
+      "deadline",
+      "responsible",
+      "week"
+     ]
+    },
+    {
+     "label": "checks effectiveness",
+     "words": [
+      "effectiveness",
+      "verify",
+      "trend",
+      "no repeat",
+      "audit"
+     ]
+    },
+    {
+     "label": "escalates or closes",
+     "words": [
+      "escalate",
+      "close",
+      "review",
+      "meeting",
+      "decision"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "qm-cost",
+   "role": "qm",
+   "thread": "cost",
+   "text": "The plant manager asks you to cut the quality budget by twenty percent. What do you say?",
+   "points": [
+    {
+     "label": "puts quality in money",
+     "words": [
+      "cost of quality",
+      "scrap",
+      "rework",
+      "warranty",
+      "recall",
+      "egp",
+      "usd"
+     ]
+    },
+    {
+     "label": "protects what matters",
+     "words": [
+      "inspection",
+      "calibration",
+      "audit",
+      "training",
+      "customer"
+     ]
+    },
+    {
+     "label": "offers a trade",
+     "words": [
+      "if we",
+      "instead",
+      "risk",
+      "i propose",
+      "we can"
+     ]
+    },
+    {
+     "label": "says who owns the risk",
+     "words": [
+      "manager",
+      "plant",
+      "customer",
+      "approved",
+      "decision"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "qm-escape",
+   "role": "qm",
+   "thread": "containment",
+   "text": "A customer complaint lands on your desk this morning. Take me through your day.",
+   "points": [
+    {
+     "label": "contains immediately",
+     "words": [
+      "contain",
+      "sort",
+      "customer",
+      "stock",
+      "stop"
+     ]
+    },
+    {
+     "label": "investigates the escape",
+     "words": [
+      "escape",
+      "detection",
+      "why we did not catch",
+      "inspection"
+     ]
+    },
+    {
+     "label": "communicates",
+     "words": [
+      "tell",
+      "customer",
+      "8d",
+      "report",
+      "update"
+     ]
+    },
+    {
+     "label": "closes with proof",
+     "words": [
+      "verify",
+      "effectiveness",
+      "trend",
+      "audit",
+      "no repeat"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "qm-audit",
+   "role": "qm",
+   "thread": "audit",
+   "text": "An ISO auditor is coming in two weeks. What do you fix first?",
+   "points": [
+    {
+     "label": "names the weak clause",
+     "words": [
+      "clause",
+      "finding",
+      "nonconformity",
+      "last audit",
+      "open"
+     ]
+    },
+    {
+     "label": "prepares the records",
+     "words": [
+      "record",
+      "evidence",
+      "document",
+      "log",
+      "file"
+     ]
+    },
+    {
+     "label": "checks the floor",
+     "words": [
+      "floor",
+      "line",
+      "audit",
+      "walk",
+      "check"
+     ]
+    },
+    {
+     "label": "says what he will not fake",
+     "words": [
+      "not fake",
+      "honest",
+      "we fix",
+      "real",
+      "cannot"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "qm-team",
+   "role": "qm",
+   "thread": "team",
+   "text": "One of your engineers keeps missing deadlines. How do you handle it?",
+   "points": [
+    {
+     "label": "talks to him first",
+     "words": [
+      "talk",
+      "meeting",
+      "one to one",
+      "ask",
+      "understand"
+     ]
+    },
+    {
+     "label": "names the standard",
+     "words": [
+      "expect",
+      "deadline",
+      "standard",
+      "clear",
+      "plan"
+     ]
+    },
+    {
+     "label": "supports or escalates",
+     "words": [
+      "train",
+      "support",
+      "help",
+      "escalate",
+      "hr"
+     ]
+    },
+    {
+     "label": "follows up",
+     "words": [
+      "follow",
+      "check",
+      "week",
+      "review"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "qm-data",
+   "role": "qm",
+   "thread": "data",
+   "text": "Show me how you would report quality to the plant manager in one page.",
+   "points": [
+    {
+     "label": "names the measures",
+     "words": [
+      "ppm",
+      "scrap",
+      "cost",
+      "complaints",
+      "first pass",
+      "on time"
+     ]
+    },
+    {
+     "label": "compares to target",
+     "words": [
+      "target",
+      "against",
+      "vs",
+      "before",
+      "trend"
+     ]
+    },
+    {
+     "label": "names the top problem",
+     "words": [
+      "top",
+      "biggest",
+      "main",
+      "priority"
+     ]
+    },
+    {
+     "label": "names the action",
+     "words": [
+      "action",
+      "plan",
+      "owner",
+      "date",
+      "next step"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "qm-decision",
+   "role": "qm",
+   "thread": "pressure",
+   "text": "Production wants to ship a lot you are not sure about. The truck is waiting. What do you do?",
+   "points": [
+    {
+     "label": "makes a decision",
+     "words": [
+      "i decide",
+      "i stop",
+      "i hold",
+      "i release",
+      "i sign"
+     ]
+    },
+    {
+     "label": "names the evidence he needs",
+     "words": [
+      "data",
+      "test",
+      "sample",
+      "record",
+      "measure"
+     ]
+    },
+    {
+     "label": "manages the pressure",
+     "words": [
+      "explain",
+      "risk",
+      "manager",
+      "document",
+      "deviation"
+     ]
+    },
+    {
+     "label": "owns the consequence",
+     "words": [
+      "responsible",
+      "i own",
+      "accountable",
+      "customer"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "qm-why",
+   "role": "qm",
+   "thread": "why",
+   "text": "Why should this plant make you its quality manager?",
+   "points": [
+    {
+     "label": "his experience",
+     "words": [
+      "years",
+      "experience",
+      "i led",
+      "i ran",
+      "supplier",
+      "audit"
+     ]
+    },
+    {
+     "label": "a result with a number",
+     "words": [
+      "ppm",
+      "%",
+      "reduced",
+      "zero",
+      "cost"
+     ]
+    },
+    {
+     "label": "how he leads",
+     "words": [
+      "team",
+      "technicians",
+      "train",
+      "coach",
+      "lead"
+     ]
+    },
+    {
+     "label": "what he would do first",
+     "words": [
+      "first",
+      "start",
+      "week",
+      "plan"
+     ]
+    }
+   ],
+   "minutes": 2
+  }
+ ],
+ "gulf": [
+  {
+   "id": "gulf-open",
+   "role": "gulf",
+   "thread": "why",
+   "text": "Why do you want to move to the Gulf, and why now?",
+   "points": [
+    {
+     "label": "a reason about the work",
+     "words": [
+      "plant",
+      "factory",
+      "quality",
+      "line",
+      "industry",
+      "career"
+     ]
+    },
+    {
+     "label": "what he brings",
+     "words": [
+      "experience",
+      "years",
+      "i can",
+      "i bring",
+      "my strength"
+     ]
+    },
+    {
+     "label": "shows the move is thought through",
+     "words": [
+      "visa",
+      "notice",
+      "relocate",
+      "family",
+      "plan",
+      "ready"
+     ]
+    },
+    {
+     "label": "where he wants to be in a few years",
+     "words": [
+      "two years",
+      "three years",
+      "senior",
+      "lead",
+      "grow"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "gulf-plant",
+   "role": "gulf",
+   "thread": "why",
+   "text": "What do you know about how we run quality here, and what would you do in your first month?",
+   "points": [
+    {
+     "label": "knows something real",
+     "words": [
+      "iso",
+      "iatf",
+      "customer",
+      "audit",
+      "line",
+      "product"
+     ]
+    },
+    {
+     "label": "a first-month plan",
+     "words": [
+      "first week",
+      "first month",
+      "learn",
+      "walk the line",
+      "meet"
+     ]
+    },
+    {
+     "label": "asks a good question",
+     "words": [
+      "how do you",
+      "what is your",
+      "which",
+      "tell me"
+     ]
+    },
+    {
+     "label": "a number or a target",
+     "words": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "gulf-notice",
+   "role": "gulf",
+   "thread": "pressure",
+   "text": "You have one month of notice. What do you finish before you leave?",
+   "points": [
+    {
+     "label": "hands over properly",
+     "words": [
+      "handover",
+      "document",
+      "train",
+      "write",
+      "close"
+     ]
+    },
+    {
+     "label": "closes open actions",
+     "words": [
+      "capa",
+      "ncr",
+      "8d",
+      "open",
+      "close"
+     ]
+    },
+    {
+     "label": "leaves records",
+     "words": [
+      "record",
+      "file",
+      "system",
+      "data"
+     ]
+    },
+    {
+     "label": "says it plainly",
+     "words": [
+      "i will",
+      "i finish",
+      "before i leave",
+      "last day"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "gulf-language",
+   "role": "gulf",
+   "thread": "language",
+   "text": "Your English is not perfect. What do you say when an interviewer raises it?",
+   "points": [
+    {
+     "label": "owns it",
+     "words": [
+      "i am improving",
+      "i practice",
+      "every day",
+      "course",
+      "learn"
+     ]
+    },
+    {
+     "label": "shows evidence",
+     "words": [
+      "i write",
+      "i speak",
+      "i present",
+      "report",
+      "meeting"
+     ]
+    },
+    {
+     "label": "turns it to work",
+     "words": [
+      "my work",
+      "technical",
+      "quality",
+      "documents",
+      "supplier"
+     ]
+    },
+    {
+     "label": "stays confident",
+     "words": [
+      "i can",
+      "i will",
+      "confident",
+      "ready"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "gulf-relocate",
+   "role": "gulf",
+   "thread": "why",
+   "text": "Relocating is hard on a family. How have you planned it?",
+   "points": [
+    {
+     "label": "names the practical steps",
+     "words": [
+      "visa",
+      "housing",
+      "school",
+      "family",
+      "ticket"
+     ]
+    },
+    {
+     "label": "names the timeline",
+     "words": [
+      "month",
+      "week",
+      "when",
+      "after",
+      "start"
+     ]
+    },
+    {
+     "label": "names the support",
+     "words": [
+      "family",
+      "wife",
+      "parents",
+      "support",
+      "agree"
+     ]
+    },
+    {
+     "label": "names the risk",
+     "words": [
+      "risk",
+      "if",
+      "backup",
+      "plan b",
+      "save"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "gulf-salary",
+   "role": "gulf",
+   "thread": "cost",
+   "text": "What salary are you expecting, and what do you bring for it?",
+   "points": [
+    {
+     "label": "a number",
+     "words": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ]
+    },
+    {
+     "label": "the currency and the basis",
+     "words": [
+      "sar",
+      "aed",
+      "qar",
+      "per month",
+      "package",
+      "total"
+     ]
+    },
+    {
+     "label": "what he brings",
+     "words": [
+      "experience",
+      "supplier",
+      "audit",
+      "ppm",
+      "team",
+      "iqc"
+     ]
+    },
+    {
+     "label": "stays flexible",
+     "words": [
+      "negotiable",
+      "depends",
+      "package",
+      "open",
+      "discuss"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "gulf-team",
+   "role": "gulf",
+   "thread": "team",
+   "text": "You will work with people from four countries. Tell me how you handle a disagreement.",
+   "points": [
+    {
+     "label": "names a real situation",
+     "words": [
+      "when",
+      "once",
+      "lot",
+      "line",
+      "supplier",
+      "meeting"
+     ]
+    },
+    {
+     "label": "listens first",
+     "words": [
+      "listen",
+      "understand",
+      "ask",
+      "first"
+     ]
+    },
+    {
+     "label": "uses data",
+     "words": [
+      "data",
+      "evidence",
+      "record",
+      "measure",
+      "standard"
+     ]
+    },
+    {
+     "label": "keeps the relationship",
+     "words": [
+      "respect",
+      "calm",
+      "explain",
+      "agree",
+      "together"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "gulf-gap",
+   "role": "gulf",
+   "thread": "growth",
+   "text": "Where are you weak as an engineer, and what are you doing about it this month?",
+   "points": [
+    {
+     "label": "names a real weakness",
+     "words": [
+      "english",
+      "data",
+      "power bi",
+      "presentation",
+      "writing",
+      "speaking"
+     ]
+    },
+    {
+     "label": "says what he is doing",
+     "words": [
+      "practice",
+      "course",
+      "every day",
+      "app",
+      "study"
+     ]
+    },
+    {
+     "label": "puts a date on it",
+     "words": [
+      "month",
+      "week",
+      "by",
+      "this year"
+     ]
+    },
+    {
+     "label": "does not hide",
+     "words": [
+      "i am",
+      "i need",
+      "i want",
+      "honest"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "gulf-question",
+   "role": "gulf",
+   "thread": "why",
+   "text": "What questions do you have for me?",
+   "points": [
+    {
+     "label": "asks about the work",
+     "words": [
+      "team",
+      "line",
+      "product",
+      "customer",
+      "audit",
+      "quality"
+     ]
+    },
+    {
+     "label": "asks about success",
+     "words": [
+      "success",
+      "first six months",
+      "expect",
+      "kpi",
+      "target"
+     ]
+    },
+    {
+     "label": "asks about the process",
+     "words": [
+      "next step",
+      "process",
+      "when",
+      "visa",
+      "start"
+     ]
+    },
+    {
+     "label": "asks something specific",
+     "words": [
+      "how do you",
+      "what is",
+      "which",
+      "why"
+     ]
+    }
+   ],
+   "minutes": 2
+  }
+ ]
+}

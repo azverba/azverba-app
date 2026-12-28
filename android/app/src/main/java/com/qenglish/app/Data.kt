@@ -1,0 +1,697 @@
+package com.qenglish.app
+
+import android.app.Application
+import android.content.Context
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import android.util.Base64
+import androidx.datastore.preferences.core.*
+import androidx.datastore.preferences.preferencesDataStore
+import androidx.room.*
+import dagger.hilt.android.HiltAndroidApp
+import java.security.KeyStore
+import java.util.UUID
+import java.util.concurrent.TimeUnit
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import okhttp3.*
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONArray
+import org.json.JSONObject
+import retrofit2.Retrofit
+import retrofit2.http.Body
+import retrofit2.http.GET
+import retrofit2.http.HeaderMap
+import retrofit2.http.POST
+import retrofit2.http.PUT
+import retrofit2.http.Url
+
+@HiltAndroidApp
+class QEnglishApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        // So a crash on his phone leaves something we can read, instead of the app just closing.
+        CrashLog.install(this)
+    }
+}
+
+val Context.store by preferencesDataStore("qenglish")
+
+fun obj(vararg pairs: Pair<String, Any?>) =
+    JSONObject().apply { pairs.forEach { put(it.first, it.second ?: JSONObject.NULL) } }
+
+fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
+
+fun JSONArray.strings(): List<String> = (0 until length()).map { optString(it) }
+
+fun JSONObject.s(key: String) = optString(key, "").takeUnless { it == "null" } ?: ""
+
+fun JSONObject.o(key: String) = optJSONObject(key) ?: JSONObject()
+
+fun JSONObject.a(key: String) = optJSONArray(key) ?: JSONArray()
+
+fun String.human() = replace('_', ' ').replaceFirstChar { it.uppercase() }
+
+class ApiFailure(val code: Int, message: String, val body: String = "") : Exception(message)
+
+/**
+ * The device has no account signed in. Everything on the phone keeps working; the account-only
+ * calls say so plainly instead of pretending the server is down.
+ */
+class SignedOut : Exception("Sign in from Settings to sync with your account.")
+
+/**
+ * The saved session cannot be used any more: the server refused the refresh token because it was
+ * revoked, already used, or unknown. That is not a network failure and not the learner's mistake,
+ * so it ends the session cleanly instead of showing the server's own sentence on every screen.
+ */
+/** The server refused this session. Carries the status that refused it, so a caller can tell a
+ *  401 apart from a 403 without guessing; the message the learner sees is unchanged. */
+class SessionExpired(val code: Int = 401) : Exception("Your session ended. Sign in again to sync.")
+
+interface Wire {
+    @retrofit2.http.DELETE
+    suspend fun delete(@Url path:String,@HeaderMap headers:Map<String,String>):retrofit2.Response<ResponseBody>
+    @GET
+    suspend fun get(
+        @Url path: String,
+        @HeaderMap headers: Map<String, String>,
+    ): retrofit2.Response<ResponseBody>
+
+    @POST
+    suspend fun post(
+        @Url path: String,
+        @HeaderMap headers: Map<String, String>,
+        @Body body: RequestBody,
+    ): retrofit2.Response<ResponseBody>
+
+    @PUT
+    suspend fun put(
+        @Url path: String,
+        @HeaderMap headers: Map<String, String>,
+        @Body body: RequestBody,
+    ): retrofit2.Response<ResponseBody>
+}
+
+@Entity(tableName = "cache", primaryKeys = ["owner", "path"])
+data class Cached(
+    val owner: String,
+    val path: String,
+    val body: String,
+    val saved: Long = System.currentTimeMillis(),
+)
+
+@Entity(tableName = "pending")
+data class Pending(
+    @PrimaryKey val id: String,
+    val owner: String,
+    val path: String,
+    val body: String,
+)
+
+@Dao
+interface LocalDao {
+    @Query("SELECT * FROM cache WHERE owner=:owner AND path=:path LIMIT 1")
+    suspend fun cached(owner: String, path: String): Cached?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun save(c: Cached)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun enqueue(p: Pending)
+
+    @Query("SELECT * FROM pending WHERE owner=:owner ORDER BY rowid")
+    suspend fun pending(owner: String): List<Pending>
+
+    @Query("DELETE FROM pending WHERE id=:id") suspend fun remove(id: String)
+
+    @Query("SELECT * FROM cache WHERE owner=:owner")
+    suspend fun all(owner: String): List<Cached>
+
+    @Query("DELETE FROM cache") suspend fun clearCache()
+
+    @Query("DELETE FROM pending") suspend fun clearPending()
+}
+
+@Database(entities = [Cached::class, Pending::class], version = 1, exportSchema = false)
+abstract class LocalDb : RoomDatabase() {
+    abstract fun dao(): LocalDao
+}
+
+/** Encrypts the saved session with the device keystore. Open so a test can stand in for it. */
+open class SessionCipher {
+    private fun key(): SecretKey {
+        val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        (store.getKey("qenglish-session", null) as? SecretKey)?.let {
+            return it
+        }
+        return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
+            .apply {
+                init(
+                    KeyGenParameterSpec.Builder(
+                            "qenglish-session",
+                            KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,
+                        )
+                        .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                        .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                        .build()
+                )
+            }
+            .generateKey()
+    }
+
+    open fun encrypt(text: String): String {
+        val c = Cipher.getInstance("AES/GCM/NoPadding")
+        c.init(Cipher.ENCRYPT_MODE, key())
+        return Base64.encodeToString(c.iv + c.doFinal(text.toByteArray()), Base64.NO_WRAP)
+    }
+
+    open fun decrypt(text: String): String {
+        val b = Base64.decode(text, Base64.NO_WRAP)
+        val c = Cipher.getInstance("AES/GCM/NoPadding")
+        c.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, b.copyOfRange(0, 12)))
+        return String(c.doFinal(b.copyOfRange(12, b.size)))
+    }
+}
+
+@Singleton
+class Repository
+@Inject
+constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val context: Context) {
+    companion object {
+        // Set at build time: -PapiBase overrides it, and the default is the production service.
+        val API = BuildConfig.API_BASE
+        const val AUTH = "https://xduwtuqoavzthltcodmw.supabase.co/"
+        const val PUBLIC_KEY = "sb_publishable_U8bUrvqpg6t4_8DvR1P7FA_9tuW81K8"
+    }
+
+    private val client =
+        OkHttpClient.Builder()
+            .connectTimeout(35, TimeUnit.SECONDS)
+            .readTimeout(150, TimeUnit.SECONDS)
+            .callTimeout(170, TimeUnit.SECONDS)
+            .build()
+    private val wire =
+        Retrofit.Builder().baseUrl(API).client(client).build().create(Wire::class.java)
+    private val auth =
+        Retrofit.Builder().baseUrl(AUTH).client(client).build().create(Wire::class.java)
+    private val packagedCourse = PackagedCourse(context)
+    private val db = Room.databaseBuilder(context, LocalDb::class.java, "learning.db").build()
+    private val dao = db.dao()
+    private val cipher = SessionCipher()
+    private val mutex = Mutex()
+    private var session: JSONObject? = null
+    var owner = ""
+        private set
+
+    /** True when a QEnglish account is signed in. The app works without one. */
+    var signedIn = false
+
+    /**
+     * True once the server refused this device's session (401/403). While it is set the packaged
+     * course is not offered in place of an answer: a refused session has to surface as "sign in
+     * again", not as content that looks fresh. The learner's own saved copy is still served, so an
+     * expired session never costs him what is already on his phone.
+     */
+    @Volatile var sessionRefused = false
+        private set
+
+    /**
+     * The profile this device uses when nobody is signed in. Every draft, cache row and saved
+     * answer is keyed by an owner id, so a local owner id gives signed-out use the same storage
+     * the account had, without a server.
+     */
+    suspend fun localOwner(): String {
+        val existing = setting("local_owner")
+        if (existing.isNotEmpty()) return existing
+        val id = "local-" + UUID.randomUUID()
+        saveSetting("local_owner", id)
+        return id
+    }
+
+    /** Copy one profile's saved rows into another where the second has nothing for that path. */
+    private suspend fun copyMissing(from: String, to: String) {
+        if (from.isEmpty() || to.isEmpty() || from == to) return
+        dao.all(from).forEach { row -> if (dao.cached(to, row.path) == null) dao.save(Cached(to, row.path, row.body, row.saved)) }
+    }
+
+    /**
+     * Where a setting is read and written. The device's own preferences store by default; tests
+     * replace it to describe a device whose store answers at once, because the store is created
+     * per application instance and a second one on the same file waits for the first one's lock.
+     */
+    internal var settingsRead: suspend (key: String, default: String) -> String = { key, default ->
+        context.store.data.first()[stringPreferencesKey(key)] ?: default
+    }
+
+    internal var settingsWrite: suspend (key: String, value: String) -> Unit = { key, value ->
+        context.store.edit { it[stringPreferencesKey(key)] = value }
+    }
+
+    suspend fun setting(key: String, default: String = ""): String = settingsRead(key, default)
+
+    suspend fun saveSetting(key: String, value: String) {
+        settingsWrite(key, value)
+    }
+
+    private suspend fun storeSession(s: JSONObject) {
+        s.put("expires_local", System.currentTimeMillis() + s.optLong("expires_in", 3600) * 1000)
+        session = s
+        owner = s.o("user").s("id")
+        saveSetting("session", cipher.encrypt(s.toString()))
+    }
+
+    /**
+     * Opens the app. A saved session is restored when there is one, and this device's own profile
+     * is used when there is not, so first use is never blocked by an account step. An existing
+     * signed-in install keeps its owner id, so every draft and cached row it already has still
+     * resolves, and the same rows are copied into the local profile so nothing is orphaned if the
+     * session later expires or the account is signed out.
+     */
+    suspend fun restore(): Boolean {
+        val local = localOwner()
+        owner = local
+        signedIn = false
+        try {
+            val raw = setting("session")
+            if (raw.isNotEmpty()) {
+                val saved = JSONObject(cipher.decrypt(raw))
+                val account = saved.o("user").s("id")
+                if (account.isNotEmpty()) {
+                    session = saved
+                    owner = account
+                    signedIn = true; sessionRefused = false
+                }
+            }
+        } catch (e: Exception) {
+            session = null
+            owner = local
+            signedIn = false
+            saveSetting("session", "")
+        }
+        if (signedIn) copyMissing(owner, local)
+        return signedIn
+    }
+
+    private fun decode(r: retrofit2.Response<ResponseBody>): String {
+        val text = (if (r.isSuccessful) r.body() else r.errorBody())?.string() ?: "{}"
+        if (!r.isSuccessful) {
+            val j = runCatching { JSONObject(text) }.getOrDefault(JSONObject())
+            throw ApiFailure(
+                r.code(),
+                j.s("detail")
+                    .ifEmpty { j.s("msg") }
+                    .ifEmpty { j.s("error_description") }
+                    // An HTTP status is our vocabulary, not the learner's.
+                    .ifEmpty { "Something went wrong. Please try again." },
+                // The body carries the reason a caller can act on (`code`), which is not the same
+                // thing as the sentence meant for a person.
+                text,
+            )
+        }
+        return text
+    }
+
+    suspend fun login(email: String, password: String) {
+        val body = obj("email" to email.trim(), "password" to password)
+        val s =
+            JSONObject(
+                decode(
+                    auth.post(
+                        "auth/v1/token?grant_type=password",
+                        mapOf("apikey" to PUBLIC_KEY),
+                        body.toString().toRequestBody("application/json".toMediaType()),
+                    )
+                )
+            )
+        storeSession(s)
+        signedIn = true; sessionRefused = false
+        // Work done on this phone before signing in belongs to him too.
+        setting("local_owner").takeIf { it.isNotEmpty() }?.let { copyMissing(it, owner) }
+    }
+
+    private suspend fun token(): String =
+        mutex.withLock {
+            val s = session ?: throw SignedOut()
+            if (System.currentTimeMillis() > s.optLong("expires_local") - 60000) {
+                val refreshed =
+                    try {
+                        JSONObject(
+                            decode(
+                                auth.post(
+                                    "auth/v1/token?grant_type=refresh_token",
+                                    mapOf("apikey" to PUBLIC_KEY),
+                                    obj("refresh_token" to s.s("refresh_token"))
+                                        .toString()
+                                        .toRequestBody("application/json".toMediaType()),
+                                )
+                            )
+                        )
+                    } catch (e: ApiFailure) {
+                        // A 400 or 401 here is the server saying this session is finished, not a
+                        // request he can retry. Keeping the dead token meant the same server
+                        // sentence appeared on every screen and nothing ever offered a way out.
+                        if (e.code == 400 || e.code == 401) {
+                            endSession()
+                            sessionRefused = true; throw SessionExpired(e.code)
+                        }
+                        throw e
+                    }
+                storeSession(refreshed)
+            }
+            session!!.s("access_token")
+        }
+
+    /**
+     * Ends the session and keeps everything he did on this phone. The local profile already holds
+     * a copy of every draft and cached row, so the app carries on signed out.
+     */
+    private suspend fun endSession() {
+        val local = localOwner()
+        copyMissing(owner, local)
+        session = null
+        signedIn = false
+        owner = local
+        saveSetting("session", "")
+    }
+
+    /**
+     * Signing out stops the sync. It does not delete what he did on this phone: the local profile
+     * already holds a copy of every draft and cached row, so the app carries on signed out.
+     */
+    suspend fun logout() {
+        DailyReminder.disable(context)
+        endSession()
+    }
+
+    /** A 401 on any signed call means the session is over, not that this one request was wrong. */
+    private suspend fun <T> signedCall(block: suspend () -> T): T =
+        try {
+            block()
+        } catch (e: ApiFailure) {
+            if (e.code == 401) {
+                endSession()
+                sessionRefused = true; throw SessionExpired(e.code)
+            }
+            throw e
+        }
+
+    suspend fun get(path: String): String =
+        signedCall { decode(wire.get(path, mapOf("Authorization" to "Bearer ${token()}"))) }
+
+    suspend fun post(path: String, body: JSONObject = JSONObject()): String =
+        signedCall {
+            decode(
+                wire.post(
+                    path,
+                    mapOf("Authorization" to "Bearer ${token()}"),
+                    body.toString().toRequestBody("application/json".toMediaType()),
+                )
+            )
+        }
+
+    suspend fun delete(path: String): String =
+        signedCall { decode(wire.delete(path, mapOf("Authorization" to "Bearer ${token()}"))) }
+
+    suspend fun put(path: String, body: JSONObject): String =
+        signedCall {
+            decode(
+                wire.put(
+                    path,
+                    mapOf("Authorization" to "Bearer ${token()}"),
+                    body.toString().toRequestBody("application/json".toMediaType()),
+                )
+            )
+        }
+
+    /**
+     * The course that ships inside the app, read straight from the bundle: no network, no session.
+     * Today uses it so a learner always has one thing waiting, even before he has an account.
+     */
+    suspend fun bundled(path: String): String? = withContext(Dispatchers.IO) { packagedCourse.read(path) }
+
+    suspend fun cacheGet(path: String): Pair<String, Boolean> {
+        if (!signedIn) {
+            dao.cached(owner, path)?.let { return it.body to true }
+            if (!sessionRefused) withContext(Dispatchers.IO) { packagedCourse.read(path) }?.let { return it to true }
+            throw SignedOut()
+        }
+        try {
+            val s = get(path)
+            dao.save(Cached(owner, path, s))
+            return s to false
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            if (e is ApiFailure && e.code in 400..499) throw e
+            // The session is over: the app has to hear it once so it can say so and carry on
+            // with what is on this phone, instead of quietly pretending to be signed in.
+            if (e is SessionExpired) throw e
+            val old = dao.cached(owner, path)
+            if(old!=null) return old.body to true
+            val bundled=withContext(Dispatchers.IO) {packagedCourse.read(path)}
+            if(bundled!=null) return bundled to true
+            throw e
+        }
+    }
+
+    /**
+     * How long the app keeps trying a server that may be booting. A free Render instance
+     * needs about 30 s to answer after it has slept, so the saved copy stays on screen
+     * while the app keeps retrying for this long before it gives up.
+     */
+    var coldStartBudgetMs = 40_000L
+
+    /** How long one cold-start attempt may take before the next one starts. */
+    var coldStartAttemptMs = 8_000L
+
+    /** Clock behind the cold-start loop. Tests replace it to simulate a slow boot. */
+    internal var coldStartClock: () -> Long = { System.currentTimeMillis() }
+
+    /** Pause between cold-start attempts. Tests replace it so a simulated boot costs no real time. */
+    internal var coldStartPause: suspend (Long) -> Unit = { delay(it) }
+
+    /**
+     * Whether the device itself has a network right now.
+     *
+     * The app has two different failures that used to read the same on screen: the learner is
+     * offline, or the learner is online and the server did not answer (a cold start on the free
+     * tier, a 5xx, a timeout). Both fall back to the copy built into the app, but only one of
+     * them is the learner's connection, so the screen asks this before it says "offline".
+     * Tests replace it to describe the device they are simulating.
+     */
+    var networkAvailable: () -> Boolean = { deviceHasNetwork() }
+
+    private fun deviceHasNetwork(): Boolean =
+        runCatching {
+            val cm =
+                context.getSystemService(android.content.Context.CONNECTIVITY_SERVICE)
+                    as? android.net.ConnectivityManager
+                    ?: return@runCatching true
+            val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return@runCatching false
+            caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        }.getOrDefault(true)
+
+    private val refreshScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val refreshing = HashMap<String, Job>()
+    private val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
+
+    /** Screen state belongs on the main thread; the retry loop runs on a worker. */
+    private fun onMain(block: () -> Unit) {
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) block()
+        else mainHandler.post(block)
+    }
+    private val wakingNote = "\u0628\u0635\u062d\u0651\u064a \u0627\u0644\u0633\u064a\u0631\u0641\u0631\u2026"
+
+    private suspend fun savedCopy(path: String): String? =
+        dao.cached(owner, path)?.body
+            ?: withContext(Dispatchers.IO) { packagedCourse.read(path) }
+
+    /**
+     * Attempts inside the cold-start budget. Returns the fresh body and clears the waking
+     * note, or throws the last failure once the budget is spent. A 4xx answer is final.
+     */
+    private suspend fun fetchWithinBudget(path: String, onWake: (String) -> Unit): String {
+        val start = coldStartClock()
+        var attempts = 0
+        var failure: Exception? = null
+        while (true) {
+            val left = coldStartBudgetMs - (coldStartClock() - start)
+            if (left <= 0) break
+            val window = minOf(coldStartAttemptMs, left)
+            try {
+                val body = withTimeoutOrNull(window) { get(path) }
+                if (body != null) {
+                    dao.save(Cached(owner, path, body))
+                    onWake("")
+                    return body
+                }
+                failure = java.io.IOException("No answer in ${window}ms")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: ApiFailure) {
+                if (e.code in 400..499) {
+                    onWake("")
+                    throw e
+                }
+                failure = e
+            } catch (e: Exception) {
+                failure = e
+            }
+            attempts++
+            if (attempts == 1) onWake(wakingNote)
+            if (coldStartClock() - start >= coldStartBudgetMs) break
+            coldStartPause(if (attempts <= 2) 1_500L else 3_000L)
+        }
+        onWake("")
+        throw failure ?: java.io.IOException("No connection")
+    }
+
+    /** Keeps trying behind the painted saved copy and hands the fresh copy over when it lands. */
+    private fun refreshInBackground(path: String, onWake: (String) -> Unit, onFresh: (String) -> Unit) {
+        synchronized(refreshing) {
+            if (refreshing[path]?.isActive == true) return
+            refreshing[path] =
+                refreshScope.launch {
+                    try {
+                        val body = fetchWithinBudget(path) { note -> onMain { onWake(note) } }
+                        onMain { onFresh(body) }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        // The saved copy stays on screen; the screen says so on its own.
+                    } finally {
+                        synchronized(refreshing) { refreshing.remove(path) }
+                    }
+                }
+        }
+    }
+
+    /**
+     * Cold-open read for screens that must open while the free server is asleep.
+     * A saved copy is painted at once; the app keeps trying in the background for
+     * [coldStartBudgetMs] and hands over the fresh copy when it lands. Only a path
+     * with no saved copy at all can fail, and only after that budget is spent.
+     */
+    suspend fun cacheGetWaking(
+        path: String,
+        onWake: (String) -> Unit,
+        onFresh: (String) -> Unit = {},
+    ): Pair<String, Boolean> {
+        // Signed out there is nothing to wake: waiting on a call that cannot succeed would leave
+        // the first-run screen saying "reading" for the whole cold-start budget.
+        if (!signedIn) {
+            dao.cached(owner, path)?.let { return it.body to true }
+            if (!sessionRefused) withContext(Dispatchers.IO) { packagedCourse.read(path) }?.let { return it to true }
+            throw SignedOut()
+        }
+        val saved = savedCopy(path)
+        if (saved != null) {
+            refreshInBackground(path, onWake, onFresh)
+            return saved to true
+        }
+        return fetchWithinBudget(path, onWake) to false
+    }
+
+    suspend fun draft(key: String) = dao.cached(owner, "draft:$key")?.body ?: ""
+
+    suspend fun draft(key: String, text: String) {
+        dao.save(Cached(owner, "draft:$key", text))
+    }
+
+    suspend fun lessonAnswer(path: String, option: Int): String {
+        val id = UUID.randomUUID().toString()
+        val b = obj("option" to option, "client_id" to id).toString()
+        dao.enqueue(Pending(id, owner, path, b))
+        try {
+            val s = post(path, JSONObject(b))
+            dao.remove(id)
+            return s
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            if (e is ApiFailure && e.code in 400..499) {
+                dao.remove(id)
+                throw e
+            }
+            return obj("queued" to true).toString()
+        }
+    }
+
+    /** The UUID/payload remain unchanged until server acknowledgement. No AI. */
+    suspend fun practiceAttempt(body: JSONObject): String {
+        val id = body.getString("client_id")
+        val path = "practice/attempts"
+        dao.enqueue(Pending(id, owner, path, body.toString()))
+        try {
+            val result = post(path, body)
+            dao.remove(id)
+            return result
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            if (e is ApiFailure && e.code in 400..499) {
+                dao.remove(id)
+                throw e
+            }
+            return obj("queued" to true).toString()
+        }
+    }
+
+    suspend fun sync(): Int {
+        if (!signedIn) return 0
+        return drainQueue(dao, owner) { p -> post(p.path, JSONObject(p.body)) }
+    }
+
+    suspend fun queued() = dao.pending(owner).size
+
+    suspend fun audio(path: String, file: java.io.File): JSONObject =
+        JSONObject(
+            decode(
+                wire.post(
+                    path,
+                    mapOf("Authorization" to "Bearer ${token()}"),
+                    file.readBytes().toRequestBody("audio/mp4".toMediaType()),
+                )
+            )
+        )
+
+    suspend fun synthesize(text: String, voice: String = "troy"): ByteArray {
+        val r =
+            wire.post(
+                "speech/synthesize",
+                mapOf("Authorization" to "Bearer ${token()}"),
+                obj("text" to text, "voice" to voice)
+                    .toString()
+                    .toRequestBody("application/json".toMediaType()),
+            )
+        if (!r.isSuccessful) {
+            r.errorBody()?.close()
+            throw ApiFailure(r.code(), "Server voice unavailable")
+        }
+        return r.body()?.bytes() ?: throw java.io.IOException("Empty audio")
+    }
+}
+
+/** Keep the original request ID and payload until server acknowledgement. */
+suspend fun drainQueue(dao: LocalDao, owner: String, send: suspend (Pending) -> Unit): Int {
+    var sent = 0
+    for (p in dao.pending(owner)) {
+        send(p)
+        dao.remove(p.id)
+        sent++
+    }
+    return sent
+}

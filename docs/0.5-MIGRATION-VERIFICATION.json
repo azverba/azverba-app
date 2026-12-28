@@ -1,0 +1,44 @@
+{
+  "source_sha256": "ff8414b8965071e9f1e1bddc670652a2cd491bb26a01df534f21886bb6984b8f",
+  "applied": true,
+  "before": {
+    "database_name": "postgres",
+    "target_schema": "public",
+    "existing_workspace": null,
+    "protected_account_count": 2
+  },
+  "policies": [
+    {
+      "policyname": "workspace_owner",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "ALL",
+      "qual": "(user_id = auth.uid())",
+      "with_check": "(user_id = auth.uid())"
+    }
+  ],
+  "privileges": {
+    "anon": {
+      "SELECT": false,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false,
+      "TRUNCATE": false,
+      "REFERENCES": false,
+      "TRIGGER": false
+    },
+    "authenticated": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": true,
+      "DELETE": true,
+      "TRUNCATE": false,
+      "REFERENCES": false,
+      "TRIGGER": false
+    }
+  },
+  "after": {
+    "committed_table": "learning_workspace"
+  }
+}

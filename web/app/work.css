@@ -1,0 +1,89 @@
+/* Workplace sections (Decide, Supplier, Inspect, Report, Reference, Interview, Mistakes,
+   My own words) and the Today cards they hang off. Built on the tokens in globals.css. */
+
+.w-panel > * + * { margin-top: 10px; }
+.w-panel-title { margin: 0 0 8px; font-size: .95rem; letter-spacing: .02em; }
+.w-panel.accent { background: var(--mint); border-color: var(--mint); color: var(--ink); }
+.w-panel.accent .muted { color: inherit; opacity: .8; }
+.w-sub { margin: 12px 0 4px; font-size: .85rem; }
+.w-quote { white-space: pre-wrap; line-height: 1.6; margin: 0; }
+
+.w-picks { display: flex; flex-direction: column; gap: 8px; }
+.w-opt {
+  text-align: start; padding: 11px 14px; min-height: 44px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit;
+}
+.w-opt:hover { border-color: var(--accent); }
+.w-opt.selected { border: 2px solid var(--accent); background: var(--mint); font-weight: 650; }
+.w-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.w-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.w-chip {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px;
+  padding: 6px 13px; font-size: .8rem; cursor: pointer; font-family: inherit;
+}
+.w-chip[aria-pressed="true"] { background: var(--mint); border-color: var(--accent); font-weight: 650; }
+
+.w-marks { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; font-size: .88rem; }
+.w-marks li { display: flex; gap: 6px; }
+.w-miss { color: var(--bad); }
+.w-notes { margin: 8px 0 0; padding-inline-start: 18px; font-size: .84rem; color: var(--muted); display: grid; gap: 4px; }
+.w-issue { margin: 6px 0; font-size: .88rem; }
+.w-privacy { font-size: .8rem; color: var(--muted); border-inline-start: 3px solid var(--accent); padding-inline-start: 10px; margin: 12px 0; }
+.w-verdict-title { margin: 0 0 6px; font-size: 1rem; }
+.w-verdict { border-width: 2px; }
+
+.w-list { display: grid; gap: 8px; margin: 12px 0 0; }
+.w-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: start; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+  color: var(--ink); font: inherit;
+}
+.w-item:hover { border-color: var(--accent); }
+.w-item-main { flex: 1; display: grid; gap: 3px; min-width: 0; }
+.w-item-title { font-weight: 600; font-size: .92rem; overflow-wrap: anywhere; }
+.w-item-meta { font-size: .78rem; color: var(--muted); }
+.w-badge { font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.w-badge.right { color: var(--ok); }
+.w-badge.review { color: var(--bad); }
+
+.w-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.w-table th { text-align: start; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 6px 6px 6px 0; }
+.w-table td { padding: 6px 6px 6px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.w-table td.num, .w-table th.num { text-align: end; font-variant-numeric: tabular-nums; }
+
+.w-field { display: grid; gap: 6px; margin-top: 8px; }
+.w-field span { font-size: .82rem; font-weight: 600; }
+.w-field textarea, .w-field input {
+  width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font: inherit; line-height: 1.55; resize: vertical;
+}
+.w-field textarea:focus-visible, .w-field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.w-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.w-actions .btn, .w-actions .ghost { flex: 1 1 150px; }
+
+.w-count { display: flex; justify-content: space-between; align-items: baseline; font-size: .85rem; }
+.w-count strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+
+/* Today: decision line, one thing, week strip, sections, tree */
+.w-decision { border: 1px solid var(--accent); }
+.w-decision .eyebrow { color: var(--accent); }
+.w-decision-line { font-size: clamp(1.05rem, 2.6vw, 1.3rem); line-height: 1.45; margin: 6px 0; font-weight: 600; }
+.w-section-row { display: flex; gap: 12px; align-items: baseline; width: 100%; text-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; color: var(--ink); font: inherit; cursor: pointer; text-decoration: none; }
+.w-section-row:hover { border-color: var(--accent); }
+.w-section-num { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.w-section-body { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.w-section-title { font-weight: 650; font-size: .95rem; }
+.w-section-purpose { font-size: .8rem; color: var(--muted); }
+.w-week { display: flex; justify-content: space-between; gap: 4px; margin: 10px 0 6px; }
+.w-day { display: grid; justify-items: center; gap: 4px; font-size: .7rem; color: var(--muted); }
+.w-day i { font-style: normal; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; color: var(--muted); }
+.w-day.on i { background: var(--mint); color: var(--accent); border-color: var(--accent); }
+.w-tree-row { display: flex; gap: 16px; align-items: center; }
+.w-tree { flex: 0 0 auto; }
+.w-two { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+@media (max-width: 560px) {
+  .w-table { font-size: .76rem; }
+  .w-actions .btn, .w-actions .ghost { flex-basis: 100%; }
+}

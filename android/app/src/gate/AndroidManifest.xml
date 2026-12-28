@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The gate build only. The app is pointed at a backend running beside the emulator, which the
+     emulator reaches as 10.0.2.2 over plain http, and this overlay is the only place that allows
+     it. Every other variant keeps main's android:usesCleartextTraffic="false" and the platform
+     default, so the APK a learner can receive is unchanged. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:networkSecurityConfig="@xml/network_security_config" />
+</manifest>

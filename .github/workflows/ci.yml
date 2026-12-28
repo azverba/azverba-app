@@ -1,0 +1,98 @@
+name: CI
+
+# Runs on every push and pull request to main. Nothing here deploys anything:
+# deploy-web.yml stays independent for now, so a red CI run does not block a
+# deploy yet. The point of this workflow is that a broken commit is visible.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (RLS + pytest on Postgres 17)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+          # The suite stores Arabic text. A SQL_ASCII cluster fails it with
+          # "unsupported Unicode escape sequence", which is an encoding
+          # artefact, not a code bug. Supabase runs UTF8, so pin UTF8 here.
+          POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      QE_TEST_DB_ADMIN: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+      QE_TEST_DB_URL: postgresql://postgres:postgres@127.0.0.1:5432/qenglish_api_test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Migrations + RLS test on a fresh database
+        run: ./scripts/test_db.sh
+
+      - name: Backend test suite
+        working-directory: backend
+        run: python -m pytest -q tests
+
+  web:
+    name: Web (typecheck + production build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Placeholders: the build only needs these to be present. CI never
+      # deploys, and no real key is used here.
+      NEXT_PUBLIC_SUPABASE_URL: https://ci-placeholder.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build

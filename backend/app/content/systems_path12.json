@@ -1,0 +1,1757 @@
+{
+  "version": "systems-path-1",
+  "title": {
+    "en": "From audit finding to improvement review",
+    "ar": "من ملاحظة التدقيق لمراجعة التحسين"
+  },
+  "purpose": {
+    "en": "Answer an internal audit with evidence, write the finding response, propose and trial a small improvement and review the results with data across three different fictional cases. The language of ISO 9001 audits, lean improvement and data-based review in use, not as definitions.",
+    "ar": "رد على تدقيق داخلي بالدليل، واكتب الرد على الملاحظة، واقترح وجرّب تحسين صغير، وراجع النتائج بالبيانات في تلات حالات خيالية مختلفة. لغة تدقيق ISO 9001 والتحسين اللين ومراجعة البيانات في الاستخدام، مش كتعريفات."
+  },
+  "prerequisites": {
+    "en": "Build on the earlier inspection, investigation and handoff paths. Read short source records and write connected sentences. No certified entry level or completion prerequisite is imposed.",
+    "ar": "مبني على مسارات الفحص والتحقيق والتسليم السابقة. اقرأ سجلات قصيرة واكتب جمل مترابطة. مفيش مستوى دخول معتمد أو اشتراط إكمال مسار سابق."
+  },
+  "disclaimer": {
+    "en": "Fictional English communication practice. Not ISO 9001 compliance advice, an audit method, lean or Six Sigma certification, a technical determination, validated writing assessment or CEFR certification. Device voice/transcript only.",
+    "ar": "تدريب تواصل إنجليزي خيالي. مش إرشاد امتثال ISO 9001 أو منهج تدقيق أو شهادة لين أو سكس سيجما أو تحديد فني أو تقييم كتابة معتمد أو شهادة CEFR. صوت الجهاز أو النص البديل فقط."
+  },
+  "modules": [
+    {
+      "id": "audit",
+      "title": {
+        "en": "01 · Answer the audit with evidence",
+        "ar": "٠١ · رد على التدقيق بالدليل"
+      },
+      "goal": {
+        "en": "Answer audit questions and findings with records: what exists, what is missing and what the evidence does not show.",
+        "ar": "رد على أسئلة وملاحظات التدقيق بالسجلات: الموجود والناقص واللي الدليل مش بيبينه."
+      },
+      "vocabulary": [
+        {
+          "term": "internal audit",
+          "arabic": "تدقيق داخلي",
+          "meaning": "A planned check the organisation runs on its own processes.",
+          "example": "The internal audit covered incoming inspection and packing."
+        },
+        {
+          "term": "objective evidence",
+          "arabic": "دليل موضوعي",
+          "meaning": "Records, observations or data that support a statement.",
+          "example": "The auditor asked for objective evidence of the recheck."
+        },
+        {
+          "term": "finding",
+          "arabic": "ملاحظة التدقيق",
+          "meaning": "A recorded audit result: conformity or nonconformity.",
+          "example": "The finding was written against the records procedure."
+        },
+        {
+          "term": "nonconformity",
+          "arabic": "عدم مطابقة",
+          "meaning": "A requirement that was not met in practice.",
+          "example": "Missing recheck entries were recorded as a nonconformity."
+        },
+        {
+          "term": "corrective action request",
+          "arabic": "طلب إجراء تصحيحي",
+          "meaning": "A formal request to remove the cause of a finding.",
+          "example": "The corrective action request names a response date."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "must / should / may for requirements",
+          "explanation": "Must states a requirement: operators must record the recheck. Should is advice; may is permission. Quoting advice as a requirement misleads the reader.",
+          "explanation_ar": "must لمتطلب. should لنصيحة. may لإذن. تحويل النصيحة لمتطلب بيلخبط القارئ.",
+          "unsafe": "The procedure says we should record the recheck, so it is mandatory.",
+          "safer": "The procedure requires every recheck to be recorded the same day."
+        },
+        {
+          "contrast": "reported questions in audits",
+          "explanation": "Report the auditor’s question with statement order and a backshifted verb: She asked how the recheck was recorded. Do not keep question order.",
+          "explanation_ar": "انقل سؤال المدقق بترتيب الجملة العادية وترجيع زمني. ما تحتفظش بترتيب السؤال.",
+          "unsafe": "The auditor asked how was the recheck recorded.",
+          "safer": "The auditor asked how the recheck was recorded."
+        }
+      ]
+    },
+    {
+      "id": "respond",
+      "title": {
+        "en": "02 · Write the finding response",
+        "ar": "٠٢ · اكتب الرد على الملاحظة"
+      },
+      "goal": {
+        "en": "Write a bounded response: containment now, the cause under investigation and the corrective action with an owner and a date.",
+        "ar": "اكتب رد محدد: احتواء دلوقتي، والسبب تحت التحقيق، والإجراء التصحيحي بمسؤول وموعد."
+      },
+      "vocabulary": [
+        {
+          "term": "containment",
+          "arabic": "احتواء",
+          "meaning": "The immediate action that limits the problem now.",
+          "example": "Filing the loose sheets was containment, not a fix."
+        },
+        {
+          "term": "correction",
+          "arabic": "تصحيح",
+          "meaning": "Fixing the specific detected problem.",
+          "example": "Recording the two missing entries was the correction."
+        },
+        {
+          "term": "corrective action",
+          "arabic": "إجراء تصحيحي",
+          "meaning": "The action that removes the cause so it does not recur.",
+          "example": "The corrective action added a recheck step to the log."
+        },
+        {
+          "term": "root cause",
+          "arabic": "السبب الجذري",
+          "meaning": "The underlying reason the problem happened.",
+          "example": "The root cause was a missing defined step, not carelessness."
+        },
+        {
+          "term": "due date",
+          "arabic": "تاريخ الاستحقاق",
+          "meaning": "The agreed date for a response or action.",
+          "example": "The response due date is Friday, Cairo time."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "passives for process records",
+          "explanation": "The passive keeps the record in focus: the sheets were filed, the entries were completed. Name the actor when ownership matters.",
+          "explanation_ar": "المبني للمجهول بيركز على السجل. سمّي الفاعل لما المسؤولية تهم.",
+          "unsafe": "We did everything correctly and nothing was our fault.",
+          "safer": "The loose sheets were filed the same day; the log gap stayed open."
+        },
+        {
+          "contrast": "because of / due to / led to vs no evidence",
+          "explanation": "A cause connector needs evidence: the gap was due to a missing step. If the cause is unproven, say what is known instead.",
+          "explanation_ar": "رابط السببية محتاج دليل. لو السبب مش مثبت، اذكر المعلوم بس.",
+          "unsafe": "The missing entries were caused by the night shift.",
+          "safer": "The two missing entries were both on the night shift; the reason is under investigation."
+        }
+      ]
+    },
+    {
+      "id": "improve",
+      "title": {
+        "en": "03 · Propose and trial an improvement",
+        "ar": "٠٣ · اقترح وجرّب تحسين"
+      },
+      "goal": {
+        "en": "Propose a small bounded improvement: the change, the trial scope, the condition and how the result will be judged.",
+        "ar": "اقترح تحسين صغير محدد: التغيير ونطاق التجربة والشرط وإزاي هتتحكم على النتيجة."
+      },
+      "vocabulary": [
+        {
+          "term": "waste",
+          "arabic": "هدر",
+          "meaning": "Any activity that adds no value for the customer.",
+          "example": "Waiting for cartons was the largest observed waste."
+        },
+        {
+          "term": "kaizen",
+          "arabic": "كايزن",
+          "meaning": "Small continuous improvement by the people who do the work.",
+          "example": "The kaizen proposal moved the carton rack two metres."
+        },
+        {
+          "term": "PDCA",
+          "arabic": "دورة Plan-Do-Check-Act",
+          "meaning": "Plan, do, check, act: the improvement cycle.",
+          "example": "The PDCA trial ran one week on shift A."
+        },
+        {
+          "term": "standard work",
+          "arabic": "العمل القياسي",
+          "meaning": "The agreed current best way to do a task.",
+          "example": "The new rack position was added to standard work."
+        },
+        {
+          "term": "trial",
+          "arabic": "تجربة",
+          "meaning": "A bounded test of a change before wider use.",
+          "example": "The trial covered two weeks on line 2."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "first conditional for proposals",
+          "explanation": "If + present, will + verb ties the proposal to its condition: if the trial stays clean, we will extend it. An unconditional promise hides the condition.",
+          "explanation_ar": "if مع مضارع وwill بيربطوا الاقتراح بشرطه. الوعد المطلق بيخبي الشرط.",
+          "unsafe": "We will extend the change, it will definitely work.",
+          "safer": "If the trial keeps entries complete, we will extend it to line 3."
+        },
+        {
+          "contrast": "hedging: suggest / indicate / appear",
+          "explanation": "Hedged verbs match the strength of the data: the figures suggest the rack helped. Appear/seem are weaker still. Overclaiming turns one trial into a law.",
+          "explanation_ar": "أفعال التحفظ بتوافق قوة البيانات. المبالغة بتحول تجربة واحدة لقانون.",
+          "unsafe": "The new rack solved the waiting problem.",
+          "safer": "The first week’s figures suggest the rack reduced waiting on shift A."
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "title": {
+        "en": "04 · Review results with data",
+        "ar": "٠٤ · راجع النتائج بالبيانات"
+      },
+      "goal": {
+        "en": "Review a trial with numbers: what changed, what did not, and what the data cannot decide yet.",
+        "ar": "راجع التجربة بالأرقام: اللي اتغير واللي ما اتغيرش واللي البيانات مش قادرة تحسمه لسه."
+      },
+      "vocabulary": [
+        {
+          "term": "control chart",
+          "arabic": "منحنى التحكم",
+          "meaning": "A time plot of a measure with control limits.",
+          "example": "One point approached the upper control limit."
+        },
+        {
+          "term": "variation",
+          "arabic": "تباين",
+          "meaning": "The natural spread of a process measure.",
+          "example": "Some variation is expected between shifts."
+        },
+        {
+          "term": "baseline",
+          "arabic": "خط الأساس",
+          "meaning": "The measured state before the change.",
+          "example": "The baseline was eleven recorded rechecks of fourteen."
+        },
+        {
+          "term": "sample",
+          "arabic": "عينة",
+          "meaning": "The units or records actually checked.",
+          "example": "The sample covered one week of entries, not the month."
+        },
+        {
+          "term": "DMAIC",
+          "arabic": "منهجية DMAIC",
+          "meaning": "Define, Measure, Analyze, Improve, Control: an improvement roadmap.",
+          "example": "The review stayed in the Measure and Analyze phases."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "present perfect vs past simple for results",
+          "explanation": "The present perfect links results to now: the trial has kept entries complete for two weeks. The past simple fixes a finished window: the baseline week had gaps.",
+          "explanation_ar": "المضارع التام بيربط النتيجة بالحاضر. الماضي البسيط بيحدد فترة منتهية.",
+          "unsafe": "The trial kept entries complete since two weeks.",
+          "safer": "The trial has kept entries complete for two weeks; the baseline week had three gaps."
+        },
+        {
+          "contrast": "approximate data language",
+          "explanation": "About, roughly and just under keep rounded numbers honest: waiting fell to roughly six minutes. False precision invents accuracy the data does not have.",
+          "explanation_ar": "about وroughly وjust under بيحافظوا على صدق الأرقام المقربة. الدقة الزائدة بتخترع يقين مش موجود.",
+          "unsafe": "Waiting fell to exactly 6.00 minutes for everyone.",
+          "safer": "Waiting fell to roughly six minutes on the sampled shifts."
+        }
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "A31",
+      "mode": "learn",
+      "name": {
+        "en": "Guided · missing recheck records at internal audit",
+        "ar": "موجه · سجلات إعادة فحص ناقصة في تدقيق داخلي"
+      }
+    },
+    {
+      "id": "P07",
+      "mode": "transfer",
+      "name": {
+        "en": "Transfer · waiting waste at the packing line",
+        "ar": "تطبيق مستقل · هدر انتظار في خط التغليف"
+      }
+    },
+    {
+      "id": "C58",
+      "mode": "revisit",
+      "name": {
+        "en": "Later revisit · control chart after a nozzle change",
+        "ar": "رجوع لاحق · منحنى التحكم بعد تغيير الفوهة"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "A31-audit",
+      "module": 0,
+      "chain": 0,
+      "title": {
+        "en": "01 · Answer the audit with evidence",
+        "ar": "٠١ · رد على التدقيق بالدليل"
+      },
+      "reading": "Case A31, internal audit, day 1. Auditor Dina reviews incoming-inspection records for October. Record IR-31 lists 14 rechecks, but the recheck entries for lots L-118, L-121 and L-122 are blank. A draft reply by the team says all records are complete and the audit made a mistake.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Auditor Dina: Clarification, not an accusation. The recheck sheet for lot L-118 was found in a separate folder this morning, so two lots, not three, still have blank entries in IR-31. The question is whether the rechecks were recorded as the procedure requires, not whether they were done. I need objective evidence for the two open lots by Thursday, Cairo time."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which opening is supported?",
+          "question_ar": "أنهي بداية عليها دليل؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Two lots still have blank recheck entries; we will provide the evidence by Thursday."
+            },
+            {
+              "id": "1",
+              "text": "All records are complete and the audit made a mistake."
+            },
+            {
+              "id": "2",
+              "text": "No rechecks were performed in October at all."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The auditor’s correction leaves two open lots; the draft denial is unsupported.",
+          "feedback_ar": "تصحيح المدققة ساب تشغيلتين مفتوحتين؛ وإنكار المسودة مالوش سند."
+        },
+        {
+          "id": "q2",
+          "question": "What is the audit question about?",
+          "question_ar": "سؤال التدقيق عن إيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Whether the inspectors did their jobs at all."
+            },
+            {
+              "id": "2",
+              "text": "Whether the auditor counted correctly."
+            },
+            {
+              "id": "0",
+              "text": "Whether the rechecks were recorded as the procedure requires."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Dina states the question is recording, not performance.",
+          "feedback_ar": "دينا بتقول إن السؤال عن التسجيل، مش عن الأداء."
+        },
+        {
+          "id": "q3",
+          "question": "What does objective evidence mean here?",
+          "question_ar": "معنى الدليل الموضوعي هنا إيه؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "A photograph of the inspection room."
+            },
+            {
+              "id": "0",
+              "text": "The actual recheck records for the two open lots."
+            },
+            {
+              "id": "1",
+              "text": "A verbal promise from the team leader."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "She asked for the records themselves by a named date.",
+          "feedback_ar": "هي طلبت السجلات نفسها بموعد محدد."
+        },
+        {
+          "id": "q4",
+          "question": "Which reported sentence is correct?",
+          "question_ar": "أنهي جملة منقولة صحيحة؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "The auditor asked how the rechecks were recorded."
+            },
+            {
+              "id": "1",
+              "text": "The auditor asked how were the rechecks recorded."
+            },
+            {
+              "id": "2",
+              "text": "The auditor asks how the rechecks recorded yesterday."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Statement order and backshift: how the rechecks were recorded.",
+          "feedback_ar": "ترتيب عادي وترجيع زمني: how the rechecks were recorded."
+        }
+      ],
+      "writing_prompt": "Write a 60–160 word reply to the auditor. Accept the finding on the two open lots, state the evidence you will provide and by when, and remove the draft claim that the audit was mistaken.",
+      "writing_prompt_ar": "اكتب رد على التدقيق بسند من السجلات: اقبل اللي عليه دليل، وحدد إيه اللي هتقدمه وإمتى، وشيل أي إنكار مش مدعوم. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Two lots, L-121 and L-122, still have blank recheck entries in IR-31.",
+        "The L-118 sheet was found separately; the audit question is about recording, not whether rechecks happened.",
+        "Objective evidence for the two open lots is due Thursday, Cairo time."
+      ],
+      "review_facts_ar": [
+        "تشغيلتين، L-121 وL-122، لسه قيود إعادة الفحص بتاعتهم فاضية في IR-31.",
+        "ورقة L-118 اتلقت في مجلد منفصل؛ سؤال التدقيق عن التسجيل، مش هل إعادة الفحص حصلت.",
+        "الدليل الموضوعي للتشغيلتين المفتوحتين مطلوب يوم الخميس بتوقيت القاهرة."
+      ],
+      "model": "Reply to auditor Dina on finding AF-31, record IR-31. You asked how the October rechecks were recorded. The recheck entries for lots L-121 and L-122 were blank in IR-31, as your finding states; the L-118 sheet has since been located in a separate folder. We accept the finding on the two open lots. The objective evidence is the recheck sheets for L-121 and L-122, which we will provide by Thursday, Cairo time. The earlier draft reply claimed the audit was mistaken; that claim was wrong and has been removed. A separate note will follow on why the entries stayed blank, once the cause is confirmed."
+    },
+    {
+      "id": "A31-respond",
+      "module": 1,
+      "chain": 0,
+      "title": {
+        "en": "02 · Write the finding response",
+        "ar": "٠٢ · اكتب الرد على الملاحظة"
+      },
+      "reading": "Case A31, finding response, day 2. Finding AF-31 is issued as a minor nonconformity: recheck records for L-121 and L-122 were not completed in IR-31 as the procedure requires. The two sheets are now found and filed. The quality lead asks for the written response before Friday.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Quality lead: Separate three things in the response. The containment is done: both sheets are filed and IR-31 is complete today. The correction is the two completed entries. The corrective action must address why the entries stayed blank; the reason is still under investigation, so do not name a cause yet. Owner for the cause analysis is you, target day 8."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is the containment here?",
+          "question_ar": "الاحتواء هنا إيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Rewriting the whole inspection procedure."
+            },
+            {
+              "id": "2",
+              "text": "Asking the auditor to withdraw the finding."
+            },
+            {
+              "id": "0",
+              "text": "Filing both sheets so IR-31 is complete today."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Containment is the immediate filing; wider changes are separate.",
+          "feedback_ar": "الاحتواء هو الأرشفة الفورية؛ التغييرات الأوسع حاجة منفصلة."
+        },
+        {
+          "id": "q2",
+          "question": "Why is no cause named yet?",
+          "question_ar": "ليه مفيش سبب اتسمّى لسه؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The auditor already knows it."
+            },
+            {
+              "id": "0",
+              "text": "The reason is under investigation and must not be guessed."
+            },
+            {
+              "id": "1",
+              "text": "The cause is a secret."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The lead instructs not to claim a cause before evidence.",
+          "feedback_ar": "رئيس الجودة طلب عدم ادعاء سبب قبل الدليل."
+        },
+        {
+          "id": "q3",
+          "question": "Which sentence keeps correction and corrective action apart?",
+          "question_ar": "أنهي جملة بتاكد الفرق بين التصحيح والإجراء التصحيحي؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "The two entries were completed; the step that left them blank is being analysed."
+            },
+            {
+              "id": "1",
+              "text": "The entries were completed, so the problem is finished."
+            },
+            {
+              "id": "2",
+              "text": "We corrected the records and will never fail again."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Completing the entries is the correction; the cause work is separate and open.",
+          "feedback_ar": "استكمال القيود هو التصحيح؛ وشغل السبب منفصل ومفتوح."
+        },
+        {
+          "id": "q4",
+          "question": "Who owns the cause analysis?",
+          "question_ar": "مين مسؤول تحليل السبب؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The auditor."
+            },
+            {
+              "id": "2",
+              "text": "The night-shift leader, by default."
+            },
+            {
+              "id": "0",
+              "text": "The response writer, with a day-8 target."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The lead assigns the analysis to the writer with a date.",
+          "feedback_ar": "رئيس الجودة سند التحليل لكاتب الرد بتاريخ محدد."
+        }
+      ],
+      "writing_prompt": "Write the finding response: the finding accepted, containment and correction done with dates, the cause under investigation without a guessed reason, and the corrective-action owner and target. 60–160 words.",
+      "writing_prompt_ar": "اكتب رد الملاحظة: الاحتواء المنفذ، والتصحيح، والسبب اللي لسه تحت التحقيق من غير تخمين، والإجراء التصحيحي بمسؤول وموعد. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Containment: both sheets filed; IR-31 complete as of day 2.",
+        "The cause of the blank entries is under investigation; no reason is claimed yet.",
+        "Corrective-action analysis is owned by the writer with a day-8 target."
+      ],
+      "review_facts_ar": [
+        "الاحتواء: الورقتين اتأرشفوا وIR-31 مكتمل من يوم ٢.",
+        "سبب القيود الفاضية تحت التحقيق؛ ومفيش سبب متدعى لسه.",
+        "تحليل الإجراء التصحيحي بمسؤولية الكاتب بهدف يوم ٨."
+      ],
+      "model": "Response to finding AF-31. The finding is accepted: recheck entries for lots L-121 and L-122 were not completed in record IR-31 as the procedure requires. Containment is complete: both recheck sheets were found and filed on day 2, and IR-31 is complete as of today. The correction is the two completed entries themselves. The cause of the blank entries is under investigation and is not claimed here; the analysis is owned by the writer with a day-8 target. The corrective action will address the confirmed cause, and its owner and date will be recorded in the same finding record."
+    },
+    {
+      "id": "A31-improve",
+      "module": 2,
+      "chain": 0,
+      "title": {
+        "en": "03 · Propose and trial an improvement",
+        "ar": "٠٣ · اقترح وجرّب تحسين"
+      },
+      "reading": "Case A31, improvement proposal, day 4. The cause analysis found no defined step told inspectors where to file recheck sheets during shift handover. The writer proposes adding a recheck-entry field to the existing digital log and a two-week trial on line 2. The maintenance planner asks what happens if the trial fails.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Quality lead: Frame it as a bounded trial. If the field keeps recheck entries complete for two weeks on line 2, we will propose it for lines 3 and 4. If entries stay incomplete, we will stop the trial and review the handover routine instead. IT can add the field in one week. This is a small kaizen step on our own process, not a system purchase."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What did the analysis find?",
+          "question_ar": "التحليل لقى إيه؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The digital log deleted the entries."
+            },
+            {
+              "id": "0",
+              "text": "No defined step covered filing recheck sheets at shift handover."
+            },
+            {
+              "id": "1",
+              "text": "Inspectors refused to file the sheets."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The finding is a missing process step, not a person’s refusal.",
+          "feedback_ar": "النتيجة خطوة ناقصة في العملية، مش رفض شخص."
+        },
+        {
+          "id": "q2",
+          "question": "How is the proposal bounded?",
+          "question_ar": "الاقتراح محدد إزاي؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "A two-week trial on line 2 with a stated success condition."
+            },
+            {
+              "id": "1",
+              "text": "An immediate factory-wide rollout."
+            },
+            {
+              "id": "2",
+              "text": "A new software purchase."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Scope, dates and condition are all stated.",
+          "feedback_ar": "النطاق والمواعيد والشرط كلهم محددين."
+        },
+        {
+          "id": "q3",
+          "question": "Which conditional sentence is correct?",
+          "question_ar": "أنهي جملة شرطية صحيحة؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "If the field will keep entries complete, we propose it now everywhere."
+            },
+            {
+              "id": "2",
+              "text": "If the field kept entries complete, we will propose it next year maybe."
+            },
+            {
+              "id": "0",
+              "text": "If the field keeps entries complete, we will propose it for lines 3 and 4."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "If + present, will + verb: the clean proposal form.",
+          "feedback_ar": "if مع مضارع وwill: صيغة الاقتراح السليمة."
+        },
+        {
+          "id": "q4",
+          "question": "What is the fallback?",
+          "question_ar": "إيه الخطة البديلة؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "Extend the trial forever without review."
+            },
+            {
+              "id": "0",
+              "text": "Stop the trial and review the handover routine."
+            },
+            {
+              "id": "1",
+              "text": "Blame the night shift in writing."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The lead names a specific fallback if the condition fails.",
+          "feedback_ar": "رئيس الجودة سمّى بديل محدد لو الشرط ما اتحققش."
+        }
+      ],
+      "writing_prompt": "Write the improvement proposal: the cause found, the proposed change, the trial scope and dates, the success condition and the fallback. 60–160 words.",
+      "writing_prompt_ar": "اكتب مقترح التحسين: السبب المؤكد، والتغيير المقترح، ونطاق التجربة ومواعيدها، وشرط النجاح والخطة البديلة. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Cause found: no defined handover step told inspectors where to file recheck sheets.",
+        "Proposal: a recheck-entry field in the existing digital log, trialled two weeks on line 2.",
+        "If entries stay incomplete, the trial stops and the handover routine is reviewed."
+      ],
+      "review_facts_ar": [
+        "السبب المؤكد: مفيش خطوة معرفة بتقول للفاحصين فين يأرشفوا أوراق إعادة الفحص عند تسليم الوردية.",
+        "الاقتراح: حقل قيد إعادة فحص في السجل الرقمي الموجود، تجربة أسبوعين على خط ٢.",
+        "لو القيود فضلت ناقصة، التجربة بتقف وروتين التسليم بيتراجع."
+      ],
+      "model": "Improvement proposal from the AF-31 cause analysis. The analysis found that no defined step told inspectors where to file recheck sheets during shift handover. I propose adding a recheck-entry field to the existing digital log and trialling it for two weeks on line 2, starting after IT adds the field, which needs one week. If the field keeps recheck entries complete for the two trial weeks, we will propose it for lines 3 and 4. If entries stay incomplete, we will stop the trial and review the handover routine instead. This is a small kaizen step on our own record process, not a system purchase."
+    },
+    {
+      "id": "A31-review",
+      "module": 3,
+      "chain": 0,
+      "title": {
+        "en": "04 · Review results with data",
+        "ar": "٠٤ · راجع النتائج بالبيانات"
+      },
+      "reading": "Case A31, trial review, day 18. The two-week line-2 trial ends. The log shows 18 of 20 rechecks recorded on time; the baseline week had 11 of 14. Both missed entries were on the night shift. A draft summary says the problem is solved and the field should go factory-wide immediately.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Quality lead: Read the numbers before the celebration. The trial has improved recording, from eleven of fourteen to eighteen of twenty. Both missed entries were on the night shift, which had no handover briefing on the new field. So the result suggests the field helps, and it also shows an onboarding gap. Extend the trial two more weeks with a night-shift briefing before any factory-wide proposal."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What do the figures support?",
+          "question_ar": "الأرقام بتدعم إيه؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Recording improved during the trial, from 11 of 14 to 18 of 20."
+            },
+            {
+              "id": "1",
+              "text": "The problem is fully solved."
+            },
+            {
+              "id": "2",
+              "text": "The night shift caused the original audit finding."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The figures show improvement and one remaining gap, not a final victory.",
+          "feedback_ar": "الأرقام بتوضح تحسن وفجوة باقية، مش انتصار نهائي."
+        },
+        {
+          "id": "q2",
+          "question": "Which sentence uses the present perfect correctly?",
+          "question_ar": "أنهي جملة مضارع تام صحيحة؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The trial has improved recording last year."
+            },
+            {
+              "id": "2",
+              "text": "The trial is improving recording yesterday."
+            },
+            {
+              "id": "0",
+              "text": "The trial has improved on-time recording over two weeks."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Present perfect links the two-week result to now.",
+          "feedback_ar": "المضارع التام بيربط نتيجة الأسبوعين بالحاضر."
+        },
+        {
+          "id": "q3",
+          "question": "What explains the two missed entries?",
+          "question_ar": "إيه تفسير القيدين الناقصين؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The field failed technically."
+            },
+            {
+              "id": "0",
+              "text": "The night shift had no briefing on the new field."
+            },
+            {
+              "id": "1",
+              "text": "The night shift refused the change."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The recorded reason is a missing briefing, an onboarding gap.",
+          "feedback_ar": "السبب المسجل هو غياب الإحاطة، فجوة تعريف."
+        },
+        {
+          "id": "q4",
+          "question": "What replaces the solved claim?",
+          "question_ar": "إيه اللي يحل محل ادعاء الحل النهائي؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Extend the trial with a night-shift briefing, then review again."
+            },
+            {
+              "id": "1",
+              "text": "Delete the trial data."
+            },
+            {
+              "id": "2",
+              "text": "Roll out today without conditions."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A bounded extension with a fix for the known gap.",
+          "feedback_ar": "تمديد محدود مع علاج الفجوة المعروفة."
+        }
+      ],
+      "writing_prompt": "Write the trial review: the baseline and trial figures, what the result suggests, the night-shift gap, and the next bounded step instead of the solved claim. 60–160 words.",
+      "writing_prompt_ar": "اكتب مراجعة التجربة بالأرقام: خط الأساس ونتيجة التجربة، واللي البيانات بتوحي بيه واللي مش قادرة تحسمه، والخطوة المحدودة الجاية. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Recording improved from 11 of 14 at baseline to 18 of 20 in the trial.",
+        "Both missed entries were on the night shift, which had no briefing.",
+        "Next step: two more trial weeks with night-shift briefing, not an immediate rollout."
+      ],
+      "review_facts_ar": [
+        "التسجيل اتحسن من ١١ من ١٤ في خط الأساس لـ ١٨ من ٢٠ في التجربة.",
+        "القيدين الناقصين كانوا في الوردية الليلية اللي ما خدتش إحاطة.",
+        "الخطوة الجاية: أسبوعين تجربة إضافيين مع إحاطة للوردية الليلية، مش تعميم فوري."
+      ],
+      "model": "Review of the line-2 trial, days 4 to 18. At baseline, eleven of fourteen rechecks were recorded on time. During the two-week trial, eighteen of twenty were recorded on time, so on-time recording has improved during the trial. Both missed entries were on the night shift, which had no briefing on the new field; the result suggests the field helps, and it also shows an onboarding gap. I propose extending the trial for two more weeks with a night-shift briefing before any factory-wide proposal. The figures do not yet support the claim that the recording problem is solved."
+    },
+    {
+      "id": "P07-audit",
+      "module": 0,
+      "chain": 1,
+      "title": {
+        "en": "01 · Answer the audit with evidence",
+        "ar": "٠١ · رد على التدقيق بالدليل"
+      },
+      "reading": "Case P07, packing-line walk, day 1. A walk-through record notes that packed units wait an average of 14 minutes for cartons at the end of line P07. A first note in the shift log says the operators are slow and need a warning. Twenty packed units were timed over one morning.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Line supervisor: Correction before anyone is warned. The carton store moved forty metres away in last month’s layout change, and the walking time is the wait, not the operators. The re-timing this afternoon shows an average of twelve minutes, not fourteen, across twenty units. Write the observation as waste in the process, not a people problem."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which opening is supported?",
+          "question_ar": "أنهي بداية عليها دليل؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Operators are slow and need a warning."
+            },
+            {
+              "id": "2",
+              "text": "The line stopped completely for a week."
+            },
+            {
+              "id": "0",
+              "text": "Packed units waited an average of twelve minutes for cartons in today’s timing."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The corrected average is twelve minutes; the blame claim is unsupported.",
+          "feedback_ar": "المتوسط المصحح ١٢ دقيقة؛ وادعاء اللوم مالوش سند."
+        },
+        {
+          "id": "q2",
+          "question": "What is the recorded context?",
+          "question_ar": "إيه السياق المسجل؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The customer reduced the order size."
+            },
+            {
+              "id": "0",
+              "text": "The carton store moved forty metres away last month."
+            },
+            {
+              "id": "1",
+              "text": "The operators changed this month."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The layout change is the recorded context of the walking time.",
+          "feedback_ar": "تغيير التخطيط هو السياق المسجل لوقت المشي."
+        },
+        {
+          "id": "q3",
+          "question": "Why is the first note a problem?",
+          "question_ar": "ليه الملاحظة الأولى مشكلة؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "It blames people without data on the process."
+            },
+            {
+              "id": "1",
+              "text": "It uses too many numbers."
+            },
+            {
+              "id": "2",
+              "text": "It was written in English."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Blaming operators without process data is exactly what lean language avoids.",
+          "feedback_ar": "لوم الأفراد من غير بيانات عملية هو بالظبط اللي لغة اللين بتتجنبه."
+        },
+        {
+          "id": "q4",
+          "question": "Which word names the issue in lean terms?",
+          "question_ar": "أنهي كلمة بتسمي المشكلة بمصطلح اللين؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Punishment: the team must be punished."
+            },
+            {
+              "id": "2",
+              "text": "Luck: the day was unlucky."
+            },
+            {
+              "id": "0",
+              "text": "Waste: waiting adds no value for the customer."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Waiting for cartons is a classic observed waste.",
+          "feedback_ar": "الانتظار للكراتين هدر كلاسيكي ملحوظ."
+        }
+      ],
+      "writing_prompt": "Write a 60–160 word observation summary for the shift review. Describe the waiting waste with the corrected figure, name the layout change as the recorded context and remove the operator-blame claim.",
+      "writing_prompt_ar": "اكتب رد على التدقيق بسند من السجلات: اقبل اللي عليه دليل، وحدد إيه اللي هتقدمه وإمتى، وشيل أي إنكار مش مدعوم. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Packed units waited an average of 12 minutes for cartons, corrected from 14.",
+        "The carton store moved 40 metres away in last month’s layout change.",
+        "The supervisor frames the issue as process waste, not operator speed."
+      ],
+      "review_facts_ar": [
+        "الوحدات المعبأة استنت متوسط ١٢ دقيقة للكراتين، بعد تصحيح من ١٤.",
+        "مخزن الكراتين اتنقل ٤٠ متر في تغيير التخطيط الشهر اللي فات.",
+        "المشرف بيعرض المشكلة كهدر عملية، مش سرعة عمال."
+      ],
+      "model": null
+    },
+    {
+      "id": "P07-respond",
+      "module": 1,
+      "chain": 1,
+      "title": {
+        "en": "02 · Write the finding response",
+        "ar": "٠٢ · اكتب الرد على الملاحظة"
+      },
+      "reading": "Case P07, response to the observation, day 2. The shift review accepts the summary. The packing team files the loose timing sheets into record PW-07 the same day. The maintenance planner asks whether the rack move is already approved.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Shift leader: Separate what is done from what is proposed. Done: the timing sheets are filed in PW-07 and the average is corrected to twelve minutes. Proposed, not approved: moving a carton rack to the line side. Do not write that the rack is approved or already moved. The proposal goes to the area manager with the timing record attached."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is already done?",
+          "question_ar": "اللي اتعمل فعلًا إيه؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The operators received warnings."
+            },
+            {
+              "id": "0",
+              "text": "The timing sheets are filed in PW-07 with the corrected average."
+            },
+            {
+              "id": "1",
+              "text": "The rack is moved to the line side."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Filing and the corrected figure are the completed items.",
+          "feedback_ar": "الأرشفة والرقم المصحح هما البنود المكتملة."
+        },
+        {
+          "id": "q2",
+          "question": "What is the rack idea’s status?",
+          "question_ar": "إيه حالة فكرة الرف؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "A proposal awaiting the area manager."
+            },
+            {
+              "id": "1",
+              "text": "An approved project."
+            },
+            {
+              "id": "2",
+              "text": "A rejected idea."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "It is explicitly a proposal only at this point.",
+          "feedback_ar": "هي صراحة مجرد اقتراح في النقطة دي."
+        },
+        {
+          "id": "q3",
+          "question": "Which sentence keeps done and proposed apart?",
+          "question_ar": "أنهي جملة بتاكد الفرق بين المنفذ والمقترح؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The rack is installed, so the sheets are filed."
+            },
+            {
+              "id": "2",
+              "text": "Everything requested is already finished."
+            },
+            {
+              "id": "0",
+              "text": "The sheets are filed; the rack move is proposed and not yet approved."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "One clause for the record, one for the proposal’s status.",
+          "feedback_ar": "جملة للسجل وجملة لحالة الاقتراح."
+        },
+        {
+          "id": "q4",
+          "question": "Who receives the proposal?",
+          "question_ar": "مين يستلم الاقتراح؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The carton supplier."
+            },
+            {
+              "id": "0",
+              "text": "The area manager, with the timing record attached."
+            },
+            {
+              "id": "1",
+              "text": "The customer."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The supervisor names the area manager and the attachment.",
+          "feedback_ar": "المشرف سمّى مدير المنطقة والمرفق."
+        }
+      ],
+      "writing_prompt": "Write the response: what the walk found, what is already done in PW-07, and the status of the rack idea as a proposal only. 60–160 words.",
+      "writing_prompt_ar": "اكتب رد الملاحظة: الاحتواء المنفذ، والتصحيح، والسبب اللي لسه تحت التحقيق من غير تخمين، والإجراء التصحيحي بمسؤول وموعد. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Done: timing sheets filed in PW-07; average corrected to twelve minutes.",
+        "The rack move is a proposal, not approved or started.",
+        "The proposal goes to the area manager with the timing record."
+      ],
+      "review_facts_ar": [
+        "المنفذ: أوراق التوقيت اتأرشفت في PW-07 والمتوسط اتصحح لـ ١٢ دقيقة.",
+        "نقل الرف اقتراح، مش متوافق عليه ولا بدأ.",
+        "الاقتراح رايح لمدير المنطقة مع سجل التوقيت."
+      ],
+      "model": null
+    },
+    {
+      "id": "P07-improve",
+      "module": 2,
+      "chain": 1,
+      "title": {
+        "en": "03 · Propose and trial an improvement",
+        "ar": "٠٣ · اقترح وجرّب تحسين"
+      },
+      "reading": "Case P07, kaizen proposal, day 3. The area manager visits the line. The team proposes a point-of-use carton rack two metres from the packer, trialled for one week on shift A. The aisle beside the line must stay clear for the forklift.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Area manager: I agree to a one-week trial on shift A only, on one condition: the rack must not block the forklift aisle. If waiting drops and the aisle stays clear, we will trial shift B the following week. If the aisle is blocked even once, the trial stops the same day. Record it as a small kaizen trial under PW-07."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is the trial scope?",
+          "question_ar": "إيه نطاق التجربة؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "One week on shift A with a rack two metres from the packer."
+            },
+            {
+              "id": "1",
+              "text": "All shifts for a month."
+            },
+            {
+              "id": "2",
+              "text": "Only the warehouse office."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Scope is one shift, one week, one rack position.",
+          "feedback_ar": "النطاق وردية واحدة وأسبوع واحد ومكان رف واحد."
+        },
+        {
+          "id": "q2",
+          "question": "What is the stop condition?",
+          "question_ar": "إيه شرط الإيقاف؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Waiting falls below ten minutes."
+            },
+            {
+              "id": "2",
+              "text": "The packer likes the rack."
+            },
+            {
+              "id": "0",
+              "text": "The forklift aisle is blocked even once."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A single aisle blockage ends the trial the same day.",
+          "feedback_ar": "انسداد الممر مرة واحدة بيلغي التجربة في نفس اليوم."
+        },
+        {
+          "id": "q3",
+          "question": "Which conditional matches the agreement?",
+          "question_ar": "أنهي شرطية بتوافق الاتفاق؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "Shift B will start, and maybe the aisle matters."
+            },
+            {
+              "id": "0",
+              "text": "If waiting drops and the aisle stays clear, we will trial shift B."
+            },
+            {
+              "id": "1",
+              "text": "If the trial will succeed, shift B starts today."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Two stated conditions lead to the next bounded step.",
+          "feedback_ar": "شرطان معلنان يقودان لخطوة محدودة تالية."
+        },
+        {
+          "id": "q4",
+          "question": "How is the trial recorded?",
+          "question_ar": "التجربة بتتسجل إزاي؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "As a small kaizen trial under record PW-07."
+            },
+            {
+              "id": "1",
+              "text": "As a customer complaint."
+            },
+            {
+              "id": "2",
+              "text": "As a finished success."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "It is logged as kaizen under the existing record.",
+          "feedback_ar": "بتتسجل ككايزن تحت السجل الموجود."
+        }
+      ],
+      "writing_prompt": "Write the kaizen proposal: the change, the trial scope, the aisle condition, the success path and the stop condition. 60–160 words.",
+      "writing_prompt_ar": "اكتب مقترح التحسين: السبب المؤكد، والتغيير المقترح، ونطاق التجربة ومواعيدها، وشرط النجاح والخطة البديلة. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Trial: point-of-use rack two metres from the packer, one week, shift A only.",
+        "Condition: the forklift aisle must stay clear; one blockage stops the trial same day.",
+        "If waiting drops and the aisle stays clear, shift B follows the next week."
+      ],
+      "review_facts_ar": [
+        "التجربة: رف نقطة استخدام على بعد مترين من المُعبئ، أسبوع واحد، وردية A بس.",
+        "الشرط: ممر الرافعة يفضل خالي؛ أي انسداد بيوقف التجربة في نفس اليوم.",
+        "لو الانتظار قل والممر فضل خالي، وردية B بتيجي الأسبوع اللي بعده."
+      ],
+      "model": null
+    },
+    {
+      "id": "P07-review",
+      "module": 3,
+      "chain": 1,
+      "title": {
+        "en": "04 · Review results with data",
+        "ar": "٠٤ · راجع النتائج بالبيانات"
+      },
+      "reading": "Case P07, trial review, day 10. The one-week shift-A trial ends. Waiting for cartons fell from roughly twelve minutes to roughly six minutes on the timed units, and the aisle stayed clear. Shift B was not part of the trial. A team member writes that the line’s waiting problem is solved everywhere.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Shift leader: Keep the claim inside the trial. On shift A, waiting fell from roughly twelve to roughly six minutes over twenty timed units, with no aisle blockage. Shift B still uses the old store route. The figures suggest the rack helps on shift A; they say nothing about shift B. Propose the shift-B trial now, and update standard work only after both shifts show the same result."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What do the figures suggest?",
+          "question_ar": "الأرقام بتوحي بإيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Waiting is solved on the whole line."
+            },
+            {
+              "id": "2",
+              "text": "Shift B improved without a trial."
+            },
+            {
+              "id": "0",
+              "text": "The rack helped on shift A during the trial week."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The suggestion is bounded to the tested shift and week.",
+          "feedback_ar": "الاستنتاج محدود بالوردية والأسبوع المختبرين."
+        },
+        {
+          "id": "q2",
+          "question": "Which sentence keeps the numbers honest?",
+          "question_ar": "أنهي جملة بتحافظ على صدق الأرقام؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The numbers prove the rack is perfect."
+            },
+            {
+              "id": "0",
+              "text": "Waiting fell to roughly six minutes on the timed shift-A units."
+            },
+            {
+              "id": "1",
+              "text": "Waiting is exactly six minutes for every unit forever."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Roughly plus the sample scope keeps the claim honest.",
+          "feedback_ar": "roughly مع نطاق العينة بيخلي الادعاء صادق."
+        },
+        {
+          "id": "q3",
+          "question": "What stays unknown?",
+          "question_ar": "إيه اللي لسه مجهول؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Whether shift B gets the same result."
+            },
+            {
+              "id": "1",
+              "text": "Whether the aisle stayed clear."
+            },
+            {
+              "id": "2",
+              "text": "Whether the trial happened."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Shift B did not run the trial, so its result is unknown.",
+          "feedback_ar": "وردية B ما جربتش، فنتيجتها مجهولة."
+        },
+        {
+          "id": "q4",
+          "question": "What is the next step?",
+          "question_ar": "إيه الخطوة الجاية؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Update standard work for the factory today."
+            },
+            {
+              "id": "2",
+              "text": "Remove the rack and stop."
+            },
+            {
+              "id": "0",
+              "text": "Propose the shift-B trial; update standard work only after both shifts match."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The bounded next step precedes any standard-work change.",
+          "feedback_ar": "الخطوة المحدودة الجاية قبل أي تعديل للعمل القياسي."
+        }
+      ],
+      "writing_prompt": "Write the trial review: the shift-A figures, the clear-aisle record, what is not yet known about shift B and the next bounded step. 60–160 words.",
+      "writing_prompt_ar": "اكتب مراجعة التجربة بالأرقام: خط الأساس ونتيجة التجربة، واللي البيانات بتوحي بيه واللي مش قادرة تحسمه، والخطوة المحدودة الجاية. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Shift A: waiting fell from roughly 12 to roughly 6 minutes over 20 timed units.",
+        "The aisle stayed clear for the full trial week.",
+        "Shift B is untested; the line-wide solved claim is unsupported."
+      ],
+      "review_facts_ar": [
+        "وردية A: الانتظار نزل من حوالي ١٢ لحوالي ٦ دقايق على ٢٠ وحدة متقاسة.",
+        "الممر فضل خالي طول أسبوع التجربة.",
+        "وردية B مش مجربة؛ فادعاء الحل على الخط كله مالوش سند."
+      ],
+      "model": null
+    },
+    {
+      "id": "C58-audit",
+      "module": 0,
+      "chain": 2,
+      "title": {
+        "en": "01 · Answer the audit with evidence",
+        "ar": "٠١ · رد على التدقيق بالدليل"
+      },
+      "reading": "Case C58, control-chart review, day 1. After a nozzle change on the sealing station, the hourly chart for seal temperature shows one point close to the upper control limit. The last 25 points are otherwise inside the limits. A draft email to the production manager says the process is out of control and the line must stop now.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Process engineer: Correction before that email goes anywhere. One point near the upper control limit is a warning to watch, not a rule violation. The last twenty-five points are inside the limits, and the nozzle change was logged at hour eight. Stopping the line is a production decision that this chart alone does not support. Report what the chart shows and keep monitoring hourly."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which opening is supported?",
+          "question_ar": "أنهي بداية عليها دليل؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The nozzle change fixed everything."
+            },
+            {
+              "id": "0",
+              "text": "One of the last twenty-five points approached the upper control limit; monitoring continues hourly."
+            },
+            {
+              "id": "1",
+              "text": "The process is out of control and the line must stop."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The chart supports a warning and continued monitoring, not a stop order.",
+          "feedback_ar": "المنحنى بيدعم تحذير ومتابعة، مش أمر إيقاف."
+        },
+        {
+          "id": "q2",
+          "question": "What does the engineer correct?",
+          "question_ar": "المهندس بيصحح إيه؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "The draft’s claim that the line must stop on this chart alone."
+            },
+            {
+              "id": "1",
+              "text": "The nozzle supplier’s name."
+            },
+            {
+              "id": "2",
+              "text": "The chart’s colour scheme."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "He corrects the overclaim, not the underlying observation.",
+          "feedback_ar": "بيصحح المبالغة، مش الملاحظة نفسها."
+        },
+        {
+          "id": "q3",
+          "question": "Which sentence states the chart fact correctly?",
+          "question_ar": "أنهي جملة بتذكر واقعة المنحنى صح؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "All points crossed the upper limit."
+            },
+            {
+              "id": "2",
+              "text": "No points exist after the change."
+            },
+            {
+              "id": "0",
+              "text": "One point approached the upper control limit; the rest stayed inside."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "One point near, the rest inside: the recorded picture.",
+          "feedback_ar": "نقطة قريبة والباقي جوا الحدود: دي الصورة المسجلة."
+        },
+        {
+          "id": "q4",
+          "question": "Who owns the stop decision?",
+          "question_ar": "مين صاحب قرار الإيقاف؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The email draft writer."
+            },
+            {
+              "id": "0",
+              "text": "Production management, with more evidence than one chart point."
+            },
+            {
+              "id": "1",
+              "text": "The chart itself, automatically."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The engineer assigns the decision upward and asks for more evidence.",
+          "feedback_ar": "المهندس بيسند القرار للإدارة مع دليل أكتر."
+        }
+      ],
+      "writing_prompt": "Write a 60–160 word chart review for the production manager. State what the chart shows, why the stop claim goes beyond the data, the logged nozzle change and the monitoring plan.",
+      "writing_prompt_ar": "اكتب رد على التدقيق بسند من السجلات: اقبل اللي عليه دليل، وحدد إيه اللي هتقدمه وإمتى، وشيل أي إنكار مش مدعوم. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "One point approached the upper control limit; the other 24 of 25 points are inside limits.",
+        "The nozzle change was logged at hour eight.",
+        "One point near a limit is a warning, not evidence for a line stop."
+      ],
+      "review_facts_ar": [
+        "نقطة واحدة قربت من حد التحكم العلوي؛ وباقي الـ٢٤ من ٢٥ جوا الحدود.",
+        "تغيير الفوهة اتسجل عند الساعة تمانية.",
+        "نقطة قريبة من الحد تحذير، مش دليل على إيقاف الخط."
+      ],
+      "model": null
+    },
+    {
+      "id": "C58-respond",
+      "module": 1,
+      "chain": 2,
+      "title": {
+        "en": "02 · Write the finding response",
+        "ar": "٠٢ · اكتب الرد على الملاحظة"
+      },
+      "reading": "Case C58, reply to the draft, day 1 afternoon. Three more hourly points arrive; all three are inside the limits. The draft email’s author asks whether they can now write that the process is proven stable.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Process engineer: Careful with the word proven. Twenty-eight of the last twenty-eight points are inside the limits, which suggests the process is stable so far after the nozzle change. One quiet week does not prove stability for next month. Write that the recent points are inside the limits and that we will keep the hourly review for two more weeks before the monthly summary."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What do the new points show?",
+          "question_ar": "النقط الجديدة بتوضح إيه؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Three more points, all inside the limits: twenty-eight of twenty-eight."
+            },
+            {
+              "id": "1",
+              "text": "Three new violations."
+            },
+            {
+              "id": "2",
+              "text": "No new data arrived."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The new points extend the inside-limits run.",
+          "feedback_ar": "النقط الجديدة بتمد سلسلة النقط جوا الحدود."
+        },
+        {
+          "id": "q2",
+          "question": "Which word overclaims?",
+          "question_ar": "أنهي كلمة فيها مبالغة؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Suggests."
+            },
+            {
+              "id": "2",
+              "text": "Recent."
+            },
+            {
+              "id": "0",
+              "text": "Proven."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Proven asserts what one quiet period cannot establish.",
+          "feedback_ar": "Proven بتأكد اللي فترة هادية واحدة مش قادرة تثبته."
+        },
+        {
+          "id": "q3",
+          "question": "Which sentence matches the data’s strength?",
+          "question_ar": "أنهي جملة مناسبة لقوة البيانات؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The chart is useless."
+            },
+            {
+              "id": "0",
+              "text": "The recent points suggest the process is stable so far."
+            },
+            {
+              "id": "1",
+              "text": "The chart proves permanent stability."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Suggests plus so far matches twenty-eight inside points.",
+          "feedback_ar": "suggests مع so far مناسبين لـ٢٨ نقطة جوا الحدود."
+        },
+        {
+          "id": "q4",
+          "question": "What is the commitment?",
+          "question_ar": "إيه الالتزام؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Keep the hourly review for two more weeks before the monthly summary."
+            },
+            {
+              "id": "1",
+              "text": "Stop all monitoring today."
+            },
+            {
+              "id": "2",
+              "text": "Change the nozzle again immediately."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A defined extra review window, then the summary.",
+          "feedback_ar": "نافذة مراجعة إضافية محددة، وبعدها الملخص."
+        }
+      ],
+      "writing_prompt": "Write the reply: what the new points show, the word that overclaims and must be avoided, and the continued-review commitment. 60–160 words.",
+      "writing_prompt_ar": "اكتب رد الملاحظة: الاحتواء المنفذ، والتصحيح، والسبب اللي لسه تحت التحقيق من غير تخمين، والإجراء التصحيحي بمسؤول وموعد. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "All 28 recent points are inside the limits after the nozzle change.",
+        "The data suggests stability so far; proven is an overclaim.",
+        "Hourly review continues for two more weeks before the monthly summary."
+      ],
+      "review_facts_ar": [
+        "كل الـ٢٨ نقطة الأخيرين جوا الحدود بعد تغيير الفوهة.",
+        "البيانات بتوحي بثبات لحد دلوقتي؛ كلمة proven مبالغة.",
+        "المراجعة الساعية مستمرة أسبوعين إضافيين قبل الملخص الشهري."
+      ],
+      "model": null
+    },
+    {
+      "id": "C58-improve",
+      "module": 2,
+      "chain": 2,
+      "title": {
+        "en": "03 · Propose and trial an improvement",
+        "ar": "٠٣ · اقترح وجرّب تحسين"
+      },
+      "reading": "Case C58, measurement check, day 3. Before any further tuning, the team checks how seal temperature is measured. A quick gauge check on one caliper shows repeated readings of the same unit differing by up to two degrees. The improvement idea list already contains three tuning proposals.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Process engineer: Sequence matters. Before we tune anything, we need to know the measurement is trustworthy. The gauge check found up to two degrees of difference on repeated readings of one unit; that is measurement variation, not yet process variation. I propose we pause the tuning proposals, recalibrate the caliper this week and rerun the gauge check. If the readings stabilise, we will reopen the tuning list."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Why check measurement first?",
+          "question_ar": "ليه نراجع القياس الأول؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The caliper is expensive."
+            },
+            {
+              "id": "2",
+              "text": "The chart looked untidy."
+            },
+            {
+              "id": "0",
+              "text": "Two degrees of difference on repeated readings could come from the instrument, not the process."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Measurement variation must be separated before judging the process.",
+          "feedback_ar": "لازم نفصل تباين القياس قبل الحكم على العملية."
+        },
+        {
+          "id": "q2",
+          "question": "What happens to the tuning proposals?",
+          "question_ar": "بيحصل إيه لمقترحات الضبط؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "They are deleted permanently."
+            },
+            {
+              "id": "0",
+              "text": "They pause until the measurement check is trustworthy."
+            },
+            {
+              "id": "1",
+              "text": "They are approved today."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Paused, not approved and not deleted.",
+          "feedback_ar": "متوقفة مؤقتًا، مش متوافق عليها ولا محذوفة."
+        },
+        {
+          "id": "q3",
+          "question": "Which conditional matches the plan?",
+          "question_ar": "أنهي شرطية بتوافق الخطة؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "If the readings stabilise, we will reopen the tuning list."
+            },
+            {
+              "id": "1",
+              "text": "If the caliper will be cheap, we tune today."
+            },
+            {
+              "id": "2",
+              "text": "We will tune regardless of the gauge check."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The reopening is tied to a stated measurement condition.",
+          "feedback_ar": "إعادة الفتح مربوطة بشرط قياس معلن."
+        },
+        {
+          "id": "q4",
+          "question": "What kind of variation did the check find?",
+          "question_ar": "المراجعة لقت أنهي نوع تباين؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Customer variation."
+            },
+            {
+              "id": "2",
+              "text": "Seasonal variation."
+            },
+            {
+              "id": "0",
+              "text": "Measurement variation: repeated readings of the same unit differ."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The difference is inside the measurement, on one unit.",
+          "feedback_ar": "الفرق جوا القياس، على وحدة واحدة."
+        }
+      ],
+      "writing_prompt": "Write the measurement-check note: the sequence argument, the gauge finding, the paused proposals and the conditional next step. 60–160 words.",
+      "writing_prompt_ar": "اكتب مقترح التحسين: السبب المؤكد، والتغيير المقترح، ونطاق التجربة ومواعيدها، وشرط النجاح والخطة البديلة. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Repeated readings of one unit differ by up to two degrees: measurement variation.",
+        "Tuning proposals pause until the caliper is recalibrated and the gauge check reruns.",
+        "If readings stabilise after recalibration, the tuning list reopens."
+      ],
+      "review_facts_ar": [
+        "القراءات المتكررة لوحدة واحدة بتختلف بحد أقصى درجتين: تباين قياس.",
+        "مقترحات الضبط متوقفة لحد معايرة الفرجار وإعادة مراجعة القياس.",
+        "لو القراءات استقرت بعد المعايرة، قائمة الضبط بتتفتح تاني."
+      ],
+      "model": null
+    },
+    {
+      "id": "C58-review",
+      "module": 3,
+      "chain": 2,
+      "title": {
+        "en": "04 · Review results with data",
+        "ar": "٠٤ · راجع النتائج بالبيانات"
+      },
+      "reading": "Case C58, two-week review, day 17. After recalibration, the gauge check passes and sixty more hourly points are inside the limits. The team asks whether the alarm can be closed and the chart archived.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Process engineer: We can close the alarm, with honest wording. Sixty further points stayed inside the limits after recalibration, and the gauge check passes. Say there is no evidence of abnormal variation since the nozzle change; do not write that a recurrence is impossible. The monthly summary will carry the chart, and the hourly review returns to the normal weekly review from day 21."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What justifies closing the alarm?",
+          "question_ar": "إيه اللي بيبرر قفل الإنذار؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The manager’s preference."
+            },
+            {
+              "id": "0",
+              "text": "A passing gauge check and sixty further points inside the limits."
+            },
+            {
+              "id": "1",
+              "text": "One lucky day."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Two recorded results support the closure.",
+          "feedback_ar": "نتيجتان مسجلتان بيدعموا القفل."
+        },
+        {
+          "id": "q2",
+          "question": "Which wording is permitted?",
+          "question_ar": "أنهي صياغة مسموحة؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "There is no evidence of abnormal variation since the nozzle change."
+            },
+            {
+              "id": "1",
+              "text": "A recurrence is impossible."
+            },
+            {
+              "id": "2",
+              "text": "The chart was wrong all along."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "No evidence of abnormal variation is the bounded, honest close.",
+          "feedback_ar": "مفيش دليل على تباين غير طبيعي، دي الصيغة المحدودة الصادقة."
+        },
+        {
+          "id": "q3",
+          "question": "Why avoid impossible here?",
+          "question_ar": "ليه نتجنب impossible هنا؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "It is too long a word."
+            },
+            {
+              "id": "2",
+              "text": "The engineer dislikes it."
+            },
+            {
+              "id": "0",
+              "text": "Future variation cannot be ruled out by sixty points."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Sixty points bound the past, not the future.",
+          "feedback_ar": "٦٠ نقطة بتحدد الماضي، مش المستقبل."
+        },
+        {
+          "id": "q4",
+          "question": "What changes on day 21?",
+          "question_ar": "إيه اللي بيتغير يوم ٢١؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The nozzle is removed."
+            },
+            {
+              "id": "0",
+              "text": "The hourly review returns to the normal weekly review."
+            },
+            {
+              "id": "1",
+              "text": "All monitoring ends forever."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The intensified review steps back to normal on a named day.",
+          "feedback_ar": "المراجعة المكثفة بترجع للطبيعي في يوم محدد."
+        }
+      ],
+      "writing_prompt": "Write the review note: the recalibration result, the sixty inside points, the permitted wording for closing the alarm and what returns to normal. 60–160 words.",
+      "writing_prompt_ar": "اكتب مراجعة التجربة بالأرقام: خط الأساس ونتيجة التجربة، واللي البيانات بتوحي بيه واللي مش قادرة تحسمه، والخطوة المحدودة الجاية. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "After recalibration, the gauge check passes and 60 further points are inside limits.",
+        "Permitted wording: no evidence of abnormal variation since the nozzle change.",
+        "Hourly review returns to normal weekly review from day 21."
+      ],
+      "review_facts_ar": [
+        "بعد المعايرة، مراجعة القياس نجحت و٦٠ نقطة إضافية جوا الحدود.",
+        "الصياغة المسموحة: مفيش دليل على تباين غير طبيعي من تغيير الفوهة.",
+        "المراجعة الساعية بترجع للمراجعة الأسبوعية الطبيعية من يوم ٢١."
+      ],
+      "model": null
+    }
+  ],
+  "self_review": [
+    {
+      "en": "Which record supports each statement, and what does that record not cover?",
+      "ar": "أنهي سجل بيدعم كل جملة، والسجل ده مش بيغطي إيه؟"
+    },
+    {
+      "en": "Did I keep observations, decisions, proposals and requests separate?",
+      "ar": "هل فصلت الملاحظات عن القرارات والاقتراحات والطلبات؟"
+    },
+    {
+      "en": "Did any sentence claim a cause, a result or an approval the record does not show?",
+      "ar": "هل في جملة ادعت سبب أو نتيجة أو موافقة مش موجودة في السجل؟"
+    },
+    {
+      "en": "What overstatement did I remove or weaken in revision, and why?",
+      "ar": "أنهي مبالغة شلتها أو خففتها في المراجعة، وليه؟"
+    }
+  ],
+  "sources": [
+    {
+      "title": "British Council: Modals: permission and obligation",
+      "url": "https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/modals-permission-obligation"
+    },
+    {
+      "title": "British Council: Passives",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/passives"
+    },
+    {
+      "title": "British Council: Reported statements",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/reported-speech-statements"
+    },
+    {
+      "title": "British Council: Present perfect",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect"
+    },
+    {
+      "title": "ASQ: What is Lean?",
+      "url": "https://asq.org/quality-resources/lean"
+    },
+    {
+      "title": "ASQ: DMAIC process",
+      "url": "https://asq.org/quality-resources/dmaic"
+    }
+  ]
+}

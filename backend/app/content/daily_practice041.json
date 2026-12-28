@@ -1,0 +1,442 @@
+[
+  {
+    "topic": "iqc",
+    "title": "Incoming inspection: a worked handoff",
+    "ar": "فحص الوارد: أمثلة وتسليم عملي",
+    "concept": "Name the lot, inspected sample, finding, requirement reference and recorded status. Do not turn a sample observation into a statement about every unit. Inspection scope and release authority are separate facts.",
+    "concept_ar": "سمّي الدفعة وحجم العينة والنتيجة ومرجع المتطلب والحالة المسجلة. نتيجة العينة مش نتيجة كل الوحدات. نتيجة الفحص وحدها ما تديكش سلطة الإفراج.",
+    "case1": "Fictional lot IN62 contains 900 housings. Incoming inspection checked 100 sampled housings against drawing DR-8 revision C. Four sampled housings had cracks. The lot is on hold; uninspected stock has not been assessed.",
+    "case2": "Fictional lot IN63 contains 700 housings. Inspection sampled 50 and found no cracks in that sample. The release review is still pending. No conclusion has been recorded for uninspected units.",
+    "short1": "Lot IN62 has 900 housings. We checked 100. Four have cracks. The lot is on hold.",
+    "short2": "We checked 50 housings in IN63. We found no cracks in that sample. The review is pending.",
+    "models": [
+      "We checked 100 housings. Four have cracks. IN62 is on hold.",
+      "Four of 100 sampled housings in IN62 had cracks against DR-8 revision C. The lot remains on hold; uninspected stock has not been assessed.",
+      "The IN62 finding concerns four of 100 sampled housings. It does not establish the condition of all 900 units. IN63 had no cracks in its inspected sample, but release review remains pending; the lots must not be treated as equivalent release decisions."
+    ],
+    "questions": [
+      [
+        "How many IN62 housings were checked?",
+        [
+          "900",
+          "100",
+          "Four"
+        ],
+        1
+      ],
+      [
+        "Which IN62 statement preserves scope?",
+        [
+          "All 900 housings are cracked.",
+          "Four of 100 sampled housings had cracks.",
+          "All 900 housings were checked."
+        ],
+        1
+      ],
+      [
+        "What is the limit of the IN63 result?",
+        [
+          "No cracks in the sample does not establish all-stock conformity or release approval.",
+          "All 700 units are proven conforming.",
+          "It cancels the IN62 hold."
+        ],
+        0
+      ]
+    ],
+    "language": [
+      [
+        "Choose the correct count sentence.",
+        [
+          "Four housings has cracks.",
+          "Four housings have cracks.",
+          "Four housings is cracks."
+        ],
+        1,
+        "Use have with a plural subject.",
+        "مع الجمع نستخدم have."
+      ],
+      [
+        "Choose the correct passive sentence.",
+        [
+          "One hundred housings was inspected.",
+          "One hundred housings were inspecting by inspection.",
+          "One hundred housings were inspected."
+        ],
+        2,
+        "Use were + past participle with plural housings.",
+        "في المبني للمجهول مع الجمع نستخدم were والتصريف الثالث."
+      ],
+      [
+        "Choose the evidence-limited conclusion.",
+        [
+          "Although no cracks were found in the IN63 sample, release approval remains pending.",
+          "Although no cracks were found, all stock is definitely conforming.",
+          "No cracks means no review is required."
+        ],
+        0,
+        "Although introduces the contrast without deleting the pending review.",
+        "Although تربط النتيجة بحدودها من غير إلغاء المراجعة المطلوبة."
+      ]
+    ],
+    "second_q": "What may you say about IN63?",
+    "second_options": [
+      "The sample had no cracks; the review is pending.",
+      "Every housing was inspected.",
+      "The lot has been released."
+    ],
+    "second_answer": 0,
+    "task": "Prepare separate four-line handoffs for IN62 and IN63: identity, sample finding, recorded status, next evidence needed. Do not merge the lots or invent an acceptance rule."
+  },
+  {
+    "topic": "ncr",
+    "title": "Nonconformity: describe before blaming",
+    "ar": "عدم المطابقة: وصف قبل اللوم",
+    "concept": "A clear finding links an observed condition to a stated requirement and names the evidence scope. A suspected cause is not a verified cause. A rewritten report must preserve codes, quantities and the original requirement.",
+    "concept_ar": "اربط الملاحظة بالمتطلب المذكور وحدد الدليل والنطاق. السبب المشتبه فيه مش سبب مؤكد. تحسين الإنجليزي ما يغيرش كود أو عدد أو متطلب.",
+    "case1": "Fictional requirement WI-4 revision B requires a date code on each carton. In a sample of 40 cartons from lot PK12, three had no date code. Only these 40 cartons were checked. The cause has not been verified.",
+    "case2": "For fictional lot PK13, two of 30 sampled cartons had an unreadable date code. The record says unreadable, not missing. The same WI-4 revision B requirement applies; the cause remains unverified.",
+    "short1": "WI-4 revision B requires a date code. Three of 40 checked cartons have no date code. We do not know the cause.",
+    "short2": "Two of 30 checked PK13 cartons have an unreadable date code. It is not recorded as missing.",
+    "models": [
+      "Three of 40 checked PK12 cartons have no date code. The cause is unknown.",
+      "WI-4 revision B requires a date code. Three of 40 sampled PK12 cartons lacked one; the cause has not been verified.",
+      "The PK12 finding is a missing date code on three of 40 sampled cartons; PK13 concerns an unreadable code on two of 30. Both relate to WI-4 revision B, but they are distinct observations. A shared cause has not been established."
+    ],
+    "questions": [
+      [
+        "What was missing on three PK12 cartons?",
+        [
+          "A date code",
+          "A verified cause",
+          "Forty cartons"
+        ],
+        0
+      ],
+      [
+        "Which statement combines requirement and evidence?",
+        [
+          "The operator was careless.",
+          "All PK12 cartons failed.",
+          "WI-4 revision B requires a date code; three of 40 sampled cartons lacked one."
+        ],
+        2
+      ],
+      [
+        "Which comparison is justified?",
+        [
+          "PK12 and PK13 prove the same root cause.",
+          "PK12 has missing codes; PK13 has unreadable codes; a common cause is unverified.",
+          "Unreadable and missing always mean the same observation."
+        ],
+        1
+      ]
+    ],
+    "language": [
+      [
+        "Choose the correct sentence.",
+        [
+          "Three cartons has no code.",
+          "Three cartons have no code.",
+          "Three cartons is no code."
+        ],
+        1,
+        "Use have with plural cartons.",
+        "مع cartons نستخدم have."
+      ],
+      [
+        "Choose the precise past-tense finding.",
+        [
+          "Three sampled cartons lacked a date code.",
+          "Three sampled cartons lacks a date code.",
+          "Three sampled cartons lacking a date code yesterday."
+        ],
+        0,
+        "Use the past simple for the recorded observation.",
+        "الماضي البسيط مناسب للملاحظة اللي اتسجلت."
+      ],
+      [
+        "Choose the cautious comparison.",
+        [
+          "The same requirement applies, so the same cause is proven.",
+          "The observations differ, although the same requirement applies.",
+          "Both causes has established."
+        ],
+        1,
+        "A shared requirement does not prove a shared cause.",
+        "تطبيق نفس المتطلب مش دليل إن السبب واحد."
+      ]
+    ],
+    "second_q": "Which wording preserves the PK13 record?",
+    "second_options": [
+      "Two codes were missing.",
+      "All date codes were wrong.",
+      "Two of 30 sampled cartons had an unreadable date code."
+    ],
+    "second_answer": 2,
+    "task": "Write one objective finding for each lot, then a question requesting investigation evidence. Keep missing and unreadable separate and do not assign blame."
+  },
+  {
+    "topic": "capa",
+    "title": "Containment and effectiveness: two different updates",
+    "ar": "الاحتواء والتحقق من الفاعلية مش نفس الحالة",
+    "concept": "Report what an action actually changed and what evidence remains outstanding. A temporary hold or sort is not proof that a recurring cause has been removed. A submitted document is not automatically an accepted effectiveness result.",
+    "concept_ar": "قول الإجراء غيّر إيه فعلا وإيه لسه محتاج دليل. التعليق أو الفرز مش إثبات إن السبب المتكرر اتشال. تقديم مستند مش معناه قبول الفاعلية أو إغلاق الحالة.",
+    "case1": "In fictional case CA22, the affected lot is on hold and sorting is complete for 120 units in the recorded scope. The investigation is still open. No effectiveness review has been accepted by the authorized reviewer.",
+    "case2": "In fictional case CA23, a supplier submitted a revised work instruction. The record contains no implementation evidence and no agreed effectiveness result. The case is not closed.",
+    "short1": "The lot is on hold. Sorting is complete for 120 units. The investigation is open.",
+    "short2": "The supplier sent a new instruction. We have no implementation evidence. CA23 is open.",
+    "models": [
+      "Sorting is complete for 120 units. The investigation is still open.",
+      "Sorting is complete within the recorded 120-unit scope, but no effectiveness review has been accepted. The hold and investigation remain open.",
+      "The completed CA22 sort documents containment within its recorded scope; it does not establish cause removal or authorized closure. Similarly, the CA23 instruction revision is a submitted change, not evidence of implementation or an accepted effectiveness outcome."
+    ],
+    "questions": [
+      [
+        "Which CA22 action is complete in the record?",
+        [
+          "Authorized closure",
+          "Sorting of 120 units",
+          "The effectiveness review"
+        ],
+        1
+      ],
+      [
+        "What is the best CA22 status?",
+        [
+          "Sorting proves permanent prevention.",
+          "All future lots are safe.",
+          "Sorting is complete in scope; investigation and effectiveness acceptance remain open."
+        ],
+        2
+      ],
+      [
+        "What does the CA23 submission establish?",
+        [
+          "A revised instruction was submitted, not verified implementation or effectiveness.",
+          "The cause was permanently removed.",
+          "The case is closed."
+        ],
+        0
+      ]
+    ],
+    "language": [
+      [
+        "Choose the correct status.",
+        [
+          "The investigation are open.",
+          "The investigation is open.",
+          "The investigation be open."
+        ],
+        1,
+        "Use is with singular investigation.",
+        "investigation مفرد فبنستخدم is."
+      ],
+      [
+        "Choose the correct present-perfect passive.",
+        [
+          "The review has not been accepted.",
+          "The review have not been accept.",
+          "The review has not accepting."
+        ],
+        0,
+        "Has not been + past participle describes the outstanding acceptance.",
+        "has not been والتصريف الثالث بيوضحوا إن القبول لم يتم."
+      ],
+      [
+        "Choose the precise contrast.",
+        [
+          "Submitting a revision demonstrates implementation.",
+          "Although a revision was submitted, implementation evidence is still missing.",
+          "A revision guarantees effectiveness."
+        ],
+        1,
+        "Keep document submission separate from implementation evidence.",
+        "افصل بين إرسال المستند ودليل تنفيذه."
+      ]
+    ],
+    "second_q": "What should be requested for CA23?",
+    "second_options": [
+      "Closure because a file arrived.",
+      "A promise that there will never be a defect.",
+      "Implementation evidence and an agreed effectiveness review."
+    ],
+    "second_answer": 2,
+    "task": "Prepare an action table with completed, pending and unverified columns for both cases. Ask for a named review owner and an agreed checkpoint without inventing either."
+  },
+  {
+    "topic": "meetings",
+    "title": "Shift handover: ownership and read-back",
+    "ar": "تسليم الوردية: المسؤول وإعادة التأكيد",
+    "concept": "A handover should preserve the lot/status, unresolved risk, action owner and next checkpoint. Read back ambiguous details before treating them as agreed. Unspecified timezones, dates and owners are gaps, not permission to guess.",
+    "concept_ar": "التسليم يحافظ على الدفعة والحالة والخطر المفتوح والمسؤول وموعد المتابعة. كرر التفاصيل للتأكيد. لو الميعاد أو التاريخ أو المسؤول ناقص اسأل بدل التخمين.",
+    "case1": "Fictional handover H12: lot B09 remains on hold. Omar is assigned to prepare a review pack by 09:00 Cairo time on 26 November 2026. The authorized reviewer has not yet made a release decision.",
+    "case2": "Fictional handover H13 says: Update tomorrow morning. It gives no exact date, time, timezone or named owner. A hold on lot B10 remains active.",
+    "short1": "B09 is on hold. Omar prepares the review pack. The checkpoint is 09:00 Cairo time on 26 November 2026.",
+    "short2": "B10 is on hold. H13 says tomorrow morning. The owner and exact time are missing.",
+    "models": [
+      "B09 is on hold. Omar prepares the review pack. The review decision is pending.",
+      "To confirm, Omar will prepare the B09 review pack by 09:00 Cairo time on 26 November 2026. The hold remains active until an authorized decision.",
+      "For H12, pack preparation has an owner and a dated checkpoint, but it is not a release approval. H13 is incomplete: please confirm the owner and the exact date, time and timezone for the update, while preserving B10's active hold."
+    ],
+    "questions": [
+      [
+        "Who prepares the H12 review pack?",
+        [
+          "An unnamed supplier",
+          "Omar",
+          "Everyone automatically"
+        ],
+        1
+      ],
+      [
+        "What does H12 authorize in the record?",
+        [
+          "Preparation of a review pack, not lot release.",
+          "Release at 09:00 automatically.",
+          "Closure before review."
+        ],
+        0
+      ],
+      [
+        "What needs clarification in H13?",
+        [
+          "Nothing; tomorrow is always obvious.",
+          "Only the grammar, not the owner.",
+          "Named owner and exact date, time and timezone."
+        ],
+        2
+      ]
+    ],
+    "language": [
+      [
+        "Choose the correct status sentence.",
+        [
+          "The hold is active.",
+          "The hold are active.",
+          "The hold be active."
+        ],
+        0,
+        "Use is with singular hold.",
+        "hold مفرد فبنستخدم is."
+      ],
+      [
+        "Choose the correct next-step sentence.",
+        [
+          "Omar will prepares the pack.",
+          "Omar will prepare the pack.",
+          "Omar will prepared the pack."
+        ],
+        1,
+        "Use the base verb after will.",
+        "بعد will نستخدم الفعل في المصدر."
+      ],
+      [
+        "Choose the clear clarification.",
+        [
+          "Could you confirm who owns the update and when it is due, including date and timezone?",
+          "Someone can do it sometime.",
+          "I assume it is approved."
+        ],
+        0,
+        "Ask directly for the missing operational details.",
+        "اطلب التفاصيل الناقصة بشكل مباشر من غير افتراض موافقة."
+      ]
+    ],
+    "second_q": "What happens to the B10 hold while H13 is clarified?",
+    "second_options": [
+      "It disappears automatically.",
+      "It remains active in the record.",
+      "It becomes a release approval."
+    ],
+    "second_answer": 1,
+    "task": "Give a handover and a read-back for each case. Put unresolved details in questions, not in invented answers. Distinguish a review-pack deadline from an authorized release."
+  },
+  {
+    "topic": "reports",
+    "title": "Daily report: scope and honest comparisons",
+    "ar": "التقرير اليومي: النطاق والمقارنة الأمينة",
+    "concept": "A daily report must keep production output, inspected quantity, nonconforming units and defect count distinct. State the denominator for a rate. Comparing unlike inspection bases can mislead, even if the arithmetic is correct.",
+    "concept_ar": "افصل بين الإنتاج، والكمية المفحوصة، والوحدات غير المطابقة، وعدد العيوب. النسبة محتاجة مقام. مقارنة خطط فحص مختلفة ممكن تضلل حتى لو الحساب صحيح.",
+    "case1": "Fictional Line 4 day shift produced 1,000 units, inspected 200 sampled units and found six nonconforming units in that sample. The sample nonconforming-unit rate is 3%. The total number of individual defects was not recorded.",
+    "case2": "The fictional prior shift recorded four nonconforming units among 100 inspected units, or 4%. The current and prior sampling plans have not been checked for comparability. No cause of the change has been verified.",
+    "short1": "Line 4 made 1,000 units. We checked 200. Six checked units were nonconforming.",
+    "short2": "The prior shift checked 100 units. Four were nonconforming. The inspection plans need review.",
+    "models": [
+      "We made 1,000 units and checked 200. Six of the checked units were nonconforming.",
+      "The current sample rate is six out of 200, or 3%. Production output was 1,000 units, but that is not the denominator for this sample rate.",
+      "The recorded sample rate changed from 4% to 3%, a one-percentage-point decrease, or a 25% relative reduction from the prior rate. Interpretation remains provisional until inspection comparability is checked; the record does not establish a cause or the condition of all produced units."
+    ],
+    "questions": [
+      [
+        "How many units were inspected in the current shift?",
+        [
+          "1,000",
+          "Six",
+          "200"
+        ],
+        2
+      ],
+      [
+        "Which denominator belongs to the current sample rate?",
+        [
+          "1,000 produced units",
+          "200 inspected units",
+          "Six nonconforming units"
+        ],
+        1
+      ],
+      [
+        "What is the arithmetic change from 4% to 3%?",
+        [
+          "One percentage point lower, or 25% relatively lower; comparability still needs review.",
+          "A one-percent relative reduction with proven cause.",
+          "A 25-percentage-point drop."
+        ],
+        0
+      ]
+    ],
+    "language": [
+      [
+        "Choose the correct past-tense sentence.",
+        [
+          "We inspected 200 units.",
+          "We inspect 200 units yesterday were.",
+          "We inspected 200 unit is."
+        ],
+        0,
+        "Use inspected for the completed inspection event.",
+        "inspected ماضي للفحص اللي تم."
+      ],
+      [
+        "Choose the precise contrast.",
+        [
+          "We produced 1,000 units, but only 200 were inspected.",
+          "All produced units were inspected because output is 1,000.",
+          "Six defects means six percent."
+        ],
+        0,
+        "But separates output from inspected scope.",
+        "but بتفرق بين الإنتاج ونطاق الفحص."
+      ],
+      [
+        "Choose the qualified comparison.",
+        [
+          "The lower rate proves our action worked.",
+          "Subject to checking the inspection basis, the recorded rate is one percentage point lower.",
+          "The denominator no longer matters."
+        ],
+        1,
+        "Subject to keeps the unresolved comparison check visible.",
+        "Subject to بتوضح إن التفسير مشروط بمراجعة أساس المقارنة."
+      ]
+    ],
+    "second_q": "What does the case NOT establish?",
+    "second_options": [
+      "The prior sample rate was 4%.",
+      "The current sample contained six nonconforming units.",
+      "The cause of the rate change and the condition of every produced unit."
+    ],
+    "second_answer": 2,
+    "task": "Build a four-row table: produced, inspected, nonconforming units, sample rate. Leave individual defect count as not recorded. Add a cautious prior-shift comparison and a request to check the sampling basis."
+  }
+]

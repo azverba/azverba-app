@@ -1,0 +1,3054 @@
+{
+  "valid": [
+    {
+      "version": "investigation-path-1",
+      "index": 11,
+      "steps": [
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "Investigation F18 concerns six boards with bent connector pins among the 80 checked at station A during shift B. The previous shift used both a different fixture and a different board batch, so its result does not isolate a cause. The current recorded account shows that the operator is qualified; the draft blame should be removed. Fixture wear and board variation remain working hypotheses. Please provide the comparison record with the fixture, board batch and setup identified. This opening describes the evidence gap. It does not select a root cause or prescribe a test. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-0",
+              "at": 1000,
+              "kind": "first",
+              "text": "Investigation F18 concerns six boards with bent connector pins among the 80 checked at station A during shift B. The previous shift used both a different fixture and a different board batch, so its result does not isolate a cause. The current record shows that the operator is qualified; the draft blame should be removed. Fixture wear and board variation remain working hypotheses. Please provide the comparison record with the fixture, board batch and setup identified. This opening describes the evidence gap. It does not select a root cause or prescribe a test.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-0",
+              "at": 1001,
+              "kind": "revision",
+              "text": "Investigation F18 concerns six boards with bent connector pins among the 80 checked at station A during shift B. The previous shift used both a different fixture and a different board batch, so its result does not isolate a cause. The current recorded account shows that the operator is qualified; the draft blame should be removed. Fixture wear and board variation remain working hypotheses. Please provide the comparison record with the fixture, board batch and setup identified. This opening describes the evidence gap. It does not select a root cause or prescribe a test. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "According to T18, fixture W produced bent pins on four of 20 boards, whereas fixture R produced none in 20 using the same board batch and recorded accounted setup. The technician reported that this supported fixture wear as the occurrence explanation under those conditions. This does not establish why the original inspection failed to detect the condition. The checklist revision used on shift B is missing. Please attach that revision and the team’s review of non-detection. Keep the occurrence evidence separate from the unresolved escape question and do not extend the trial result to every production condition. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-1",
+              "at": 1010,
+              "kind": "first",
+              "text": "According to T18, fixture W produced bent pins on four of 20 boards, whereas fixture R produced none in 20 using the same board batch and recorded setup. The technician reported that this supported fixture wear as the occurrence explanation under those conditions. This does not establish why the original inspection failed to detect the condition. The checklist revision used on shift B is missing. Please attach that revision and the team’s review of non-detection. Keep the occurrence evidence separate from the unresolved escape question and do not extend the trial result to every production condition.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-1",
+              "at": 1011,
+              "kind": "revision",
+              "text": "According to T18, fixture W produced bent pins on four of 20 boards, whereas fixture R produced none in 20 using the same board batch and recorded accounted setup. The technician reported that this supported fixture wear as the occurrence explanation under those conditions. This does not establish why the original inspection failed to detect the condition. The checklist revision used on shift B is missing. Please attach that revision and the team’s review of non-detection. Keep the occurrence evidence separate from the unresolved escape question and do not extend the trial result to every production condition. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "Action update for F18: Mona has installed fixture R on station A under IM18. The earlier purchase receipt established purchase, not installation. Karim has drafted checklist C, but it has not been issued and rollout evidence is still outstanding. The selected actions therefore have different implementation states. The fictional review plan calls for three consecutive shifts after both actions are in use, so its observation window has not started. Karim, please provide the checklist rollout recorded account when available. Neither the installation record nor the intended purpose of the change demonstrates effectiveness on its own. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-2",
+              "at": 1020,
+              "kind": "first",
+              "text": "Action update for F18: Mona has installed fixture R on station A under IM18. The earlier purchase receipt established purchase, not installation. Karim has drafted checklist C, but it has not been issued and rollout evidence is still outstanding. The selected actions therefore have different implementation states. The fictional review plan calls for three consecutive shifts after both actions are in use, so its observation window has not started. Karim, please provide the checklist rollout record when available. Neither the installation record nor the intended purpose of the change demonstrates effectiveness on its own.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-2",
+              "at": 1021,
+              "kind": "revision",
+              "text": "Action update for F18: Mona has installed fixture R on station A under IM18. The earlier purchase receipt established purchase, not installation. Karim has drafted checklist C, but it has not been issued and rollout evidence is still outstanding. The selected actions therefore have different implementation states. The fictional review plan calls for three consecutive shifts after both actions are in use, so its observation window has not started. Karim, please provide the checklist rollout recorded account when available. Neither the installation record nor the intended purpose of the change demonstrates effectiveness on its own. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "For F18, E18A, E18B and E18C each recorded account 60 checked boards on three consecutive shifts after fixture R and checklist C were in use. No bent pins were observed among those 180 boards. The stated fictional review criterion is met in that window, which supports a closure recommendation for this case. The quality lead has not yet signed the closure decision, so the case must not be described as closed. Please review the supplied evidence and record that decision. These results do not guarantee that the problem can never recur in future production. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-3",
+              "at": 1030,
+              "kind": "first",
+              "text": "For F18, E18A, E18B and E18C each record 60 checked boards on three consecutive shifts after fixture R and checklist C were in use. No bent pins were observed among those 180 boards. The stated fictional review criterion is met in that window, which supports a closure recommendation for this case. The quality lead has not yet signed the closure decision, so the case must not be described as closed. Please review the supplied evidence and record that decision. These results do not guarantee that the problem can never recur in future production.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-3",
+              "at": 1031,
+              "kind": "revision",
+              "text": "For F18, E18A, E18B and E18C each recorded account 60 checked boards on three consecutive shifts after fixture R and checklist C were in use. No bent pins were observed among those 180 boards. The stated fictional review criterion is met in that window, which supports a closure recommendation for this case. The quality lead has not yet signed the closure decision, so the case must not be described as closed. Please review the supplied evidence and record that decision. These results do not guarantee that the problem can never recur in future production. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-4",
+              "at": 1040,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-4",
+              "at": 1041,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-5",
+              "at": 1050,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-5",
+              "at": 1051,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-6",
+              "at": 1060,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-6",
+              "at": 1061,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-7",
+              "at": 1070,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-7",
+              "at": 1071,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-8",
+              "at": 1080,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-8",
+              "at": 1081,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-9",
+              "at": 1090,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-9",
+              "at": 1091,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-10",
+              "at": 1100,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-10",
+              "at": 1101,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-11",
+              "at": 1110,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-11",
+              "at": 1111,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {}
+    },
+    {
+      "version": "investigation-path-1",
+      "index": 0,
+      "steps": [
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {
+        "0:0": {
+          "reviews": 4,
+          "streak": 1,
+          "again": 1,
+          "last": 4000,
+          "due": 86404000
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "version": "wrong",
+      "index": 0,
+      "steps": [
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {}
+    },
+    {
+      "version": "investigation-path-1",
+      "index": 12,
+      "steps": [
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {}
+    },
+    {
+      "version": "investigation-path-1",
+      "index": 0,
+      "steps": [],
+      "cards": {}
+    },
+    {
+      "version": "investigation-path-1",
+      "index": 0,
+      "steps": [
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {
+        "bad": {}
+      }
+    },
+    {
+      "version": "investigation-path-1",
+      "index": 0,
+      "steps": [
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": "true",
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {}
+    },
+    {
+      "version": "investigation-path-1",
+      "index": 0,
+      "steps": [
+        {
+          "choices": {
+            "q1": "not-a-choice"
+          },
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {}
+    },
+    {
+      "version": "investigation-path-1",
+      "index": 0,
+      "steps": [
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {}
+    },
+    {
+      "version": "investigation-path-1",
+      "index": 11,
+      "steps": [
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "Investigation F18 concerns six boards with bent connector pins among the 80 checked at station A during shift B. The previous shift used both a different fixture and a different board batch, so its result does not isolate a cause. The current recorded account shows that the operator is qualified; the draft blame should be removed. Fixture wear and board variation remain working hypotheses. Please provide the comparison record with the fixture, board batch and setup identified. This opening describes the evidence gap. It does not select a root cause or prescribe a test. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-0",
+              "at": 1000,
+              "kind": "first",
+              "text": "Investigation F18 concerns six boards with bent connector pins among the 80 checked at station A during shift B. The previous shift used both a different fixture and a different board batch, so its result does not isolate a cause. The current record shows that the operator is qualified; the draft blame should be removed. Fixture wear and board variation remain working hypotheses. Please provide the comparison record with the fixture, board batch and setup identified. This opening describes the evidence gap. It does not select a root cause or prescribe a test.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-0",
+              "at": 1001,
+              "kind": "revision",
+              "text": "Investigation F18 concerns six boards with bent connector pins among the 80 checked at station A during shift B. The previous shift used both a different fixture and a different board batch, so its result does not isolate a cause. The current recorded account shows that the operator is qualified; the draft blame should be removed. Fixture wear and board variation remain working hypotheses. Please provide the comparison record with the fixture, board batch and setup identified. This opening describes the evidence gap. It does not select a root cause or prescribe a test. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "According to T18, fixture W produced bent pins on four of 20 boards, whereas fixture R produced none in 20 using the same board batch and recorded accounted setup. The technician reported that this supported fixture wear as the occurrence explanation under those conditions. This does not establish why the original inspection failed to detect the condition. The checklist revision used on shift B is missing. Please attach that revision and the team’s review of non-detection. Keep the occurrence evidence separate from the unresolved escape question and do not extend the trial result to every production condition. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-0",
+              "at": 1010,
+              "kind": "first",
+              "text": "According to T18, fixture W produced bent pins on four of 20 boards, whereas fixture R produced none in 20 using the same board batch and recorded setup. The technician reported that this supported fixture wear as the occurrence explanation under those conditions. This does not establish why the original inspection failed to detect the condition. The checklist revision used on shift B is missing. Please attach that revision and the team’s review of non-detection. Keep the occurrence evidence separate from the unresolved escape question and do not extend the trial result to every production condition.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-1",
+              "at": 1011,
+              "kind": "revision",
+              "text": "According to T18, fixture W produced bent pins on four of 20 boards, whereas fixture R produced none in 20 using the same board batch and recorded accounted setup. The technician reported that this supported fixture wear as the occurrence explanation under those conditions. This does not establish why the original inspection failed to detect the condition. The checklist revision used on shift B is missing. Please attach that revision and the team’s review of non-detection. Keep the occurrence evidence separate from the unresolved escape question and do not extend the trial result to every production condition. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "Action update for F18: Mona has installed fixture R on station A under IM18. The earlier purchase receipt established purchase, not installation. Karim has drafted checklist C, but it has not been issued and rollout evidence is still outstanding. The selected actions therefore have different implementation states. The fictional review plan calls for three consecutive shifts after both actions are in use, so its observation window has not started. Karim, please provide the checklist rollout recorded account when available. Neither the installation record nor the intended purpose of the change demonstrates effectiveness on its own. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-2",
+              "at": 1020,
+              "kind": "first",
+              "text": "Action update for F18: Mona has installed fixture R on station A under IM18. The earlier purchase receipt established purchase, not installation. Karim has drafted checklist C, but it has not been issued and rollout evidence is still outstanding. The selected actions therefore have different implementation states. The fictional review plan calls for three consecutive shifts after both actions are in use, so its observation window has not started. Karim, please provide the checklist rollout record when available. Neither the installation record nor the intended purpose of the change demonstrates effectiveness on its own.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-2",
+              "at": 1021,
+              "kind": "revision",
+              "text": "Action update for F18: Mona has installed fixture R on station A under IM18. The earlier purchase receipt established purchase, not installation. Karim has drafted checklist C, but it has not been issued and rollout evidence is still outstanding. The selected actions therefore have different implementation states. The fictional review plan calls for three consecutive shifts after both actions are in use, so its observation window has not started. Karim, please provide the checklist rollout recorded account when available. Neither the installation record nor the intended purpose of the change demonstrates effectiveness on its own. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "For F18, E18A, E18B and E18C each recorded account 60 checked boards on three consecutive shifts after fixture R and checklist C were in use. No bent pins were observed among those 180 boards. The stated fictional review criterion is met in that window, which supports a closure recommendation for this case. The quality lead has not yet signed the closure decision, so the case must not be described as closed. Please review the supplied evidence and record that decision. These results do not guarantee that the problem can never recur in future production. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-3",
+              "at": 1030,
+              "kind": "first",
+              "text": "For F18, E18A, E18B and E18C each record 60 checked boards on three consecutive shifts after fixture R and checklist C were in use. No bent pins were observed among those 180 boards. The stated fictional review criterion is met in that window, which supports a closure recommendation for this case. The quality lead has not yet signed the closure decision, so the case must not be described as closed. Please review the supplied evidence and record that decision. These results do not guarantee that the problem can never recur in future production.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-3",
+              "at": 1031,
+              "kind": "revision",
+              "text": "For F18, E18A, E18B and E18C each recorded account 60 checked boards on three consecutive shifts after fixture R and checklist C were in use. No bent pins were observed among those 180 boards. The stated fictional review criterion is met in that window, which supports a closure recommendation for this case. The quality lead has not yet signed the closure decision, so the case must not be described as closed. Please review the supplied evidence and record that decision. These results do not guarantee that the problem can never recur in future production. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-4",
+              "at": 1040,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-4",
+              "at": 1041,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-5",
+              "at": 1050,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-5",
+              "at": 1051,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-6",
+              "at": 1060,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-6",
+              "at": 1061,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-7",
+              "at": 1070,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-7",
+              "at": 1071,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-8",
+              "at": 1080,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-8",
+              "at": 1081,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-9",
+              "at": 1090,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-9",
+              "at": 1091,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-10",
+              "at": 1100,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-10",
+              "at": 1101,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-11",
+              "at": 1110,
+              "kind": "first",
+              "text": "This fictional communication record preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-11",
+              "at": 1111,
+              "kind": "revision",
+              "text": "This fictional communication recorded account preserves the supplied lot, inspection reference and sample scope. The latest spoken correction must be used rather than the preliminary count. The recorded action applies only to the inspected sample, and no unrecorded lot disposition is assumed. The supplier reply is conditional or proposed unless acceptance is explicitly recorded. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing an agreement. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {}
+    },
+    {
+      "version": "investigation-path-1",
+      "index": 0,
+      "steps": [
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {
+        "0:0": {
+          "reviews": 4,
+          "streak": 1,
+          "again": 1,
+          "last": 4000,
+          "due": -1
+        }
+      }
+    }
+  ]
+}

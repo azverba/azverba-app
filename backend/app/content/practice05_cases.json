@@ -1,0 +1,1310 @@
+[
+  {
+    "unit_id": "status-a1",
+    "text": "Lot K14 contains 40 covers. Three covers have scratches. The lot is on hold. Sara is the inspector. Please check the release decision before using the covers.",
+    "answers": {
+      "0": "K14",
+      "1": "40",
+      "2": "3",
+      "3": "on hold"
+    },
+    "expected": {
+      "word_count": 27,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 20-55 words",
+          "detected": true,
+          "detail": "27 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": true,
+          "detail": "Detected: K14, 40, Sara"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: 3, three",
+          "detected": true,
+          "detail": "Detected: three"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: on hold",
+          "detected": true,
+          "detail": "Detected: on hold"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Use the identifier, not the count.",
+          "explanation_ar": "اكتب كود الدفعة، مش عدد القطع."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "The lot contains 40 covers.",
+          "explanation_ar": "عدد أغطية الدفعة 40."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "Only three are recorded as scratched.",
+          "explanation_ar": "المسجل هو وجود خدوش في ثلاثة فقط."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "On hold does not mean released.",
+          "explanation_ar": "التعليق ليس تصريحا بالاستخدام."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "status-a1",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 20-55 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: 3, three",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: on hold",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Use the identifier, not the count.",
+          "explanation_ar": "اكتب كود الدفعة، مش عدد القطع."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "The lot contains 40 covers.",
+          "explanation_ar": "عدد أغطية الدفعة 40."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Only three are recorded as scratched.",
+          "explanation_ar": "المسجل هو وجود خدوش في ثلاثة فقط."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "On hold does not mean released.",
+          "explanation_ar": "التعليق ليس تصريحا بالاستخدام."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "status-a1",
+    "text": "K140 400 Sarah. This is not a proficiency score.",
+    "answers": {},
+    "expected": {
+      "word_count": 9,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 20-55 words",
+          "detected": false,
+          "detail": "9 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: 3, three",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: on hold",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Use the identifier, not the count.",
+          "explanation_ar": "اكتب كود الدفعة، مش عدد القطع."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "The lot contains 40 covers.",
+          "explanation_ar": "عدد أغطية الدفعة 40."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Only three are recorded as scratched.",
+          "explanation_ar": "المسجل هو وجود خدوش في ثلاثة فقط."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "On hold does not mean released.",
+          "explanation_ar": "التعليق ليس تصريحا بالاستخدام."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "receipt-a2",
+    "text": "Dear Supplier, Omar inspected 80 connectors from lot M26 at 08:15 and found four bent pins. He placed the lot on hold and emailed you at 10:00. No reply is recorded in our log. Could you please send an update and confirm the next step? We have not confirmed the cause. Regards, Omar",
+    "answers": {
+      "0": "Omar",
+      "1": "80",
+      "2": "4",
+      "3": "M26"
+    },
+    "expected": {
+      "word_count": 53,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 40-90 words",
+          "detected": true,
+          "detail": "53 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": true,
+          "detail": "Detected: M26, 80, 08:15, 10:00"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: 4, four",
+          "detected": true,
+          "detail": "Detected: four"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: on hold",
+          "detected": true,
+          "detail": "Detected: on hold"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: please, could you",
+          "detected": true,
+          "detail": "Detected: please, could you"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Omar performed the recorded inspection.",
+          "explanation_ar": "عمر هو الفاحص المسجل."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "80 describes the sample, not every shipment.",
+          "explanation_ar": "العدد يخص العينة المفحوصة، وليس كل الشحنات."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "Four were recorded.",
+          "explanation_ar": "تم تسجيل أربعة."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "Keep the exact lot code.",
+          "explanation_ar": "حافظ على كود الدفعة."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "receipt-a2",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 40-90 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: 4, four",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: on hold",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: please, could you",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Omar performed the recorded inspection.",
+          "explanation_ar": "عمر هو الفاحص المسجل."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "80 describes the sample, not every shipment.",
+          "explanation_ar": "العدد يخص العينة المفحوصة، وليس كل الشحنات."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Four were recorded.",
+          "explanation_ar": "تم تسجيل أربعة."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the exact lot code.",
+          "explanation_ar": "حافظ على كود الدفعة."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "receipt-a2",
+    "text": "K140 400 Sarah. This is not a proficiency score.",
+    "answers": {},
+    "expected": {
+      "word_count": 9,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 40-90 words",
+          "detected": false,
+          "detail": "9 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: 4, four",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: on hold",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: please, could you",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Omar performed the recorded inspection.",
+          "explanation_ar": "عمر هو الفاحص المسجل."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "80 describes the sample, not every shipment.",
+          "explanation_ar": "العدد يخص العينة المفحوصة، وليس كل الشحنات."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Four were recorded.",
+          "explanation_ar": "تم تسجيل أربعة."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the exact lot code.",
+          "explanation_ar": "حافظ على كود الدفعة."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "containment-b1",
+    "text": "Subject: Containment update for S38\nLina checked 150 housings from lot S38 and found six cracked clips. Sorting started in Warehouse B on Monday. This is a temporary containment action, not a confirmed permanent fix. Customer stock has not been traced, and the cause has not been confirmed. Lina will send a scope update by 14:00 on Tuesday. Please confirm whether any stock has reached the customer and identify the records needed to trace it.",
+    "answers": {
+      "0": "150",
+      "1": "Warehouse B",
+      "2": "Lina",
+      "3": "14:00"
+    },
+    "expected": {
+      "word_count": 75,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 65-120 words",
+          "detected": true,
+          "detail": "75 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": true,
+          "detail": "Detected: S38, 150, Warehouse B, Lina, 14:00, Tuesday"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: 6, six",
+          "detected": true,
+          "detail": "Detected: six"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: not been traced, unconfirmed, unknown",
+          "detected": true,
+          "detail": "Detected: not been traced"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: cause",
+          "detected": true,
+          "detail": "Detected: cause"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "The finding concerns 150 inspected housings.",
+          "explanation_ar": "النتيجة تخص 150 هيكلا تم فحصها."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "The location limits the known scope.",
+          "explanation_ar": "المكان يحدد النطاق المعروف."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "Lina owns the scope update, not a release decision.",
+          "explanation_ar": "لينا مسؤولة عن تحديث النطاق، وليس قرار الاستخدام."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "The day is Tuesday.",
+          "explanation_ar": "الموعد يوم الثلاثاء."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "containment-b1",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 65-120 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: 6, six",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: not been traced, unconfirmed, unknown",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: cause",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "The finding concerns 150 inspected housings.",
+          "explanation_ar": "النتيجة تخص 150 هيكلا تم فحصها."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "The location limits the known scope.",
+          "explanation_ar": "المكان يحدد النطاق المعروف."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Lina owns the scope update, not a release decision.",
+          "explanation_ar": "لينا مسؤولة عن تحديث النطاق، وليس قرار الاستخدام."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "The day is Tuesday.",
+          "explanation_ar": "الموعد يوم الثلاثاء."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "containment-b1",
+    "text": "K140 400 Sarah. This is not a proficiency score.",
+    "answers": {},
+    "expected": {
+      "word_count": 9,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 65-120 words",
+          "detected": false,
+          "detail": "9 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: 6, six",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: not been traced, unconfirmed, unknown",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: cause",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "The finding concerns 150 inspected housings.",
+          "explanation_ar": "النتيجة تخص 150 هيكلا تم فحصها."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "The location limits the known scope.",
+          "explanation_ar": "المكان يحدد النطاق المعروف."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Lina owns the scope update, not a release decision.",
+          "explanation_ar": "لينا مسؤولة عن تحديث النطاق، وليس قرار الاستخدام."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "The day is Tuesday.",
+          "explanation_ar": "الموعد يوم الثلاثاء."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "verification-b2",
+    "text": "Subject: CAPA C52 status and pending effectiveness review\nThe fixture for CAPA C52 was replaced on 4 November, and the next 120 units passed the dimensional check. Although this is positive initial evidence, it does not establish effectiveness over the agreed four-week monitoring period, which remains open. Maha owns the effectiveness review. No closure approval is recorded, so this note does not request that the case be treated as closed. Please confirm the remaining monitoring dates, the evidence required for the review and the person authorized to make the closure decision. The final status should follow that review rather than the initial sample result alone.",
+    "answers": {
+      "0": "C52",
+      "1": "120",
+      "2": "four weeks",
+      "3": "Maha"
+    },
+    "expected": {
+      "word_count": 105,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 90-155 words",
+          "detected": true,
+          "detail": "105 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": true,
+          "detail": "Detected: C52, 4 November, 120, Maha"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: four-week, four weeks, 4 weeks",
+          "detected": true,
+          "detail": "Detected: four-week"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: although, however, but",
+          "detected": true,
+          "detail": "Detected: although"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: not, pending, open",
+          "detected": true,
+          "detail": "Detected: not, pending, open"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Use the exact record identifier.",
+          "explanation_ar": "استخدم كود السجل كما هو."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "This result is not the entire monitoring period.",
+          "explanation_ar": "هذه النتيجة لا تغطي كامل فترة المتابعة."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "The agreed period is four weeks.",
+          "explanation_ar": "المدة المتفق عليها أربعة أسابيع."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "The review owner is not an automatic approver.",
+          "explanation_ar": "مسؤول المراجعة ليس معناه موافقة تلقائية."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "verification-b2",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 90-155 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: four-week, four weeks, 4 weeks",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: although, however, but",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: not, pending, open",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Use the exact record identifier.",
+          "explanation_ar": "استخدم كود السجل كما هو."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "This result is not the entire monitoring period.",
+          "explanation_ar": "هذه النتيجة لا تغطي كامل فترة المتابعة."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "The agreed period is four weeks.",
+          "explanation_ar": "المدة المتفق عليها أربعة أسابيع."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "The review owner is not an automatic approver.",
+          "explanation_ar": "مسؤول المراجعة ليس معناه موافقة تلقائية."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "verification-b2",
+    "text": "K140 400 Sarah. This is not a proficiency score.",
+    "answers": {},
+    "expected": {
+      "word_count": 9,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 90-155 words",
+          "detected": false,
+          "detail": "9 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: four-week, four weeks, 4 weeks",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: although, however, but",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: not, pending, open",
+          "detected": true,
+          "detail": "Detected: not"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Use the exact record identifier.",
+          "explanation_ar": "استخدم كود السجل كما هو."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "This result is not the entire monitoring period.",
+          "explanation_ar": "هذه النتيجة لا تغطي كامل فترة المتابعة."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "The agreed period is four weeks.",
+          "explanation_ar": "المدة المتفق عليها أربعة أسابيع."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "The review owner is not an automatic approver.",
+          "explanation_ar": "مسؤول المراجعة ليس معناه موافقة تلقائية."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "comparison-c1",
+    "text": "Subject: P61 response performance and comparison limits\nSupplier A met 9 of 10 deadlines, whereas Supplier B met 45 of 50. Both recorded response rates are 90%. Although A missed fewer deadlines in absolute terms, that difference reflects a smaller workload and does not establish that A performed better. Request complexity and the treatment of missing requests were not compared, so the scope of a fair comparison remains uncertain. If the definitions and request categories can be aligned, a like-for-like analysis could be prepared for management. Rami owns the definition review, due Friday. Please confirm the evidence needed for that review and identify any excluded requests before drawing a comparative conclusion. This briefing does not authorize a sourcing decision.",
+    "answers": {
+      "0": "90%",
+      "1": "50",
+      "2": "Rami",
+      "3": "Friday"
+    },
+    "expected": {
+      "word_count": 119,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 110-180 words",
+          "detected": true,
+          "detail": "119 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": true,
+          "detail": "Detected: P61, 9, 10, 45, 50, 90, Rami, Friday"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: although, whereas, however",
+          "detected": true,
+          "detail": "Detected: although, whereas"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: if, provided that",
+          "detected": true,
+          "detail": "Detected: if"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: complexity, definitions",
+          "detected": true,
+          "detail": "Detected: complexity, definitions"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Both rates equal 90%.",
+          "explanation_ar": "النسبتان تساويان 90%."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "The denominator is 50 eligible deadlines.",
+          "explanation_ar": "المقام هو 50 موعدا مؤهلا."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "Rami owns the review, not a sourcing decision.",
+          "explanation_ar": "رامي مسؤول المراجعة، وليس معنى ذلك قرار اختيار."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "Use the stated day without inventing a date.",
+          "explanation_ar": "استخدم اليوم المذكور بدون اختراع تاريخ."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "comparison-c1",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 110-180 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: although, whereas, however",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: if, provided that",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: complexity, definitions",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Both rates equal 90%.",
+          "explanation_ar": "النسبتان تساويان 90%."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "The denominator is 50 eligible deadlines.",
+          "explanation_ar": "المقام هو 50 موعدا مؤهلا."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Rami owns the review, not a sourcing decision.",
+          "explanation_ar": "رامي مسؤول المراجعة، وليس معنى ذلك قرار اختيار."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "Use the stated day without inventing a date.",
+          "explanation_ar": "استخدم اليوم المذكور بدون اختراع تاريخ."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "comparison-c1",
+    "text": "K140 400 Sarah. This is not a proficiency score.",
+    "answers": {},
+    "expected": {
+      "word_count": 9,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 110-180 words",
+          "detected": false,
+          "detail": "9 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: although, whereas, however",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: if, provided that",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: complexity, definitions",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Both rates equal 90%.",
+          "explanation_ar": "النسبتان تساويان 90%."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "The denominator is 50 eligible deadlines.",
+          "explanation_ar": "المقام هو 50 موعدا مؤهلا."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Rami owns the review, not a sourcing decision.",
+          "explanation_ar": "رامي مسؤول المراجعة، وليس معنى ذلك قرار اختيار."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "Use the stated day without inventing a date.",
+          "explanation_ar": "استخدم اليوم المذكور بدون اختراع تاريخ."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "decision-c2",
+    "text": "Subject: T73 evidence boundary and proposed verification\nFive of 100 sampled boards failed after vibration in trial T73. A loose connector is one plausible hypothesis, but the fixture and material batch changed together; consequently, neither factor has been isolated by a controlled comparison. Although the observed failures warrant investigation, the trial cannot establish that the material, the fixture or the connector alone caused them. Untested stock remains outside the evidential scope. I recommend developing a comparison protocol that separates the changed factors and records the acceptance criteria before further conclusions are drawn. Dalia owns the proposed protocol, due Wednesday. Please confirm the protocol's scope, the evidence required and who is authorized to review its results. Even if the connector explanation appears persuasive, a shipment or closure decision would require its own authorized review. No such approval is recorded or conferred by this memo.",
+    "answers": {
+      "0": "T73",
+      "1": "5",
+      "2": "Dalia",
+      "3": "Wednesday"
+    },
+    "expected": {
+      "word_count": 143,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 130-210 words",
+          "detected": true,
+          "detail": "143 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": true,
+          "detail": "Detected: T73, 100, fixture, material, Dalia, Wednesday"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: 5, five",
+          "detected": true,
+          "detail": "Detected: five"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: hypothesis, plausible",
+          "detected": true,
+          "detail": "Detected: hypothesis, plausible"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: controlled comparison, comparison protocol",
+          "detected": true,
+          "detail": "Detected: controlled comparison, comparison protocol"
+        },
+        {
+          "id": "feature-3",
+          "label": "Include one of: no, not",
+          "detected": true,
+          "detail": "Detected: no"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Keep the exact scope identifier.",
+          "explanation_ar": "حافظ على كود التجربة."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "The count is five of the 100 sampled boards.",
+          "explanation_ar": "العدد خمسة من المائة في العينة."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "The protocol is proposed, not an approved shipment decision.",
+          "explanation_ar": "البروتوكول مقترح، وليس موافقة شحن."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "The record supplies a day, not a calendar date.",
+          "explanation_ar": "السجل يحدد يوما، وليس تاريخا كاملا."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "decision-c2",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 130-210 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: 5, five",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: hypothesis, plausible",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: controlled comparison, comparison protocol",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-3",
+          "label": "Include one of: no, not",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the exact scope identifier.",
+          "explanation_ar": "حافظ على كود التجربة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "The count is five of the 100 sampled boards.",
+          "explanation_ar": "العدد خمسة من المائة في العينة."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "The protocol is proposed, not an approved shipment decision.",
+          "explanation_ar": "البروتوكول مقترح، وليس موافقة شحن."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "The record supplies a day, not a calendar date.",
+          "explanation_ar": "السجل يحدد يوما، وليس تاريخا كاملا."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  },
+  {
+    "unit_id": "decision-c2",
+    "text": "K140 400 Sarah. This is not a proficiency score.",
+    "answers": {},
+    "expected": {
+      "word_count": 9,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 130-210 words",
+          "detected": false,
+          "detail": "9 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the specified record identifiers and evidence tokens",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-0",
+          "label": "Include one of: 5, five",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-1",
+          "label": "Include one of: hypothesis, plausible",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-2",
+          "label": "Include one of: controlled comparison, comparison protocol",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "feature-3",
+          "label": "Include one of: no, not",
+          "detected": true,
+          "detail": "Detected: not"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the exact scope identifier.",
+          "explanation_ar": "حافظ على كود التجربة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "The count is five of the 100 sampled boards.",
+          "explanation_ar": "العدد خمسة من المائة في العينة."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "The protocol is proposed, not an approved shipment decision.",
+          "explanation_ar": "البروتوكول مقترح، وليس موافقة شحن."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "The record supplies a day, not a calendar date.",
+          "explanation_ar": "السجل يحدد يوما، وليس تاريخا كاملا."
+        }
+      ],
+      "note": "Editorial A1-C2 practice targets, not complete six-level instruction, external expert review, CEFR certification or technical approval. Checks detect specified text features only, not meaning, grammar quality or factual truth. Use fictional data."
+    }
+  }
+]

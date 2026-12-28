@@ -1,0 +1,371 @@
+name: Database backup
+
+# Nightly logical backup of the Supabase database.
+#
+# What it does:
+#   dump   - pg_dump of the app's own schemas (public + auth) through the
+#            session pooler, gzipped, and then ENCRYPTED with gpg (AES-256,
+#            symmetric) before anything leaves the runner. The passphrase lives
+#            only in the repository secret BACKUP_ENCRYPTION_KEY, so both copies
+#            of the backup - the 30-day Actions artifact and the commit on the
+#            `db-backups` branch - hold ciphertext only.
+#
+#            The auth schema is dumped on purpose: password hashes and refresh
+#            tokens are part of a real disaster recovery. They are the reason
+#            the dump is encrypted, not a reason to drop the schema.
+#
+#   verify - decrypts that exact artifact with the secret key, restores it into
+#            a scratch Postgres 17, and compares every table's row count with
+#            the live database as it was at dump time. It also proves the
+#            ciphertext is really opaque: not gzip, no plaintext SQL inside, and
+#            a wrong key cannot open it. A backup nobody has restored is not a
+#            backup, so a red verify job means the backup is not trustworthy.
+#
+# Secrets:
+#   SUPABASE_DB_URL          - session-pooler connection string
+#   BACKUP_ENCRYPTION_KEY    - passphrase that encrypts every dump. Lose it and
+#                              every backup on the branch is unreadable; it is
+#                              also stored in the owner's vault.
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # 04:17 Cairo (EET, UTC+2), nightly
+  workflow_dispatch:
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  PG_MAJOR: "17"
+  BACKUP_BRANCH: db-backups
+  KEEP_DUMPS: "14"
+
+jobs:
+  dump:
+    name: Dump, encrypt and store
+    runs-on: ubuntu-latest
+    outputs:
+      date: ${{ steps.backup.outputs.date }}
+    steps:
+      - name: Install PostgreSQL client
+        run: |
+          set -euo pipefail
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+            https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-${PG_MAJOR}
+          psql --version
+
+      - name: Dump, encrypt, checksum, manifest
+        id: backup
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_DB_URL:-}" ]; then
+            echo "::error::Repository secret SUPABASE_DB_URL is not set. No backup was taken."
+            exit 1
+          fi
+          if [ -z "${BACKUP_ENCRYPTION_KEY:-}" ]; then
+            echo "::error::Repository secret BACKUP_ENCRYPTION_KEY is not set. Refusing to write an unencrypted backup."
+            exit 1
+          fi
+
+          DATE="$(date -u +%Y-%m-%d)"
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+
+          # The plaintext lives in $RUNNER_TEMP/plain and is deleted before this
+          # step ends. Only $OUT (the artifact directory) is uploaded or copied
+          # to the branch, and it only ever holds ciphertext.
+          OUT="$RUNNER_TEMP/backup"
+          PLAIN="$RUNNER_TEMP/plain"
+          mkdir -p "$OUT" "$PLAIN"
+          DUMP="$PLAIN/azverba-$DATE.sql"
+          GZ="$PLAIN/azverba-$DATE.sql.gz"
+          ENC_NAME="azverba-$DATE.sql.gz.gpg"
+          ENC="$OUT/$ENC_NAME"
+
+          # --no-owner keeps the dump restorable outside Supabase (roles such as
+          # supabase_auth_admin do not exist elsewhere); ACLs are kept so the
+          # RLS grants survive, and the verify job creates the roles first.
+          pg_dump "$SUPABASE_DB_URL" \
+            --schema=public \
+            --schema=auth \
+            --no-owner \
+            --format=plain \
+            --file="$DUMP"
+          gzip -9 -c "$DUMP" > "$GZ"
+          rm -f "$DUMP"
+
+          GZ_SHA="$(sha256sum "$GZ" | cut -d' ' -f1)"
+
+          # gpg symmetric, AES-256. --compress-algo none because the stream is
+          # already gzipped. The passphrase goes through a 0600 file, never argv.
+          PASS="$RUNNER_TEMP/gpg.pass"
+          printf '%s' "$BACKUP_ENCRYPTION_KEY" > "$PASS"
+          chmod 600 "$PASS"
+          gpg --batch --yes --quiet --pinentry-mode loopback \
+            --passphrase-file "$PASS" \
+            --symmetric --cipher-algo AES256 --compress-algo none \
+            --output "$ENC" "$GZ"
+          rm -f "$PASS" "$GZ"
+
+          # The file that gets committed must be ciphertext. If it is still a
+          # valid gzip, or plaintext SQL is visible in it, stop before it ships.
+          if gzip -t "$ENC" 2>/dev/null; then
+            echo "::error::the backup is still gzip after encryption - refusing to store it"
+            exit 1
+          fi
+          if grep -qa 'CREATE TABLE' "$ENC"; then
+            echo "::error::plaintext SQL is visible in the encrypted file - refusing to store it"
+            exit 1
+          fi
+
+          ( cd "$OUT" && sha256sum "$ENC_NAME" > "$ENC_NAME.sha256" )
+          ENC_SHA="$(cut -d' ' -f1 "$OUT/$ENC_NAME.sha256")"
+
+          # One round trip per database: every table's exact row count.
+          counts() {
+            local url="$1" q
+            q=$(psql "$url" -Atc "select string_agg(format('select %L::text as t, count(*)::bigint as n from %I.%I', table_schema||'.'||table_name, table_schema, table_name), ' union all ') from information_schema.tables where table_schema in ('public','auth') and table_type='BASE TABLE'")
+            psql "$url" -Atc "select t||' '||n from ($q) s order by t"
+          }
+          counts "$SUPABASE_DB_URL" > "$OUT/row-counts.txt"
+          [ -s "$OUT/row-counts.txt" ] || { echo "::error::row count probe returned nothing"; exit 1; }
+
+          jq -n \
+            --arg created_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg server_version "$(psql "$SUPABASE_DB_URL" -Atc 'show server_version')" \
+            --arg file "$ENC_NAME" \
+            --argjson bytes "$(stat -c%s "$ENC")" \
+            --arg sha256 "$GZ_SHA" \
+            --arg sha256_ciphertext "$ENC_SHA" \
+            --argjson policies "$(psql "$SUPABASE_DB_URL" -Atc "select count(*) from pg_policies where schemaname='public'")" \
+            --rawfile counts "$OUT/row-counts.txt" \
+            '{created_at:$created_at, server_version:$server_version, schemas:["public","auth"],
+              file:$file, bytes:$bytes,
+              encryption:{tool:"gpg", cipher:"AES256", symmetric:true, key_secret:"BACKUP_ENCRYPTION_KEY"},
+              sha256:$sha256, sha256_ciphertext:$sha256_ciphertext, rls_policies:$policies,
+              table_counts:($counts|split("\n")|map(select(length>0))|map(split(" ")|{key:.[0], value:(.[1]|tonumber)})|from_entries)}' \
+            > "$OUT/azverba-$DATE.manifest.json"
+
+          echo "encrypted dump: $(stat -c%s "$ENC") bytes, ciphertext sha256 $ENC_SHA"
+          echo "dump content sha256 (after decrypt): $GZ_SHA"
+          echo "tables covered: $(wc -l < "$OUT/row-counts.txt")"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-backup-${{ steps.backup.outputs.date }}
+          path: ${{ runner.temp }}/backup/*
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Commit a copy to the ${{ env.BACKUP_BRANCH }} branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATE: ${{ steps.backup.outputs.date }}
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/branch"
+          mkdir -p "$WORK" && cd "$WORK"
+          git init -q
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth=1 origin "$BACKUP_BRANCH"; then
+            git checkout -q -B "$BACKUP_BRANCH" FETCH_HEAD
+          else
+            git checkout -q --orphan "$BACKUP_BRANCH"
+          fi
+          mkdir -p db
+          # Belt and braces: anything unencrypted left on the branch from before
+          # encryption was introduced is removed here, not carried forward.
+          rm -f db/azverba-*.sql.gz db/azverba-*.sql.gz.sha256
+          cp "$RUNNER_TEMP"/backup/* db/
+          # Keep the newest $KEEP_DUMPS encrypted dumps; drop older ones.
+          ls -1t db/azverba-*.sql.gz.gpg | tail -n +$((KEEP_DUMPS + 1)) | while read -r old; do
+            rm -f "$old" "$old.sha256" "${old%.sql.gz.gpg}.manifest.json"
+          done
+          git add -A
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -q -m "db backup $DATE (encrypted)" || echo "nothing new to commit"
+          git push -q origin "$BACKUP_BRANCH"
+          echo "committed to $BACKUP_BRANCH: db/azverba-$DATE.sql.gz.gpg (ciphertext only)"
+
+  verify:
+    name: Restore and compare
+    needs: dump
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: restored
+          POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      ADMIN_DB: postgresql://postgres:postgres@127.0.0.1:5433/postgres
+      LOCAL_DB: postgresql://postgres:postgres@127.0.0.1:5433/restored
+    steps:
+      - name: Install PostgreSQL client
+        run: |
+          set -euo pipefail
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+            https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-${PG_MAJOR}
+          psql --version
+
+      - name: Download the artifact this run produced
+        uses: actions/download-artifact@v4
+        with:
+          name: db-backup-${{ needs.dump.outputs.date }}
+          path: ${{ runner.temp }}/backup
+
+      - name: Check the checksum
+        working-directory: ${{ runner.temp }}/backup
+        run: |
+          set -euo pipefail
+          sha256sum -c ./*.sql.gz.gpg.sha256
+
+      - name: Prove the backup is unreadable without the key
+        working-directory: ${{ runner.temp }}/backup
+        run: |
+          set -euo pipefail
+          F=$(ls ./*.sql.gz.gpg)
+          if gzip -t "$F" 2>/dev/null; then
+            echo "::error::$F is a readable gzip - the backup is not encrypted"; exit 1
+          fi
+          if grep -qa 'CREATE TABLE' "$F"; then
+            echo "::error::$F contains plaintext SQL"; exit 1
+          fi
+          if gpg --batch --quiet --pinentry-mode loopback \
+               --passphrase 'wrong-key-must-never-open-this' --decrypt "$F" > /dev/null 2>&1; then
+            echo "::error::$F decrypted with a wrong passphrase"; exit 1
+          fi
+          echo "ok: $F is not gzip, shows no plaintext SQL, and a wrong key cannot open it"
+
+      - name: Decrypt with the stored key and verify the content checksum
+        env:
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BACKUP_ENCRYPTION_KEY:-}" ]; then
+            echo "::error::BACKUP_ENCRYPTION_KEY is not set, so the backup cannot be restored or checked."
+            exit 1
+          fi
+          PASS="$RUNNER_TEMP/gpg.pass"
+          printf '%s' "$BACKUP_ENCRYPTION_KEY" > "$PASS"
+          chmod 600 "$PASS"
+          F=$(ls "$RUNNER_TEMP"/backup/*.sql.gz.gpg)
+          gpg --batch --yes --quiet --pinentry-mode loopback \
+            --passphrase-file "$PASS" --decrypt --output "$RUNNER_TEMP/restore.sql.gz" "$F"
+          rm -f "$PASS"
+          MANIFEST=$(ls "$RUNNER_TEMP"/backup/azverba-*.manifest.json)
+          WANT=$(jq -r .sha256 "$MANIFEST")
+          GOT=$(sha256sum "$RUNNER_TEMP/restore.sql.gz" | cut -d' ' -f1)
+          echo "decrypted content sha256: $GOT"
+          [ "$GOT" = "$WANT" ] || { echo "::error::decrypted content does not match the manifest"; exit 1; }
+          gunzip -c "$RUNNER_TEMP/restore.sql.gz" > "$RUNNER_TEMP/restore.sql"
+          echo "decrypted and verified $(stat -c%s "$RUNNER_TEMP/restore.sql") bytes of SQL"
+
+      - name: The branch copy is the same ciphertext
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/branchcheck"
+          mkdir -p "$W" && cd "$W"
+          git init -q
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=1 origin "$BACKUP_BRANCH"
+          git checkout -q FETCH_HEAD
+          BRANCH_FILE="db/azverba-${{ needs.dump.outputs.date }}.sql.gz.gpg"
+          [ -f "$BRANCH_FILE" ] || { echo "::error::$BRANCH_FILE is missing from $BACKUP_BRANCH"; exit 1; }
+          # Nothing unencrypted may live on the branch.
+          if compgen -G "db/*.sql.gz" >/dev/null || compgen -G "db/*.sql.gz.sha256" >/dev/null; then
+            echo "::error::an unencrypted dump is still committed on $BACKUP_BRANCH"; exit 1
+          fi
+          WANT=$(jq -r .sha256_ciphertext "$RUNNER_TEMP"/backup/azverba-*.manifest.json)
+          GOT=$(sha256sum "$BRANCH_FILE" | cut -d' ' -f1)
+          echo "branch ciphertext sha256: $GOT"
+          [ "$GOT" = "$WANT" ] || { echo "::error::the branch copy differs from the artifact"; exit 1; }
+
+      - name: Restore into a scratch Postgres 17
+        run: |
+          set -euo pipefail
+          # Roles the dump's grants name, so the restore reproduces the real
+          # grants instead of silently dropping them.
+          for r in anon authenticated service_role supabase_admin supabase_auth_admin \
+                   supabase_storage_admin authenticator dashboard_user pgbouncer; do
+            psql "$ADMIN_DB" -q -c "do \$\$ begin if not exists (select from pg_roles where rolname='$r') then create role \"$r\" nologin; end if; end \$\$;"
+          done
+          # The dump creates schema public itself.
+          psql "$LOCAL_DB" -q -c "drop schema if exists public cascade"
+          psql "$LOCAL_DB" -v ON_ERROR_STOP=1 -q -f "$RUNNER_TEMP/restore.sql"
+          echo "restore finished"
+
+      - name: Compare row counts and RLS policies
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          counts() {
+            local url="$1" q
+            q=$(psql "$url" -Atc "select string_agg(format('select %L::text as t, count(*)::bigint as n from %I.%I', table_schema||'.'||table_name, table_schema, table_name), ' union all ') from information_schema.tables where table_schema in ('public','auth') and table_type='BASE TABLE'")
+            psql "$url" -Atc "select t||' '||n from ($q) s order by t"
+          }
+          MANIFEST=$(ls "$RUNNER_TEMP"/backup/azverba-*.manifest.json)
+          counts "$LOCAL_DB" > "$RUNNER_TEMP/restored-counts.txt"
+
+          echo "== restored vs the live database at dump time (the check that matters)"
+          if diff -u "$RUNNER_TEMP/backup/row-counts.txt" "$RUNNER_TEMP/restored-counts.txt"; then
+            echo "row counts match: $(wc -l < "$RUNNER_TEMP/restored-counts.txt") tables"
+          else
+            echo "::error::restored row counts differ from the live database at dump time - this backup is incomplete"
+            exit 1
+          fi
+
+          RESTORED_POLICIES=$(psql "$LOCAL_DB" -Atc "select count(*) from pg_policies where schemaname='public'")
+          DUMPED_POLICIES=$(jq -r .rls_policies "$MANIFEST")
+          echo "RLS policies: dumped=$DUMPED_POLICIES restored=$RESTORED_POLICIES"
+          [ "$RESTORED_POLICIES" = "$DUMPED_POLICIES" ] || {
+            echo "::error::RLS policies did not survive the restore"; exit 1; }
+
+          if [ -n "${SUPABASE_DB_URL:-}" ]; then
+            echo "== restored vs live right now (differences mean rows written since the dump)"
+            counts "$SUPABASE_DB_URL" > "$RUNNER_TEMP/live-counts.txt"
+            diff -u "$RUNNER_TEMP/live-counts.txt" "$RUNNER_TEMP/restored-counts.txt" \
+              || echo "::warning::live counts moved since the dump; the dump-time comparison above is the authoritative one"
+          fi
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Database backup"
+            echo ""
+            echo "- dump: \`${{ needs.dump.outputs.date }}\`"
+            echo "- encryption: gpg AES-256, key in the \`BACKUP_ENCRYPTION_KEY\` secret"
+            echo "- restore test: ${{ job.status }}"
+            echo "- branch: \`${{ env.BACKUP_BRANCH }}\` (path \`db/\`, ciphertext only), artifact kept 30 days"
+          } >> "$GITHUB_STEP_SUMMARY"

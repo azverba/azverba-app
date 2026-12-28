@@ -1,0 +1,1753 @@
+{
+  "version": "handoff-path-1",
+  "title": {
+    "en": "From outgoing inspection to customer handoff",
+    "ar": "من فحص الشحن النهائي لتسليم العميل"
+  },
+  "purpose": {
+    "en": "Report an outgoing inspection, present and correct it in a quality meeting, answer objections, agree an action and hand the result to a customer across three different fictional cases.",
+    "ar": "اكتب تقرير فحص الشحن النهائي، واعرضه وصححه في اجتماع جودة، ورد على الاعتراضات، واتفق على إجراء، وسلّم النتيجة للعميل في ثلاث حالات خيالية مختلفة."
+  },
+  "prerequisites": {
+    "en": "Build on the earlier failure-analysis, inspection and investigation paths. Read short source records and write connected sentences. No certified entry level or completion prerequisite is imposed.",
+    "ar": "مبني على مسارات تحليل الأعطال والفحص والتحقيق السابقة. اقرأ سجلات قصيرة واكتب جمل مترابطة. مفيش مستوى دخول معتمد أو اشتراط إكمال مسار سابق."
+  },
+  "disclaimer": {
+    "en": "Fictional English communication practice, not an inspection method, technical determination, ISO compliance advice, release or closure authority, validated writing assessment or CEFR certification. Device voice/transcript only.",
+    "ar": "تدريب تواصل إنجليزي خيالي، مش طريقة فحص أو تحديد فني أو إرشاد امتثال ISO أو صلاحية إفراج أو إغلاق أو تقييم كتابة معتمد أو شهادة CEFR. صوت الجهاز أو النص البديل فقط."
+  },
+  "modules": [
+    {
+      "id": "report",
+      "title": {
+        "en": "01 · Report the outgoing result",
+        "ar": "٠١ · اكتب تقرير نتيجة الفحص"
+      },
+      "goal": {
+        "en": "Write a bounded technical report: inspected scope, corrected findings and what the record does not show.",
+        "ar": "اكتب تقرير فني محدد: نطاق الفحص والملاحظات المصححة واللي السجل مش بيغطيه."
+      },
+      "vocabulary": [
+        {
+          "term": "outgoing inspection",
+          "arabic": "فحص الشحن النهائي",
+          "meaning": "The final check of a product lot before dispatch.",
+          "example": "The outgoing inspection covered all 200 units of lot D14."
+        },
+        {
+          "term": "lot",
+          "arabic": "تشغيلة (دفعة إنتاج)",
+          "meaning": "A defined group of units produced or shipped together.",
+          "example": "Lot D14 holds 200 units from one production day."
+        },
+        {
+          "term": "sample scope",
+          "arabic": "نطاق العينة",
+          "meaning": "Exactly which units or records were checked.",
+          "example": "The sample scope was 60 of 400 cartons, not the whole shipment."
+        },
+        {
+          "term": "finding",
+          "arabic": "ملاحظة الفحص",
+          "meaning": "An observed result written in the inspection record.",
+          "example": "Each finding names the unit and the observed defect."
+        },
+        {
+          "term": "disposition",
+          "arabic": "قرار التعامل مع الدفعة",
+          "meaning": "The recorded decision on what happens to a lot or unit.",
+          "example": "The disposition is the quality lead’s decision, not the report writer’s."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "was/were + past participle",
+          "explanation": "The passive keeps attention on the inspected units and the recorded result, not on the inspector. Use it for facts from the record.",
+          "explanation_ar": "المبني للمجهول بيركز على الوحدات والنتيجة المسجلة مش على الفاحص. استخدمه مع وقائع السجل.",
+          "unsafe": "We checked everything and found problems everywhere.",
+          "safer": "Four of the 200 inspected units were found with a front-panel scratch."
+        },
+        {
+          "contrast": "of the N inspected ≠ all units",
+          "explanation": "The inspected number bounds every claim. All units or the whole lot goes beyond the record unless every unit was checked.",
+          "explanation_ar": "عدد اللي اتفحص بيحدد كل ادعاء. كل الوحدات أو الدفعة كلها أكبر من السجل لو مش كل حاجة اتفحصت.",
+          "unsafe": "The lot has three scratched units.",
+          "safer": "Three of the 200 inspected units had a scratch; the recheck covered the full lot."
+        }
+      ]
+    },
+    {
+      "id": "present",
+      "title": {
+        "en": "02 · Present and correct in the meeting",
+        "ar": "٠٢ · اعرض وصحح في الاجتماع"
+      },
+      "goal": {
+        "en": "Give a short meeting update: what was found, what the recheck changed and what is still open.",
+        "ar": "قدم تحديث مختصر في الاجتماع: اللي اتلاقى، وإيه اللي غيّرته إعادة الفحص، وإيه اللي لسه مفتوح."
+      },
+      "vocabulary": [
+        {
+          "term": "status update",
+          "arabic": "تحديث الحالة",
+          "meaning": "A short account of the current situation.",
+          "example": "Her status update gave the corrected count first."
+        },
+        {
+          "term": "correction",
+          "arabic": "تصحيح",
+          "meaning": "A change that replaces earlier wrong information.",
+          "example": "The correction changed the count from four to three."
+        },
+        {
+          "term": "minutes",
+          "arabic": "محضر الاجتماع",
+          "meaning": "The written record of a meeting.",
+          "example": "The minutes record who attended and what was agreed."
+        },
+        {
+          "term": "action item",
+          "arabic": "بند تنفيذ",
+          "meaning": "A task the meeting assigns to a named person.",
+          "example": "Every action item has one owner and a date."
+        },
+        {
+          "term": "chair",
+          "arabic": "رئيس الاجتماع",
+          "meaning": "The person leading the meeting.",
+          "example": "The chair asked for the record behind each claim."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "present perfect for updates",
+          "explanation": "Have/has + past participle links a recent action to now: We have rechecked the units. The past simple fixes a finished time: We rechecked them yesterday.",
+          "explanation_ar": "have/has مع التصريف الثالث بيربط حدث قريب بالوقت الحالي. الماضي البسيط بيحدد وقت منتهي.",
+          "unsafe": "We recheck the units yesterday.",
+          "safer": "We have rechecked the units; the count changed yesterday."
+        },
+        {
+          "contrast": "correction markers: to be precise",
+          "explanation": "Signal the fix once, then give the new fact: To be precise, three units, not four. Piling up apologies hides the information.",
+          "explanation_ar": "علم على التصحيح مرة واحدة وبعدها اذكر المعلومة الجديدة. تكديس الاعتذارات بيخبي المعلومة.",
+          "unsafe": "Sorry, sorry, the number is wrong, maybe three or four.",
+          "safer": "To be precise, three units, not four, carry the scratch."
+        }
+      ]
+    },
+    {
+      "id": "align",
+      "title": {
+        "en": "03 · Answer objections and agree the action",
+        "ar": "٠٣ · رد على الاعتراضات واتفق على الإجراء"
+      },
+      "goal": {
+        "en": "Answer clarification requests with evidence, and record the agreed action with one owner and a feasible date.",
+        "ar": "رد على طلبات التوضيح بالدليل، وسجل الإجراء المتفق عليه بمسؤول واحد وموعد واقعي."
+      },
+      "vocabulary": [
+        {
+          "term": "objection",
+          "arabic": "اعتراض",
+          "meaning": "A stated disagreement or concern.",
+          "example": "His objection concerned the uninspected remainder of the lot."
+        },
+        {
+          "term": "clarification",
+          "arabic": "طلب توضيح",
+          "meaning": "A request to make something specific.",
+          "example": "She asked for clarification about the sample size."
+        },
+        {
+          "term": "owner",
+          "arabic": "المسؤول",
+          "meaning": "The one person accountable for an action.",
+          "example": "Mona is the owner of the rework action."
+        },
+        {
+          "term": "deadline",
+          "arabic": "موعد نهائي",
+          "meaning": "The agreed latest time for an action.",
+          "example": "The deadline is Thursday, Cairo time."
+        },
+        {
+          "term": "conditional acceptance",
+          "arabic": "قبول مشروط",
+          "meaning": "Agreement that depends on a stated condition.",
+          "example": "Dispatch is conditional on a clean recheck."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "reported speech: backshift",
+          "explanation": "Reported questions move the verb back and use statement order: He asked whether the lot was ready. Do not keep question order or quotation marks.",
+          "explanation_ar": "الأسئلة المنقولة بترجع الفعل خطوة للماضي وبترتيب الجملة العادية. ما تحتفظش بترتيب السؤال أو علامات التنصيص.",
+          "unsafe": "He asked me is the lot ready.",
+          "safer": "He asked whether the lot was ready."
+        },
+        {
+          "contrast": "first conditional for commitments",
+          "explanation": "If + present, will + verb ties a promise to its condition: If the recheck is clean, we will dispatch on Friday. An unconditional promise hides the condition.",
+          "explanation_ar": "if مع مضارع وwill بيربطوا الوعد بشرطه. الوعد من غير شرط بيخبي الشرط.",
+          "unsafe": "We will dispatch Friday, and maybe recheck.",
+          "safer": "If the recheck is clean, we will dispatch on Friday."
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": {
+        "en": "04 · Hand off to the customer",
+        "ar": "٠٤ · سلّم النتيجة للعميل"
+      },
+      "goal": {
+        "en": "Write a recipient-aware handoff: what the customer needs to know, what is still open and who confirms next.",
+        "ar": "اكتب تسليم مناسب للمستلم: اللي العميل محتاج يعرفه، والمفتوح، ومين يأكد الخطوة الجاية."
+      },
+      "vocabulary": [
+        {
+          "term": "handoff",
+          "arabic": "تسليم",
+          "meaning": "Passing information or responsibility to another party.",
+          "example": "The handoff tells customer service exactly what was agreed."
+        },
+        {
+          "term": "follow-up",
+          "arabic": "متابعة",
+          "meaning": "A later message or action that continues the matter.",
+          "example": "A follow-up confirms whether the recheck stayed clean."
+        },
+        {
+          "term": "recipient",
+          "arabic": "المستلم",
+          "meaning": "The person or group the message is written for.",
+          "example": "The recipient is the customer coordinator, not the factory team."
+        },
+        {
+          "term": "outstanding",
+          "arabic": "متبقي",
+          "meaning": "Still open and not yet resolved.",
+          "example": "One confirmation remains outstanding."
+        },
+        {
+          "term": "confirmation",
+          "arabic": "تأكيد",
+          "meaning": "An explicit reply that something is received or agreed.",
+          "example": "Dispatch waits for the customer’s confirmation."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "scheduled: present continuous; promise: will",
+          "explanation": "The present continuous states a fixed arrangement: The recheck is scheduled for Thursday. Will states a decision or promise: we will dispatch if it is clean.",
+          "explanation_ar": "المضارع المستمر لترتيب ثابت. will لقرار أو وعد.",
+          "unsafe": "We are dispatching maybe Friday if everything is fine probably.",
+          "safer": "The recheck is on Thursday; if it is clean, we will dispatch on Friday."
+        },
+        {
+          "contrast": "could you confirm",
+          "explanation": "Could you confirm + exactly what is needed asks without pressure and gives the recipient one clear action.",
+          "explanation_ar": "Could you confirm مع الطلب المحدد بتطلب بأدب وبتدي للمستلم إجراء واحد واضح.",
+          "unsafe": "Confirm immediately.",
+          "safer": "Could you confirm the corrected delivery note by Thursday?"
+        }
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "D14",
+      "mode": "learn",
+      "name": {
+        "en": "Guided · panel scratch before dispatch",
+        "ar": "موجه · خدش الشاشة قبل الشحن"
+      }
+    },
+    {
+      "id": "K27",
+      "mode": "transfer",
+      "name": {
+        "en": "Transfer · barcode mismatch at dispatch audit",
+        "ar": "تطبيق مستقل · اختلاف الباركود في مراجعة الشحن"
+      }
+    },
+    {
+      "id": "R52",
+      "mode": "revisit",
+      "name": {
+        "en": "Later revisit · scratch reported after handoff",
+        "ar": "رجوع لاحق · خدش مُبلغ عنه بعد التسليم"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "D14-report",
+      "module": 0,
+      "chain": 0,
+      "title": {
+        "en": "01 · Report the outgoing result",
+        "ar": "٠١ · اكتب تقرير نتيجة الفحص"
+      },
+      "reading": "Case D14, outgoing inspection, day 1. Record OQ14: inspector Hala checked all 200 units of lot D14 before dispatch to customer Namaa Retail and set aside four units, D14-041, D14-087, D14-122 and D14-150, each with a suspected front-panel scratch. Dispatch is planned for day 3. A draft note claims the whole lot is scratched and cannot ship.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Quality lead: Correction after the recheck. Unit D14-122 shows a mark on the protective film, not on the panel; the film will be replaced and the unit returns to the lot. Three units carry the panel scratch. The draft whole-lot claim is not supported. Report the inspected scope and the corrected count. The disposition of the three units is my decision, not the report writer’s."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which opening is supported?",
+          "question_ar": "أنهي بداية عليها دليل؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Three of the 200 inspected units carry a panel scratch after the recheck."
+            },
+            {
+              "id": "1",
+              "text": "The whole lot is scratched and cannot ship."
+            },
+            {
+              "id": "2",
+              "text": "Four units were confirmed defective at final inspection."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The recheck corrected the count to three; the whole-lot claim has no supporting record.",
+          "feedback_ar": "إعادة الفحص صححت العدد لتلاتة؛ وادعاء الدفعة كلها مالوش سند."
+        },
+        {
+          "id": "q2",
+          "question": "What happened to unit D14-122?",
+          "question_ar": "إيه اللي حصل للوحدة D14-122؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "It was scrapped after the recheck."
+            },
+            {
+              "id": "2",
+              "text": "It was shipped to the customer by mistake."
+            },
+            {
+              "id": "0",
+              "text": "It carries a mark on the protective film, not on the panel."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The spoken update corrects the first assessment: film mark only, unit returns to the lot.",
+          "feedback_ar": "التحديث الصوتي صحح التقييم الأول: علامة على الفيلم فقط، والوحدة بترجع للدفعة."
+        },
+        {
+          "id": "q3",
+          "question": "Who decides the disposition of the three units?",
+          "question_ar": "مين يقرر التصريف بتاع التلات وحدات؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The customer, before receiving any report."
+            },
+            {
+              "id": "0",
+              "text": "The quality lead, and the report should not pre-empt that decision."
+            },
+            {
+              "id": "1",
+              "text": "The report writer, inside the same report."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The update assigns the disposition to the quality lead explicitly.",
+          "feedback_ar": "التحديث بيسند قرار التصريف لرئيس الجودة بشكل صريح."
+        },
+        {
+          "id": "q4",
+          "question": "What belongs in the report scope?",
+          "question_ar": "إيه اللي يدخل في نطاق التقرير؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "All 200 inspected units of lot D14, with the corrected findings."
+            },
+            {
+              "id": "1",
+              "text": "Only the three scratched units, with no lot context."
+            },
+            {
+              "id": "2",
+              "text": "The full production history of the model."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The scope is the inspected lot under record OQ14, nothing wider.",
+          "feedback_ar": "النطاق هو الدفعة المفحوصة تحت سجل OQ14، مش أوسع من كده."
+        }
+      ],
+      "writing_prompt": "Write a 60–160 word outgoing-inspection report for the quality lead. Name the record, the inspected scope and the corrected findings, remove the unsupported whole-lot claim and keep the disposition decision with the quality lead.",
+      "writing_prompt_ar": "اكتب تقرير فحص محدد: نطاق الفحص والملاحظات المصححة وحدود السجل. ما تقررش التصريف من عندك وما تعمّمش على كل الشحنة. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "All 200 units of lot D14 were inspected; four were first set aside.",
+        "The recheck found a film mark on D14-122, leaving three units with the panel scratch.",
+        "The disposition of the three units is the quality lead’s decision and is not recorded yet."
+      ],
+      "review_facts_ar": [
+        "كل وحدات تشغيلة D14 المئتين اتفحصت؛ أربع وحدات اتحجزت في الأول.",
+        "إعادة الفحص لقت علامة على الفيلم في D14-122، فالباقي تلات وحدات عليهم خدش الشاشة.",
+        "قرار التصريف للتلات وحدات بيد رئيس الجودة ولسه مش مسجل."
+      ],
+      "model": "Report D14, outgoing inspection of lot D14 for customer Namaa Retail. All 200 units were inspected on day 1 under record OQ14. Four units were first set aside with a suspected front-panel scratch. After rechecking, unit D14-122 shows a mark on the protective film only; the film will be replaced and the unit returns to the lot. Three units, D14-041, D14-087 and D14-150, carry the panel scratch and remain set aside. The earlier draft claim that the whole lot is scratched is not supported and has been removed. Dispatch is planned for day 3. The disposition of the three units awaits the quality lead’s decision and is not decided in this report."
+    },
+    {
+      "id": "D14-present",
+      "module": 1,
+      "chain": 0,
+      "title": {
+        "en": "02 · Present and correct in the meeting",
+        "ar": "٠٢ · اعرض وصحح في الاجتماع"
+      },
+      "reading": "D14 quality meeting, day 2. Attendees: the quality lead, outgoing inspector Hala, production planner Omar and customer service officer Rana. The draft minutes say: four scratched units, lot held, no dispatch date. The day-1 recheck result is not in the minutes yet.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Hala: To be precise, the set-aside units are three, not four; D14-122 had a film mark and is back in the lot. I have attached the recheck record to OQ14. The lot is not formally held; dispatch planning stays open until the disposition of the three units is decided."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What does Hala correct?",
+          "question_ar": "هالة بتصحح إيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The dispatch date: moved to next week."
+            },
+            {
+              "id": "2",
+              "text": "The customer: the lot goes to a different buyer."
+            },
+            {
+              "id": "0",
+              "text": "The set-aside count: three units, not four."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Her correction concerns the count only, with the recheck record behind it.",
+          "feedback_ar": "تصحيحها خاص بالعدد فقط، ووراه سجل إعادة الفحص."
+        },
+        {
+          "id": "q2",
+          "question": "What supports the corrected count?",
+          "question_ar": "إيه اللي بيدعم العدد المصحح؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The draft minutes of the meeting."
+            },
+            {
+              "id": "0",
+              "text": "The recheck record attached to OQ14."
+            },
+            {
+              "id": "1",
+              "text": "Hala’s memory from day 1."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "She names the attached recheck record as the source.",
+          "feedback_ar": "هي بتسمي سجل إعادة الفحص المرفق كمصدر."
+        },
+        {
+          "id": "q3",
+          "question": "What is the lot’s status at the meeting?",
+          "question_ar": "إيه حالة الدفعة وقت الاجتماع؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Not formally held; dispatch planning is still open."
+            },
+            {
+              "id": "1",
+              "text": "Formally held until further notice."
+            },
+            {
+              "id": "2",
+              "text": "Already dispatched on day 2."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Hala states the lot is not formally held, against the draft minutes.",
+          "feedback_ar": "هالة بتقول إن الدفعة مش موقوفة رسمي، عكس مسودة المحضر."
+        },
+        {
+          "id": "q4",
+          "question": "Which phrase fits a meeting correction?",
+          "question_ar": "أنهي عبارة تناسب تصحيح في اجتماع؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Whatever the minutes say is fine."
+            },
+            {
+              "id": "2",
+              "text": "Everything is basically fine now."
+            },
+            {
+              "id": "0",
+              "text": "To be precise, three units, not four, carry the scratch."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A correction marker plus the new fact once is the clear form.",
+          "feedback_ar": "علامة تصحيح وبعدها المعلومة الجديدة مرة واحدة، دي الصيغة الواضحة."
+        }
+      ],
+      "writing_prompt": "Write the meeting status update as short connected sentences. Correct the count with the recheck record, state that the lot is not formally held and name the open decision. 60–160 words, fictional case details only.",
+      "writing_prompt_ar": "اكتب تحديث اجتماع مختصر: صحح المعلومة بمصدرها، وحدد إيه اللي لسه مفتوح. من غير تهويل أو طمأنة زيادة. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Three units carry the scratch after the recheck; D14-122 returned to the lot.",
+        "The recheck record is attached to OQ14.",
+        "The draft minutes are outdated: the lot is not formally held and no dispatch decision is recorded."
+      ],
+      "review_facts_ar": [
+        "تلات وحدات عليهم الخدش بعد إعادة الفحص؛ وD14-122 رجعت للتشغيلة.",
+        "سجل إعادة الفحص مرفق في OQ14.",
+        "مسودة المحضر قديمة: التشغيلة مش موقوفة رسمي ومفيش قرار شحن مسجل."
+      ],
+      "model": "Update on lot D14. To be precise, three units, not four, carry the front-panel scratch: unit D14-122 showed a mark on the protective film only and is back in the lot after a film replacement. The recheck record is attached to inspection record OQ14. The lot is not formally held; the draft minutes overstate the position. What remains open is the disposition of the three set-aside units, and that decision sits with the quality lead. Until it is recorded, dispatch planning for day 3 stays tentative. I am not reporting a release or a hold, only the corrected findings and the open decision."
+    },
+    {
+      "id": "D14-align",
+      "module": 2,
+      "chain": 0,
+      "title": {
+        "en": "03 · Answer objections and agree the action",
+        "ar": "٠٣ · رد على الاعتراضات واتفق على الإجراء"
+      },
+      "reading": "D14 meeting, later on day 2. Production planner Omar objects that reworking three units delays packaging for other lots. Customer service officer Rana asks whether the lot can still dispatch on day 3. The quality lead asks for a proposal that keeps the customer informed without promising a release.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Quality lead: The agreed action is recorded as follows. Mona reworks the three units today, and the inspection team rechecks all 200 units this evening. If the recheck is clean, the lot will dispatch on day 3 as planned. Rana told the meeting that the customer had asked for same-day notice of any change. Omar asked whether overtime was approved; that question stays open with production management."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What did the meeting agree?",
+          "question_ar": "الاجتماع اتفق على إيه؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "Shipping without any recheck to keep the date."
+            },
+            {
+              "id": "0",
+              "text": "Rework under Mona plus a full-lot recheck before dispatch."
+            },
+            {
+              "id": "1",
+              "text": "Scrapping the whole lot immediately."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Two owned actions were agreed: rework and a full recheck.",
+          "feedback_ar": "اتفقوا على إجراءين ليهم مسؤول: إعادة التشغيل وإعادة فحص كاملة."
+        },
+        {
+          "id": "q2",
+          "question": "How is the dispatch decision framed?",
+          "question_ar": "قرار الشحن متصاغ إزاي؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Conditional on a clean recheck."
+            },
+            {
+              "id": "1",
+              "text": "Guaranteed for day 3."
+            },
+            {
+              "id": "2",
+              "text": "Cancelled permanently."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "If the recheck is clean, the lot will dispatch: a first-conditional commitment.",
+          "feedback_ar": "لو إعادة الفحص نضيفة، الدفعة هتشحن: التزام بشرط."
+        },
+        {
+          "id": "q3",
+          "question": "Which reported sentence is correct?",
+          "question_ar": "أنهي جملة منقولة صحيحة؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Rana said that the customer asks for a notice yesterday."
+            },
+            {
+              "id": "2",
+              "text": "Rana says the customer had asked tomorrow."
+            },
+            {
+              "id": "0",
+              "text": "Rana said that the customer had asked for same-day notice of any change."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Backshift moves asked to had asked inside the report.",
+          "feedback_ar": "النقل بيرجع asked لـ had asked."
+        },
+        {
+          "id": "q4",
+          "question": "What stays open?",
+          "question_ar": "إيه اللي لسه مفتوح؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The customer’s identity, still unknown."
+            },
+            {
+              "id": "0",
+              "text": "Omar’s overtime question, referred to production management."
+            },
+            {
+              "id": "1",
+              "text": "The scratch count, still unconfirmed."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The overtime question is explicitly left open with production management.",
+          "feedback_ar": "سؤال الوقت الإضافي متساب مفتوح مع إدارة الإنتاج بشكل صريح."
+        }
+      ],
+      "writing_prompt": "Write the action agreement for the minutes: Omar’s objection and the answer, the agreed actions with owners, the dispatch condition and the customer request in reported speech. 60–160 words.",
+      "writing_prompt_ar": "اكتب سجل الاتفاق: الاعتراض والرد، الإجراءات بمسؤوليها ومواعيدها، والشرط قبل القرار. انقل كلام الناس بصيغة مُسندة صح. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Agreed: rework of the three units under Mona and a full-lot recheck this evening.",
+        "Dispatch on day 3 is conditional on a clean recheck, not guaranteed.",
+        "Rana reported that the customer had asked for same-day notice of any change."
+      ],
+      "review_facts_ar": [
+        "الاتفاق: إعادة تشغيل التلات وحدات تحت منى وإعادة فحص كاملة النهارده بالليل.",
+        "الشحن يوم ٣ مشروط بإعادة فحص نضيفة، مش مضمون.",
+        "رنا قالت إن العميل طلب إشعار في نفس اليوم لو حصل أي تغيير."
+      ],
+      "model": "Agreed action for lot D14. Omar objected that reworking three units would delay packaging for other lots; the lead answered that the recheck protects the dispatch date rather than replacing it. Two actions were agreed: Mona reworks units D14-041, D14-087 and D14-150 today, and the inspection team rechecks all 200 units this evening. If the recheck is clean, the lot will dispatch on day 3 as planned; dispatch is therefore conditional, not guaranteed. Rana said that the customer had asked for same-day notice of any change, so customer service will send a short notice today. Omar asked whether overtime was approved; that question stays open with production management and is not agreed here."
+    },
+    {
+      "id": "D14-handoff",
+      "module": 3,
+      "chain": 0,
+      "title": {
+        "en": "04 · Hand off to the customer",
+        "ar": "٠٤ · سلّم النتيجة للعميل"
+      },
+      "reading": "D14 follow-up, day 3. The full-lot recheck is clean: 200 of 200 units passed, including the three reworked units. Mona attached rework record RW14. Rana must now write to the customer coordinator at Namaa Retail. Dispatch is scheduled for this afternoon. One item is still outstanding: the customer’s confirmation of the corrected delivery note.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Rana’s team leader: Write to the customer coordinator, not to our factory group. Confirm what happened in one short paragraph: the inspection found a scratch on three units, they were reworked and the full lot passed rechecking. Attach OQ14 and RW14. Ask them to confirm the corrected delivery note by Thursday, Cairo time. Do not promise that future lots will be perfect; state only what the records show."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What can the message claim?",
+          "question_ar": "الرسالة تقدر تدعي إيه؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "The full lot passed rechecking, including the reworked units."
+            },
+            {
+              "id": "1",
+              "text": "Future lots will not have scratches."
+            },
+            {
+              "id": "2",
+              "text": "The customer already confirmed the note."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Only the recorded recheck result is claimable; the confirmation is still outstanding.",
+          "feedback_ar": "نتيجة إعادة الفحص المسجلة هي بس اللي تتقال؛ التأكيد لسه متبقي."
+        },
+        {
+          "id": "q2",
+          "question": "What is requested from the recipient?",
+          "question_ar": "إيه المطلوب من المستلم؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Immediate payment."
+            },
+            {
+              "id": "2",
+              "text": "A new purchase order."
+            },
+            {
+              "id": "0",
+              "text": "Confirmation of the corrected delivery note by Thursday, Cairo time."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The single requested action is the delivery-note confirmation with a named time.",
+          "feedback_ar": "الإجراء المطلوب الوحيد هو تأكيد إذن التسليم المصحح بوقت محدد."
+        },
+        {
+          "id": "q3",
+          "question": "Which sentence is recipient-aware?",
+          "question_ar": "أنهي جملة مناسبة للمستلم؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "You should not worry about anything."
+            },
+            {
+              "id": "0",
+              "text": "Could you confirm the corrected delivery note by Thursday?"
+            },
+            {
+              "id": "1",
+              "text": "Tell your boss we did our job."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A polite, specific request fits an external recipient.",
+          "feedback_ar": "طلب مهذب ومحدد هو المناسب لمستلم خارجي."
+        },
+        {
+          "id": "q4",
+          "question": "Which record pair supports the message?",
+          "question_ar": "أنهي زوج سجلات بيدعم الرسالة؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "OQ14 and RW14."
+            },
+            {
+              "id": "1",
+              "text": "The draft minutes only."
+            },
+            {
+              "id": "2",
+              "text": "An earlier unrelated lot record."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The inspection and rework records are the two attachments named.",
+          "feedback_ar": "سجل الفحص وسجل إعادة التشغيل هما المرفقين المذكورين."
+        }
+      ],
+      "writing_prompt": "Write the customer handoff message: what was found, what was done, the clean recheck, the attachments and the requested confirmation. Polite and recipient-aware, 60–160 words.",
+      "writing_prompt_ar": "اكتب رسالة تسليم للمستلم الخارجي: اللي حصل واللي اتعمل والمفتوح والمطلوب تأكيده. بأدب ومن غير وعود أوسع من السجل. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "All 200 units passed the recheck, including the three reworked units.",
+        "Records OQ14 and RW14 are attached for the customer.",
+        "The outstanding item is the customer’s confirmation of the corrected delivery note."
+      ],
+      "review_facts_ar": [
+        "كل الـ٢٠٠ وحدة عدّوا إعادة الفحص، منهم التلات المعاد تشغيلهم.",
+        "سجلا OQ14 وRW14 مرفقين للعميل.",
+        "النقطة المتبقية هي تأكيد العميل لإذن التسليم المصحح."
+      ],
+      "model": "Dear Namaa Retail coordination team, I am writing about lot D14. Our outgoing inspection found a front-panel scratch on three of the 200 units. The three units were reworked under record RW14, and the full lot then passed a complete recheck under record OQ14; both records are attached. Dispatch is scheduled for this afternoon, as planned. Could you confirm the corrected delivery note by Thursday, Cairo time? This message reports the records for this lot only; it is not a general quality guarantee. If you need the inspection photos or the rework detail for your own report, I will send them on request. Thank you for the quick turnaround on the earlier notice."
+    },
+    {
+      "id": "K27-report",
+      "module": 0,
+      "chain": 1,
+      "title": {
+        "en": "01 · Report the outgoing result",
+        "ar": "٠١ · اكتب تقرير نتيجة الفحص"
+      },
+      "reading": "Case K27, dispatch audit, day 1. Auditor Salem sampled 60 of 400 packed cartons for customer Delta Home. Two cartons scan to model K-200 while the printed label says K-220. The remaining 340 cartons were not sampled. A first note says the shipment is mislabeled and must be stopped.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Warehouse coordinator: Correction on the spread. The two cartons were found in one sample bundle near line 5, not spread across the shipment. Scanner log SL27 shows both cartons were packed on line 5 after the label roll change at 14:20. Report the sample scope and the line-5 link as an observation. Whether the roll change caused the mismatch is not established by this record."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which opening is supported?",
+          "question_ar": "أنهي بداية عليها دليل؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The whole shipment is mislabeled."
+            },
+            {
+              "id": "2",
+              "text": "Every line-5 carton is wrong."
+            },
+            {
+              "id": "0",
+              "text": "Two of 60 sampled cartons scan to K-200 but are labelled K-220."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The sample bounds the claim: two of sixty, not the shipment.",
+          "feedback_ar": "العينة بتحدد الادعاء: اتنين من ستين، مش الشحنة كلها."
+        },
+        {
+          "id": "q2",
+          "question": "What does log SL27 add?",
+          "question_ar": "سجل SL27 بيضيف إيه؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The customer’s complaint history."
+            },
+            {
+              "id": "0",
+              "text": "A time-and-line observation: both cartons left line 5 after 14:20."
+            },
+            {
+              "id": "1",
+              "text": "Proof that the roll change caused the mismatch."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "SL27 supports a link in time and line, not causation.",
+          "feedback_ar": "SL27 بيدعم رابط وقت وخط، مش سببية."
+        },
+        {
+          "id": "q3",
+          "question": "What must the report avoid?",
+          "question_ar": "التقرير لازم يتجنب إيه؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Declaring the cause of the mismatch from this record alone."
+            },
+            {
+              "id": "1",
+              "text": "Naming the sample size."
+            },
+            {
+              "id": "2",
+              "text": "Naming the carton codes."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The coordinator states the cause is not established by this record.",
+          "feedback_ar": "المنسق بيقول إن السبب مش مثبت من السجل ده."
+        },
+        {
+          "id": "q4",
+          "question": "Who owns the stop-or-hold decision?",
+          "question_ar": "مين صاحب قرار الإيقاف أو الحجز؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The audit report writer."
+            },
+            {
+              "id": "2",
+              "text": "The label supplier."
+            },
+            {
+              "id": "0",
+              "text": "The warehouse manager."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The report informs the manager; it does not decide.",
+          "feedback_ar": "التقرير بيعلم المدير؛ مش بيقرر."
+        }
+      ],
+      "writing_prompt": "Write the dispatch-audit report for the warehouse manager. Bound the sample (60 of 400), state the mismatch and the line-5 observation without claiming a cause, and leave the stop-or-hold decision to the manager. 60–160 words.",
+      "writing_prompt_ar": "اكتب تقرير فحص محدد: نطاق الفحص والملاحظات المصححة وحدود السجل. ما تقررش التصريف من عندك وما تعمّمش على كل الشحنة. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Two of 60 sampled cartons mismatched; 340 cartons were not sampled.",
+        "Both mismatched cartons trace to line 5 after the 14:20 label roll change.",
+        "Scanner log SL27 does not establish why the mismatch happened."
+      ],
+      "review_facts_ar": [
+        "اتنين من عينة ٦٠ كرتونة فيهم اختلاف؛ ٣٤٠ كرتونة ما اتعينتش.",
+        "الكرتونتين المختلفين من خط ٥ بعد تغيير رول الملصقات ١٤:٢٠.",
+        "سجل الماسح SL27 مش بيثبت سبب الاختلاف."
+      ],
+      "model": null
+    },
+    {
+      "id": "K27-present",
+      "module": 1,
+      "chain": 1,
+      "title": {
+        "en": "02 · Present and correct in the meeting",
+        "ar": "٠٢ · اعرض وصحح في الاجتماع"
+      },
+      "reading": "K27 review call, day 1 afternoon. On the call: the warehouse manager, auditor Salem, line-5 supervisor Adel and the logistics provider’s dispatcher. A circulated summary says: mislabeling found across the shipment, dispatch cancelled.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Salem: To be precise, the mismatch is confirmed in two of sixty sampled cartons, both from line five. We have not cancelled dispatch; the manager has paused only the line-5 cartons of this lot until the remaining line-5 cartons are scanned. The circulated summary overstates both the spread and the decision."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What does Salem correct?",
+          "question_ar": "سالم بيصحح إيه؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The sample size of sixty cartons."
+            },
+            {
+              "id": "0",
+              "text": "Both the spread of the mismatch and the claim that dispatch is cancelled."
+            },
+            {
+              "id": "1",
+              "text": "The customer name."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "He corrects two overstatements: across the shipment, and cancelled.",
+          "feedback_ar": "بيصحح مبالغتين: عبر الشحنة، وإلغاء الشحن."
+        },
+        {
+          "id": "q2",
+          "question": "Which cartons are paused?",
+          "question_ar": "أنهي كراتين متوقفة؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "The line-5 cartons of this lot, pending scanning."
+            },
+            {
+              "id": "1",
+              "text": "The entire warehouse stock."
+            },
+            {
+              "id": "2",
+              "text": "Only the two mismatched cartons, and dispatch continues."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The pause covers the line-5 cartons of this lot until scanning finishes.",
+          "feedback_ar": "الإيقاف يشمل كراتين خط 5 من الدفعة دي لحد ما المسح يخلص."
+        },
+        {
+          "id": "q3",
+          "question": "Which phrase signals the correction?",
+          "question_ar": "أنهي عبارة بتعلم على التصحيح؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Everything is under control, no details needed."
+            },
+            {
+              "id": "2",
+              "text": "It is definitely the worst case."
+            },
+            {
+              "id": "0",
+              "text": "To be precise, the mismatch is confirmed in two of sixty sampled cartons."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The correction marker leads into the bounded fact.",
+          "feedback_ar": "علامة التصحيح بتقود للحقيقة المحددة."
+        },
+        {
+          "id": "q4",
+          "question": "What evidence is pending?",
+          "question_ar": "أنهي دليل لسه منتظر؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The customer satisfaction survey."
+            },
+            {
+              "id": "0",
+              "text": "Scanning of the remaining line-5 cartons."
+            },
+            {
+              "id": "1",
+              "text": "The supplier invoice."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The pause lasts until the remaining line-5 cartons are scanned.",
+          "feedback_ar": "الإيقاف مستمر لحد مسح باقي كراتين خط 5."
+        }
+      ],
+      "writing_prompt": "Write the spoken-style correction for the call. Give the confirmed scope, correct the cancelled-dispatch claim and state the actual pause decision. 60–160 words.",
+      "writing_prompt_ar": "اكتب تحديث اجتماع مختصر: صحح المعلومة بمصدرها، وحدد إيه اللي لسه مفتوح. من غير تهويل أو طمأنة زيادة. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Confirmed: two of sixty sampled cartons, both from line 5.",
+        "Actual decision: line-5 cartons of this lot are paused pending scanning.",
+        "The circulated summary overstates the spread and the decision."
+      ],
+      "review_facts_ar": [
+        "المؤكد: اتنين من ستين كرتونة معينين، الاتنين من خط ٥.",
+        "القرار الفعلي: كراتين خط ٥ من الدفعة دي متوقفة لحد المسح.",
+        "الملخص المتداول بالغ في الانتشار وفي القرار."
+      ],
+      "model": null
+    },
+    {
+      "id": "K27-align",
+      "module": 2,
+      "chain": 1,
+      "title": {
+        "en": "03 · Answer objections and agree the action",
+        "ar": "٠٣ · رد على الاعتراضات واتفق على الإجراء"
+      },
+      "reading": "K27 follow-up, day 2. Line-5 scanning found five more mismatched cartons, all packed between 14:20 and 15:05. The logistics dispatcher objects that holding the lot misses the delivery window. Adel proposes reprinting labels for the seven cartons and scanning the full lot. The manager asks whether the customer must be informed before relabeling is closed out.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Warehouse manager: The agreed actions are these. Adel’s team reprints and applies labels to the seven cartons today, and the full lot of 400 is scanned before any dispatch. Adel asked whether the label stock matched the K-220 roll; that check stays open with the storekeeper. The customer will be informed before close-out. If the full scan finds no further mismatch, we will release the lot to logistics on day 3."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What did the manager agree?",
+          "question_ar": "المدير وافق على إيه؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Relabel seven cartons and scan the full lot before dispatch."
+            },
+            {
+              "id": "1",
+              "text": "Release immediately to keep the window."
+            },
+            {
+              "id": "2",
+              "text": "Cancel the logistics contract."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Two actions with an owner: relabeling under Adel’s team and the full scan.",
+          "feedback_ar": "إجراءين بمسؤول: إعادة الطباعة تحت فريق عادل والمسح الكامل."
+        },
+        {
+          "id": "q2",
+          "question": "How is the release framed?",
+          "question_ar": "الإفراج متصاغ إزاي؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The lot releases today without conditions."
+            },
+            {
+              "id": "2",
+              "text": "The lot will never ship."
+            },
+            {
+              "id": "0",
+              "text": "If the full scan finds no further mismatch, the lot releases on day 3."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A conditional commitment: clean full scan first, then release.",
+          "feedback_ar": "التزام مشروط: مسح كامل نضيف الأول، وبعدها الإفراج."
+        },
+        {
+          "id": "q3",
+          "question": "Which reported sentence is correct?",
+          "question_ar": "أنهي جملة منقولة صحيحة؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "Adel says whether it matched yesterday."
+            },
+            {
+              "id": "0",
+              "text": "Adel asked whether the label stock matched the K-220 roll."
+            },
+            {
+              "id": "1",
+              "text": "Adel asked is the label stock matching."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Reported questions use whether and statement order.",
+          "feedback_ar": "الأسئلة المنقولة بتستخدم whether وترتيب الجملة العادية."
+        },
+        {
+          "id": "q4",
+          "question": "What did the dispatcher object to?",
+          "question_ar": "المنسق اعترض على إيه؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Holding the lot misses the delivery window."
+            },
+            {
+              "id": "1",
+              "text": "Relabeling any carton at all."
+            },
+            {
+              "id": "2",
+              "text": "Scanning technology in general."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "His objection was about the delivery window, not the relabeling itself.",
+          "feedback_ar": "اعتراضه كان على نافذة التسليم، مش على إعادة الطباعة نفسها."
+        }
+      ],
+      "writing_prompt": "Write the agreed-action record for the call notes: the dispatcher’s objection, the answer, the actions with owners, the open label-stock check and the dispatch condition. 60–160 words.",
+      "writing_prompt_ar": "اكتب سجل الاتفاق: الاعتراض والرد، الإجراءات بمسؤوليها ومواعيدها، والشرط قبل القرار. انقل كلام الناس بصيغة مُسندة صح. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Seven mismatched cartons are confirmed, all packed 14:20–15:05 on line 5.",
+        "Agreed: relabel the seven cartons and scan the full lot before dispatch.",
+        "Open: the label-stock check with the storekeeper; the customer is informed before close-out."
+      ],
+      "review_facts_ar": [
+        "سبع كراتين مختلفة مؤكدة، كلها اتعبت من ١٤:٢٠ لـ ١٥:٠٥ على خط ٥.",
+        "الاتفاق: إعادة طباعة السبع كراتين ومسح الدفعة كلها قبل الشحن.",
+        "مفتوح: فحص مخزون الملصقات مع أمين المخزن؛ والعميل هيتحط في الصورة قبل القفل."
+      ],
+      "model": null
+    },
+    {
+      "id": "K27-handoff",
+      "module": 3,
+      "chain": 1,
+      "title": {
+        "en": "04 · Hand off to the customer",
+        "ar": "٠٤ · سلّم النتيجة للعميل"
+      },
+      "reading": "K27 status, day 3. The full-lot scan found no further mismatch. The seven cartons carry corrected labels. The label-stock check is still open: the storekeeper has not confirmed the roll batch. The logistics dispatcher needs a handoff message for delivery planning; the customer asked to be copied.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Warehouse manager: Tell logistics the scan result and the relabeling, and be explicit about what is still open: the label-stock check is not finished, so the origin of the mismatch is not confirmed. Give the new dispatch window, day 3 evening, and ask them to confirm the pickup slot. Copy the customer as agreed. Do not write that the issue is closed; it is contained, not closed."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What can the message claim?",
+          "question_ar": "الرسالة تقدر تقول إيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The label-stock cause is confirmed."
+            },
+            {
+              "id": "2",
+              "text": "The issue is fully closed."
+            },
+            {
+              "id": "0",
+              "text": "The full lot scanned clean after seven cartons were relabeled."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The scan result is claimable; the origin check is still open.",
+          "feedback_ar": "نتيجة المسح تتقال؛ فحص الأصل لسه مفتوح."
+        },
+        {
+          "id": "q2",
+          "question": "What is still open?",
+          "question_ar": "إيه اللي لسه مفتوح؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The customer copy agreement."
+            },
+            {
+              "id": "0",
+              "text": "The storekeeper’s label-stock check."
+            },
+            {
+              "id": "1",
+              "text": "The scan of the full lot."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The storekeeper has not confirmed the roll batch.",
+          "feedback_ar": "أمين المخزن لسه ما أكدش دفعة الرول."
+        },
+        {
+          "id": "q3",
+          "question": "What is requested?",
+          "question_ar": "إيه المطلوب؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Confirmation of the pickup slot for day 3 evening."
+            },
+            {
+              "id": "1",
+              "text": "A discount on transport."
+            },
+            {
+              "id": "2",
+              "text": "A new audit contract."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The one request is the pickup-slot confirmation for the new window.",
+          "feedback_ar": "الطلب الوحيد هو تأكيد ميعاد الاستلام للنافذة الجديدة."
+        },
+        {
+          "id": "q4",
+          "question": "Why is contained, not closed, the right status?",
+          "question_ar": "ليه محتواة مش مغلقة هي الحالة الصح؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The lot already left the warehouse."
+            },
+            {
+              "id": "2",
+              "text": "The customer closed the case."
+            },
+            {
+              "id": "0",
+              "text": "The mismatch is stopped from spreading, but its origin is unconfirmed."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Containment is recorded; the origin check is unfinished.",
+          "feedback_ar": "الاحتواء مسجل؛ فحص الأصل مش مخلص."
+        }
+      ],
+      "writing_prompt": "Write the handoff message to the logistics dispatcher, copying the customer: the scan result, the relabeled cartons, the new window, the open label-stock check and the requested pickup confirmation. 60–160 words.",
+      "writing_prompt_ar": "اكتب رسالة تسليم للمستلم الخارجي: اللي حصل واللي اتعمل والمفتوح والمطلوب تأكيده. بأدب ومن غير وعود أوسع من السجل. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "The full-lot scan found no further mismatch; seven cartons were relabeled.",
+        "The dispatch window moved to day 3 evening.",
+        "The label-stock check is open; the issue is contained, not closed."
+      ],
+      "review_facts_ar": [
+        "مسح الدفعة الكامل ما لقاش اختلاف إضافي؛ السبع كراتين اتلصق عليهم ملصق مصحح.",
+        "نافذة الشحن اتحركت لمساء يوم ٣.",
+        "فحص مخزون الملصقات مفتوح؛ المشكلة محتواة مش مغلقة."
+      ],
+      "model": null
+    },
+    {
+      "id": "R52-report",
+      "module": 0,
+      "chain": 2,
+      "title": {
+        "en": "01 · Report the outgoing result",
+        "ar": "٠١ · اكتب تقرير نتيجة الفحص"
+      },
+      "reading": "Case R52, three weeks later. Customer Namaa Retail reports two units from lot D14 with a front-panel scratch, found by its receiving team. Records OQ14 and RW14 show the full lot passed rechecking before dispatch. A first draft says: the customer claim contradicts our records and is therefore wrong.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Quality lead: The customer sent photos and serials D14-033 and D14-178; neither is one of the three reworked units. Our recheck record shows what passed on day 3; it does not cover transport or the customer’s warehouse. Treat the report as a new finding on two units the customer inspected. Record the serials and the coverage gap. Do not dismiss the claim, and do not accept responsibility beyond the record."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which opening is supported?",
+          "question_ar": "أنهي بداية عليها دليل؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The three reworked units failed again."
+            },
+            {
+              "id": "0",
+              "text": "The customer reported scratches on two units, serials D14-033 and D14-178."
+            },
+            {
+              "id": "1",
+              "text": "The customer claim is wrong because the lot passed."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The serials and photos are the new evidence; the reworked units are different ones.",
+          "feedback_ar": "الأرقام التسلسلية والصور هي الدليل الجديد؛ والوحدات المعاد تشغيلها وحدات تانية."
+        },
+        {
+          "id": "q2",
+          "question": "What does OQ14 not cover?",
+          "question_ar": "سجل OQ14 مش بيغطي إيه؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Transport and the customer’s warehouse conditions."
+            },
+            {
+              "id": "1",
+              "text": "The day-3 recheck."
+            },
+            {
+              "id": "2",
+              "text": "The reworked units."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The lead limits the record to the pre-dispatch recheck.",
+          "feedback_ar": "رئيس الجودة بيحدد السجل بإعادة الفحص قبل الشحن."
+        },
+        {
+          "id": "q3",
+          "question": "Why is the first draft wrong?",
+          "question_ar": "ليه المسودة الأولى غلط؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "It names the serial numbers."
+            },
+            {
+              "id": "2",
+              "text": "It opens an incident."
+            },
+            {
+              "id": "0",
+              "text": "It dismisses the customer’s evidence instead of bounding both records."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A contradiction between records is a question, not a verdict.",
+          "feedback_ar": "التعارض بين السجلات سؤال، مش حكم."
+        },
+        {
+          "id": "q4",
+          "question": "What is the right stance?",
+          "question_ar": "إيه الموقف الصح؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "Ignore the report for a week."
+            },
+            {
+              "id": "0",
+              "text": "Neither dismiss the claim nor accept responsibility beyond the record."
+            },
+            {
+              "id": "1",
+              "text": "Accept full blame immediately."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Both extremes go beyond the available record.",
+          "feedback_ar": "الاتجاهين بيتجاوزوا السجل المتاح."
+        }
+      ],
+      "writing_prompt": "Write the incident-opening report for the quality lead: the customer report, the serials, what OQ14 and RW14 cover and what they do not cover. No dismissal and no blanket acceptance. 60–160 words.",
+      "writing_prompt_ar": "اكتب تقرير فحص محدد: نطاق الفحص والملاحظات المصححة وحدود السجل. ما تقررش التصريف من عندك وما تعمّمش على كل الشحنة. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "The customer reported two scratched units, serials D14-033 and D14-178.",
+        "Neither serial is among the three reworked units.",
+        "OQ14 and RW14 cover the pre-dispatch recheck, not transport or customer storage."
+      ],
+      "review_facts_ar": [
+        "العميل بلّغ عن وحدتين عليهم خدش، أرقامهم D14-033 وD14-178.",
+        "ولا رقم منهم من التلات وحدات المعاد تشغيلهم.",
+        "OQ14 وRW14 بيغطوا إعادة الفحص قبل الشحن، مش النقل ولا تخزين العميل."
+      ],
+      "model": null
+    },
+    {
+      "id": "R52-present",
+      "module": 1,
+      "chain": 2,
+      "title": {
+        "en": "02 · Present and correct in the meeting",
+        "ar": "٠٢ · اعرض وصحح في الاجتماع"
+      },
+      "reading": "R52 review meeting, day 2 of the incident. Attendees: the quality lead, inspector Hala, customer service officer Rana and the transport coordinator. The transport coordinator’s circulated summary already says: damage occurred at the customer’s site, case closed for us.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Transport coordinator: Correction to my earlier summary. The delivery photos from day 3 show the protective corner pads were missing on one pallet side. That is our loading record, not the customer’s site. The scratch cause is still not established. I am withdrawing the case-closed statement until the pallet photos and the two units are compared."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What changed at the meeting?",
+          "question_ar": "إيه اللي اتغير في الاجتماع؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "The premature closure was withdrawn after the loading photos."
+            },
+            {
+              "id": "1",
+              "text": "The customer withdrew the report."
+            },
+            {
+              "id": "2",
+              "text": "The lot was declared perfect."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The coordinator withdrew his own closure statement.",
+          "feedback_ar": "المنسق سحب بيان الإغلاق بتاعه بنفسه."
+        },
+        {
+          "id": "q2",
+          "question": "What do the delivery photos show?",
+          "question_ar": "صور التسليم بتوضح إيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Damage happening at the customer site."
+            },
+            {
+              "id": "2",
+              "text": "Nothing relevant."
+            },
+            {
+              "id": "0",
+              "text": "Missing corner pads on one pallet side during loading."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The photos place a loading gap on our side, not the customer’s.",
+          "feedback_ar": "الصور بتحط فجوة تحميل عندنا، مش عند العميل."
+        },
+        {
+          "id": "q3",
+          "question": "What is still needed?",
+          "question_ar": "إيه اللي لسه مطلوب؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "A different customer."
+            },
+            {
+              "id": "0",
+              "text": "Comparing the pallet photos with the two reported units."
+            },
+            {
+              "id": "1",
+              "text": "A new sales forecast."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The cause stays open until the comparison is done.",
+          "feedback_ar": "السبب لسه مفتوح لحد ما المقارنة تتم."
+        },
+        {
+          "id": "q4",
+          "question": "Which phrase fits?",
+          "question_ar": "أنهي عبارة مناسبة؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "To be precise, the closure statement is withdrawn pending comparison."
+            },
+            {
+              "id": "1",
+              "text": "Case closed, whatever the photos show."
+            },
+            {
+              "id": "2",
+              "text": "We never make mistakes."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A correction marker plus the withdrawn claim and the pending step.",
+          "feedback_ar": "علامة تصحيح وبعدها البيان المسحوب والخطوة المعلقة."
+        }
+      ],
+      "writing_prompt": "Write the meeting update that corrects the premature closure: the withdrawn statement, the new loading-photo observation and the comparison that remains. 60–160 words.",
+      "writing_prompt_ar": "اكتب تحديث اجتماع مختصر: صحح المعلومة بمصدرها، وحدد إيه اللي لسه مفتوح. من غير تهويل أو طمأنة زيادة. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Day-3 delivery photos show missing corner pads on one pallet side.",
+        "The earlier damage-at-customer-site, case-closed statement is withdrawn.",
+        "The scratch cause remains unestablished pending comparison of the photos and the two units."
+      ],
+      "review_facts_ar": [
+        "صور التسليم يوم ٣ بتوضح واقيات أركان ناقصة في جهة من الطبلية.",
+        "بيان التلف عند العميل وقفل الحالة اتسحب.",
+        "سبب الخدش لسه غير مثبت لحد مقارنة الصور بالوحدتين."
+      ],
+      "model": null
+    },
+    {
+      "id": "R52-align",
+      "module": 2,
+      "chain": 2,
+      "title": {
+        "en": "03 · Answer objections and agree the action",
+        "ar": "٠٣ · رد على الاعتراضات واتفق على الإجراء"
+      },
+      "reading": "R52 action discussion. The customer asks for replacement of the two units and a written explanation within five working days. Production proposes extra corner pads on all pallets. The quality lead asks what can be promised now and what waits for the comparison result.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Quality lead: Agreed today: Rana confirms receipt to the customer in writing today and commits only to the explanation date, five working days. The replacement decision waits for the comparison, which Mona owns with a day-4 target. The corner-pad idea is recorded as a proposal, not an agreed action. The transport coordinator asked whether padding was already standard, and that check stays open with the warehouse."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is committed now?",
+          "question_ar": "المتعهد بيه دلوقتي إيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Immediate replacement of the two units."
+            },
+            {
+              "id": "2",
+              "text": "A factory-wide padding change."
+            },
+            {
+              "id": "0",
+              "text": "Receipt confirmation today and an explanation within five working days."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Only the receipt confirmation and the explanation date are committed.",
+          "feedback_ar": "تأكيد الاستلام وموعد التوضيح بس هما المتعهد بيهم."
+        },
+        {
+          "id": "q2",
+          "question": "What waits for the comparison?",
+          "question_ar": "إيه اللي مستني المقارنة؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The serial numbers."
+            },
+            {
+              "id": "0",
+              "text": "The replacement decision."
+            },
+            {
+              "id": "1",
+              "text": "Writing any reply at all."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Replacement is explicitly deferred until the comparison result.",
+          "feedback_ar": "الاستبدال متأجل صراحة لنتيجة المقارنة."
+        },
+        {
+          "id": "q3",
+          "question": "Which reported sentence is correct?",
+          "question_ar": "أنهي جملة منقولة صحيحة؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "The transport coordinator asked whether padding was already standard."
+            },
+            {
+              "id": "1",
+              "text": "He asked is padding standard already."
+            },
+            {
+              "id": "2",
+              "text": "He says it was standard tomorrow."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Whether plus backshift and statement order.",
+          "feedback_ar": "whether مع ترجيع زمني وترتيب عادي."
+        },
+        {
+          "id": "q4",
+          "question": "What is the corner-pad idea’s status?",
+          "question_ar": "إيه حالة فكرة الواقيات؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "An agreed, completed action."
+            },
+            {
+              "id": "2",
+              "text": "A rejected idea with no record."
+            },
+            {
+              "id": "0",
+              "text": "A recorded proposal, not an agreed action."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "It is minuted as a proposal only.",
+          "feedback_ar": "متسجلة كاقتراح فقط."
+        }
+      ],
+      "writing_prompt": "Write the action agreement: what is committed now, what waits for the comparison, the proposal status and the open padding question, with owners and dates. 60–160 words.",
+      "writing_prompt_ar": "اكتب سجل الاتفاق: الاعتراض والرد، الإجراءات بمسؤوليها ومواعيدها، والشرط قبل القرار. انقل كلام الناس بصيغة مُسندة صح. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "Committed now: written receipt confirmation and an explanation within five working days.",
+        "The replacement decision waits for the comparison; Mona owns it with a day-4 target.",
+        "Corner pads are a proposal; whether padding was already standard is open."
+      ],
+      "review_facts_ar": [
+        "المتعهد بيه دلوقتي: تأكيد استلام مكتوب وتوضيح خلال خمس أيام عمل.",
+        "قرار الاستبدال مستني المقارنة؛ منى مسؤولتها بهدف يوم ٤.",
+        "الواقيات اقتراح؛ وهل التبطين كان قياسي أصلًا سؤال مفتوح."
+      ],
+      "model": null
+    },
+    {
+      "id": "R52-handoff",
+      "module": 3,
+      "chain": 2,
+      "title": {
+        "en": "04 · Hand off to the customer",
+        "ar": "٠٤ · سلّم النتيجة للعميل"
+      },
+      "reading": "R52 closure draft, day 5. The comparison found the scratch edges match contact with an unpadded pallet rail. Mona documented this in comparison record CR52. The customer accepted the explanation, and replacement of the two units is scheduled for day 6. The quality lead asks for the final customer message and the internal handoff to the transport team.",
+      "audio": [
+        {
+          "speaker": "Case update",
+          "text": "Quality lead: The message may say the comparison linked the scratches to a missing corner pad on one pallet side, per record CR52. Replacements are scheduled for day 6; confirm the delivery slot with the customer. Internally, hand the padding proposal to transport as an agreed trial on the next three lots, with a review after lot three. Do not claim the action prevents recurrence; the trial and its review are the evidence path."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What can the customer message claim?",
+          "question_ar": "رسالة العميل تقدر تقول إيه؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The customer caused the damage."
+            },
+            {
+              "id": "0",
+              "text": "The comparison linked the scratches to a missing corner pad, per CR52."
+            },
+            {
+              "id": "1",
+              "text": "The padding trial already prevents recurrence."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "CR52 supports the link; prevention is not yet evidenced.",
+          "feedback_ar": "CR52 بيدعم الارتباط؛ المنع لسه مالوش دليل."
+        },
+        {
+          "id": "q2",
+          "question": "What is scheduled for day 6?",
+          "question_ar": "إيه المجدول ليوم ٦؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Replacement of the two units."
+            },
+            {
+              "id": "1",
+              "text": "The first padding-trial review."
+            },
+            {
+              "id": "2",
+              "text": "A price renegotiation."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The replacements are scheduled for day 6; the trial review follows lot three.",
+          "feedback_ar": "الاستبدال مجدول ليوم ٦؛ مراجعة التجربة بعد التشغيلة التالتة."
+        },
+        {
+          "id": "q3",
+          "question": "What does transport receive?",
+          "question_ar": "النقل بيستلم إيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "A blame letter."
+            },
+            {
+              "id": "2",
+              "text": "A finished guarantee of no recurrence."
+            },
+            {
+              "id": "0",
+              "text": "An agreed padding trial on the next three lots, reviewed after lot three."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The internal handoff is a bounded trial with a review point.",
+          "feedback_ar": "التسليم الداخلي تجربة محددة بنقطة مراجعة."
+        },
+        {
+          "id": "q4",
+          "question": "Why is prevention not claimed?",
+          "question_ar": "ليه المنع مش متدعى؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The customer refused it."
+            },
+            {
+              "id": "0",
+              "text": "The trial and its review are the evidence path; results do not exist yet."
+            },
+            {
+              "id": "1",
+              "text": "Trials are forbidden."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "No trial result exists yet, so prevention cannot be claimed.",
+          "feedback_ar": "مفيش نتيجة تجربة لسه، فالمنع مش ممكن يتدعى."
+        }
+      ],
+      "writing_prompt": "Write the final customer message: the CR52 finding, the day-6 replacements and the requested slot confirmation; then add one internal sentence handing the padding trial to transport. 60–160 words.",
+      "writing_prompt_ar": "اكتب رسالة تسليم للمستلم الخارجي: اللي حصل واللي اتعمل والمفتوح والمطلوب تأكيده. بأدب ومن غير وعود أوسع من السجل. من ٦٠ إلى ١٦٠ كلمة إنجليزية، ببيانات الحالة الخيالية فقط.",
+      "review_facts": [
+        "CR52 links the scratches to a missing corner pad on one pallet side.",
+        "Replacements are scheduled for day 6; the delivery slot needs confirmation.",
+        "The padding trial covers the next three lots with a review after lot three."
+      ],
+      "review_facts_ar": [
+        "CR52 بيربط الخدوش بواقي ركن ناقص في جهة طبلية.",
+        "الاستبدال مجدول ليوم ٦؛ وميعاد التسليم محتاج تأكيد.",
+        "تجربة التبطين على التلات تشغيلات الجايين بمراجعة بعد التالتة."
+      ],
+      "model": null
+    }
+  ],
+  "self_review": [
+    {
+      "en": "Which record supports each statement, and what does that record not cover?",
+      "ar": "أنهي سجل بيدعم كل جملة، والسجل ده مش بيغطي إيه؟"
+    },
+    {
+      "en": "Did I keep observations, decisions and requests separate?",
+      "ar": "هل فصلت الملاحظات عن القرارات وعن الطلبات؟"
+    },
+    {
+      "en": "Did I report other people’s words accurately, with their conditions and open items?",
+      "ar": "هل نقلت كلام الناس بدقة، بشروطه ونقاطه المفتوحة؟"
+    },
+    {
+      "en": "What overstatement did I remove or weaken in revision, and why?",
+      "ar": "أنهي مبالغة شلتها أو خففتها في المراجعة، وليه؟"
+    }
+  ],
+  "sources": [
+    {
+      "title": "British Council: Passives",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/passives"
+    },
+    {
+      "title": "British Council: Present perfect",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect"
+    },
+    {
+      "title": "British Council: Reported statements",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/reported-speech-statements"
+    },
+    {
+      "title": "British Council: Future forms",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/talking-about-future"
+    },
+    {
+      "title": "ASQ: Eight disciplines",
+      "url": "https://asq.org/quality-resources/eight-disciplines-8d"
+    }
+  ]
+}

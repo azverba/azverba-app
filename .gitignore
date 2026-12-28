@@ -1,0 +1,24 @@
+.env
+__pycache__/
+*.pyc
+node_modules/
+.next/
+.pytest_cache/
+.env.*
+!.env.example
+.venv/
+*.tsbuildinfo
+
+# Android local builds and credentials
+android/.gradle/
+android/**/build/
+android/local.properties
+*.jks
+*.keystore
+
+# Encrypted signing files
+*.p12
+*.pfx
+
+/web/node_modules
+.vercel

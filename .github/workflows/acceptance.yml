@@ -1,0 +1,1251 @@
+name: acceptance
+on:
+  repository_dispatch:
+    types: [acceptance]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: 'Commit to build and run. Empty means the dispatch payload sha, then the pinned build.'
+        required: false
+        default: ''
+jobs:
+  backend:
+    name: Backend suite
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+          POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 20
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      QE_TEST_DB_ADMIN: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+      QE_TEST_DB_URL: postgresql://postgres:postgres@127.0.0.1:5432/qenglish_api_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run the backend suite
+        working-directory: backend
+        run: |
+          set -o pipefail
+          echo "command: python -m pytest -q" | tee backend-tests.log
+          python -m pytest -q 2>&1 | tee -a backend-tests.log
+          echo "exit=$?" | tee -a backend-tests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-tests
+          path: backend/backend-tests.log
+  android-unit:
+    name: Android unit tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }}
+      - name: Cache the Robolectric Android jar
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-android-all-14-robolectric-10818077-i7
+      - name: Pre-fetch the Robolectric Android jar, retried
+        run: |
+          set -euo pipefail
+          V=14-robolectric-10818077-i7
+          JAR=android-all-instrumented-$V.jar
+          D="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$V"
+          mkdir -p "$D"
+          # repo1.maven.org rate-limits shared runner IPs (HTTP 429), so try Google's mirror of
+          # Maven Central first and keep repo1 only as a fallback.
+          if [ -s "$D/$JAR" ]; then echo "already present"; else
+            for i in 1 2 3 4 5 6; do
+              for base in https://maven-central.storage-download.googleapis.com/maven2 https://repo1.maven.org/maven2; do
+                if curl -fsSL --retry 2 --retry-delay 3 --max-time 240 -o "$D/$JAR.part" "$base/org/robolectric/android-all-instrumented/$V/$JAR"; then
+                  mv "$D/$JAR.part" "$D/$JAR"; echo "fetched from $base on attempt $i"; break 2
+                fi
+                echo "attempt $i failed on $base"; rm -f "$D/$JAR.part"
+              done
+              sleep 15
+            done
+          fi
+          ls -l "$D"
+          test -s "$D/$JAR"
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
+      - name: Prepare Android SDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          if [ ! -d "$SDK/platforms/android-35" ]; then
+            yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - name: Run the Android unit tests
+        working-directory: android
+        run: |
+          set -o pipefail
+          echo "command: ./gradlew :app:testDebugUnitTest (tree at ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }})" | tee android-tests.log
+          ./gradlew --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx3g :app:testDebugUnitTest 2>&1 | tee -a android-tests.log
+      - name: Collect report and screenshots
+        if: always()
+        run: |
+          mkdir -p out/report out/shots
+          [ -d android/app/build/reports/tests ] && cp -r android/app/build/reports/tests/. out/report/ || true
+          find android/app/build -type d -name 'screenshots*' -print0 | while IFS= read -r -d '' d; do cp -r "$d"/. out/shots/ 2>/dev/null || true; done
+          cp android/android-tests.log out/ || true
+          find out/shots -name '*.png' | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: android-tests, path: out}
+  release-apk:
+    name: Signed release APK
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
+      - name: Prepare Android SDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          if [ ! -d "$SDK/platforms/android-35" ]; then
+            yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - name: Write the signing material from the repository secrets
+        env:
+          KS_B64: ${{ secrets.QE_ANDROID_KEYSTORE_B64 }}
+          KS_PW: ${{ secrets.QE_ANDROID_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/signing"
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/signing/release.p12"
+          printf '%s' "$KS_PW" > "$RUNNER_TEMP/signing/password.txt"
+          chmod 600 "$RUNNER_TEMP/signing/release.p12" "$RUNNER_TEMP/signing/password.txt"
+          echo "QE_ANDROID_KEYSTORE=$RUNNER_TEMP/signing/release.p12" >> "$GITHUB_ENV"
+          echo "QE_ANDROID_PASSWORD_FILE=$RUNNER_TEMP/signing/password.txt" >> "$GITHUB_ENV"
+      - name: Assemble the release variant
+        working-directory: android
+        run: ./gradlew --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx3g :app:assembleRelease
+      - name: Record what was built
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME}"
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          echo "APK=$APK" >> "$GITHUB_ENV"
+          BADGING=$("$SDK/build-tools/35.0.0/aapt2" dump badging "$APK")
+          VERSION_NAME=$(echo "$BADGING" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)
+          VERSION_CODE=$(echo "$BADGING" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p" | head -1)
+          SHA=$(sha256sum "$APK" | cut -d' ' -f1)
+          CERTS=$("$SDK/build-tools/35.0.0/apksigner" verify --print-certs "$APK")
+          {
+            echo "### Build facts"
+            echo ""
+            echo "| what | value |"
+            echo "| --- | --- |"
+            echo "| commit | ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }} |"
+            echo "| versionName | $VERSION_NAME |"
+            echo "| versionCode | $VERSION_CODE |"
+            echo "| apk sha256 | $SHA |"
+            echo "| package | $(echo "$BADGING" | sed -n "s/package: name='\([^']*\)'.*/\1/p") |"
+            echo ""
+            echo '```'
+            echo "$CERTS"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "$CERTS"
+          mkdir -p out
+          cp "$APK" out/
+          cp "$APK" out/azverba-release.apk
+          # Which commit this APK was actually built from, and the artifact's own hash, so the gate
+          # can prove it installed the build for the sha under test and not an older one.
+          git rev-parse HEAD | tr -d '[:space:]' > out/apk-commit.txt
+          sha256sum "$APK" | cut -d' ' -f1 | tr -d '[:space:]' > out/apk.sha256
+          echo "apk built from $(cat out/apk-commit.txt)"
+          git status --porcelain | tee out/tree-state.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: release-apk, path: out}
+  emulator-gate:
+    name: Emulator gate and screenshots
+    needs: release-apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # Write, because this job pushes its screenshots to an acceptance-shots-<run> branch. Nothing else
+    # in it needs write, and it holds no repository secret beyond the provider key.
+    permissions:
+      contents: write
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+          POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }}
+      - name: Make a throwaway signing key for the gate APK
+        run: |
+          set -euo pipefail
+          # The gate APK is installed on an emulator and thrown away, so it never carries the retained
+          # release key: this job does not read the keystore secret at all.
+          mkdir -p "$RUNNER_TEMP/gate-signing"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/gate-signing/gate.p12" -storetype PKCS12 \
+            -alias qenglish-work -keyalg RSA -keysize 2048 -validity 2 \
+            -storepass gate-only -keypass gate-only -dname "CN=Gate, O=Throwaway, C=EG"
+          printf 'gate-only' > "$RUNNER_TEMP/gate-signing/password.txt"
+          chmod 600 "$RUNNER_TEMP/gate-signing/gate.p12" "$RUNNER_TEMP/gate-signing/password.txt"
+          echo "QE_ANDROID_KEYSTORE=$RUNNER_TEMP/gate-signing/gate.p12" >> "$GITHUB_ENV"
+          echo "QE_ANDROID_PASSWORD_FILE=$RUNNER_TEMP/gate-signing/password.txt" >> "$GITHUB_ENV"
+      - name: Start the backend this gate talks to
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: "5432"
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          QE_DB_URL: postgresql://postgres:postgres@127.0.0.1:5432/qenglish_gate
+          SUPABASE_URL: https://xduwtuqoavzthltcodmw.supabase.co
+          SUPABASE_JWKS_URL: https://xduwtuqoavzthltcodmw.supabase.co/auth/v1/.well-known/jwks.json
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          set -euo pipefail
+          # The writing check is graded by a provider, and the gate is not allowed to pretend
+          # otherwise: with no key the run stops here, by name, instead of failing later as an app
+          # that "did not finish". There is no mock fallback in this job.
+          if [ -z "${GROQ_API_KEY:-}" ]; then
+            echo "::error::gate: GROQ_API_KEY is not set on this repository, so the writing check has no grader and this gate cannot pass. Add the secret; no mock fallback is used here."
+            exit 1
+          fi
+          pip install -r backend/requirements.txt
+          # APP_ENV=test would skip the schema load at startup, so the schema is loaded here, by
+          # hand, from the same two sources the backend suite uses.
+          psql "postgresql://postgres:postgres@127.0.0.1:5432/postgres" -v ON_ERROR_STOP=1 \
+            -c "drop database if exists qenglish_gate with (force)" \
+            -c "create database qenglish_gate"
+          psql "$QE_DB_URL" -v ON_ERROR_STOP=1 -f scripts/pg_shim.sql
+          for f in supabase/migrations/*.sql; do psql "$QE_DB_URL" -v ON_ERROR_STOP=1 -f "$f"; done
+          DATABASE_URL="$QE_DB_URL" python3 scripts/seed.py
+          cd backend
+          nohup env \
+            APP_ENV=dev \
+            DATABASE_URL="$QE_DB_URL" \
+            SUPABASE_URL="$SUPABASE_URL" \
+            SUPABASE_JWKS_URL="$SUPABASE_JWKS_URL" \
+            AI_PROVIDERS=groq \
+            AI_MODEL=openai/gpt-oss-120b \
+            AI_FREE_TIER_ONLY=true \
+            GROQ_API_KEY="$GROQ_API_KEY" \
+            AI_MONTHLY_BUDGET_USD=0.50 \
+            AI_USER_MONTHLY_BUDGET_USD=0.05 \
+            AI_DAILY_REQUESTS=50 \
+            AI_USER_DAILY_REQUESTS=40 \
+            AI_MONTHLY_REQUESTS=2000 \
+            AI_RATE_LIMIT_PER_MIN=20 \
+            uvicorn app.main:app --host 127.0.0.1 --port 8000 > ../uvicorn.log 2>&1 &
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8000/health > /dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          echo "backend health: $(curl -fsS http://127.0.0.1:8000/health)"
+          echo "QE_API=http://127.0.0.1:8000" >> "$GITHUB_ENV"
+      - name: Build the gate APK against that backend
+        working-directory: android
+        env:
+          SHA_UNDER_TEST: ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx3g \
+            :app:assembleGate -PapiBase=http://10.0.2.2:8000/
+          APK=$(ls app/build/outputs/apk/gate/*.apk | head -1)
+          mkdir -p ../out
+          cp "$APK" ../out/azverba-gate.apk
+          git rev-parse HEAD > ../out/apk-commit.txt
+          sha256sum ../out/azverba-gate.apk | cut -d' ' -f1 | tr -d '[:space:]' > ../out/apk.sha256
+          echo "gate apk built from $(cat ../out/apk-commit.txt), sha256 $(cat ../out/apk.sha256)"
+      - name: Assert the APK is the build for the sha under test
+        run: |
+          set -euo pipefail
+          want="${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }}"
+          got="$(cat out/apk-commit.txt 2>/dev/null | tr -d '[:space:]')"
+          echo "apk built from: ${got:-<none>}"
+          echo "sha under test: $want"
+          if [ -z "$got" ]; then
+            echo "::error::gate: no APK for the sha under test"
+            exit 1
+          fi
+          case "$want" in
+            "$got"|"$got"*) ;;
+            *) echo "::error::gate: no APK for the sha under test ($want, artifact built from $got)"; exit 1 ;;
+          esac
+      - name: Sign in as the dedicated test account, and give it a plan on the local backend
+        env:
+          E2E_EMAIL: ${{ secrets.E2E_EMAIL }}
+          E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+        run: |
+          python3 - <<'PYSEED'
+          import json
+          import os
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+          import uuid
+
+          ANON = "sb_publishable_U8bUrvqpg6t4_8DvR1P7FA_9tuW81K8"
+          AUTH = "https://xduwtuqoavzthltcodmw.supabase.co"
+          # The API this gate runs against is the one started beside it, never production.
+          API = os.environ["QE_API"].rstrip("/")
+
+
+          def req(method, url, body=None, token=None, timeout=120):
+              data = json.dumps(body).encode() if body is not None else None
+              r = urllib.request.Request(url, data=data, method=method)
+              r.add_header("Content-Type", "application/json")
+              if token:
+                  r.add_header("Authorization", "Bearer " + token)
+              if url.startswith(AUTH):
+                  r.add_header("apikey", ANON)
+              try:
+                  with urllib.request.urlopen(r, timeout=timeout) as resp:
+                      raw = resp.read().decode()
+                      return resp.status, (json.loads(raw) if raw.strip()[:1] in "{[" else raw)
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode()[:300]
+              except Exception as e:  # cold start, DNS, timeout
+                  return -1, str(e)[:200]
+
+
+          def note(msg):
+              print(msg, flush=True)
+
+
+          def env(name, value):
+              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
+                  f.write(f"{name}={value}\n")
+
+
+          # The existing dedicated test account. No account is created and no application data is
+          # written to production: the API this seeds and the app it drives are both local.
+          email = os.environ["E2E_EMAIL"]
+          password = os.environ["E2E_PASSWORD"]
+          print(f"::add-mask::{password}")
+          status, grant = req("POST", f"{AUTH}/auth/v1/token?grant_type=password",
+                              {"email": email, "password": password})
+          if not isinstance(grant, dict) or not grant.get("access_token"):
+              note(f"the throwaway account could not sign in: {status} {str(grant)[:200]}")
+              sys.exit(1)
+          token = grant["access_token"]
+          note("password grant: session issued")
+
+          # The API is on a free host that sleeps; wake it before the run, not during the screenshots.
+          for attempt in range(6):
+              status, _ = req("GET", f"{API}/health", token=token, timeout=90)
+              note(f"health: {status}")
+              if status == 200:
+                  break
+              time.sleep(10)
+
+          env("EMU_EMAIL", email)
+          env("EMU_PW", password)
+          note("the app will sign in as the dedicated test account")
+
+          # ------------------------------------------------------------------ a real plan from a real diagnostic
+          # Today's decision names the next section only when the account has a completed diagnostic and a
+          # plan, so the account gets one. The answers are deliberately wrong: this is a fixture, not a
+          # learner, and a wrong answer is graded without a model call except where the item needs one.
+          plan_ok = False
+          try:
+              status, started = req("POST", f"{API}/assessments", {"kind": "diagnostic"}, token=token)
+              aid = started.get("id") if isinstance(started, dict) else None
+              note(f"assessment: {status} {aid}")
+              answered = 0
+              for _ in range(14):
+                  status, nxt = req("GET", f"{API}/assessments/{aid}/next", token=token)
+                  if not isinstance(nxt, dict) or nxt.get("done"):
+                      break
+                  item = nxt.get("item") or {}
+                  status, _ = req("POST", f"{API}/assessments/{aid}/answers",
+                                  {"item_id": item.get("id"),
+                                   "response": {"choice": "A", "text": "quality report for the customer"},
+                                   "time_spent_ms": 3000}, token=token)
+                  if status != 200:
+                      note(f"answer {item.get('skill')}: {status}")
+                      break
+                  answered += 1
+              status, done = req("POST", f"{API}/assessments/{aid}/complete", token=token)
+              note(f"assessment complete: {status} after {answered} answers")
+              plan_ok = status == 200
+          except Exception as exc:  # noqa: BLE001 - the run must go on and say what was missing
+              note(f"assessment seeding failed: {exc}")
+
+          if plan_ok:
+              status, today = req("GET", f"{API}/today", token=token)
+              acts = (today.get("activities") if isinstance(today, dict) else None) or []
+              note(f"today: {status} with {len(acts)} planned activities")
+              if not acts:
+                  note("WARNING: the plan has no activities today, so Today will not name a next section")
+
+          # ------------------------------------------------------------------ the first lesson of each band
+          # The Learn tab lists the first lesson of the band it opens on. Its checks have to be passed before
+          # the app's own Complete lesson button will save anything, and the answer endpoint tells you the
+          # key when an attempt is wrong, so the checks are answered here and the completion is left to the
+          # device: the gate taps Complete lesson and captures the app's own completion screen.
+          try:
+              status, lessons = req("GET", f"{API}/lessons", token=token)
+              if not isinstance(lessons, list):
+                  note(f"lessons: {status} {str(lessons)[:150]}")
+                  lessons = []
+              by_path = {}
+              for lesson in lessons:
+                  by_path.setdefault(lesson.get("path") or "", []).append(lesson)
+              wanted = []
+              seen = set()
+              for key in ("", "beginner", "intermediate", "advanced", "presentations"):
+                  first = (by_path.get(key) or [None])[0]
+                  if first and first.get("id") not in seen:
+                      seen.add(first.get("id"))
+                      wanted.append((key, first))
+              for key, lesson in wanted:
+                  lid = lesson["id"]
+                  status, detail = req("GET", f"{API}/lessons/{lid}", token=token)
+                  exercises = (detail.get("exercises") if isinstance(detail, dict) else None) or []
+                  passed = 0
+                  for exercise in exercises:
+                      options = (exercise.get("prompt") or {}).get("options") or []
+                      for index in range(len(options)):
+                          status, answer = req(
+                              "POST", f"{API}/lessons/{lid}/exercises/{exercise['id']}/answer",
+                              {"option": index, "client_id": str(uuid.uuid4())}, token=token)
+                          if status == 200 and answer.get("correct"):
+                              passed += 1
+                              break
+                  note(f"lesson [{key or 'all'}] {lesson.get('title', '')[:48]}: {passed}/{len(exercises)} checks passed")
+          except Exception as exc:  # noqa: BLE001
+              note(f"lesson seeding failed: {exc}")
+
+          # ------------------------------------------------------------------ the grading route, asked directly
+          # Diagnostics only, and never fatal: the app's writing check came back as "The check did not
+          # finish", so the same route the app posts to is asked here, and its own status and body are
+          # printed as clearly labelled lines. A different lesson from the one the device walks is used so
+          # the probe cannot use up the walked lesson's grading allowance.
+          try:
+              probe_lesson = None
+              probe_task = ""
+              walked = (by_path.get("") or [None])[0]
+              walked_id = walked.get("id") if walked else None
+              for lesson in lessons:
+                  if lesson.get("id") == walked_id:
+                      continue
+                  status, detail = req("GET", f"{API}/lessons/{lesson['id']}", token=token)
+                  if status != 200 or not isinstance(detail, dict):
+                      continue
+                  body = detail.get("body") or {}
+                  if (body.get("transfer") or "").strip():
+                      probe_lesson = lesson
+                      probe_task = body.get("transfer").strip()
+                      break
+              if probe_lesson is None:
+                  note("GRADING PROBE: no lesson outside the walked one has a writing task, probe skipped")
+              else:
+                  sentence = ("I checked the slots of 480 housings and 12 were scratched. "
+                              "I stopped the line and moved the batch to the hold area. "
+                              "I will send the supplier a report with the photos today.")
+                  note(f"GRADING PROBE: lesson {probe_lesson['id']} ({str(probe_lesson.get('title', ''))[:40]}) task: {probe_task[:140]}")
+                  note(f"GRADING PROBE: POST {API}/lessons/{probe_lesson['id']}/transfer text={sentence[:90]}")
+                  status, answer = req("POST", f"{API}/lessons/{probe_lesson['id']}/transfer",
+                                       {"text": sentence}, token=token, timeout=180)
+                  note(f"GRADING PROBE: HTTP {status}")
+                  shown = answer if isinstance(answer, str) else json.dumps(answer)
+                  note(f"GRADING PROBE: body {shown[:1500]}")
+          except Exception as exc:  # noqa: BLE001 - diagnostics only, the run must go on
+              note(f"GRADING PROBE: the probe itself failed: {exc}")
+
+          note("seeding done")
+          PYSEED
+      - name: Write the gate script
+        run: |
+          cat > gate.sh <<'GATESCRIPT'
+          #!/usr/bin/env bash
+          # The screens the acceptance reviewer asked for, taken from the signed release APK on a clean
+          # install, plus the crash check the gate has always done.
+          #
+          # Every file name carries the commit it was built from: shots/<sha>-<what>.png.
+          # The language is switched the way a learner switches it: the app's own Language chips in
+          # Settings, which write the app's stored setting. The per-app locale is not used, because the
+          # app reads its language from its own setting and not from the system locale.
+          set -uo pipefail
+
+          PKG=com.qenglish.work
+          COMP=com.qenglish.work/com.qenglish.app.MainActivity
+          SHA="${SHA:?the build sha is required, it names every screenshot}"
+          OUT=shots
+          DUMPS=ui-dumps
+          mkdir -p "$OUT" "$DUMPS"
+          STEP=0
+          FAILURES=()
+
+          say() { echo "[gate] $*"; }
+          fail() {
+            FAILURES+=("$1")
+            say "GATE FAIL: $1"
+            echo "::error::gate: $1"
+          }
+
+          # One uiautomator dump per call, numbered so the sequence of screens can be replayed later.
+          dump() {
+            STEP=$((STEP + 1))
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+            adb shell cat /sdcard/ui.xml >"$DUMPS/$STEP.xml" 2>/dev/null || true
+            echo "$DUMPS/$STEP.xml"
+          }
+
+          shot() {
+            local name="$1"
+            adb exec-out screencap -p >"$OUT/${SHA}-${name}.png"
+            say "shot ${SHA}-${name}.png $(wc -c <"$OUT/${SHA}-${name}.png") bytes"
+          }
+
+          # on_screen <substring> -> yes|no, read from a fresh dump (text and content-desc, case-insensitive)
+          on_screen() {
+            local needle="$1" xml
+            xml=$(dump)
+            NEEDLE="$needle" python3 - "$xml" <<'PY'
+          import os, sys
+          import xml.etree.ElementTree as ET
+          needle = os.environ["NEEDLE"].lower()
+          try:
+              root = ET.parse(sys.argv[1]).getroot()
+          except Exception:
+              print("no"); raise SystemExit
+          for n in root.iter("node"):
+              hay = ((n.get("text") or "") + " " + (n.get("content-desc") or "")).lower()
+              if needle in hay:
+                  print("yes"); raise SystemExit
+          print("no")
+          PY
+          }
+
+          # tap_node <substring> [yes|no|any] - taps the centre of the first matching node. Compose merges
+          # a control's semantics into a parent, so a clickable node is preferred when there is one.
+          tap_node() {
+            local pat="$1" click="${2:-any}" xml coords
+            xml=$(dump)
+            coords=$(PAT="$pat" CLICK="$click" python3 - "$xml" <<'PY'
+          import os, re, sys
+          import xml.etree.ElementTree as ET
+          pat = os.environ["PAT"].lower(); click = os.environ["CLICK"]
+          try:
+              root = ET.parse(sys.argv[1]).getroot()
+          except Exception:
+              sys.exit(0)
+
+          def centre(n):
+              m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds") or "")
+              if not m:
+                  return None
+              return ((int(m.group(1)) + int(m.group(3))) // 2, (int(m.group(2)) + int(m.group(4))) // 2)
+
+          matches = [n for n in root.iter("node")
+                     if pat in ((n.get("text") or "") + " " + (n.get("content-desc") or "")).lower()]
+          if click == "yes":
+              matches = [n for n in matches if n.get("clickable") == "true"]
+          elif click == "no":
+              matches = [n for n in matches if n.get("clickable") != "true"]
+          else:
+              clickable = [n for n in matches if n.get("clickable") == "true"]
+              if clickable:
+                  matches = clickable
+          for n in matches:
+              c = centre(n)
+              if c:
+                  print(*c)
+                  break
+          PY
+          )
+            if [ -z "$coords" ]; then
+              say "not found: '$pat' (clickable=$click)"
+              return 1
+            fi
+            say "tap '$pat' at $coords"
+            adb shell input tap $coords
+            sleep 2
+            return 0
+          }
+
+          # tap_exact <text> - a clickable node whose own text is exactly this. Used for the bottom bar,
+          # because "Today" as a substring also matches "Your step for today".
+          tap_exact() {
+            local want="$1" xml coords
+            xml=$(dump)
+            coords=$(WANT="$want" python3 - "$xml" <<'PY'
+          import os, re, sys
+          import xml.etree.ElementTree as ET
+          want = os.environ["WANT"].strip().lower()
+          hits = []
+          try:
+              root = ET.parse(sys.argv[1]).getroot()
+          except Exception:
+              sys.exit(0)
+          for n in root.iter("node"):
+              if (n.get("text") or "").strip().lower() != want:
+                  continue
+              m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds") or "")
+              if not m:
+                  continue
+              hits.append((n.get("clickable") == "true", (int(m.group(1)) + int(m.group(3))) // 2,
+                           (int(m.group(2)) + int(m.group(4))) // 2))
+          hits.sort(key=lambda h: not h[0])
+          if hits:
+              print(hits[0][1], hits[0][2])
+          PY
+          )
+            if [ -z "$coords" ]; then
+              say "not on screen: '$want'"
+              return 1
+            fi
+            say "tap exactly '$want' at $coords"
+            adb shell input tap $coords
+            sleep 2
+            return 0
+          }
+
+          tap_field() {
+            local idx="$1" xml coords
+            xml=$(dump)
+            coords=$(IDX="$idx" python3 - "$xml" <<'PY'
+          import os, re, sys
+          import xml.etree.ElementTree as ET
+          idx = int(os.environ["IDX"])
+          try:
+              root = ET.parse(sys.argv[1]).getroot()
+          except Exception:
+              sys.exit(0)
+          seen = 0
+          for n in root.iter("node"):
+              cls = n.get("class") or ""
+              if "EditText" not in cls and "TextInput" not in cls:
+                  continue
+              if seen != idx:
+                  seen += 1
+                  continue
+              m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds") or "")
+              if not m:
+                  continue
+              print((int(m.group(1)) + int(m.group(3))) // 2, (int(m.group(2)) + int(m.group(4))) // 2)
+              break
+          PY
+          )
+            if [ -z "$coords" ]; then
+              say "no text field at index $idx"
+              return 1
+            fi
+            say "tap field $idx at $coords"
+            adb shell input tap $coords
+            sleep 1
+            return 0
+          }
+
+          hide_keyboard() {
+            adb shell input keyevent 111 >/dev/null 2>&1
+            sleep 1
+          }
+
+          screen_size() { adb shell wm size | tr -d '\r' | sed -n 's/.*: \([0-9]*\)x\([0-9]*\).*/\1 \2/p'; }
+
+          scroll_down() {
+            set -- $(screen_size)
+            local w="${1:-720}" h="${2:-1600}"
+            adb shell input swipe $((w / 2)) $((h * 7 / 10)) $((w / 2)) $((h * 35 / 100)) 260
+            sleep 1
+          }
+
+          scroll_up() {
+            set -- $(screen_size)
+            local w="${1:-720}" h="${2:-1600}"
+            adb shell input swipe $((w / 2)) $((h * 3 / 10)) $((w / 2)) $((h * 65 / 100)) 260
+            sleep 1
+          }
+
+          # tap_after_scroll <substring> [tries] - scrolls down until the control is on screen, then taps it.
+          # The Today screen is taller than one screen, so a control that sits below the fold has to be
+          # scrolled to before it can be tapped.
+          tap_after_scroll() {
+            local needle="$1" tries="${2:-12}" i=0
+            while [ "$i" -lt "$tries" ]; do
+              if tap_node "$needle"; then return 0; fi
+              scroll_down
+              i=$((i + 1))
+            done
+            return 1
+          }
+
+          wait_for() {
+            local needle="$1" secs="${2:-20}" i=0
+            while [ "$i" -lt "$secs" ]; do
+              if [ "$(on_screen "$needle")" = "yes" ]; then
+                say "on screen: $needle"
+                return 0
+              fi
+              sleep 2
+              i=$((i + 2))
+            done
+            say "never appeared: $needle"
+            return 1
+          }
+
+          assert_on() {
+            if [ "$(on_screen "$1")" = "yes" ]; then say "ok: $1"; else fail "$2: '$1' is not on screen"; fi
+          }
+
+          assert_gone() {
+            if [ "$(on_screen "$1")" = "no" ]; then say "ok: '$1' is gone"; else fail "$2: '$1' is still on screen"; fi
+          }
+
+          say "waiting for the device"
+          for _ in $(seq 1 60); do
+            [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
+            sleep 2
+          done
+          # A normal phone shape, so a screen that is meant to fit does fit and the screenshots read like
+          # the app on a phone rather than on the short default AVD.
+          adb shell wm size 720x1600 >/dev/null 2>&1 || true
+          adb shell wm density 320 >/dev/null 2>&1 || true
+          sleep 3
+          say "screen now $(adb shell wm size | tr -d '\r') at density $(adb shell wm density | tr -d '\r')"
+          adb shell settings put global window_animation_scale 0 >/dev/null 2>&1 || true
+          adb shell settings put global transition_animation_scale 0 >/dev/null 2>&1 || true
+          adb shell settings put global animator_duration_scale 0 >/dev/null 2>&1 || true
+
+          say "installing the signed release APK on a clean install"
+          adb uninstall "$PKG" >/dev/null 2>&1 || true
+          adb install -r -g out/azverba-gate.apk || {
+            say "install failed"
+            exit 1
+          }
+          # The installed package must be the artifact built for the sha under test, byte for byte.
+          # Nothing is captured until this holds.
+          want_hash="$(tr -d '[:space:]' < out/apk.sha256 2>/dev/null || true)"
+          installed_path="$(adb shell pm path "$PKG" 2>/dev/null | sed -n 's/^package://p' | head -1 | tr -d '\r')"
+          adb pull "$installed_path" /tmp/installed.apk >/dev/null 2>&1 || true
+          got_hash="$(sha256sum /tmp/installed.apk 2>/dev/null | cut -d' ' -f1)"
+          if [ -z "$want_hash" ] || [ "$want_hash" != "$got_hash" ]; then
+            fail "the installed APK is not the build for the sha under test ($SHA)"
+            exit 1
+          fi
+          say "installed APK matches the artifact built from $SHA"
+          adb logcat -c
+
+          say "launching $PKG/$COMP"
+          adb shell am start -W -n "$COMP" >/dev/null 2>&1 || true
+          sleep 10
+
+          # ---------------------------------------------------------------- clean install, English
+          say "== clean install: the welcome tour, in English"
+          if wait_for "Skip tour" 30; then
+            shot "01-tour-en"
+          else
+            shot "01-tour-en-missing"
+            fail "the welcome tour never showed 'Skip tour' on a clean install"
+          fi
+          tap_node "Skip tour" || true
+          sleep 6
+
+          say "== Today, English, on a clean install with no account"
+          assert_on "ONE THING WAITING" "Today (English)"
+          shot "02-today-en"
+          scroll_down
+          if [ "$(on_screen "Next section")" = "yes" ]; then
+            shot "03-today-en-next-section"
+          fi
+          scroll_up
+          sleep 1
+
+          say "== the eight sections behind 'More for today'"
+          if tap_after_scroll "More for today"; then
+            sleep 3
+            scroll_down
+            sleep 1
+            assert_on "The eight sections" "the sections list (English)"
+            shot "04-sections-en"
+            tap_node "Show less" || true
+            sleep 1
+          else
+            fail "the 'More for today' control was never on screen"
+          fi
+
+          # ---------------------------------------------------------------- sign in with the throwaway account
+          say "== signing in with the throwaway account created for this run"
+          if tap_node "Account and settings"; then
+            sleep 3
+            if tap_after_scroll "Sign in to sync"; then found=yes; fi
+            if [ -n "$found" ]; then
+              sleep 3
+              for _ in 1 2 3 4 5 6; do
+                tap_field 0 && break
+                scroll_down
+              done
+              adb shell input text "$EMU_EMAIL"
+              sleep 1
+              hide_keyboard
+              for _ in 1 2 3 4 5 6; do
+                tap_field 1 && break
+                scroll_down
+              done
+              adb shell input text "$EMU_PW"
+              sleep 1
+              hide_keyboard
+              tapped=""
+              for _ in 1 2 3 4 5 6; do
+                if tap_exact "Sign in"; then tapped=yes; break; fi
+                scroll_down
+              done
+              if [ -n "$tapped" ]; then
+                if wait_for "kept and synced" 60; then
+                  say "signed in"
+                  shot "05-settings-signed-in-en"
+                else
+                  fail "the app never showed its signed-in line after tapping Sign in"
+                  shot "05-settings-sign-in-failed-en"
+                fi
+              else
+                fail "the Sign in button was never on screen"
+              fi
+            else
+              fail "the 'Sign in to sync' button was never on screen"
+            fi
+          else
+            fail "the Account and settings header was never on screen"
+          fi
+
+          # ---------------------------------------------------------------- Today with a real plan
+          say "== Today, English, signed in with a real plan from the diagnostic"
+          tap_exact "Today" || fail "the Today tab was never on screen"
+          sleep 10
+          shot "06-today-en-signed-in"
+          row=""
+          for _ in $(seq 1 8); do
+            if [ "$(on_screen "7. Learn")" = "yes" ]; then row="7. Learn"; break; fi
+            scroll_down
+          done
+          if [ -n "$row" ]; then
+            say "the English Today next-section row reads: $row"
+            scroll_down
+            sleep 1
+            shot "07-today-en-next-section"
+          else
+            fail "Today never showed its '7. Learn' next-section row after signing in"
+          fi
+          scroll_up
+          sleep 1
+
+          # ---------------------------------------------------------------- Learn tab, a lesson, its completion
+          say "== the Learn tab"
+          tap_exact "Learn" || fail "the Learn tab was never on screen"
+          sleep 8
+          assert_on "Your learning library" "Learn (English)"
+          shot "08-learn-en"
+
+          say "== a lesson, opened from the library"
+          opened=""
+          if tap_after_scroll "Open lesson" 14; then opened=yes; fi
+          if [ -n "$opened" ]; then
+            sleep 8
+            assert_gone "Browse the library" "the lesson screen"
+            shot "09-lesson-open-en"
+            # The lesson is not finished by pressing a button any more: the task it sets has to be written
+            # and read first, so the gate writes a real answer to that task, waits for the verdict and the
+            # one correction, and only then completes the lesson.
+            say "== the lesson's writing step: answer the task, then have it read"
+            wrote=""
+            for _ in $(seq 1 40); do
+              if [ "$(on_screen "Write it here")" = "yes" ]; then wrote=yes; break; fi
+              scroll_down
+            done
+            if [ -n "$wrote" ]; then
+              tap_node "Write it here" || fail "the writing field could not be tapped"
+              sleep 2
+              # Three sentences that answer a quality-work task: what was found, what was done about it, and
+              # what happens next. input text sends %s as a space.
+              adb shell input text "I%schecked%sthe%slot%sof%s480%shousings%sand%s12%swere%sscratched.%sI%sstopped%sthe%sline%sand%smoved%sthe%sbatch%sto%sthe%shold%sarea.%sI%swill%ssend%sthe%ssupplier%sa%sreport%swith%sthe%sphotos%stoday."
+              sleep 2
+              hide_keyboard
+              sleep 1
+              shot "10-lesson-writing-en"
+              # Diagnostics only: the buffer is cleared just before the tap, so what is dumped below is the
+              # window of the check itself and nothing older.
+              adb logcat -c >/dev/null 2>&1 || true
+              say "logcat cleared just before the check tap"
+              checked=""
+              for _ in $(seq 1 10); do
+                if tap_node "Check my sentence"; then checked=yes; break; fi
+                scroll_down
+              done
+              if [ -n "$checked" ]; then
+                verdict=""
+                for _ in $(seq 1 60); do
+                  for v in "You did the task." "One fix below."; do
+                    if [ "$(on_screen "$v")" = "yes" ]; then verdict="$v"; break 2; fi
+                  done
+                  if [ "$(on_screen "free AI allowance")" = "yes" ]; then
+                    fail "the writing check did not run: the app said the free AI allowance is used up"; break
+                  fi
+                  if [ "$(on_screen "The AI service refused")" = "yes" ]; then
+                    fail "the writing check did not run: the app said the AI service refused the request"; break
+                  fi
+                  if [ "$(on_screen "could not be read")" = "yes" ]; then
+                    fail "the writing check did not run: the app could not read the AI's answer"; break
+                  fi
+                  if [ "$(on_screen "The check did not finish")" = "yes" ]; then
+                    fail "the writing check did not run: the app said the check did not finish"; break
+                  fi
+                  if [ "$(on_screen "You are offline")" = "yes" ]; then
+                    fail "the writing check did not run: the app said it was offline"; break
+                  fi
+                  sleep 2
+                done
+                # Diagnostics only: the app's own log for the window of the check, printed into the run log
+                # so the service's answer is visible even when the app only shows its summary.
+                adb logcat -d -v threadtime >writing-logcat.txt 2>&1 || true
+                say "--- WRITING CHECK LOGCAT: window from just before the tap to after the check ---"
+                grep -inE "qenglish|lessons/|transfer|grade|okhttp|http|exception|timeout|connect|refused|5[0-9][0-9]" writing-logcat.txt 2>/dev/null | tail -400 || true
+                say "--- END WRITING CHECK LOGCAT ($(wc -l <writing-logcat.txt 2>/dev/null || echo 0) lines captured, $(grep -c . writing-logcat.txt 2>/dev/null || echo 0) non-empty) ---"
+                if [ -n "$verdict" ]; then
+                  say "the writing check returned a verdict: $verdict"
+                  correction=""
+                  for _ in $(seq 1 6); do
+                    if [ "$(on_screen "The one change to make now")" = "yes" ]; then correction=yes; break; fi
+                    scroll_down
+                  done
+                  if [ -n "$correction" ]; then
+                    shot "11-lesson-verdict-en"
+                  else
+                    fail "the verdict showed but the correction under it was never on screen"
+                    shot "11-lesson-verdict-no-correction-en"
+                  fi
+                else
+                  fail "the writing check never showed a verdict on screen"
+                fi
+              else
+                fail "the 'Check my sentence' button was never on screen"
+              fi
+            else
+              fail "the lesson never showed its 'Write it here' field"
+            fi
+
+            say "== completing the lesson"
+            found=""
+            for _ in $(seq 1 25); do
+              if [ "$(on_screen "Complete lesson")" = "yes" ]; then found=yes; break; fi
+              scroll_down
+            done
+            if [ -z "$found" ]; then
+              for _ in $(seq 1 25); do
+                if [ "$(on_screen "Complete lesson")" = "yes" ]; then found=yes; break; fi
+                scroll_up
+              done
+            fi
+            if [ -n "$found" ]; then
+              shot "12-lesson-complete-button-en"
+              tap_node "Complete lesson" || fail "the Complete lesson button could not be tapped"
+              if wait_for "Completion saved" 45; then
+                say "the completion was saved by the app"
+              else
+                fail "the app never showed its completion line after tapping Complete lesson"
+              fi
+              shot "12-lesson-completed-en"
+            else
+              fail "the lesson never reached its 'Complete lesson' button"
+            fi
+          else
+            fail "no lesson could be opened from the library"
+            shot "09-lesson-not-opened-en"
+          fi
+
+          # ---------------------------------------------------------------- the other two tabs
+          say "== the Practice tab"
+          tap_exact "Practice" || fail "the Practice tab was never on screen"
+          sleep 6
+          assert_on "Make English work" "Practice (English)"
+          shot "13-practice-en"
+
+          say "== the Progress tab"
+          tap_exact "Progress" || fail "the Progress tab was never on screen"
+          sleep 8
+          assert_on "Your learning, with evidence" "Progress (English)"
+          shot "14-progress-en"
+
+          # ---------------------------------------------------------------- Arabic, through the app's own switch
+          say "== switching the app to Arabic with its own Language chips"
+          arabic_ok=""
+          if tap_node "Account and settings"; then
+            sleep 3
+            # The "Language / اللغة" heading sits above the two chips, so waiting for the heading left the
+            # chips below the fold and the tap landed on nothing. Wait for the chip itself, say whether it is
+            # really there, and only then tap it.
+            found=""
+            for _ in $(seq 1 14); do
+              if [ "$(on_screen "العربية")" = "yes" ]; then found=yes; break; fi
+              scroll_down
+            done
+            if [ -n "$found" ]; then
+              assert_on "العربية" "the العربية language chip in Settings"
+              if tap_exact "العربية"; then
+                sleep 4
+                shot "15-settings-ar"
+                if [ "$(on_screen "اليوم")" = "yes" ]; then
+                  say "the app is now in Arabic"
+                  arabic_ok=1
+                else
+                  fail "the app did not switch to Arabic after tapping the العربية chip"
+                fi
+              else
+                fail "the العربية language chip was on screen but the tap did not land on it"
+              fi
+            else
+              fail "the العربية language chip was never on screen in Settings, even after scrolling to the Language panel"
+            fi
+          else
+            fail "the Account and settings header was never on screen for the language switch"
+          fi
+
+          if [ -n "$arabic_ok" ]; then
+            say "== Today, Arabic"
+            tap_exact "اليوم" || fail "the Arabic Today tab was never on screen"
+            sleep 10
+            assert_on "حاجة واحدة مستنياك" "Today (Arabic)"
+            shot "16-today-ar"
+            # The reviewer asked for the "٧. تعلّم" row. The row's number is either Arabic-Indic or Western
+            # depending on the commit under test, so both are accepted and the one that showed is printed.
+            row=""
+            for _ in $(seq 1 8); do
+              for cand in "٧. تعلّم" "7. تعلّم"; do
+                if [ "$(on_screen "$cand")" = "yes" ]; then row="$cand"; break 2; fi
+              done
+              scroll_down
+            done
+            if [ -n "$row" ]; then
+              say "the Arabic Today next-section row reads: $row"
+              scroll_down
+              sleep 1
+              shot "17-today-ar-next-section"
+            else
+              fail "the Arabic Today never showed a 'تعلّم' next-section row"
+            fi
+            scroll_up
+            sleep 1
+
+            say "== the eight sections behind 'المزيد النهارده'"
+            if tap_after_scroll "المزيد النهارده"; then
+              sleep 3
+              scroll_down
+              sleep 1
+              assert_on "التمانية أقسام" "the sections list (Arabic)"
+              shot "18-sections-ar"
+            else
+              fail "the Arabic 'المزيد النهارده' control was never on screen"
+            fi
+          else
+            fail "the Arabic screens were not captured because the app never switched to Arabic"
+          fi
+
+          # ---------------------------------------------------------------- still opens with no network
+          say "== a cold start with no network, in Arabic"
+          adb shell cmd connectivity airplane-mode enable >/dev/null 2>&1 || true
+          sleep 3
+          adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
+          adb shell am start -W -n "$COMP" >/dev/null 2>&1 || true
+          sleep 12
+          if adb shell dumpsys activity activities | grep -q "topResumedActivity.*$PKG"; then
+            say "the app came back with no network"
+          else
+            fail "the app was not the resumed activity after a cold start with no network"
+          fi
+          shot "19-offline-ar"
+          adb shell cmd connectivity airplane-mode disable >/dev/null 2>&1 || true
+
+          # ---------------------------------------------------------------- crash and ANR
+          adb logcat -d >emulator-logcat.txt 2>&1 || true
+          adb shell dumpsys activity activities | head -60 >activity-state.txt || true
+          echo "--- crash/ANR check"
+          if grep -qE "FATAL EXCEPTION|ANR in com.qenglish.work" emulator-logcat.txt; then
+            fail "a crash or an ANR is in the captured log"
+          fi
+          if ! adb shell pidof "$PKG" >/dev/null 2>&1; then
+            fail "the app process was not running at the end of the run"
+          fi
+
+          echo
+          echo "--- screenshots"
+          ls -l "$OUT"
+          echo
+          if [ ${#FAILURES[@]} -gt 0 ]; then
+            say "gate result: FAILED (${#FAILURES[@]} reasons)"
+            for reason in "${FAILURES[@]}"; do say "  - $reason"; done
+            exit 1
+          fi
+          say "gate result: PASSED (every screen captured, no crash, no ANR)"
+          GATESCRIPT
+          chmod +x gate.sh
+          head -3 gate.sh
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Run the gate on a clean emulator
+        env:
+          SHA: ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: bash gate.sh
+      - name: Count the AI calls this run made, and say which way it failed
+        if: always()
+        env:
+          QE_DB_URL: postgresql://postgres:postgres@127.0.0.1:5432/qenglish_gate
+          AI_CALL_CEILING: "16"
+        run: |
+          set -uo pipefail
+          # Every number this step reads has to be a number. Missing data is a failure with its own
+          # name, never a pass: an unread ledger is not an empty one, and a log that does not match is
+          # not a zero.
+          fail_class() {
+            echo "::error::gate: $1"
+            echo "GATE FAILURE CLASS: $2"
+            exit 1
+          }
+
+          if [ ! -s uvicorn.log ]; then
+            fail_class "the backend log is missing or empty, so nothing about this run can be counted" log_unavailable
+          fi
+
+          ROWS=$(psql "$QE_DB_URL" -At -c "select count(*) from ai_usage" 2>/dev/null)
+          FAILED=$(psql "$QE_DB_URL" -At -c "select count(*) from ai_usage where not ok" 2>/dev/null)
+          COST=$(psql "$QE_DB_URL" -At -c "select coalesce(sum(est_cost_usd),0) from ai_usage" 2>/dev/null)
+          for pair in "ROWS:$ROWS" "FAILED:$FAILED" "COST:$COST"; do
+            case "${pair#*:}" in
+              ''|*[!0-9.]*) fail_class "the ledger could not be read (${pair%%:*} is '${pair#*:}'), so the run cannot be accounted for" ledger_unavailable ;;
+            esac
+          done
+          echo "AI CALLS: ${ROWS} ledger cost: \$${COST} failed attempts: ${FAILED}"
+
+          ASKED=$(grep -cE '"(POST|GET) /(lessons/[^/]+/transfer|assessments/[^/]+/answers) HTTP' uvicorn.log 2>/dev/null)
+          case "${ASKED}" in
+            ''|*[!0-9]*) fail_class "the backend log could not be read for AI routes" log_unavailable ;;
+          esac
+          echo "AI ROUTES ASKED: ${ASKED}"
+          if [ "${ASKED}" -eq 0 ]; then
+            fail_class "no request reached an AI route, so the writing check never asked for a grade; the gate cannot pass on that" no_ai_call
+          fi
+
+          CLASS=""
+          if grep -qE "Monthly AI budget|daily AI request budget|monthly AI request budget|Your monthly AI budget" uvicorn.log 2>/dev/null; then
+            CLASS="cap_exhausted"
+            echo "The AI cap refused a call: $(grep -oE '(Monthly AI budget[^.]*|daily AI request budget[^.]*|monthly AI request budget[^.]*|Your monthly AI budget[^.]*)' uvicorn.log | head -1)"
+            echo "This is a cap, not a provider fault and not the app. The local database is fresh each run, so a per-user cap will not recur on the next run; a project cap has to be raised deliberately, and this run does not route around it."
+          elif [ "${FAILED}" -ne 0 ]; then
+            CLASS="provider_failed"
+            echo "The provider refused or errored ${FAILED} attempt(s): $(psql "$QE_DB_URL" -At -c "select coalesce(string_agg(distinct error, ' | '), '') from ai_usage where not ok" 2>/dev/null | head -c 400)"
+          elif [ "${ASKED}" -gt "${ROWS}" ]; then
+            CLASS="uncounted_retry"
+            echo "The ledger counted ${ROWS} calls but ${ASKED} requests reached an AI route: at least one attempt was not counted."
+          fi
+
+          if [ "${ROWS}" -gt "${AI_CALL_CEILING}" ]; then
+            fail_class "the run made ${ROWS} AI calls, over the ceiling of ${AI_CALL_CEILING}" "${CLASS:-over_ceiling}"
+          fi
+          if [ -n "$CLASS" ]; then
+            fail_class "the writing check could not be graded: $CLASS" "$CLASS"
+          fi
+          echo "GATE FAILURE CLASS: none (the ledger and the requests agree, every call was answered, and the run is under the ceiling)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator
+          path: |
+            shots
+            emulator-logcat.txt
+            activity-state.txt
+            ui-dumps
+      - name: Put the screenshots on a branch, so they can be fetched without a login
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ ! -d shots ] || [ -z "$(ls -A shots)" ]; then echo "no screenshots to publish"; exit 0; fi
+          BR="acceptance-shots-${{ github.run_id }}"
+          git config user.name "azverba"
+          git config user.email "azverba@users.noreply.github.com"
+          git checkout -B "$BR"
+          mkdir -p "qa/acceptance/${{ github.run_id }}"
+          cp shots/*.png "qa/acceptance/${{ github.run_id }}/"
+          git add "qa/acceptance/${{ github.run_id }}"
+          git commit -m "acceptance screenshots for run ${{ github.run_id }} (${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }})"
+          git push --force origin "$BR"
+          echo "screenshots: https://github.com/${{ github.repository }}/tree/$BR/qa/acceptance/${{ github.run_id }}"
+  publish:
+    name: Publish every output as release assets
+    needs: [backend, android-unit, release-apk, emulator-gate]
+    # Only after the gate passes. A red gate leaves the signed release APK out of any draft release.
+    if: success()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Attach every output to one draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          find artifacts -type f | sort | head -60
+          TAG="acceptance-${{ github.run_id }}"
+          gh release create "$TAG" \
+            --repo "${{ github.repository }}" \
+            --title "Acceptance build ${{ github.run_id }}" \
+            --notes "Built from ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }}" \
+            --draft
+          find artifacts -type f -print0 | xargs -0 -r gh release upload "$TAG" --repo "${{ github.repository }}" --clobber

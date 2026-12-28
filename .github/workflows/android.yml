@@ -1,0 +1,324 @@
+name: Android
+
+# Compiles the app and runs the unit-test suite on every push to main.
+#
+# Two things this is here to catch: a commit that does not compile, and a test
+# that breaks. Nothing here signs or publishes an APK, and nothing here deploys.
+#
+# The suite is 70+ Robolectric classes, and one test JVM cannot hold all of them
+# on a free runner (it OOM-kills). So `tests` runs the classes split across four
+# jobs: the class list is sorted and taken modulo 4, every class runs in exactly
+# one chunk, and a new *Test.kt lands in a chunk without editing any list. Each
+# job also restarts the test JVM every 8 classes (forkEvery) so memory does not
+# grow across the whole chunk.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push to main supersedes an older one, but the suite takes ~15 minutes,
+# so cancelling on every commit means main never gets a finished result while
+# work is landing quickly. Pull requests cancel freely; main runs finish.
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Assemble debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Prepare Android SDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          if [ ! -d "$SDK/platforms/android-35" ]; then
+            yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+          ls "$SDK/platforms"
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Assemble the debug variant and compile the test sources
+        working-directory: android
+        run: ./gradlew --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx3g :app:assembleDebug :app:compileDebugUnitTestKotlin
+
+      - name: Note the APK
+        run: |
+          ls -l android/app/build/outputs/apk/debug/*.apk
+          echo "debug APK built (not signed, not uploaded): $(basename android/app/build/outputs/apk/debug/*.apk)" >> "$GITHUB_STEP_SUMMARY"
+
+  release:
+    name: Release APK (minified, size measured)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      # Whether the retained release keystore is available. A boolean in the environment is
+      # readable in a step's `if`, which the secrets context is not.
+      HAVE_KEYSTORE: ${{ secrets.QE_ANDROID_KEYSTORE_B64 != '' }}
+    # Publishing the installable build is the only write this workflow needs, and it
+    # stays on this job: the build and test jobs keep the workflow-level read token.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Prepare Android SDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          if [ ! -d "$SDK/platforms/android-35" ]; then
+            yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-release-${{ runner.os }}-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-release-${{ runner.os }}-
+
+      # The release variant is signed with the retained release keystore when its two secrets are
+      # present, so the APK installs over the copy he already has. Without them the build still
+      # measures size and shrinking, and comes out unsigned.
+      - name: Write the release signing material
+        if: env.HAVE_KEYSTORE == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/signing"
+          printf '%s' "${{ secrets.QE_ANDROID_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/signing/release.p12"
+          printf '%s' "${{ secrets.QE_ANDROID_PASSWORD }}" > "$RUNNER_TEMP/signing/password.txt"
+          chmod 600 "$RUNNER_TEMP/signing/release.p12" "$RUNNER_TEMP/signing/password.txt"
+          echo "QE_ANDROID_KEYSTORE=$RUNNER_TEMP/signing/release.p12" >> "$GITHUB_ENV"
+          echo "QE_ANDROID_PASSWORD_FILE=$RUNNER_TEMP/signing/password.txt" >> "$GITHUB_ENV"
+          sha256sum "$RUNNER_TEMP/signing/release.p12"
+
+      - name: Assemble the release variant
+        working-directory: android
+        run: ./gradlew --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx3g :app:assembleRelease
+
+      # The certificate in the file is what decides whether it installs over his app, so it goes
+      # on the record every time a signed build is made.
+      - name: Read the certificate out of the release APK
+        if: env.HAVE_KEYSTORE == 'true'
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          "$SDK/build-tools/35.0.0/apksigner" verify --print-certs "$APK"
+          sha256sum "$APK"
+          {
+            echo "### Release APK signature"
+            echo ""
+            "$SDK/build-tools/35.0.0/apksigner" verify --print-certs "$APK"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # The unsigned artifact cannot be installed, and an APK nobody has run is not
+      # evidence. This signs it with a throwaway debug key so one person can install
+      # it and smoke-test the minified build. It is not a release key and the APK it
+      # produces is not for distribution.
+      - name: Sign with a throwaway debug key so the build can be installed
+        if: env.HAVE_KEYSTORE != 'true'
+        working-directory: android
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BT="$SDK/build-tools/35.0.0"
+          keytool -genkeypair -keystore /tmp/qe-smoke.keystore -storepass android \
+            -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 \
+            -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          APK=$(ls app/build/outputs/apk/release/*-unsigned.apk | head -1)
+          "$BT/zipalign" -p -f 4 "$APK" app/build/outputs/apk/release/app-release-aligned.apk
+          "$BT/apksigner" sign --ks /tmp/qe-smoke.keystore --ks-pass pass:android \
+            --key-pass pass:android --out app/build/outputs/apk/release/app-release-smoke.apk \
+            app/build/outputs/apk/release/app-release-aligned.apk
+          "$BT/apksigner" verify --print-certs app/build/outputs/apk/release/app-release-smoke.apk
+          {
+            echo ""
+            echo "Signed with a throwaway debug key as \`app-release-smoke.apk\` so it can be"
+            echo "installed for a smoke test. Not a release key, not for distribution."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # A GitHub artifact needs a signed-in browser. A person installing the build on a
+      # phone needs a file, so a manually dispatched run also publishes the smoke APK as
+      # a draft release asset, which is downloadable with the repository token.
+      - name: Build and sign the side-by-side smoke build
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: android
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BT="$SDK/build-tools/35.0.0"
+          # The throwaway key is made here when the earlier step did not make it: with the release
+          # key present that step is skipped, and the side-by-side build still needs a signature.
+          if [ ! -f /tmp/qe-smoke.keystore ]; then
+            keytool -genkeypair -keystore /tmp/qe-smoke.keystore -storepass android \
+              -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 \
+              -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          ./gradlew --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx3g :app:assembleSmoke
+          ls -l app/build/outputs/apk/smoke/
+          SRC=$(ls app/build/outputs/apk/smoke/*.apk | head -1)
+          if "$BT/apksigner" verify "$SRC" >/dev/null 2>&1; then
+            echo "the variant came out signed already: $SRC"
+            cp "$SRC" app/build/outputs/apk/smoke/app-smoke.apk
+          else
+            "$BT/zipalign" -p -f 4 "$SRC" app/build/outputs/apk/smoke/app-smoke-aligned.apk
+            "$BT/apksigner" sign --ks /tmp/qe-smoke.keystore --ks-pass pass:android \
+              --key-pass pass:android --out app/build/outputs/apk/smoke/app-smoke.apk \
+              app/build/outputs/apk/smoke/app-smoke-aligned.apk
+          fi
+          "$BT/apksigner" verify --print-certs app/build/outputs/apk/smoke/app-smoke.apk
+          "$BT/aapt2" dump badging app/build/outputs/apk/smoke/app-smoke.apk | head -3
+          ls -l app/build/outputs/apk/smoke/app-smoke.apk
+
+      - name: Publish the installable builds for a manual install
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          ASSETS=()
+          # The signed release APK when the release key is present, the throwaway-signed one
+          # otherwise, and the side-by-side smoke build alongside either.
+          for f in android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/app-release-smoke.apk; do
+            if [ -f "$f" ]; then ASSETS+=("$f#$(basename "$f")"); fi
+          done
+          SMOKE=android/app/build/outputs/apk/smoke/app-smoke.apk
+          if [ -f "$SMOKE" ]; then ASSETS+=("$SMOKE#app-smoke.apk"); fi
+          ls -l android/app/build/outputs/apk/release/ || true
+          ls -l android/app/build/outputs/apk/smoke/ || true
+          if [ "${#ASSETS[@]}" -eq 0 ]; then echo "no installable APK was produced"; exit 1; fi
+          gh release create "smoke-${{ github.run_id }}" \
+            --title "Smoke build ${{ github.run_id }}" \
+            --notes "Minified release builds published so one can be installed for a smoke test. The release APK carries the retained release key; the side-by-side smoke build carries a throwaway debug key and is not for distribution." \
+            --draft \
+            "${ASSETS[@]}"
+
+      - name: Measure the APK and put it on the record
+        working-directory: android
+        run: |
+          set -euo pipefail
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          BYTES=$(stat -c%s "$APK")
+          MB=$(awk -v b="$BYTES" 'BEGIN { printf "%.2f", b/1048576 }')
+          {
+            echo "### Release APK"
+            echo ""
+            echo "| what | value |"
+            echo "| --- | --- |"
+            echo "| file | \`$(basename "$APK")\` |"
+            echo "| bytes | $BYTES |"
+            echo "| MB | $MB |"
+            echo "| minified (R8) | on |"
+            echo "| resources shrunk | on |"
+            echo ""
+            echo "Baseline before shrinking: 13,402,656 bytes (13.40 MB, versionCode 40)."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "release APK: $APK $BYTES bytes ($MB MB)"
+          ls -l app/build/mapping/release/mapping.txt 2>/dev/null || true
+
+      - name: Keep the APK and the mapping file
+        uses: actions/upload-artifact@v4
+        with:
+          name: azverba-release-unsigned
+          path: |
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/mapping/release/mapping.txt
+          retention-days: 14
+          if-no-files-found: error
+
+  tests:
+    name: Unit tests (chunk ${{ matrix.chunk }} of 4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3]
+    env:
+      QE_TEST_HEAP: 2g
+      QE_FORK_EVERY: "8"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Prepare Android SDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          if [ ! -d "$SDK/platforms/android-35" ]; then
+            yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Cache Robolectric android-all jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-${{ hashFiles('android/app/build.gradle.kts') }}
+          restore-keys: robolectric-${{ runner.os }}-
+
+      - name: Header for the run summary
+        run: |
+          echo "| chunk | tests | passed | failed | errors | skipped |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| --- | --- | --- | --- | --- | --- |" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run chunk ${{ matrix.chunk }}
+        working-directory: android
+        run: ./ci/run-test-chunk.sh ${{ matrix.chunk }} 4
+
+      - name: Keep the test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-test-results-chunk-${{ matrix.chunk }}
+          path: android/app/build/reports/tests/testDebugUnitTest
+          retention-days: 14
+          if-no-files-found: ignore

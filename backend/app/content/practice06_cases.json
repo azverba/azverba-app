@@ -1,0 +1,2426 @@
+[
+  {
+    "unit_id": "work-writing-observations-learn",
+    "text": "Mona inspected 90 covers from lot L84 at the receiving station. Five had scratches. She placed the lot on hold and attached photographs. The transport history has not been reviewed, so the cause remains unverified. Untested stock is outside this inspection record. No release approval is recorded. Please review the recorded sample, confirm who owns the next evidence check and identify the person authorized to review the hold. The cause and any release decision must remain open until their separate reviews are recorded.",
+    "answers": {
+      "0": "L84",
+      "1": "90",
+      "2": "The covers were inspected.",
+      "3": "unverified"
+    },
+    "expected": {
+      "word_count": 83,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": true,
+          "detail": "83 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": true,
+          "detail": "Detected: L84, 90, Mona"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": true,
+          "detail": "Detected: five"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": true,
+          "detail": "Detected: please"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "Use was with one lot and were with several items: The lot was held; five covers were rejected. Passive voice need not invent an actor. Use the active when the record names the responsible person.",
+          "explanation_ar": "was للمفرد وwere للجمع. المبني للمجهول مش مبرر لاختراع منفذ، والمعلوم مفيد لما السجل يحدد الشخص."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "An observation reports what was recorded. A hypothesis offers an explanation to investigate. A release decision needs its own authority. Keep these three jobs separate. Report the inspected denominator, not just the defect count. If only a sample was checked, do not turn a finding about that sample into a claim about every item. A short, precise finding is more useful than an impressive sentence that changes the evidence.",
+          "explanation_ar": "الملاحظة بتقول إيه اللي اتسجل. الفرضية تفسير محتاج اختبار. وقرار الاستخدام محتاج صلاحية مستقلة. حافظ على عدد المفحوص والعيب، وما تعممش نتيجة العينة على كل القطع."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-observations-learn",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Use was with one lot and were with several items: The lot was held; five covers were rejected. Passive voice need not invent an actor. Use the active when the record names the responsible person.",
+          "explanation_ar": "was للمفرد وwere للجمع. المبني للمجهول مش مبرر لاختراع منفذ، والمعلوم مفيد لما السجل يحدد الشخص."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "An observation reports what was recorded. A hypothesis offers an explanation to investigate. A release decision needs its own authority. Keep these three jobs separate. Report the inspected denominator, not just the defect count. If only a sample was checked, do not turn a finding about that sample into a claim about every item. A short, precise finding is more useful than an impressive sentence that changes the evidence.",
+          "explanation_ar": "الملاحظة بتقول إيه اللي اتسجل. الفرضية تفسير محتاج اختبار. وقرار الاستخدام محتاج صلاحية مستقلة. حافظ على عدد المفحوص والعيب، وما تعممش نتيجة العينة على كل القطع."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-observations-learn",
+    "text": "work-writing-observations-learn 999 WrongName",
+    "answers": {
+      "0": "not L84"
+    },
+    "expected": {
+      "word_count": 3,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "3 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Use was with one lot and were with several items: The lot was held; five covers were rejected. Passive voice need not invent an actor. Use the active when the record names the responsible person.",
+          "explanation_ar": "was للمفرد وwere للجمع. المبني للمجهول مش مبرر لاختراع منفذ، والمعلوم مفيد لما السجل يحدد الشخص."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "An observation reports what was recorded. A hypothesis offers an explanation to investigate. A release decision needs its own authority. Keep these three jobs separate. Report the inspected denominator, not just the defect count. If only a sample was checked, do not turn a finding about that sample into a claim about every item. A short, precise finding is more useful than an impressive sentence that changes the evidence.",
+          "explanation_ar": "الملاحظة بتقول إيه اللي اتسجل. الفرضية تفسير محتاج اختبار. وقرار الاستخدام محتاج صلاحية مستقلة. حافظ على عدد المفحوص والعيب، وما تعممش نتيجة العينة على كل القطع."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-observations-guided",
+    "text": "Hassan inspected 120 cartons from lot N32 before dispatch. Seven had torn corners. He recorded the sample result and held the lot for review. No comparison with the loading record is available. The cause remains unverified. The finding does not describe cartons outside the sample, and no dispatch approval is recorded. Please review the recorded sample, confirm who owns the next evidence check and identify the person authorized to review the hold. The cause and any release decision must remain open until their separate reviews are recorded.",
+    "answers": {
+      "0": "N32",
+      "1": "120",
+      "2": "One carton was held.",
+      "3": "no"
+    },
+    "expected": {
+      "word_count": 87,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": true,
+          "detail": "87 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": true,
+          "detail": "Detected: N32, 120, Hassan"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": true,
+          "detail": "Detected: seven"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": true,
+          "detail": "Detected: please"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "Use was with one lot and were with several items: The lot was held; five covers were rejected. Passive voice need not invent an actor. Use the active when the record names the responsible person.",
+          "explanation_ar": "was للمفرد وwere للجمع. المبني للمجهول مش مبرر لاختراع منفذ، والمعلوم مفيد لما السجل يحدد الشخص."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "An observation reports what was recorded. A hypothesis offers an explanation to investigate. A release decision needs its own authority. Keep these three jobs separate. Report the inspected denominator, not just the defect count. If only a sample was checked, do not turn a finding about that sample into a claim about every item. A short, precise finding is more useful than an impressive sentence that changes the evidence.",
+          "explanation_ar": "الملاحظة بتقول إيه اللي اتسجل. الفرضية تفسير محتاج اختبار. وقرار الاستخدام محتاج صلاحية مستقلة. حافظ على عدد المفحوص والعيب، وما تعممش نتيجة العينة على كل القطع."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-observations-guided",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Use was with one lot and were with several items: The lot was held; five covers were rejected. Passive voice need not invent an actor. Use the active when the record names the responsible person.",
+          "explanation_ar": "was للمفرد وwere للجمع. المبني للمجهول مش مبرر لاختراع منفذ، والمعلوم مفيد لما السجل يحدد الشخص."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "An observation reports what was recorded. A hypothesis offers an explanation to investigate. A release decision needs its own authority. Keep these three jobs separate. Report the inspected denominator, not just the defect count. If only a sample was checked, do not turn a finding about that sample into a claim about every item. A short, precise finding is more useful than an impressive sentence that changes the evidence.",
+          "explanation_ar": "الملاحظة بتقول إيه اللي اتسجل. الفرضية تفسير محتاج اختبار. وقرار الاستخدام محتاج صلاحية مستقلة. حافظ على عدد المفحوص والعيب، وما تعممش نتيجة العينة على كل القطع."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-observations-guided",
+    "text": "work-writing-observations-guided 999 WrongName",
+    "answers": {
+      "0": "not N32"
+    },
+    "expected": {
+      "word_count": 3,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "3 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Use was with one lot and were with several items: The lot was held; five covers were rejected. Passive voice need not invent an actor. Use the active when the record names the responsible person.",
+          "explanation_ar": "was للمفرد وwere للجمع. المبني للمجهول مش مبرر لاختراع منفذ، والمعلوم مفيد لما السجل يحدد الشخص."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "An observation reports what was recorded. A hypothesis offers an explanation to investigate. A release decision needs its own authority. Keep these three jobs separate. Report the inspected denominator, not just the defect count. If only a sample was checked, do not turn a finding about that sample into a claim about every item. A short, precise finding is more useful than an impressive sentence that changes the evidence.",
+          "explanation_ar": "الملاحظة بتقول إيه اللي اتسجل. الفرضية تفسير محتاج اختبار. وقرار الاستخدام محتاج صلاحية مستقلة. حافظ على عدد المفحوص والعيب، وما تعممش نتيجة العينة على كل القطع."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-observations-transfer",
+    "text": "Nour checked 75 brackets from lot V57 during receiving inspection. Three had bent tabs. The lot remains on hold. The supplier suggested transport damage, but no transport evidence has been checked. Other lots were not included. No person authorized to release the lot has made a recorded decision. Please review the recorded sample, confirm who owns the next evidence check and identify the person authorized to review the hold. The cause and any release decision must remain open until their separate reviews are recorded.",
+    "answers": {
+      "0": "V57",
+      "1": "75",
+      "2": "Three parts were checked.",
+      "3": "no"
+    },
+    "expected": {
+      "word_count": 84,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": true,
+          "detail": "84 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": true,
+          "detail": "Detected: V57, 75, Nour"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": true,
+          "detail": "Detected: three"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": true,
+          "detail": "Detected: please"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "Use was with one lot and were with several items: The lot was held; five covers were rejected. Passive voice need not invent an actor. Use the active when the record names the responsible person.",
+          "explanation_ar": "was للمفرد وwere للجمع. المبني للمجهول مش مبرر لاختراع منفذ، والمعلوم مفيد لما السجل يحدد الشخص."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "An observation reports what was recorded. A hypothesis offers an explanation to investigate. A release decision needs its own authority. Keep these three jobs separate. Report the inspected denominator, not just the defect count. If only a sample was checked, do not turn a finding about that sample into a claim about every item. A short, precise finding is more useful than an impressive sentence that changes the evidence.",
+          "explanation_ar": "الملاحظة بتقول إيه اللي اتسجل. الفرضية تفسير محتاج اختبار. وقرار الاستخدام محتاج صلاحية مستقلة. حافظ على عدد المفحوص والعيب، وما تعممش نتيجة العينة على كل القطع."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-observations-transfer",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Use was with one lot and were with several items: The lot was held; five covers were rejected. Passive voice need not invent an actor. Use the active when the record names the responsible person.",
+          "explanation_ar": "was للمفرد وwere للجمع. المبني للمجهول مش مبرر لاختراع منفذ، والمعلوم مفيد لما السجل يحدد الشخص."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "An observation reports what was recorded. A hypothesis offers an explanation to investigate. A release decision needs its own authority. Keep these three jobs separate. Report the inspected denominator, not just the defect count. If only a sample was checked, do not turn a finding about that sample into a claim about every item. A short, precise finding is more useful than an impressive sentence that changes the evidence.",
+          "explanation_ar": "الملاحظة بتقول إيه اللي اتسجل. الفرضية تفسير محتاج اختبار. وقرار الاستخدام محتاج صلاحية مستقلة. حافظ على عدد المفحوص والعيب، وما تعممش نتيجة العينة على كل القطع."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-observations-transfer",
+    "text": "work-writing-observations-transfer 999 WrongName",
+    "answers": {
+      "0": "not V57"
+    },
+    "expected": {
+      "word_count": 3,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "3 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Use was with one lot and were with several items: The lot was held; five covers were rejected. Passive voice need not invent an actor. Use the active when the record names the responsible person.",
+          "explanation_ar": "was للمفرد وwere للجمع. المبني للمجهول مش مبرر لاختراع منفذ، والمعلوم مفيد لما السجل يحدد الشخص."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "An observation reports what was recorded. A hypothesis offers an explanation to investigate. A release decision needs its own authority. Keep these three jobs separate. Report the inspected denominator, not just the defect count. If only a sample was checked, do not turn a finding about that sample into a claim about every item. A short, precise finding is more useful than an impressive sentence that changes the evidence.",
+          "explanation_ar": "الملاحظة بتقول إيه اللي اتسجل. الفرضية تفسير محتاج اختبار. وقرار الاستخدام محتاج صلاحية مستقلة. حافظ على عدد المفحوص والعيب، وما تعممش نتيجة العينة على كل القطع."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-chronology-learn",
+    "text": "Salma inspected 60 connectors from lot J24 at 08:20 and found four loose pins. The fixture was adjusted at 09:10. The next sample has not yet been inspected. Salma owns the verification update due at 13:00. The lot remains on hold; the adjustment is not recorded as a verified solution. Please confirm whether the follow-up check has taken place and provide its actual result when available. Keep the completed change separate from the verification still pending. This update does not establish that the change solved the problem or authorize release.",
+    "answers": {
+      "0": "J24",
+      "1": "60",
+      "2": "Did the team inspect the next sample?",
+      "3": "timing"
+    },
+    "expected": {
+      "word_count": 90,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": true,
+          "detail": "90 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": true,
+          "detail": "Detected: J24, 60, Salma"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": true,
+          "detail": "Detected: four"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": true,
+          "detail": "Detected: please"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "We replaced the fixture at 09:10 reports an event. We have not yet checked the next sample reports an open verification. Do not replace the latter with We verified the change.",
+          "explanation_ar": "فرق بين حدث تم وتحقق لسه مفتوح. مش معنى تغيير المثبت إننا تحققنا من النتيجة."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "A completed action and an unresolved state can both be true. An engineer inspected a sample, but the team has not yet verified the new process. Use past simple for a dated action. Use present perfect with not yet when the record describes verification still outstanding. Before and after show sequence, not necessarily cause. Finish with the evidence needed next, rather than a confident conclusion that the record does not support.",
+          "explanation_ar": "ممكن الإجراء يكون اتنفذ والتحقق لسه ناقص. الماضي للواقعة المكتملة، وhas أو have not yet للحالة اللي التحقق منها ما اكتملش. ترتيب الأحداث وحده مش دليل سببي."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-chronology-learn",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "We replaced the fixture at 09:10 reports an event. We have not yet checked the next sample reports an open verification. Do not replace the latter with We verified the change.",
+          "explanation_ar": "فرق بين حدث تم وتحقق لسه مفتوح. مش معنى تغيير المثبت إننا تحققنا من النتيجة."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A completed action and an unresolved state can both be true. An engineer inspected a sample, but the team has not yet verified the new process. Use past simple for a dated action. Use present perfect with not yet when the record describes verification still outstanding. Before and after show sequence, not necessarily cause. Finish with the evidence needed next, rather than a confident conclusion that the record does not support.",
+          "explanation_ar": "ممكن الإجراء يكون اتنفذ والتحقق لسه ناقص. الماضي للواقعة المكتملة، وhas أو have not yet للحالة اللي التحقق منها ما اكتملش. ترتيب الأحداث وحده مش دليل سببي."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-chronology-learn",
+    "text": "work-writing-chronology-learn 999 WrongName",
+    "answers": {
+      "0": "not J24"
+    },
+    "expected": {
+      "word_count": 3,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "3 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "We replaced the fixture at 09:10 reports an event. We have not yet checked the next sample reports an open verification. Do not replace the latter with We verified the change.",
+          "explanation_ar": "فرق بين حدث تم وتحقق لسه مفتوح. مش معنى تغيير المثبت إننا تحققنا من النتيجة."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A completed action and an unresolved state can both be true. An engineer inspected a sample, but the team has not yet verified the new process. Use past simple for a dated action. Use present perfect with not yet when the record describes verification still outstanding. Before and after show sequence, not necessarily cause. Finish with the evidence needed next, rather than a confident conclusion that the record does not support.",
+          "explanation_ar": "ممكن الإجراء يكون اتنفذ والتحقق لسه ناقص. الماضي للواقعة المكتملة، وhas أو have not yet للحالة اللي التحقق منها ما اكتملش. ترتيب الأحداث وحده مش دليل سببي."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-chronology-guided",
+    "text": "Youssef checked 100 housings from lot B63 at 07:40 and recorded six uneven gaps. A guide was changed at 10:15. No post-change measurements are recorded. Youssef will provide a verification update by 15:30. The lot is on hold, and the cause has not been confirmed. Please confirm whether the follow-up check has taken place and provide its actual result when available. Keep the completed change separate from the verification still pending. This update does not establish that the change solved the problem or authorize release.",
+    "answers": {
+      "0": "B63",
+      "1": "100",
+      "2": "has",
+      "3": "no"
+    },
+    "expected": {
+      "word_count": 85,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": true,
+          "detail": "85 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": true,
+          "detail": "Detected: B63, 100, Youssef"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": true,
+          "detail": "Detected: six"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": true,
+          "detail": "Detected: please"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "We replaced the fixture at 09:10 reports an event. We have not yet checked the next sample reports an open verification. Do not replace the latter with We verified the change.",
+          "explanation_ar": "فرق بين حدث تم وتحقق لسه مفتوح. مش معنى تغيير المثبت إننا تحققنا من النتيجة."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "A completed action and an unresolved state can both be true. An engineer inspected a sample, but the team has not yet verified the new process. Use past simple for a dated action. Use present perfect with not yet when the record describes verification still outstanding. Before and after show sequence, not necessarily cause. Finish with the evidence needed next, rather than a confident conclusion that the record does not support.",
+          "explanation_ar": "ممكن الإجراء يكون اتنفذ والتحقق لسه ناقص. الماضي للواقعة المكتملة، وhas أو have not yet للحالة اللي التحقق منها ما اكتملش. ترتيب الأحداث وحده مش دليل سببي."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-chronology-guided",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "We replaced the fixture at 09:10 reports an event. We have not yet checked the next sample reports an open verification. Do not replace the latter with We verified the change.",
+          "explanation_ar": "فرق بين حدث تم وتحقق لسه مفتوح. مش معنى تغيير المثبت إننا تحققنا من النتيجة."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A completed action and an unresolved state can both be true. An engineer inspected a sample, but the team has not yet verified the new process. Use past simple for a dated action. Use present perfect with not yet when the record describes verification still outstanding. Before and after show sequence, not necessarily cause. Finish with the evidence needed next, rather than a confident conclusion that the record does not support.",
+          "explanation_ar": "ممكن الإجراء يكون اتنفذ والتحقق لسه ناقص. الماضي للواقعة المكتملة، وhas أو have not yet للحالة اللي التحقق منها ما اكتملش. ترتيب الأحداث وحده مش دليل سببي."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-chronology-guided",
+    "text": "work-writing-chronology-guided 999 WrongName",
+    "answers": {
+      "0": "not B63"
+    },
+    "expected": {
+      "word_count": 3,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "3 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "We replaced the fixture at 09:10 reports an event. We have not yet checked the next sample reports an open verification. Do not replace the latter with We verified the change.",
+          "explanation_ar": "فرق بين حدث تم وتحقق لسه مفتوح. مش معنى تغيير المثبت إننا تحققنا من النتيجة."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A completed action and an unresolved state can both be true. An engineer inspected a sample, but the team has not yet verified the new process. Use past simple for a dated action. Use present perfect with not yet when the record describes verification still outstanding. Before and after show sequence, not necessarily cause. Finish with the evidence needed next, rather than a confident conclusion that the record does not support.",
+          "explanation_ar": "ممكن الإجراء يكون اتنفذ والتحقق لسه ناقص. الماضي للواقعة المكتملة، وhas أو have not yet للحالة اللي التحقق منها ما اكتملش. ترتيب الأحداث وحده مش دليل سببي."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-chronology-transfer",
+    "text": "Heba inspected 80 boards from lot E91 at 09:00 and observed two power failures. A connector setting was changed at 11:20. The follow-up trial has not yet started. Heba owns the update due at 16:00. No effectiveness result or release approval is recorded; the lot remains on hold. Please confirm whether the follow-up check has taken place and provide its actual result when available. Keep the completed change separate from the verification still pending. This update does not establish that the change solved the problem or authorize release.",
+    "answers": {
+      "0": "E91",
+      "1": "80",
+      "2": "Has",
+      "3": "no"
+    },
+    "expected": {
+      "word_count": 88,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": true,
+          "detail": "88 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": true,
+          "detail": "Detected: E91, 80, Heba"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": true,
+          "detail": "Detected: two"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": true,
+          "detail": "Detected: please"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "We replaced the fixture at 09:10 reports an event. We have not yet checked the next sample reports an open verification. Do not replace the latter with We verified the change.",
+          "explanation_ar": "فرق بين حدث تم وتحقق لسه مفتوح. مش معنى تغيير المثبت إننا تحققنا من النتيجة."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "A completed action and an unresolved state can both be true. An engineer inspected a sample, but the team has not yet verified the new process. Use past simple for a dated action. Use present perfect with not yet when the record describes verification still outstanding. Before and after show sequence, not necessarily cause. Finish with the evidence needed next, rather than a confident conclusion that the record does not support.",
+          "explanation_ar": "ممكن الإجراء يكون اتنفذ والتحقق لسه ناقص. الماضي للواقعة المكتملة، وhas أو have not yet للحالة اللي التحقق منها ما اكتملش. ترتيب الأحداث وحده مش دليل سببي."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-chronology-transfer",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "We replaced the fixture at 09:10 reports an event. We have not yet checked the next sample reports an open verification. Do not replace the latter with We verified the change.",
+          "explanation_ar": "فرق بين حدث تم وتحقق لسه مفتوح. مش معنى تغيير المثبت إننا تحققنا من النتيجة."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A completed action and an unresolved state can both be true. An engineer inspected a sample, but the team has not yet verified the new process. Use past simple for a dated action. Use present perfect with not yet when the record describes verification still outstanding. Before and after show sequence, not necessarily cause. Finish with the evidence needed next, rather than a confident conclusion that the record does not support.",
+          "explanation_ar": "ممكن الإجراء يكون اتنفذ والتحقق لسه ناقص. الماضي للواقعة المكتملة، وhas أو have not yet للحالة اللي التحقق منها ما اكتملش. ترتيب الأحداث وحده مش دليل سببي."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-chronology-transfer",
+    "text": "work-writing-chronology-transfer 999 WrongName",
+    "answers": {
+      "0": "not E91"
+    },
+    "expected": {
+      "word_count": 3,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "3 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "We replaced the fixture at 09:10 reports an event. We have not yet checked the next sample reports an open verification. Do not replace the latter with We verified the change.",
+          "explanation_ar": "فرق بين حدث تم وتحقق لسه مفتوح. مش معنى تغيير المثبت إننا تحققنا من النتيجة."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A completed action and an unresolved state can both be true. An engineer inspected a sample, but the team has not yet verified the new process. Use past simple for a dated action. Use present perfect with not yet when the record describes verification still outstanding. Before and after show sequence, not necessarily cause. Finish with the evidence needed next, rather than a confident conclusion that the record does not support.",
+          "explanation_ar": "ممكن الإجراء يكون اتنفذ والتحقق لسه ناقص. الماضي للواقعة المكتملة، وhas أو have not yet للحالة اللي التحقق منها ما اكتملش. ترتيب الأحداث وحده مش دليل سببي."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-requests-learn",
+    "text": "Amal recorded eight damaged corners among 140 sampled panels from lot S46. Sorting is planned in Warehouse C, but it has not started. Customer-stock coverage is unknown. The supplier has not named a sorting owner. Amal proposes an update by 14:00; the supplier has not accepted that time. The lot remains on hold. Could you confirm the containment scope, identify its owner and tell us whether the proposed update time is feasible? If it is not, please propose a time you can meet. Please distinguish local sorting from customer-stock coverage. This request does not promise release or report an accepted deadline.",
+    "answers": {
+      "0": "S46",
+      "1": "140",
+      "2": "Could you confirm the scope?",
+      "3": "proposed"
+    },
+    "expected": {
+      "word_count": 101,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": true,
+          "detail": "101 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": true,
+          "detail": "Detected: S46, 140, Amal"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": true,
+          "detail": "Detected: eight"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": true,
+          "detail": "Detected: please, could you, if"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "Could you confirm the scope? uses confirm, not confirmed. Please could you identify an owner? requests an action without claiming that anyone has accepted it.",
+          "explanation_ar": "بعد Could you الفعل في المصدر. الطلب مش معناه إن الشخص وافق على التنفيذ."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "A useful request says what evidence is missing and who should confirm it. Be polite without becoming vague. Could you confirm the affected stock? is more useful than Please do the needful. A proposed deadline is not an accepted commitment. If a deadline has not been agreed, ask whether it is feasible. Keep sorting at one warehouse separate from coverage at the customer. End with a specific response you need, not a release promise.",
+          "explanation_ar": "حدد المطلوب من الرد: نطاق أو مسؤول أو موعد. الموعد المقترح مش التزام متفق عليه. والفرز في مخزن واحد مش دليل على حماية مخزون العميل."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-requests-learn",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Could you confirm the scope? uses confirm, not confirmed. Please could you identify an owner? requests an action without claiming that anyone has accepted it.",
+          "explanation_ar": "بعد Could you الفعل في المصدر. الطلب مش معناه إن الشخص وافق على التنفيذ."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A useful request says what evidence is missing and who should confirm it. Be polite without becoming vague. Could you confirm the affected stock? is more useful than Please do the needful. A proposed deadline is not an accepted commitment. If a deadline has not been agreed, ask whether it is feasible. Keep sorting at one warehouse separate from coverage at the customer. End with a specific response you need, not a release promise.",
+          "explanation_ar": "حدد المطلوب من الرد: نطاق أو مسؤول أو موعد. الموعد المقترح مش التزام متفق عليه. والفرز في مخزن واحد مش دليل على حماية مخزون العميل."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-requests-learn",
+    "text": "work-writing-requests-learn 999 WrongName",
+    "answers": {
+      "0": "not S46"
+    },
+    "expected": {
+      "word_count": 3,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "3 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Could you confirm the scope? uses confirm, not confirmed. Please could you identify an owner? requests an action without claiming that anyone has accepted it.",
+          "explanation_ar": "بعد Could you الفعل في المصدر. الطلب مش معناه إن الشخص وافق على التنفيذ."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A useful request says what evidence is missing and who should confirm it. Be polite without becoming vague. Could you confirm the affected stock? is more useful than Please do the needful. A proposed deadline is not an accepted commitment. If a deadline has not been agreed, ask whether it is feasible. Keep sorting at one warehouse separate from coverage at the customer. End with a specific response you need, not a release promise.",
+          "explanation_ar": "حدد المطلوب من الرد: نطاق أو مسؤول أو موعد. الموعد المقترح مش التزام متفق عليه. والفرز في مخزن واحد مش دليل على حماية مخزون العميل."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-requests-guided",
+    "text": "Karim found nine unreadable codes among 200 sampled labels from lot K72. The supplier proposes sorting its local stock. No customer-stock trace is available, and no sorting owner is recorded. Karim requests an update by 11:30, but that timing is not agreed. The lot remains on hold. Could you confirm the containment scope, identify its owner and tell us whether the proposed update time is feasible? If it is not, please propose a time you can meet. Please distinguish local sorting from customer-stock coverage. This request does not promise release or report an accepted deadline.",
+    "answers": {
+      "0": "K72",
+      "1": "200",
+      "2": "Could you identify an owner?",
+      "3": "unknown"
+    },
+    "expected": {
+      "word_count": 95,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": true,
+          "detail": "95 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": true,
+          "detail": "Detected: K72, 200, Karim"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": true,
+          "detail": "Detected: nine"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": true,
+          "detail": "Detected: please, could you, if"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "Could you confirm the scope? uses confirm, not confirmed. Please could you identify an owner? requests an action without claiming that anyone has accepted it.",
+          "explanation_ar": "بعد Could you الفعل في المصدر. الطلب مش معناه إن الشخص وافق على التنفيذ."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "A useful request says what evidence is missing and who should confirm it. Be polite without becoming vague. Could you confirm the affected stock? is more useful than Please do the needful. A proposed deadline is not an accepted commitment. If a deadline has not been agreed, ask whether it is feasible. Keep sorting at one warehouse separate from coverage at the customer. End with a specific response you need, not a release promise.",
+          "explanation_ar": "حدد المطلوب من الرد: نطاق أو مسؤول أو موعد. الموعد المقترح مش التزام متفق عليه. والفرز في مخزن واحد مش دليل على حماية مخزون العميل."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-requests-guided",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Could you confirm the scope? uses confirm, not confirmed. Please could you identify an owner? requests an action without claiming that anyone has accepted it.",
+          "explanation_ar": "بعد Could you الفعل في المصدر. الطلب مش معناه إن الشخص وافق على التنفيذ."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A useful request says what evidence is missing and who should confirm it. Be polite without becoming vague. Could you confirm the affected stock? is more useful than Please do the needful. A proposed deadline is not an accepted commitment. If a deadline has not been agreed, ask whether it is feasible. Keep sorting at one warehouse separate from coverage at the customer. End with a specific response you need, not a release promise.",
+          "explanation_ar": "حدد المطلوب من الرد: نطاق أو مسؤول أو موعد. الموعد المقترح مش التزام متفق عليه. والفرز في مخزن واحد مش دليل على حماية مخزون العميل."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-requests-guided",
+    "text": "work-writing-requests-guided 999 WrongName",
+    "answers": {
+      "0": "not K72"
+    },
+    "expected": {
+      "word_count": 3,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "3 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Could you confirm the scope? uses confirm, not confirmed. Please could you identify an owner? requests an action without claiming that anyone has accepted it.",
+          "explanation_ar": "بعد Could you الفعل في المصدر. الطلب مش معناه إن الشخص وافق على التنفيذ."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A useful request says what evidence is missing and who should confirm it. Be polite without becoming vague. Could you confirm the affected stock? is more useful than Please do the needful. A proposed deadline is not an accepted commitment. If a deadline has not been agreed, ask whether it is feasible. Keep sorting at one warehouse separate from coverage at the customer. End with a specific response you need, not a release promise.",
+          "explanation_ar": "حدد المطلوب من الرد: نطاق أو مسؤول أو موعد. الموعد المقترح مش التزام متفق عليه. والفرز في مخزن واحد مش دليل على حماية مخزون العميل."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-requests-transfer",
+    "text": "Reem found five missing labels among 110 sampled cartons from lot D35. Sorting has started in Warehouse A only. No evidence covers customer stock. A sorting owner has not been confirmed. Reem proposes an update by 15:00 and needs the supplier to confirm feasibility. The hold remains in force. Could you confirm the containment scope, identify its owner and tell us whether the proposed update time is feasible? If it is not, please propose a time you can meet. Please distinguish local sorting from customer-stock coverage. This request does not promise release or report an accepted deadline.",
+    "answers": {
+      "0": "D35",
+      "1": "110",
+      "2": "by",
+      "3": "no"
+    },
+    "expected": {
+      "word_count": 97,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": true,
+          "detail": "97 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": true,
+          "detail": "Detected: D35, 110, Reem"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": true,
+          "detail": "Detected: five"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": true,
+          "detail": "Detected: please, could you, if"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "Could you confirm the scope? uses confirm, not confirmed. Please could you identify an owner? requests an action without claiming that anyone has accepted it.",
+          "explanation_ar": "بعد Could you الفعل في المصدر. الطلب مش معناه إن الشخص وافق على التنفيذ."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "A useful request says what evidence is missing and who should confirm it. Be polite without becoming vague. Could you confirm the affected stock? is more useful than Please do the needful. A proposed deadline is not an accepted commitment. If a deadline has not been agreed, ask whether it is feasible. Keep sorting at one warehouse separate from coverage at the customer. End with a specific response you need, not a release promise.",
+          "explanation_ar": "حدد المطلوب من الرد: نطاق أو مسؤول أو موعد. الموعد المقترح مش التزام متفق عليه. والفرز في مخزن واحد مش دليل على حماية مخزون العميل."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-requests-transfer",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Could you confirm the scope? uses confirm, not confirmed. Please could you identify an owner? requests an action without claiming that anyone has accepted it.",
+          "explanation_ar": "بعد Could you الفعل في المصدر. الطلب مش معناه إن الشخص وافق على التنفيذ."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A useful request says what evidence is missing and who should confirm it. Be polite without becoming vague. Could you confirm the affected stock? is more useful than Please do the needful. A proposed deadline is not an accepted commitment. If a deadline has not been agreed, ask whether it is feasible. Keep sorting at one warehouse separate from coverage at the customer. End with a specific response you need, not a release promise.",
+          "explanation_ar": "حدد المطلوب من الرد: نطاق أو مسؤول أو موعد. الموعد المقترح مش التزام متفق عليه. والفرز في مخزن واحد مش دليل على حماية مخزون العميل."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-requests-transfer",
+    "text": "work-writing-requests-transfer 999 WrongName",
+    "answers": {
+      "0": "not D35"
+    },
+    "expected": {
+      "word_count": 3,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "3 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Could you confirm the scope? uses confirm, not confirmed. Please could you identify an owner? requests an action without claiming that anyone has accepted it.",
+          "explanation_ar": "بعد Could you الفعل في المصدر. الطلب مش معناه إن الشخص وافق على التنفيذ."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A useful request says what evidence is missing and who should confirm it. Be polite without becoming vague. Could you confirm the affected stock? is more useful than Please do the needful. A proposed deadline is not an accepted commitment. If a deadline has not been agreed, ask whether it is feasible. Keep sorting at one warehouse separate from coverage at the customer. End with a specific response you need, not a release promise.",
+          "explanation_ar": "حدد المطلوب من الرد: نطاق أو مسؤول أو موعد. الموعد المقترح مش التزام متفق عليه. والفرز في مخزن واحد مش دليل على حماية مخزون العميل."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-balanced-update-learn",
+    "text": "For CAPA C86, a fixture was replaced. The next 130 units passed the dimensional check; zero failures were recorded in that sample. The agreed three-week monitoring period is still open. Sorting of held stock continues. Dina owns the effectiveness review. No closure or shipment approval is recorded. Although the initial check is positive, it does not establish effectiveness throughout the agreed monitoring period. Please identify the remaining evidence and confirm the review plan. If that evidence is complete, the authorized reviewer can consider the next decision. This note itself does not grant closure or shipment approval.",
+    "answers": {
+      "0": "C86",
+      "1": "130",
+      "2": "Although",
+      "3": "pending"
+    },
+    "expected": {
+      "word_count": 96,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": true,
+          "detail": "96 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": true,
+          "detail": "Detected: C86, 130, Dina"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": true,
+          "detail": "Detected: zero"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": true,
+          "detail": "Detected: please, if"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "Although the first sample passed, monitoring remains open. Although does not cancel the positive result; it limits what can be concluded from it.",
+          "explanation_ar": "although بتربط النتيجة الإيجابية بحدودها، مش بتنفي النتيجة نفسها."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "A positive initial result matters, but it may cover only part of the required evidence. Use although or however to show that contrast. State the condition next to your recommendation. If the agreed review is incomplete, recommend completing it rather than announcing closure. Separate containment, implementation and effectiveness. Your update should help the authorized reviewer understand what is known and what remains open, not replace that reviewer with an unsupported approval.",
+          "explanation_ar": "النتيجة الأولية الإيجابية مهمة، لكنها مش كل دليل الفاعلية. وضح المقارنة والشرط بجوار التوصية، وافصل الاحتواء عن التنفيذ والفاعلية وقرار الإغلاق."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-balanced-update-learn",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Although the first sample passed, monitoring remains open. Although does not cancel the positive result; it limits what can be concluded from it.",
+          "explanation_ar": "although بتربط النتيجة الإيجابية بحدودها، مش بتنفي النتيجة نفسها."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A positive initial result matters, but it may cover only part of the required evidence. Use although or however to show that contrast. State the condition next to your recommendation. If the agreed review is incomplete, recommend completing it rather than announcing closure. Separate containment, implementation and effectiveness. Your update should help the authorized reviewer understand what is known and what remains open, not replace that reviewer with an unsupported approval.",
+          "explanation_ar": "النتيجة الأولية الإيجابية مهمة، لكنها مش كل دليل الفاعلية. وضح المقارنة والشرط بجوار التوصية، وافصل الاحتواء عن التنفيذ والفاعلية وقرار الإغلاق."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-balanced-update-learn",
+    "text": "work-writing-balanced-update-learn 999 WrongName",
+    "answers": {
+      "0": "not C86"
+    },
+    "expected": {
+      "word_count": 3,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "3 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Although the first sample passed, monitoring remains open. Although does not cancel the positive result; it limits what can be concluded from it.",
+          "explanation_ar": "although بتربط النتيجة الإيجابية بحدودها، مش بتنفي النتيجة نفسها."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A positive initial result matters, but it may cover only part of the required evidence. Use although or however to show that contrast. State the condition next to your recommendation. If the agreed review is incomplete, recommend completing it rather than announcing closure. Separate containment, implementation and effectiveness. Your update should help the authorized reviewer understand what is known and what remains open, not replace that reviewer with an unsupported approval.",
+          "explanation_ar": "النتيجة الأولية الإيجابية مهمة، لكنها مش كل دليل الفاعلية. وضح المقارنة والشرط بجوار التوصية، وافصل الاحتواء عن التنفيذ والفاعلية وقرار الإغلاق."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-balanced-update-guided",
+    "text": "For CAPA A53, a work guide was revised. The next 160 units passed the label check, with zero recorded failures. The agreed two-week monitoring period is incomplete. Containment remains active for the identified stock. Tarek owns the effectiveness review. No closure decision has been approved. Although the initial check is positive, it does not establish effectiveness throughout the agreed monitoring period. Please identify the remaining evidence and confirm the review plan. If that evidence is complete, the authorized reviewer can consider the next decision. This note itself does not grant closure or shipment approval.",
+    "answers": {
+      "0": "A53",
+      "1": "160",
+      "2": "If",
+      "3": "no"
+    },
+    "expected": {
+      "word_count": 94,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": true,
+          "detail": "94 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": true,
+          "detail": "Detected: A53, 160, Tarek"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": true,
+          "detail": "Detected: zero"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": true,
+          "detail": "Detected: please, if"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "Although the first sample passed, monitoring remains open. Although does not cancel the positive result; it limits what can be concluded from it.",
+          "explanation_ar": "although بتربط النتيجة الإيجابية بحدودها، مش بتنفي النتيجة نفسها."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "A positive initial result matters, but it may cover only part of the required evidence. Use although or however to show that contrast. State the condition next to your recommendation. If the agreed review is incomplete, recommend completing it rather than announcing closure. Separate containment, implementation and effectiveness. Your update should help the authorized reviewer understand what is known and what remains open, not replace that reviewer with an unsupported approval.",
+          "explanation_ar": "النتيجة الأولية الإيجابية مهمة، لكنها مش كل دليل الفاعلية. وضح المقارنة والشرط بجوار التوصية، وافصل الاحتواء عن التنفيذ والفاعلية وقرار الإغلاق."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-balanced-update-guided",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Although the first sample passed, monitoring remains open. Although does not cancel the positive result; it limits what can be concluded from it.",
+          "explanation_ar": "although بتربط النتيجة الإيجابية بحدودها، مش بتنفي النتيجة نفسها."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A positive initial result matters, but it may cover only part of the required evidence. Use although or however to show that contrast. State the condition next to your recommendation. If the agreed review is incomplete, recommend completing it rather than announcing closure. Separate containment, implementation and effectiveness. Your update should help the authorized reviewer understand what is known and what remains open, not replace that reviewer with an unsupported approval.",
+          "explanation_ar": "النتيجة الأولية الإيجابية مهمة، لكنها مش كل دليل الفاعلية. وضح المقارنة والشرط بجوار التوصية، وافصل الاحتواء عن التنفيذ والفاعلية وقرار الإغلاق."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-balanced-update-guided",
+    "text": "work-writing-balanced-update-guided 999 WrongName",
+    "answers": {
+      "0": "not A53"
+    },
+    "expected": {
+      "word_count": 3,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "3 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Although the first sample passed, monitoring remains open. Although does not cancel the positive result; it limits what can be concluded from it.",
+          "explanation_ar": "although بتربط النتيجة الإيجابية بحدودها، مش بتنفي النتيجة نفسها."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A positive initial result matters, but it may cover only part of the required evidence. Use although or however to show that contrast. State the condition next to your recommendation. If the agreed review is incomplete, recommend completing it rather than announcing closure. Separate containment, implementation and effectiveness. Your update should help the authorized reviewer understand what is known and what remains open, not replace that reviewer with an unsupported approval.",
+          "explanation_ar": "النتيجة الأولية الإيجابية مهمة، لكنها مش كل دليل الفاعلية. وضح المقارنة والشرط بجوار التوصية، وافصل الاحتواء عن التنفيذ والفاعلية وقرار الإغلاق."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-balanced-update-transfer",
+    "text": "For CAPA F29, a locating pin was replaced. All 95 units in the next checked sample passed, with zero recorded failures. The four-week monitoring period has not ended. Customer-stock coverage remains unverified. Hana owns the effectiveness review. Neither closure nor shipment approval is recorded. Although the initial check is positive, it does not establish effectiveness throughout the agreed monitoring period. Please identify the remaining evidence and confirm the review plan. If that evidence is complete, the authorized reviewer can consider the next decision. This note itself does not grant closure or shipment approval.",
+    "answers": {
+      "0": "F29",
+      "1": "95",
+      "2": "has",
+      "3": "unverified"
+    },
+    "expected": {
+      "word_count": 93,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": true,
+          "detail": "93 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": true,
+          "detail": "Detected: F29, 95, Hana"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": true,
+          "detail": "Detected: zero"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": true,
+          "detail": "Detected: please, if"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": true,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": true,
+          "detected": true,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": true,
+          "detected": true,
+          "explanation": "Although the first sample passed, monitoring remains open. Although does not cancel the positive result; it limits what can be concluded from it.",
+          "explanation_ar": "although بتربط النتيجة الإيجابية بحدودها، مش بتنفي النتيجة نفسها."
+        },
+        {
+          "index": 3,
+          "answered": true,
+          "detected": true,
+          "explanation": "A positive initial result matters, but it may cover only part of the required evidence. Use although or however to show that contrast. State the condition next to your recommendation. If the agreed review is incomplete, recommend completing it rather than announcing closure. Separate containment, implementation and effectiveness. Your update should help the authorized reviewer understand what is known and what remains open, not replace that reviewer with an unsupported approval.",
+          "explanation_ar": "النتيجة الأولية الإيجابية مهمة، لكنها مش كل دليل الفاعلية. وضح المقارنة والشرط بجوار التوصية، وافصل الاحتواء عن التنفيذ والفاعلية وقرار الإغلاق."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-balanced-update-transfer",
+    "text": "",
+    "answers": {},
+    "expected": {
+      "word_count": 0,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "0 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": false,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Although the first sample passed, monitoring remains open. Although does not cancel the positive result; it limits what can be concluded from it.",
+          "explanation_ar": "although بتربط النتيجة الإيجابية بحدودها، مش بتنفي النتيجة نفسها."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A positive initial result matters, but it may cover only part of the required evidence. Use although or however to show that contrast. State the condition next to your recommendation. If the agreed review is incomplete, recommend completing it rather than announcing closure. Separate containment, implementation and effectiveness. Your update should help the authorized reviewer understand what is known and what remains open, not replace that reviewer with an unsupported approval.",
+          "explanation_ar": "النتيجة الأولية الإيجابية مهمة، لكنها مش كل دليل الفاعلية. وضح المقارنة والشرط بجوار التوصية، وافصل الاحتواء عن التنفيذ والفاعلية وقرار الإغلاق."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  },
+  {
+    "unit_id": "work-writing-balanced-update-transfer",
+    "text": "work-writing-balanced-update-transfer 999 WrongName",
+    "answers": {
+      "0": "not F29"
+    },
+    "expected": {
+      "word_count": 3,
+      "checks": [
+        {
+          "id": "length",
+          "label": "Stay within 60-180 words",
+          "detected": false,
+          "detail": "3 words"
+        },
+        {
+          "id": "facts",
+          "label": "Include the case identifier, inspected count and named person",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "quantity",
+          "label": "Include the recorded finding count",
+          "detected": false,
+          "detail": "Detected: none"
+        },
+        {
+          "id": "request",
+          "label": "Include a request or conditional next step",
+          "detected": false,
+          "detail": "Detected: none"
+        }
+      ],
+      "retrieval": [
+        {
+          "index": 0,
+          "answered": true,
+          "detected": false,
+          "explanation": "Preserve the identifier of this case.",
+          "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+        },
+        {
+          "index": 1,
+          "answered": false,
+          "detected": false,
+          "explanation": "Keep the inspected denominator, not only the defect count.",
+          "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+        },
+        {
+          "index": 2,
+          "answered": false,
+          "detected": false,
+          "explanation": "Although the first sample passed, monitoring remains open. Although does not cancel the positive result; it limits what can be concluded from it.",
+          "explanation_ar": "although بتربط النتيجة الإيجابية بحدودها، مش بتنفي النتيجة نفسها."
+        },
+        {
+          "index": 3,
+          "answered": false,
+          "detected": false,
+          "explanation": "A positive initial result matters, but it may cover only part of the required evidence. Use although or however to show that contrast. State the condition next to your recommendation. If the agreed review is incomplete, recommend completing it rather than announcing closure. Separate containment, implementation and effectiveness. Your update should help the authorized reviewer understand what is known and what remains open, not replace that reviewer with an unsupported approval.",
+          "explanation_ar": "النتيجة الأولية الإيجابية مهمة، لكنها مش كل دليل الفاعلية. وضح المقارنة والشرط بجوار التوصية، وافصل الاحتواء عن التنفيذ والفاعلية وقرار الإغلاق."
+        }
+      ],
+      "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance."
+    }
+  }
+]

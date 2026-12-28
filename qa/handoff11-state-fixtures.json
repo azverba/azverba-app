@@ -1,0 +1,3054 @@
+{
+  "valid": [
+    {
+      "version": "handoff-path-1",
+      "index": 11,
+      "steps": [
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "Report D14, outgoing inspection of lot D14 for customer Namaa Retail. All 200 units were inspected on day 1 under recorded account OQ14. Four units were first set aside with a suspected front-panel scratch. After rechecking, unit D14-122 shows a mark on the protective film only; the film will be replaced and the unit returns to the lot. Three units, D14-041, D14-087 and D14-150, carry the panel scratch and remain set aside. The earlier draft claim that the whole lot is scratched is not supported and has been removed. Dispatch is planned for day 3. The disposition of the three units awaits the quality lead’s decision and is not decided in this report. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-0",
+              "at": 1000,
+              "kind": "first",
+              "text": "Report D14, outgoing inspection of lot D14 for customer Namaa Retail. All 200 units were inspected on day 1 under record OQ14. Four units were first set aside with a suspected front-panel scratch. After rechecking, unit D14-122 shows a mark on the protective film only; the film will be replaced and the unit returns to the lot. Three units, D14-041, D14-087 and D14-150, carry the panel scratch and remain set aside. The earlier draft claim that the whole lot is scratched is not supported and has been removed. Dispatch is planned for day 3. The disposition of the three units awaits the quality lead’s decision and is not decided in this report.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-0",
+              "at": 1001,
+              "kind": "revision",
+              "text": "Report D14, outgoing inspection of lot D14 for customer Namaa Retail. All 200 units were inspected on day 1 under recorded account OQ14. Four units were first set aside with a suspected front-panel scratch. After rechecking, unit D14-122 shows a mark on the protective film only; the film will be replaced and the unit returns to the lot. Three units, D14-041, D14-087 and D14-150, carry the panel scratch and remain set aside. The earlier draft claim that the whole lot is scratched is not supported and has been removed. Dispatch is planned for day 3. The disposition of the three units awaits the quality lead’s decision and is not decided in this report. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "Update on lot D14. To be precise, three units, not four, carry the front-panel scratch: unit D14-122 showed a mark on the protective film only and is back in the lot after a film replacement. The recheck recorded account is attached to inspection record OQ14. The lot is not formally held; the draft minutes overstate the position. What remains open is the disposition of the three set-aside units, and that decision sits with the quality lead. Until it is recorded, dispatch planning for day 3 stays tentative. I am not reporting a release or a hold, only the corrected findings and the open decision. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-1",
+              "at": 1010,
+              "kind": "first",
+              "text": "Update on lot D14. To be precise, three units, not four, carry the front-panel scratch: unit D14-122 showed a mark on the protective film only and is back in the lot after a film replacement. The recheck record is attached to inspection record OQ14. The lot is not formally held; the draft minutes overstate the position. What remains open is the disposition of the three set-aside units, and that decision sits with the quality lead. Until it is recorded, dispatch planning for day 3 stays tentative. I am not reporting a release or a hold, only the corrected findings and the open decision.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-1",
+              "at": 1011,
+              "kind": "revision",
+              "text": "Update on lot D14. To be precise, three units, not four, carry the front-panel scratch: unit D14-122 showed a mark on the protective film only and is back in the lot after a film replacement. The recheck recorded account is attached to inspection record OQ14. The lot is not formally held; the draft minutes overstate the position. What remains open is the disposition of the three set-aside units, and that decision sits with the quality lead. Until it is recorded, dispatch planning for day 3 stays tentative. I am not reporting a release or a hold, only the corrected findings and the open decision. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "Agreed action for lot D14. Omar objected that reworking three units would delay packaging for other lots; the lead answered that the recheck protects the dispatch date rather than replacing it. Two actions were agreed: Mona reworks units D14-041, D14-087 and D14-150 today, and the inspection team rechecks all 200 units this evening. If the recheck is clean, the lot will dispatch on day 3 as planned; dispatch is therefore conditional, not guaranteed. Rana said that the customer had asked for same-day notice of any change, so customer service will send a short notice today. Omar asked whether overtime was approved; that question stays open with production management and is not agreed here. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-2",
+              "at": 1020,
+              "kind": "first",
+              "text": "Agreed action for lot D14. Omar objected that reworking three units would delay packaging for other lots; the lead answered that the recheck protects the dispatch date rather than replacing it. Two actions were agreed: Mona reworks units D14-041, D14-087 and D14-150 today, and the inspection team rechecks all 200 units this evening. If the recheck is clean, the lot will dispatch on day 3 as planned; dispatch is therefore conditional, not guaranteed. Rana said that the customer had asked for same-day notice of any change, so customer service will send a short notice today. Omar asked whether overtime was approved; that question stays open with production management and is not agreed here.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-2",
+              "at": 1021,
+              "kind": "revision",
+              "text": "Agreed action for lot D14. Omar objected that reworking three units would delay packaging for other lots; the lead answered that the recheck protects the dispatch date rather than replacing it. Two actions were agreed: Mona reworks units D14-041, D14-087 and D14-150 today, and the inspection team rechecks all 200 units this evening. If the recheck is clean, the lot will dispatch on day 3 as planned; dispatch is therefore conditional, not guaranteed. Rana said that the customer had asked for same-day notice of any change, so customer service will send a short notice today. Omar asked whether overtime was approved; that question stays open with production management and is not agreed here. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "Dear Namaa Retail coordination team, I am writing about lot D14. Our outgoing inspection found a front-panel scratch on three of the 200 units. The three units were reworked under recorded account RW14, and the full lot then passed a complete recheck under record OQ14; both records are attached. Dispatch is scheduled for this afternoon, as planned. Could you confirm the corrected delivery note by Thursday, Cairo time? This message reports the records for this lot only; it is not a general quality guarantee. If you need the inspection photos or the rework detail for your own report, I will send them on request. Thank you for the quick turnaround on the earlier notice. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-3",
+              "at": 1030,
+              "kind": "first",
+              "text": "Dear Namaa Retail coordination team, I am writing about lot D14. Our outgoing inspection found a front-panel scratch on three of the 200 units. The three units were reworked under record RW14, and the full lot then passed a complete recheck under record OQ14; both records are attached. Dispatch is scheduled for this afternoon, as planned. Could you confirm the corrected delivery note by Thursday, Cairo time? This message reports the records for this lot only; it is not a general quality guarantee. If you need the inspection photos or the rework detail for your own report, I will send them on request. Thank you for the quick turnaround on the earlier notice.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-3",
+              "at": 1031,
+              "kind": "revision",
+              "text": "Dear Namaa Retail coordination team, I am writing about lot D14. Our outgoing inspection found a front-panel scratch on three of the 200 units. The three units were reworked under recorded account RW14, and the full lot then passed a complete recheck under record OQ14; both records are attached. Dispatch is scheduled for this afternoon, as planned. Could you confirm the corrected delivery note by Thursday, Cairo time? This message reports the records for this lot only; it is not a general quality guarantee. If you need the inspection photos or the rework detail for your own report, I will send them on request. Thank you for the quick turnaround on the earlier notice. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-4",
+              "at": 1040,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-4",
+              "at": 1041,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-5",
+              "at": 1050,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-5",
+              "at": 1051,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-6",
+              "at": 1060,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-6",
+              "at": 1061,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-7",
+              "at": 1070,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-7",
+              "at": 1071,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-8",
+              "at": 1080,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-8",
+              "at": 1081,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-9",
+              "at": 1090,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-9",
+              "at": 1091,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-10",
+              "at": 1100,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-10",
+              "at": 1101,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-11",
+              "at": 1110,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-11",
+              "at": 1111,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {}
+    },
+    {
+      "version": "handoff-path-1",
+      "index": 0,
+      "steps": [
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {
+        "0:0": {
+          "reviews": 4,
+          "streak": 1,
+          "again": 1,
+          "last": 4000,
+          "due": 86404000
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "version": "wrong",
+      "index": 0,
+      "steps": [
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {}
+    },
+    {
+      "version": "handoff-path-1",
+      "index": 12,
+      "steps": [
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {}
+    },
+    {
+      "version": "handoff-path-1",
+      "index": 0,
+      "steps": [],
+      "cards": {}
+    },
+    {
+      "version": "handoff-path-1",
+      "index": 0,
+      "steps": [
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {
+        "bad": {}
+      }
+    },
+    {
+      "version": "handoff-path-1",
+      "index": 0,
+      "steps": [
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": "true",
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {}
+    },
+    {
+      "version": "handoff-path-1",
+      "index": 0,
+      "steps": [
+        {
+          "choices": {
+            "q1": "not-a-choice"
+          },
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {}
+    },
+    {
+      "version": "handoff-path-1",
+      "index": 0,
+      "steps": [
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {}
+    },
+    {
+      "version": "handoff-path-1",
+      "index": 11,
+      "steps": [
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "Report D14, outgoing inspection of lot D14 for customer Namaa Retail. All 200 units were inspected on day 1 under recorded account OQ14. Four units were first set aside with a suspected front-panel scratch. After rechecking, unit D14-122 shows a mark on the protective film only; the film will be replaced and the unit returns to the lot. Three units, D14-041, D14-087 and D14-150, carry the panel scratch and remain set aside. The earlier draft claim that the whole lot is scratched is not supported and has been removed. Dispatch is planned for day 3. The disposition of the three units awaits the quality lead’s decision and is not decided in this report. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-0",
+              "at": 1000,
+              "kind": "first",
+              "text": "Report D14, outgoing inspection of lot D14 for customer Namaa Retail. All 200 units were inspected on day 1 under record OQ14. Four units were first set aside with a suspected front-panel scratch. After rechecking, unit D14-122 shows a mark on the protective film only; the film will be replaced and the unit returns to the lot. Three units, D14-041, D14-087 and D14-150, carry the panel scratch and remain set aside. The earlier draft claim that the whole lot is scratched is not supported and has been removed. Dispatch is planned for day 3. The disposition of the three units awaits the quality lead’s decision and is not decided in this report.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-0",
+              "at": 1001,
+              "kind": "revision",
+              "text": "Report D14, outgoing inspection of lot D14 for customer Namaa Retail. All 200 units were inspected on day 1 under recorded account OQ14. Four units were first set aside with a suspected front-panel scratch. After rechecking, unit D14-122 shows a mark on the protective film only; the film will be replaced and the unit returns to the lot. Three units, D14-041, D14-087 and D14-150, carry the panel scratch and remain set aside. The earlier draft claim that the whole lot is scratched is not supported and has been removed. Dispatch is planned for day 3. The disposition of the three units awaits the quality lead’s decision and is not decided in this report. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "Update on lot D14. To be precise, three units, not four, carry the front-panel scratch: unit D14-122 showed a mark on the protective film only and is back in the lot after a film replacement. The recheck recorded account is attached to inspection record OQ14. The lot is not formally held; the draft minutes overstate the position. What remains open is the disposition of the three set-aside units, and that decision sits with the quality lead. Until it is recorded, dispatch planning for day 3 stays tentative. I am not reporting a release or a hold, only the corrected findings and the open decision. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-0",
+              "at": 1010,
+              "kind": "first",
+              "text": "Update on lot D14. To be precise, three units, not four, carry the front-panel scratch: unit D14-122 showed a mark on the protective film only and is back in the lot after a film replacement. The recheck record is attached to inspection record OQ14. The lot is not formally held; the draft minutes overstate the position. What remains open is the disposition of the three set-aside units, and that decision sits with the quality lead. Until it is recorded, dispatch planning for day 3 stays tentative. I am not reporting a release or a hold, only the corrected findings and the open decision.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-1",
+              "at": 1011,
+              "kind": "revision",
+              "text": "Update on lot D14. To be precise, three units, not four, carry the front-panel scratch: unit D14-122 showed a mark on the protective film only and is back in the lot after a film replacement. The recheck recorded account is attached to inspection record OQ14. The lot is not formally held; the draft minutes overstate the position. What remains open is the disposition of the three set-aside units, and that decision sits with the quality lead. Until it is recorded, dispatch planning for day 3 stays tentative. I am not reporting a release or a hold, only the corrected findings and the open decision. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "Agreed action for lot D14. Omar objected that reworking three units would delay packaging for other lots; the lead answered that the recheck protects the dispatch date rather than replacing it. Two actions were agreed: Mona reworks units D14-041, D14-087 and D14-150 today, and the inspection team rechecks all 200 units this evening. If the recheck is clean, the lot will dispatch on day 3 as planned; dispatch is therefore conditional, not guaranteed. Rana said that the customer had asked for same-day notice of any change, so customer service will send a short notice today. Omar asked whether overtime was approved; that question stays open with production management and is not agreed here. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-2",
+              "at": 1020,
+              "kind": "first",
+              "text": "Agreed action for lot D14. Omar objected that reworking three units would delay packaging for other lots; the lead answered that the recheck protects the dispatch date rather than replacing it. Two actions were agreed: Mona reworks units D14-041, D14-087 and D14-150 today, and the inspection team rechecks all 200 units this evening. If the recheck is clean, the lot will dispatch on day 3 as planned; dispatch is therefore conditional, not guaranteed. Rana said that the customer had asked for same-day notice of any change, so customer service will send a short notice today. Omar asked whether overtime was approved; that question stays open with production management and is not agreed here.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-2",
+              "at": 1021,
+              "kind": "revision",
+              "text": "Agreed action for lot D14. Omar objected that reworking three units would delay packaging for other lots; the lead answered that the recheck protects the dispatch date rather than replacing it. Two actions were agreed: Mona reworks units D14-041, D14-087 and D14-150 today, and the inspection team rechecks all 200 units this evening. If the recheck is clean, the lot will dispatch on day 3 as planned; dispatch is therefore conditional, not guaranteed. Rana said that the customer had asked for same-day notice of any change, so customer service will send a short notice today. Omar asked whether overtime was approved; that question stays open with production management and is not agreed here. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "Dear Namaa Retail coordination team, I am writing about lot D14. Our outgoing inspection found a front-panel scratch on three of the 200 units. The three units were reworked under recorded account RW14, and the full lot then passed a complete recheck under record OQ14; both records are attached. Dispatch is scheduled for this afternoon, as planned. Could you confirm the corrected delivery note by Thursday, Cairo time? This message reports the records for this lot only; it is not a general quality guarantee. If you need the inspection photos or the rework detail for your own report, I will send them on request. Thank you for the quick turnaround on the earlier notice. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-3",
+              "at": 1030,
+              "kind": "first",
+              "text": "Dear Namaa Retail coordination team, I am writing about lot D14. Our outgoing inspection found a front-panel scratch on three of the 200 units. The three units were reworked under record RW14, and the full lot then passed a complete recheck under record OQ14; both records are attached. Dispatch is scheduled for this afternoon, as planned. Could you confirm the corrected delivery note by Thursday, Cairo time? This message reports the records for this lot only; it is not a general quality guarantee. If you need the inspection photos or the rework detail for your own report, I will send them on request. Thank you for the quick turnaround on the earlier notice.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-3",
+              "at": 1031,
+              "kind": "revision",
+              "text": "Dear Namaa Retail coordination team, I am writing about lot D14. Our outgoing inspection found a front-panel scratch on three of the 200 units. The three units were reworked under recorded account RW14, and the full lot then passed a complete recheck under record OQ14; both records are attached. Dispatch is scheduled for this afternoon, as planned. Could you confirm the corrected delivery note by Thursday, Cairo time? This message reports the records for this lot only; it is not a general quality guarantee. If you need the inspection photos or the rework detail for your own report, I will send them on request. Thank you for the quick turnaround on the earlier notice. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": true,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": true,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-4",
+              "at": 1040,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-4",
+              "at": 1041,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-5",
+              "at": 1050,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-5",
+              "at": 1051,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-6",
+              "at": 1060,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-6",
+              "at": 1061,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-7",
+              "at": 1070,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-7",
+              "at": 1071,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-8",
+              "at": 1080,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-8",
+              "at": 1081,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-9",
+              "at": 1090,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-9",
+              "at": 1091,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-10",
+              "at": 1100,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-10",
+              "at": 1101,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "firstChoices": {
+            "q1": "0",
+            "q2": "0",
+            "q3": "0",
+            "q4": "0"
+          },
+          "checked": true,
+          "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+          "reflection": "I corrected the scope and the outstanding request.",
+          "snapshots": [
+            {
+              "id": "first-11",
+              "at": 1110,
+              "kind": "first",
+              "text": "This fictional handoff record preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner.",
+              "reflection": "",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            },
+            {
+              "id": "rev-11",
+              "at": 1111,
+              "kind": "revision",
+              "text": "This fictional handoff recorded account preserves the supplied lot, inspection reference and inspected sample scope. The latest spoken correction must be used rather than the preliminary count or the circulated summary. The recorded actions name one owner each, and dispatch stays conditional on the recorded recheck. No unrecorded release, cause or agreement is assumed. Please identify the outstanding evidence and the appropriate response owner. Confirm a feasible response time in Cairo time without inventing acceptance. This text is test data, not a model response for the learner. Updated.",
+              "reflection": "I corrected the scope and the outstanding request.",
+              "choices": {
+                "q1": "0",
+                "q2": "0",
+                "q3": "0",
+                "q4": "0"
+              },
+              "help": {
+                "audioRequested": false,
+                "transcript": false,
+                "feedback": false,
+                "model": false,
+                "review": false,
+                "language": false
+              }
+            }
+          ],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {}
+    },
+    {
+      "version": "handoff-path-1",
+      "index": 0,
+      "steps": [
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        },
+        {
+          "choices": {},
+          "firstChoices": {},
+          "checked": false,
+          "text": "",
+          "reflection": "",
+          "snapshots": [],
+          "audioRequested": false,
+          "transcript": false,
+          "feedback": false,
+          "model": false,
+          "review": false,
+          "language": false
+        }
+      ],
+      "cards": {
+        "0:0": {
+          "reviews": 4,
+          "streak": 1,
+          "again": 1,
+          "last": 4000,
+          "due": -1
+        }
+      }
+    }
+  ]
+}

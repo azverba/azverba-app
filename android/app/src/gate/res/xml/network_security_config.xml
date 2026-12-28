@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The gate build only: the app is pointed at a backend running on the machine beside the emulator,
+     which the emulator reaches as 10.0.2.2 over plain http. Nothing else is allowed cleartext, and
+     no other variant carries this file, so the APK that can reach a learner keeps
+     usesCleartextTraffic="false" and the platform default. -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

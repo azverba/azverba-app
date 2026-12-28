@@ -1,0 +1,438 @@
+{
+  "version": 1,
+  "limit": 12000,
+  "entries": [
+    {
+      "id": "inspection",
+      "kind": "term",
+      "term": "inspection",
+      "arabic": "فحص",
+      "definition": "A check against stated requirements; the inspected scope must be stated.",
+      "example": "Inspection covered the recorded sample only.",
+      "aliases": [
+        "inspection",
+        "inspected",
+        "inspect",
+        "inspections",
+        "فحص",
+        "الفحص",
+        "فحصنا"
+      ]
+    },
+    {
+      "id": "sample",
+      "kind": "term",
+      "term": "sample",
+      "arabic": "عينة",
+      "definition": "The selected units actually checked, not automatically the entire lot.",
+      "example": "The finding concerns the inspected sample.",
+      "aliases": [
+        "sample",
+        "sampled",
+        "samples",
+        "sampling",
+        "عينة",
+        "العينة",
+        "عينه"
+      ]
+    },
+    {
+      "id": "nonconformity",
+      "kind": "term",
+      "term": "nonconformity",
+      "arabic": "عدم مطابقة",
+      "definition": "A recorded failure to meet a stated requirement. Do not assume its cause.",
+      "example": "The report records the requirement and the nonconformity.",
+      "aliases": [
+        "nonconformity",
+        "nonconformities",
+        "nonconformance",
+        "nonconforming",
+        "عدم مطابقة",
+        "غير مطابق",
+        "غير مطابقة",
+        "غير المطابقة"
+      ]
+    },
+    {
+      "id": "defect",
+      "kind": "term",
+      "term": "defect",
+      "arabic": "عيب",
+      "definition": "A recorded defect. Defect count and count of units with defects are different measures.",
+      "example": "State whether the figure counts defects or nonconforming units.",
+      "aliases": [
+        "defect",
+        "defects",
+        "defective",
+        "عيب",
+        "عيوب",
+        "العيوب"
+      ]
+    },
+    {
+      "id": "crack",
+      "kind": "term",
+      "term": "crack",
+      "arabic": "شرخ",
+      "definition": "A crack observed in a stated part and inspection scope.",
+      "example": "Cracks were observed in the sampled housings.",
+      "aliases": [
+        "crack",
+        "cracks",
+        "cracked",
+        "شرخ",
+        "شروخ",
+        "كسر",
+        "شقوق"
+      ]
+    },
+    {
+      "id": "scratch",
+      "kind": "term",
+      "term": "scratch",
+      "arabic": "خدش",
+      "definition": "An observed surface scratch; describe the recorded requirement and scope.",
+      "example": "The sample finding concerns surface scratches.",
+      "aliases": [
+        "scratch",
+        "scratches",
+        "scratched",
+        "خدش",
+        "خدوش"
+      ]
+    },
+    {
+      "id": "lot",
+      "kind": "term",
+      "term": "lot",
+      "arabic": "دفعة",
+      "definition": "The identified lot or batch in the report, not all production.",
+      "example": "The lot code is recorded separately from the finding.",
+      "aliases": [
+        "lot",
+        "lots",
+        "batch",
+        "batches",
+        "دفعة",
+        "الدفعة",
+        "دفعه"
+      ]
+    },
+    {
+      "id": "hold",
+      "kind": "term",
+      "term": "on hold",
+      "arabic": "معلق",
+      "definition": "The recorded hold status; it is not release approval.",
+      "example": "The lot remains on hold pending authorized review.",
+      "aliases": [
+        "on hold",
+        "hold",
+        "held",
+        "معلق",
+        "تعليق",
+        "محجوز",
+        "معلقة",
+        "معلقه"
+      ]
+    },
+    {
+      "id": "containment",
+      "kind": "term",
+      "term": "containment",
+      "arabic": "احتواء",
+      "definition": "An immediate action scope; it does not by itself establish cause removal.",
+      "example": "Please confirm the containment scope and owner.",
+      "aliases": [
+        "containment",
+        "contained",
+        "احتواء",
+        "الاحتواء"
+      ]
+    },
+    {
+      "id": "sorting",
+      "kind": "term",
+      "term": "sorting",
+      "arabic": "فرز",
+      "definition": "The recorded sorting action and its stated scope.",
+      "example": "Sorting is complete within the recorded scope.",
+      "aliases": [
+        "sorting",
+        "sorted",
+        "sort",
+        "فرز",
+        "الفرز"
+      ]
+    },
+    {
+      "id": "root-cause",
+      "kind": "term",
+      "term": "root cause",
+      "arabic": "سبب جذري",
+      "definition": "A cause that needs supporting verification, not a guess from timing alone.",
+      "example": "The root cause has not yet been verified.",
+      "aliases": [
+        "root cause",
+        "root-cause",
+        "rca",
+        "سبب جذري",
+        "السبب الجذري"
+      ]
+    },
+    {
+      "id": "corrective-action",
+      "kind": "term",
+      "term": "corrective action",
+      "arabic": "إجراء تصحيحي",
+      "definition": "A proposed or implemented action whose status and effectiveness evidence must be distinguished.",
+      "example": "Implementation and effectiveness require separate evidence.",
+      "aliases": [
+        "corrective action",
+        "corrective actions",
+        "capa",
+        "اجراء تصحيحي",
+        "إجراء تصحيحي",
+        "الاجراء التصحيحي"
+      ]
+    },
+    {
+      "id": "owner",
+      "kind": "term",
+      "term": "action owner",
+      "arabic": "مسؤول الإجراء",
+      "definition": "The named person responsible for an agreed action, not automatically its approver.",
+      "example": "Could you confirm the action owner?",
+      "aliases": [
+        "owner",
+        "owners",
+        "assigned",
+        "مسؤول",
+        "مسئول",
+        "المسؤول"
+      ]
+    },
+    {
+      "id": "checkpoint",
+      "kind": "term",
+      "term": "next checkpoint",
+      "arabic": "موعد المتابعة التالي",
+      "definition": "The agreed next review or update, with a date, time and timezone where relevant.",
+      "example": "Please confirm the next checkpoint, including timezone.",
+      "aliases": [
+        "checkpoint",
+        "deadline",
+        "due",
+        "next update",
+        "موعد",
+        "متابعة",
+        "ميعاد"
+      ]
+    },
+    {
+      "id": "production",
+      "kind": "term",
+      "term": "production output",
+      "arabic": "كمية الإنتاج",
+      "definition": "Quantity produced, which may differ from the quantity inspected.",
+      "example": "Production output and inspected quantity are reported separately.",
+      "aliases": [
+        "production",
+        "produced",
+        "output",
+        "انتاج",
+        "إنتاج",
+        "الانتاج",
+        "الإنتاج",
+        "انتجنا"
+      ]
+    },
+    {
+      "id": "rate",
+      "kind": "term",
+      "term": "nonconforming-unit rate",
+      "arabic": "نسبة الوحدات غير المطابقة",
+      "definition": "A rate needs a numerator, denominator, period and defined scope. A detected word does not establish a calculation.",
+      "example": "Please state the denominator and inspection scope for the rate.",
+      "aliases": [
+        "rate",
+        "percentage",
+        "percent",
+        "نسبة",
+        "النسبة",
+        "بالمئة",
+        "بالمائة",
+        "بنسبة"
+      ]
+    },
+    {
+      "id": "handover",
+      "kind": "term",
+      "term": "shift handover",
+      "arabic": "تسليم الوردية",
+      "definition": "Transfer of the recorded status, open actions and next checkpoint.",
+      "example": "The handover preserves the active hold and pending review.",
+      "aliases": [
+        "handover",
+        "hand-over",
+        "shift",
+        "وردية",
+        "الوردية",
+        "تسليم"
+      ]
+    },
+    {
+      "id": "verification",
+      "kind": "term",
+      "term": "verification",
+      "arabic": "تحقق",
+      "definition": "Evidence checking whose actual completion must be recorded separately from a proposal.",
+      "example": "The cause remains unverified.",
+      "aliases": [
+        "verification",
+        "verified",
+        "unverified",
+        "verify",
+        "تحقق",
+        "التحقق",
+        "مؤكد"
+      ]
+    },
+    {
+      "id": "requirement",
+      "kind": "term",
+      "term": "requirement",
+      "arabic": "متطلب",
+      "definition": "The stated requirement and its applicable reference or revision.",
+      "example": "Please confirm the applicable requirement revision.",
+      "aliases": [
+        "requirement",
+        "requirements",
+        "specification",
+        "drawing",
+        "متطلب",
+        "متطلبات",
+        "مواصفة",
+        "مواصفات"
+      ]
+    },
+    {
+      "id": "release",
+      "kind": "term",
+      "term": "release approval",
+      "arabic": "موافقة الإفراج",
+      "definition": "An authorized disposition decision, not inferred from a keyword or a passed language exercise.",
+      "example": "The report does not establish release approval.",
+      "aliases": [
+        "release",
+        "released",
+        "approval",
+        "approved",
+        "افراج",
+        "إفراج",
+        "موافقة"
+      ]
+    },
+    {
+      "id": "phrase-inspection",
+      "kind": "phrase",
+      "term": "We inspected [quantity] units during [period].",
+      "arabic": "فحصنا [الكمية] وحدة خلال [الفترة].",
+      "definition": "Reusable inspection-scope sentence. Replace placeholders only with verified facts.",
+      "example": "We inspected [quantity] units during [period].",
+      "aliases": [
+        "inspection",
+        "inspected",
+        "فحص",
+        "فحصنا"
+      ]
+    },
+    {
+      "id": "phrase-finding",
+      "kind": "phrase",
+      "term": "We found [count] nonconforming units out of [sample size].",
+      "arabic": "وجدنا [العدد] وحدات غير مطابقة من [حجم العينة].",
+      "definition": "Reusable count-and-denominator sentence. Do not substitute defect count for unit count.",
+      "example": "We found [count] nonconforming units out of [sample size].",
+      "aliases": [
+        "nonconforming",
+        "nonconformity",
+        "defect",
+        "defects",
+        "عيوب",
+        "غير مطابقة",
+        "غير مطابق",
+        "غير المطابقة"
+      ]
+    },
+    {
+      "id": "phrase-hold",
+      "kind": "phrase",
+      "term": "The lot remains [status] pending [authorized review].",
+      "arabic": "تظل الدفعة [الحالة] لحين [المراجعة المصرح بها].",
+      "definition": "A status pattern, not a claim that a hold exists or that release is approved.",
+      "example": "The lot remains [status] pending [authorized review].",
+      "aliases": [
+        "on hold",
+        "hold",
+        "held",
+        "معلق",
+        "تعليق",
+        "محجوز",
+        "معلقة",
+        "معلقه"
+      ]
+    },
+    {
+      "id": "phrase-action",
+      "kind": "phrase",
+      "term": "[Owner] will [action] by [date, time and timezone].",
+      "arabic": "سوف يقوم [المسؤول] بـ[الإجراء] قبل [التاريخ والوقت والمنطقة الزمنية].",
+      "definition": "A reusable action-plan structure. A match does not verify an owner, commitment or deadline.",
+      "example": "[Owner] will [action] by [date, time and timezone].",
+      "aliases": [
+        "owner",
+        "deadline",
+        "due",
+        "action",
+        "مسؤول",
+        "مسئول",
+        "موعد",
+        "إجراء",
+        "اجراء"
+      ]
+    },
+    {
+      "id": "phrase-cause",
+      "kind": "phrase",
+      "term": "The cause is [verified / not yet verified].",
+      "arabic": "السبب [مؤكد / لم يتم التحقق منه بعد].",
+      "definition": "Select the status supported by evidence. The tool does not determine the cause or its verification.",
+      "example": "The cause is [verified / not yet verified].",
+      "aliases": [
+        "cause",
+        "rca",
+        "سبب",
+        "السبب",
+        "تحقق"
+      ]
+    },
+    {
+      "id": "phrase-request",
+      "kind": "phrase",
+      "term": "Could you confirm [missing evidence or decision owner]?",
+      "arabic": "هل يمكنك تأكيد [الدليل الناقص أو صاحب القرار]؟",
+      "definition": "A reusable question, not an authorization to make a decision.",
+      "example": "Could you confirm [missing evidence or decision owner]?",
+      "aliases": [
+        "pending",
+        "review",
+        "confirm",
+        "مراجعة",
+        "تأكيد",
+        "انتظار"
+      ]
+    }
+  ]
+}

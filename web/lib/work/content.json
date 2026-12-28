@@ -1,0 +1,2640 @@
+{
+ "aql_ladder": [
+  {
+   "minLot": 26,
+   "maxLot": 50,
+   "code": "D",
+   "sample": 8,
+   "accept": 0,
+   "reject": 1
+  },
+  {
+   "minLot": 51,
+   "maxLot": 90,
+   "code": "E",
+   "sample": 13,
+   "accept": 0,
+   "reject": 1
+  },
+  {
+   "minLot": 91,
+   "maxLot": 150,
+   "code": "F",
+   "sample": 20,
+   "accept": 0,
+   "reject": 1
+  },
+  {
+   "minLot": 151,
+   "maxLot": 280,
+   "code": "G",
+   "sample": 32,
+   "accept": 0,
+   "reject": 1
+  },
+  {
+   "minLot": 281,
+   "maxLot": 500,
+   "code": "H",
+   "sample": 50,
+   "accept": 1,
+   "reject": 2
+  },
+  {
+   "minLot": 501,
+   "maxLot": 1200,
+   "code": "J",
+   "sample": 80,
+   "accept": 1,
+   "reject": 2
+  },
+  {
+   "minLot": 1201,
+   "maxLot": 3200,
+   "code": "K",
+   "sample": 125,
+   "accept": 2,
+   "reject": 3
+  },
+  {
+   "minLot": 3201,
+   "maxLot": 10000,
+   "code": "L",
+   "sample": 200,
+   "accept": 3,
+   "reject": 4
+  }
+ ],
+ "lots": [
+  {
+   "id": "mbc-1000",
+   "partEn": "Painted metal back cover, 55-inch",
+   "partAr": "غطا معدني مطلي، ٥٥ بوصة",
+   "lot": 1000,
+   "found": 2,
+   "contextEn": "Lot LN-2501 from a local supplier, paint scratches in the previous lot.",
+   "contextAr": "لوط LN-2501 من مورد محلي، وفيه خدوش دهان في اللوط اللي قبله."
+  },
+  {
+   "id": "pcba-600",
+   "partEn": "Mainboard, 43-inch",
+   "partAr": "بوردة رئيسية، ٤٣ بوصة",
+   "lot": 600,
+   "found": 1,
+   "contextEn": "Lot PCB-2210, first delivery after a supplier process change.",
+   "contextAr": "لوط PCB-2210، أول توريد بعد تغيير في عملية المورد."
+  },
+  {
+   "id": "frame-250",
+   "partEn": "Front frame, 50-inch",
+   "partAr": "فريم أمامي، ٥٠ بوصة",
+   "lot": 250,
+   "found": 1,
+   "contextEn": "Lot PL-810 from the same mould as last month.",
+   "contextAr": "لوط PL-810 من نفس القالب بتاع الشهر اللي فات."
+  },
+  {
+   "id": "pcba-2000",
+   "partEn": "Mainboard, 55-inch",
+   "partAr": "بوردة رئيسية، ٥٥ بوصة",
+   "lot": 2000,
+   "found": 2,
+   "contextEn": "Lot PCB-2231, a supplier with a stable record.",
+   "contextAr": "لوط PCB-2231، مورد سجله مستقر."
+  },
+  {
+   "id": "conn-400",
+   "partEn": "Connector housing",
+   "partAr": "بيت موصل",
+   "lot": 400,
+   "found": 2,
+   "contextEn": "Lot CN-4601, terminals from a new crimping tool.",
+   "contextAr": "لوط CN-4601، أطراف من أداة تجديل جديدة."
+  },
+  {
+   "id": "label-120",
+   "partEn": "Rating label",
+   "partAr": "ليبل المواصفات",
+   "lot": 120,
+   "found": 0,
+   "contextEn": "Lot LBL-0470, artwork changed this month.",
+   "contextAr": "لوط LBL-0470، التصميم اتغير الشهر ده."
+  },
+  {
+   "id": "cover-5000",
+   "partEn": "Painted metal back cover, 65-inch",
+   "partAr": "غطا معدني مطلي، ٦٥ بوصة",
+   "lot": 5000,
+   "found": 3,
+   "contextEn": "Lot LN-2520, a large delivery before the high season.",
+   "contextAr": "لوط LN-2520، توريد كبير قبل الموسم."
+  },
+  {
+   "id": "plastic-75",
+   "partEn": "Plastic back cover",
+   "partAr": "غطا بلاستيك",
+   "lot": 75,
+   "found": 1,
+   "contextEn": "Lot PL-822, a trial run from a new supplier.",
+   "contextAr": "لوط PL-822، تشغيل تجريبي من مورد جديد."
+  }
+ ],
+ "supplier_months": [
+  {
+   "id": "alnour-03",
+   "supplierEn": "Al-Nour",
+   "supplierAr": "النور",
+   "periodEn": "March",
+   "periodAr": "مارس",
+   "lots": 4,
+   "pieces": 1200,
+   "defects": 30,
+   "defectEn": "Paint scratch",
+   "defectAr": "خدش الدهان",
+   "contextEn": "Four lots of painted metal back covers, all on the same paint line.",
+   "contextAr": "أربع لوطات غطا معدني مطلي، كلها على نفس خط الدهان."
+  },
+  {
+   "id": "delta-05",
+   "supplierEn": "Delta Plastics",
+   "supplierAr": "دلتا للبلاستيك",
+   "periodEn": "May",
+   "periodAr": "مايو",
+   "lots": 3,
+   "pieces": 2000,
+   "defects": 50,
+   "defectEn": "Warping",
+   "defectAr": "التواء",
+   "contextEn": "Three lots of front frames, moulded after a tool service.",
+   "contextAr": "ثلاث لوطات فريم أمامي، مصبوبة بعد صيانة القالب."
+  },
+  {
+   "id": "connectco-06",
+   "supplierEn": "ConnectCo",
+   "supplierAr": "كونكت كو",
+   "periodEn": "June",
+   "periodAr": "يونيو",
+   "lots": 2,
+   "pieces": 1600,
+   "defects": 16,
+   "defectEn": "Terminal push-back",
+   "defectAr": "رجوع الطرف",
+   "contextEn": "Two lots of connector housings, crimped with a new tool.",
+   "contextAr": "لوطين بيوت موصلات، مجدولة بأداة جديدة."
+  },
+  {
+   "id": "epg-05",
+   "supplierEn": "EPG (in-house)",
+   "supplierAr": "EPG (داخلي)",
+   "periodEn": "May",
+   "periodAr": "مايو",
+   "lots": 5,
+   "pieces": 1600,
+   "defects": 56,
+   "defectEn": "Solder bridge",
+   "defectAr": "كوبري لحام",
+   "contextEn": "Five mainboard lots from the in-house line.",
+   "contextAr": "خمس لوطات بوردات من الخط الداخلي."
+  }
+ ],
+ "inspect": [
+  {
+   "id": "mbc-scratch",
+   "familyEn": "Painted metal back cover",
+   "familyAr": "الغطا المعدني المطلي",
+   "partEn": "Painted metal back cover, 55-inch TV, matte black",
+   "partAr": "غطا معدني مطلي، تلفزيون ٥٥ بوصة، أسود مطفي",
+   "arrivedEn": "Lot LN-2412 · 1,000 pcs from a local supplier · AQL 0.65, general inspection level II → sample 80, accept 1, reject 2.",
+   "arrivedAr": "لوط LN-2412 · ١٠٠٠ قطعة من مورد محلي · AQL 0.65، مستوى التفتيش العام II ← عينة ٨٠، اقبل ١، ارفض ٢.",
+   "standardEn": "WI-QA-01, item 7: on the visible A-surface, a scratch longer than 5 mm, or any scratch that catches a fingernail, is a major defect. A hairline under 5 mm is minor.",
+   "standardAr": "WI-QA-01، بند ٧: على السطح الظاهر A، أي خدش أطول من ٥ مم أو أي خدش بيمسك فيه الظفر عيب major. الخدش الشعري أقل من ٥ مم عيب minor.",
+   "observedEn": "3 covers in the sample of 80 have a 12–15 mm scratch on the A-surface, and the nail catches in it. The rest of the sample is clean.",
+   "observedAr": "٣ قطع في العينة (٨٠) فيها خدش ١٢–١٥ مم على السطح A، والظفر بيمسك فيه. باقي العينة سليم.",
+   "decision": "reject",
+   "defects": [
+    {
+     "key": "scratch",
+     "en": "Scratch on the A-surface",
+     "ar": "خدش على السطح A",
+     "right": true
+    },
+    {
+     "key": "sag",
+     "en": "Paint run (sag)",
+     "ar": "سيلان الدهان",
+     "right": false
+    },
+    {
+     "key": "dust",
+     "en": "Dust under the paint",
+     "ar": "غبار تحت الدهان",
+     "right": false
+    },
+    {
+     "key": "dent",
+     "en": "Dent from handling",
+     "ar": "انبعاج من المناولة",
+     "right": false
+    }
+   ],
+   "whyEn": "3 major defects against an accept number of 1: the lot fails. Each scratch is major because it is longer than 5 mm and the nail catches in it.",
+   "whyAr": "٣ عيوب major مقابل رقم قبول ١: اللوط مرفوض. كل خدش major لأنه أطول من ٥ مم والظفر بيمسك فيه.",
+   "ncrModel": "During incoming inspection of lot LN-2412 (1,000 painted metal back covers, sample 80, AQL 0.65 level II), 3 covers showed a 12–15 mm scratch on the A-surface that catches a fingernail. WI-QA-01 item 7 allows no scratch longer than 5 mm, so these are major defects. The lot is rejected and held for your containment and replacement plan.",
+   "sourceEn": "WI-QA-01 · ISO 2859-1, AQL 0.65, level II",
+   "sourceAr": "WI-QA-01 · ISO 2859-1، AQL 0.65، مستوى II",
+   "partWords": [
+    "cover",
+    "back cover"
+   ],
+   "lotWord": "LN-2412",
+   "requirementWords": [
+    "wi-qa-01",
+    "5 mm",
+    "wi ",
+    "work instruction",
+    "requirement"
+   ]
+  },
+  {
+   "id": "mbc-thickness",
+   "familyEn": "Painted metal back cover",
+   "familyAr": "الغطا المعدني المطلي",
+   "partEn": "Painted metal back cover, 65-inch TV, matte black",
+   "partAr": "غطا معدني مطلي، تلفزيون ٦٥ بوصة، أسود مطفي",
+   "arrivedEn": "Lot LN-2431 · 600 pcs · AQL 0.65, level II → sample 80, accept 1, reject 2.",
+   "arrivedAr": "لوط LN-2431 · ٦٠٠ قطعة · AQL 0.65، مستوى II ← عينة ٨٠، اقبل ١، ارفض ٢.",
+   "standardEn": "WI-QA-01, item 9: paint thickness on the A-surface must be 25–35 µm. Below 25 µm the coating will not hold the salt-spray requirement.",
+   "standardAr": "WI-QA-01، بند ٩: سمك الدهان على السطح A لازم يكون ٢٥–٣٥ ميكرون. أقل من ٢٥ ميكرون الطبقة مش هتصمد في اختبار الرش الملحي.",
+   "observedEn": "Visual inspection of 80 covers: no defect. Thickness gauge on 5 covers: 18, 20, 22, 21, 34 µm.",
+   "observedAr": "الفحص البصري لـ٨٠ قطعة: مفيش عيب. جهاز السمك على ٥ قطع: ١٨، ٢٠، ٢٢، ٢١، ٣٤ ميكرون.",
+   "decision": "reject",
+   "defects": [
+    {
+     "key": "thickness",
+     "en": "Paint thickness below 25 µm",
+     "ar": "سمك الدهان أقل من ٢٥ ميكرون",
+     "right": true
+    },
+    {
+     "key": "edge-thin",
+     "en": "Thin paint on one edge",
+     "ar": "دهان خفيف على حرف واحد",
+     "right": false
+    },
+    {
+     "key": "adhesion",
+     "en": "Poor paint adhesion",
+     "ar": "التصاق ضعيف للدهان",
+     "right": false
+    },
+    {
+     "key": "gloss",
+     "en": "Gloss out of range",
+     "ar": "لمعان خارج المدى",
+     "right": false
+    }
+   ],
+   "whyEn": "A measured characteristic fails on 4 of 5 readings. The visual sample passing does not matter: the coating is under the 25 µm minimum, so the lot is rejected.",
+   "whyAr": "خاصية مقاسة فشلت في ٤ قراءات من ٥. نجاح الفحص البصري مش مهم: الطبقة أقل من ٢٥ ميكرون، فاللوط مرفوض.",
+   "ncrModel": "In lot LN-2431 (600 painted metal back covers, sample 80) the visual check was clean, but paint thickness measured 18–22 µm on 4 of 5 covers against the 25–35 µm in WI-QA-01 item 9. The lot does not meet the coating requirement and is rejected. Please confirm your process check and the replacement plan.",
+   "sourceEn": "WI-QA-01 · measured characteristic, 5 readings",
+   "sourceAr": "WI-QA-01 · خاصية مقاسة، ٥ قراءات",
+   "partWords": [
+    "cover",
+    "back cover"
+   ],
+   "lotWord": "LN-2431",
+   "requirementWords": [
+    "wi-qa-01",
+    "25",
+    "µm",
+    "micron",
+    "thickness",
+    "requirement"
+   ]
+  },
+  {
+   "id": "mbc-orange-peel",
+   "familyEn": "Painted metal back cover",
+   "familyAr": "الغطا المعدني المطلي",
+   "partEn": "Painted metal back cover, 55-inch TV, matte black",
+   "partAr": "غطا معدني مطلي، تلفزيون ٥٥ بوصة، أسود مطفي",
+   "arrivedEn": "Lot LN-2440 · 1,200 pcs · AQL 0.65, level II → sample 125, accept 2, reject 3.",
+   "arrivedAr": "لوط LN-2440 · ١٢٠٠ قطعة · AQL 0.65، مستوى II ← عينة ١٢٥، اقبل ٢، ارفض ٣.",
+   "standardEn": "WI-QA-01, item 11: light orange peel is acceptable while it stays inside the approved boundary sample and gloss measures 85–95 GU. Texture beyond the boundary sample is a minor defect.",
+   "standardAr": "WI-QA-01، بند ١١: قشرة البرتقال الخفيفة مقبولة طول ما هي جوه عينة الحد المعتمدة واللمعان ٨٥–٩٥ GU. الملمس الأكتر من عينة الحد عيب minor.",
+   "observedEn": "2 covers with light orange peel inside the boundary sample. Gloss on 5 covers: 88, 90, 87, 89, 91 GU. No scratch, no run.",
+   "observedAr": "قطعتين بقشرة برتقال خفيفة جوه عينة الحد. اللمعان على ٥ قطع: ٨٨، ٩٠، ٨٧، ٨٩، ٩١ GU. مفيش خدش ولا سيلان.",
+   "decision": "accept",
+   "defects": [
+    {
+     "key": "peel-in-limit",
+     "en": "Light orange peel within the boundary sample",
+     "ar": "قشرة برتقال خفيفة جوه عينة الحد",
+     "right": true
+    },
+    {
+     "key": "sag",
+     "en": "Paint run (sag)",
+     "ar": "سيلان الدهان",
+     "right": false
+    },
+    {
+     "key": "contamination",
+     "en": "Contamination in the paint",
+     "ar": "شوائب في الدهان",
+     "right": false
+    },
+    {
+     "key": "gloss-low",
+     "en": "Gloss below 85 GU",
+     "ar": "لمعان أقل من ٨٥ GU",
+     "right": false
+    }
+   ],
+   "whyEn": "2 minor defects equal the accept number 2, and gloss is inside 85–95 GU. Accept the lot and record the finding.",
+   "whyAr": "٢ عيوب minor تساوي رقم القبول ٢، واللمعان جوه ٨٥–٩٥ GU. اقبل اللوط وسجل الملاحظة.",
+   "ncrModel": "In lot LN-2440 (1,200 painted metal back covers, sample 125, AQL 0.65 level II), 2 covers showed light orange peel inside the approved boundary sample and gloss measured 87–91 GU. Both are within WI-QA-01 item 11, so the lot is accepted with the finding recorded.",
+   "sourceEn": "WI-QA-01 · boundary sample and gloss",
+   "sourceAr": "WI-QA-01 · عينة الحد واللمعان",
+   "partWords": [
+    "cover",
+    "back cover"
+   ],
+   "lotWord": "LN-2440",
+   "requirementWords": [
+    "wi-qa-01",
+    "85",
+    "boundary",
+    "limit",
+    "requirement"
+   ]
+  },
+  {
+   "id": "pcba-bridge",
+   "familyEn": "PCBA",
+   "familyAr": "بوردة إلكترونية",
+   "partEn": "Mainboard for a 43-inch TV, SMT line, lead-free",
+   "partAr": "بوردة رئيسية لتلفزيون ٤٣ بوصة، خط SMT، خالي من الرصاص",
+   "arrivedEn": "Lot PCB-1188 · 800 mainboards · AQL 0.65, level II → sample 80, accept 1, reject 2.",
+   "arrivedAr": "لوط PCB-1188 · ٨٠٠ بوردة · AQL 0.65، مستوى II ← عينة ٨٠، اقبل ١، ارفض ٢.",
+   "standardEn": "IPC-A-610 Class 2: a solder bridge between adjacent pins is not permitted at any sample size. It is a short circuit, so it is a critical defect with zero acceptance.",
+   "standardAr": "IPC-A-610 Class 2: كوبري لحام بين أطراف متجاورة ممنوع في أي حجم عينة. ده قصر كهربائي، يعني عيب critical بقبول صفر.",
+   "observedEn": "1 board in the sample of 80 has a solder bridge between two pins of U12 at 0.5 mm pitch, confirmed under 10× magnification.",
+   "observedAr": "بوردة واحدة في عينة ٨٠ فيها كوبري لحام بين طرفين في U12 بمسافة ٠٫٥ مم، متأكد تحت تكبير ١٠×.",
+   "decision": "reject",
+   "defects": [
+    {
+     "key": "bridge",
+     "en": "Solder bridge between adjacent pins",
+     "ar": "كوبري لحام بين أطراف متجاورة",
+     "right": true
+    },
+    {
+     "key": "insufficient",
+     "en": "Insufficient solder",
+     "ar": "لحام غير كافي",
+     "right": false
+    },
+    {
+     "key": "cold",
+     "en": "Cold joint",
+     "ar": "لحام بارد",
+     "right": false
+    },
+    {
+     "key": "ball",
+     "en": "Solder ball",
+     "ar": "كرة لحام",
+     "right": false
+    }
+   ],
+   "whyEn": "A bridge is a critical defect: zero acceptance, whatever the AQL accept number says. One board rejects the lot.",
+   "whyAr": "الكوبري عيب critical: قبول صفر، مهما كان رقم القبول في AQL. بوردة واحدة ترفض اللوط.",
+   "ncrModel": "In lot PCB-1188 (800 mainboards, sample 80, AQL 0.65 level II), 1 board showed a solder bridge between two pins of U12 at 0.5 mm pitch, confirmed at 10×. IPC-A-610 Class 2 does not permit a bridge, so this is a critical defect and the lot is rejected. Please confirm containment, your rework control and the inspection step that missed it.",
+   "sourceEn": "IPC-A-610 Class 2 · zero acceptance",
+   "sourceAr": "IPC-A-610 Class 2 · قبول صفر",
+   "partWords": [
+    "board",
+    "mainboard",
+    "pcba"
+   ],
+   "lotWord": "PCB-1188",
+   "requirementWords": [
+    "ipc-a-610",
+    "class 2",
+    "ipc",
+    "requirement",
+    "not permitted"
+   ]
+  },
+  {
+   "id": "pcba-cold-joint",
+   "familyEn": "PCBA",
+   "familyAr": "بوردة إلكترونية",
+   "partEn": "Power board for a 55-inch TV, wave-soldered through-hole",
+   "partAr": "بوردة باور لتلفزيون ٥٥ بوصة، لحام موجي للمكونات المخترقة",
+   "arrivedEn": "Lot PCB-1195 · 500 boards · AQL 0.65, level II → sample 50, accept 1, reject 2.",
+   "arrivedAr": "لوط PCB-1195 · ٥٠٠ بوردة · AQL 0.65، مستوى II ← عينة ٥٠، اقبل ١، ارفض ٢.",
+   "standardEn": "IPC-A-610 Class 2: the solder fillet must cover at least 75% of the pad height. A dull, rounded joint with no fillet to the toe is a defect.",
+   "standardAr": "IPC-A-610 Class 2: اللحام لازم يغطي ٧٥٪ على الأقل من ارتفاع الباد. اللحام المطفي المدور اللي مش واصل للطرف عيب.",
+   "observedEn": "2 boards with a cold joint on R33: dull, rounded, no fillet to the toe. The rest of the sample is clean.",
+   "observedAr": "بوردتين فيهم لحام بارد على R33: مطفي، مدور، ومش واصل للطرف. باقي العينة سليم.",
+   "decision": "reject",
+   "defects": [
+    {
+     "key": "cold",
+     "en": "Cold joint (no fillet to the toe)",
+     "ar": "لحام بارد (مفيش لحام للطرف)",
+     "right": true
+    },
+    {
+     "key": "excess",
+     "en": "Excess solder",
+     "ar": "لحام زيادة",
+     "right": false
+    },
+    {
+     "key": "lifted",
+     "en": "Lifted pad",
+     "ar": "باد مرفوع",
+     "right": false
+    },
+    {
+     "key": "wrong-part",
+     "en": "Wrong component",
+     "ar": "مكون غلط",
+     "right": false
+    }
+   ],
+   "whyEn": "2 defects equal the reject number 2 for a sample of 50, so the lot fails. A cold joint is also an intermittent-failure risk in the field.",
+   "whyAr": "٢ عيوب تساوي رقم الرفض ٢ لعينة ٥٠، فاللوط مرفوض. اللحام البارد كمان خطر فشل متقطع في التشغيل.",
+   "ncrModel": "In lot PCB-1195 (500 power boards, sample 50, AQL 0.65 level II), 2 boards showed a cold joint on R33 with no fillet to the toe, against IPC-A-610 Class 2. Two defects reach the reject number for this sample, so the lot is rejected and held for your analysis.",
+   "sourceEn": "IPC-A-610 Class 2 · fillet coverage",
+   "sourceAr": "IPC-A-610 Class 2 · تغطية اللحام",
+   "partWords": [
+    "board",
+    "power board",
+    "pcba"
+   ],
+   "lotWord": "PCB-1195",
+   "requirementWords": [
+    "ipc-a-610",
+    "class 2",
+    "75",
+    "fillet",
+    "requirement"
+   ]
+  },
+  {
+   "id": "pcba-coc",
+   "familyEn": "PCBA",
+   "familyAr": "بوردة إلكترونية",
+   "partEn": "Mainboard for a 32-inch TV, new supplier",
+   "partAr": "بوردة رئيسية لتلفزيون ٣٢ بوصة، مورد جديد",
+   "arrivedEn": "Lot PCB-1201 · 2,000 boards · AQL 0.65, level II → sample 125, accept 2, reject 3.",
+   "arrivedAr": "لوط PCB-1201 · ٢٠٠٠ بوردة · AQL 0.65، مستوى II ← عينة ١٢٥، اقبل ٢، ارفض ٣.",
+   "standardEn": "Every lot must arrive with the certificate of conformity and the RoHS declaration. Without them the lot stays on hold, whatever the inspection result.",
+   "standardAr": "كل لوط لازم يوصل بشهادة المطابقة وإقرار RoHS. من غيرهم اللوط يفضل معلق، مهما كانت نتيجة الفحص.",
+   "observedEn": "No visual defect in the sample of 125. The carton has no certificate, and the supplier says it will send it tomorrow.",
+   "observedAr": "مفيش عيب بصري في عينة ١٢٥. الكرتونة مفيهاش شهادة، والمورد بيقول هيبعتها بكرة.",
+   "decision": "hold",
+   "defects": [
+    {
+     "key": "no-coc",
+     "en": "Missing certificate of conformity",
+     "ar": "شهادة المطابقة ناقصة",
+     "right": true
+    },
+    {
+     "key": "visual",
+     "en": "Visual defects above the limit",
+     "ar": "عيوب بصرية أكتر من الحد",
+     "right": false
+    },
+    {
+     "key": "wrong-pn",
+     "en": "Wrong part number",
+     "ar": "رقم القطعة غلط",
+     "right": false
+    },
+    {
+     "key": "packaging",
+     "en": "Damaged packaging",
+     "ar": "تغليف تالف",
+     "right": false
+    }
+   ],
+   "whyEn": "Nothing is wrong with the parts, so rejecting is wrong; the record is incomplete, so accepting is wrong. Hold the lot until the certificate arrives.",
+   "whyAr": "مفيش عيب في القطع، فالرفض غلط؛ والسجل ناقص، فالقبول غلط. علّق اللوط لحد ما الشهادة توصل.",
+   "ncrModel": "Lot PCB-1201 (2,000 mainboards, sample 125) passed the visual inspection with no defect, but it arrived without the certificate of conformity and the RoHS declaration. The lot is on hold until both documents arrive; no release before that.",
+   "sourceEn": "Supplier document requirement · lot record",
+   "sourceAr": "متطلب مستندات المورد · سجل اللوط",
+   "partWords": [
+    "board",
+    "mainboard",
+    "lot"
+   ],
+   "lotWord": "PCB-1201",
+   "requirementWords": [
+    "certificate",
+    "coc",
+    "rohs",
+    "declaration",
+    "document",
+    "requirement"
+   ]
+  },
+  {
+   "id": "label-offset",
+   "familyEn": "Labels and packaging",
+   "familyAr": "الليبل والتغليف",
+   "partEn": "Rating label rolls for the 43-inch model",
+   "partAr": "رولات ليبل المواصفات لموديل ٤٣ بوصة",
+   "arrivedEn": "Lot LBL-0455 · 200 rolls of rating labels · AQL 0.65, level II → sample 32, accept 0, reject 1.",
+   "arrivedAr": "لوط LBL-0455 · ٢٠٠ رول ليبل مواصفات · AQL 0.65، مستوى II ← عينة ٣٢، اقبل ٠، ارفض ١.",
+   "standardEn": "The print may move up to ±1 mm from nominal. Every field must stay inside the label border and stay readable at 300 mm.",
+   "standardAr": "الطباعة ممكن تتحرك لحد ±١ مم من الوضع الأصلي. كل البيانات تفضل جوه حدود الليبل ومقروءة من ٣٠٠ مم.",
+   "observedEn": "1 label of 32 has the print 0.6 mm off centre. All fields are inside the border and readable, and the date code matches the carton.",
+   "observedAr": "ليبل واحد من ٣٢ الطباعة متزحزحة ٠٫٦ مم عن المركز. كل البيانات جوه الحد ومقروءة، وكود التاريخ مطابق للكرتونة.",
+   "decision": "accept",
+   "defects": [
+    {
+     "key": "offset",
+     "en": "Print misregistration within ±1 mm",
+     "ar": "انزياح طباعة في حدود ±١ مم",
+     "right": true
+    },
+    {
+     "key": "outside",
+     "en": "Print outside the label border",
+     "ar": "طباعة خارج حدود الليبل",
+     "right": false
+    },
+    {
+     "key": "illegible",
+     "en": "Illegible date code",
+     "ar": "كود تاريخ غير مقروء",
+     "right": false
+    },
+    {
+     "key": "missing-field",
+     "en": "Missing field on the label",
+     "ar": "بيان ناقص على الليبل",
+     "right": false
+    }
+   ],
+   "whyEn": "0.6 mm is inside the ±1 mm tolerance, so it is not a defect. Zero defects in 32 samples: accept.",
+   "whyAr": "٠٫٦ مم جوه سماحية ±١ مم، فمش عيب. صفر عيوب في عينة ٣٢: اقبل.",
+   "ncrModel": "In lot LBL-0455 (200 rolls of rating labels, sample 32, AQL 0.65 level II), 1 label showed print 0.6 mm off centre, inside the ±1 mm tolerance, with every field readable and the date code matching the carton. No defect was found and the lot is accepted.",
+   "sourceEn": "Label print tolerance · date code against the carton",
+   "sourceAr": "سماحية طباعة الليبل · كود التاريخ مقابل الكرتونة",
+   "partWords": [
+    "label",
+    "labels",
+    "roll"
+   ],
+   "lotWord": "LBL-0455",
+   "requirementWords": [
+    "±1 mm",
+    "tolerance",
+    "1 mm",
+    "requirement",
+    "readable"
+   ]
+  },
+  {
+   "id": "pack-crushed",
+   "familyEn": "Labels and packaging",
+   "familyAr": "الليبل والتغليف",
+   "partEn": "Pallet of 40 painted covers, stretch-wrapped",
+   "partAr": "بالتة ٤٠ غطا مطلي، متغلفة بالاسترتش",
+   "arrivedEn": "Pallet of 40 covers from the same supplier as LN-2412, stretch-wrapped, no cartons.",
+   "arrivedAr": "بالتة ٤٠ غطا من نفس مورد LN-2412، متغلفة استرتش، من غير كراتين.",
+   "standardEn": "Packaging must protect the part in transit. A crushed corner needs a 100% check of the units under it before any release.",
+   "standardAr": "التغليف لازم يحمي القطعة في النقل. أي ركن متكسر محتاج فحص ١٠٠٪ للقطع اللي تحته قبل أي إفراج.",
+   "observedEn": "One corner of the pallet is crushed and the stretch film is torn. 6 covers sit under the crushed corner; the top one has a 3 mm bent edge.",
+   "observedAr": "ركن من البالتة متكسر والاسترتش مقطوع. ٦ قطع تحت الركن المتكسر؛ أعلاها حرفها متبعج ٣ مم.",
+   "decision": "hold",
+   "defects": [
+    {
+     "key": "transport",
+     "en": "Transport damage to the packaging",
+     "ar": "تلف نقل في التغليف",
+     "right": true
+    },
+    {
+     "key": "paint",
+     "en": "Paint defect from production",
+     "ar": "عيب دهان من الإنتاج",
+     "right": false
+    },
+    {
+     "key": "quantity",
+     "en": "Wrong quantity",
+     "ar": "كمية غلط",
+     "right": false
+    },
+    {
+     "key": "label",
+     "en": "Missing label on the pallet",
+     "ar": "ليبل البالتة ناقص",
+     "right": false
+    }
+   ],
+   "whyEn": "One unit is already bent and only 6 of 40 were looked at. Hold the pallet for a 100% check and a transport claim; do not release it on a sample.",
+   "whyAr": "قطعة واحدة اتبعجت و٦ بس من ٤٠ اللي اتفحصوا. علّق البالتة لفحص ١٠٠٪ ومطالبة نقل؛ متفرجش عليها بعينة.",
+   "ncrModel": "The pallet of 40 painted covers arrived with one crushed corner and torn stretch film. Of the 6 covers under the damage, 1 has a 3 mm bent edge. The pallet is on hold for a 100% check and a transport claim; the other 34 covers are not released yet.",
+   "sourceEn": "Packaging protection · 100% check after transit damage",
+   "sourceAr": "حماية التغليف · فحص ١٠٠٪ بعد تلف النقل",
+   "partWords": [
+    "pallet",
+    "cover",
+    "covers"
+   ],
+   "lotWord": "40",
+   "requirementWords": [
+    "100%",
+    "packaging",
+    "transit",
+    "requirement",
+    "check"
+   ]
+  },
+  {
+   "id": "plastic-flash",
+   "familyEn": "Plastic parts",
+   "familyAr": "قطع بلاستيك",
+   "partEn": "Front frame, ABS, painted, 50-inch TV",
+   "partAr": "فريم أمامي، ABS، مطلي، تلفزيون ٥٠ بوصة",
+   "arrivedEn": "Lot PL-778 · 1,500 front frames · AQL 0.65, level II → sample 125, accept 2, reject 3.",
+   "arrivedAr": "لوط PL-778 · ١٥٠٠ فريم أمامي · AQL 0.65، مستوى II ← عينة ١٢٥، اقبل ٢، ارفض ٣.",
+   "standardEn": "No flash on the visible surface. Flash on a hidden rib is minor when it is under 0.5 mm and not sharp.",
+   "standardAr": "مفيش زوائد (flash) على السطح الظاهر. الزوائد على ضلع مخفي minor لو أقل من ٠٫٥ مم ومش حادة.",
+   "observedEn": "4 frames with flash along the top visible edge: 0.8 mm and sharp to the touch.",
+   "observedAr": "٤ فريمات فيهم زوائد على الحرف العلوي الظاهر: ٠٫٨ مم وحادة للمس.",
+   "decision": "reject",
+   "defects": [
+    {
+     "key": "flash",
+     "en": "Flash on the visible surface",
+     "ar": "زوائد على السطح الظاهر",
+     "right": true
+    },
+    {
+     "key": "short",
+     "en": "Short shot",
+     "ar": "نقص حقن",
+     "right": false
+    },
+    {
+     "key": "sink",
+     "en": "Sink mark",
+     "ar": "انخفاض سطحي",
+     "right": false
+    },
+    {
+     "key": "warp",
+     "en": "Warping",
+     "ar": "التواء",
+     "right": false
+    }
+   ],
+   "whyEn": "4 defects against an accept number of 2: the lot fails. The flash is on the visible surface and sharp, so it is not the minor hidden-rib case.",
+   "whyAr": "٤ عيوب مقابل رقم قبول ٢: اللوط مرفوض. الزوائد على السطح الظاهر وحادة، فمش حالة الضلع المخفي البسيطة.",
+   "ncrModel": "In lot PL-778 (1,500 front frames, sample 125, AQL 0.65 level II), 4 frames showed 0.8 mm sharp flash along the visible top edge. The standard allows no flash on the visible surface, so the lot is rejected and held for your containment and tool correction.",
+   "sourceEn": "Cosmetic limit · visible surface",
+   "sourceAr": "حد المظهر · السطح الظاهر",
+   "partWords": [
+    "frame",
+    "frames"
+   ],
+   "lotWord": "PL-778",
+   "requirementWords": [
+    "flash",
+    "visible",
+    "standard",
+    "requirement",
+    "0.5"
+   ]
+  },
+  {
+   "id": "connector-pushback",
+   "familyEn": "Connectors",
+   "familyAr": "الموصلات",
+   "partEn": "Wire-to-board connector housings with crimped terminals",
+   "partAr": "بيوت موصلات سلك-بورد مع أطراف مجدولة",
+   "arrivedEn": "Lot CN-4412 · 5,000 connector housings · AQL 0.65, level II → sample 200, accept 3, reject 4.",
+   "arrivedAr": "لوط CN-4412 · ٥٠٠٠ بيت موصل · AQL 0.65، مستوى II ← عينة ٢٠٠، اقبل ٣، ارفض ٤.",
+   "standardEn": "Every terminal must be locked: an audible click, and no movement when pushed back with light thumb pressure. A backed-out terminal is a critical defect with zero acceptance.",
+   "standardAr": "كل طرف لازم يكون مقفول: صوت كليك، ومفيش حركة لما تدفعه لورا بضغط إبهام خفيف. الطرف الراجع عيب critical بقبول صفر.",
+   "observedEn": "2 housings have one terminal that is not locked and pushes back under light thumb pressure. A pull test on 10 good terminals passes.",
+   "observedAr": "بيتين فيهم طرف مش مقفول وبيرجع لورا بضغط إبهام خفيف. اختبار شد على ١٠ أطراف سليمة نجح.",
+   "decision": "reject",
+   "defects": [
+    {
+     "key": "pushback",
+     "en": "Terminal not locked (push-back)",
+     "ar": "طرف مش مقفول (رجوع لورا)",
+     "right": true
+    },
+    {
+     "key": "bent",
+     "en": "Bent pin",
+     "ar": "طرف معوج",
+     "right": false
+    },
+    {
+     "key": "colour",
+     "en": "Wrong housing colour",
+     "ar": "لون البيت غلط",
+     "right": false
+    },
+    {
+     "key": "seal",
+     "en": "Missing seal",
+     "ar": "سيل ناقص",
+     "right": false
+    }
+   ],
+   "whyEn": "A backed-out terminal gives an intermittent contact in the field, so it is critical: zero acceptance, even though 2 is under the accept number of 3.",
+   "whyAr": "الطرف الراجع بيعمل توصيل متقطع في التشغيل، فهو critical: قبول صفر، رغم إن ٢ أقل من رقم القبول ٣.",
+   "ncrModel": "In lot CN-4412 (5,000 connector housings, sample 200, AQL 0.65 level II), 2 housings had one terminal not locked, pushing back under light thumb pressure. A backed-out terminal is a critical defect with zero acceptance, so the lot is rejected. Please confirm your crimping and terminal-lock inspection controls.",
+   "sourceEn": "Terminal lock check · zero acceptance",
+   "sourceAr": "فحص قفل الطرف · قبول صفر",
+   "partWords": [
+    "connector",
+    "housing",
+    "terminal"
+   ],
+   "lotWord": "CN-4412",
+   "requirementWords": [
+    "locked",
+    "lock",
+    "critical",
+    "requirement",
+    "zero"
+   ]
+  }
+ ],
+ "months": [
+  {
+   "id": "2026-03",
+   "monthEn": "March 2026",
+   "monthAr": "مارس ٢٠٢٦",
+   "lineEn": "Incoming inspection, TV assembly · AQL 0.65, general level II",
+   "lineAr": "فحص الوارد، خط تجميع التلفزيونات · AQL 0.65، مستوى II",
+   "rows": [
+    {
+     "supplier": "EPG (in-house)",
+     "supplierAr": "EPG (داخلي)",
+     "material": "Mainboard",
+     "materialAr": "البوردة الرئيسية",
+     "inspected": 4800,
+     "defects": 96,
+     "topDefect": "Solder bridge",
+     "topDefectAr": "كوبري لحام"
+    },
+    {
+     "supplier": "Al-Nour",
+     "supplierAr": "النور",
+     "material": "Painted metal back cover",
+     "materialAr": "الغطا المعدني المطلي",
+     "inspected": 1200,
+     "defects": 30,
+     "topDefect": "Paint scratch",
+     "topDefectAr": "خدش الدهان"
+    },
+    {
+     "supplier": "Delta Plastics",
+     "supplierAr": "دلتا للبلاستيك",
+     "material": "Front frame",
+     "materialAr": "الفريم الأمامي",
+     "inspected": 1500,
+     "defects": 18,
+     "topDefect": "Flash",
+     "topDefectAr": "زوائد"
+    },
+    {
+     "supplier": "LabelTech",
+     "supplierAr": "ليبل تك",
+     "material": "Rating label",
+     "materialAr": "ليبل المواصفات",
+     "inspected": 800,
+     "defects": 4,
+     "topDefect": "Print misregistration",
+     "topDefectAr": "انزياح الطباعة"
+    },
+    {
+     "supplier": "ConnectCo",
+     "supplierAr": "كونكت كو",
+     "material": "Connector housing",
+     "materialAr": "بيت الموصل",
+     "inspected": 1000,
+     "defects": 6,
+     "topDefect": "Terminal push-back",
+     "topDefectAr": "رجوع الطرف"
+    },
+    {
+     "supplier": "Nile Metal",
+     "supplierAr": "النيل للمعادن",
+     "material": "Metal bracket",
+     "materialAr": "كتيفة معدنية",
+     "inspected": 900,
+     "defects": 9,
+     "topDefect": "Bent edge",
+     "topDefectAr": "حرف متبعج"
+    }
+   ],
+   "actionEn": "hold the next two Al-Nour lots for a 100% sort and ask for a paint-process corrective action with a date",
+   "actionAr": "نعلّق لوطي النور الجايين لفرز ١٠٠٪ ونطلب إجراء تصحيحي لعملية الدهان بميعاد"
+  },
+  {
+   "id": "2026-04",
+   "monthEn": "April 2026",
+   "monthAr": "أبريل ٢٠٢٦",
+   "lineEn": "Incoming inspection, TV assembly · AQL 0.65, general level II",
+   "lineAr": "فحص الوارد، خط تجميع التلفزيونات · AQL 0.65، مستوى II",
+   "rows": [
+    {
+     "supplier": "EPG (in-house)",
+     "supplierAr": "EPG (داخلي)",
+     "material": "Mainboard",
+     "materialAr": "البوردة الرئيسية",
+     "inspected": 3600,
+     "defects": 54,
+     "topDefect": "Cold joint",
+     "topDefectAr": "لحام بارد"
+    },
+    {
+     "supplier": "Al-Nour",
+     "supplierAr": "النور",
+     "material": "Painted metal back cover",
+     "materialAr": "الغطا المعدني المطلي",
+     "inspected": 900,
+     "defects": 27,
+     "topDefect": "Paint run",
+     "topDefectAr": "سيلان الدهان"
+    },
+    {
+     "supplier": "Delta Plastics",
+     "supplierAr": "دلتا للبلاستيك",
+     "material": "Front frame",
+     "materialAr": "الفريم الأمامي",
+     "inspected": 1800,
+     "defects": 36,
+     "topDefect": "Short shot",
+     "topDefectAr": "نقص حقن"
+    },
+    {
+     "supplier": "LabelTech",
+     "supplierAr": "ليبل تك",
+     "material": "Rating label",
+     "materialAr": "ليبل المواصفات",
+     "inspected": 600,
+     "defects": 3,
+     "topDefect": "Illegible date code",
+     "topDefectAr": "كود تاريخ غير مقروء"
+    },
+    {
+     "supplier": "ConnectCo",
+     "supplierAr": "كونكت كو",
+     "material": "Connector housing",
+     "materialAr": "بيت الموصل",
+     "inspected": 1200,
+     "defects": 18,
+     "topDefect": "Bent pin",
+     "topDefectAr": "طرف معوج"
+    },
+    {
+     "supplier": "Nile Metal",
+     "supplierAr": "النيل للمعادن",
+     "material": "Metal bracket",
+     "materialAr": "كتيفة معدنية",
+     "inspected": 1000,
+     "defects": 5,
+     "topDefect": "Bent edge",
+     "topDefectAr": "حرف متبعج"
+    }
+   ],
+   "actionEn": "ask Al-Nour for the paint-line parameters and re-measure the next lot before release",
+   "actionAr": "نطلب من النور بارامترات خط الدهان ونعيد قياس اللوط الجاي قبل الإفراج"
+  },
+  {
+   "id": "2026-05",
+   "monthEn": "May 2026",
+   "monthAr": "مايو ٢٠٢٦",
+   "lineEn": "Incoming inspection, TV assembly · AQL 0.65, general level II",
+   "lineAr": "فحص الوارد، خط تجميع التلفزيونات · AQL 0.65، مستوى II",
+   "rows": [
+    {
+     "supplier": "EPG (in-house)",
+     "supplierAr": "EPG (داخلي)",
+     "material": "Mainboard",
+     "materialAr": "البوردة الرئيسية",
+     "inspected": 1600,
+     "defects": 56,
+     "topDefect": "Solder bridge",
+     "topDefectAr": "كوبري لحام"
+    },
+    {
+     "supplier": "Al-Nour",
+     "supplierAr": "النور",
+     "material": "Painted metal back cover",
+     "materialAr": "الغطا المعدني المطلي",
+     "inspected": 3000,
+     "defects": 60,
+     "topDefect": "Paint scratch",
+     "topDefectAr": "خدش الدهان"
+    },
+    {
+     "supplier": "Delta Plastics",
+     "supplierAr": "دلتا للبلاستيك",
+     "material": "Front frame",
+     "materialAr": "الفريم الأمامي",
+     "inspected": 1000,
+     "defects": 25,
+     "topDefect": "Flash",
+     "topDefectAr": "زوائد"
+    },
+    {
+     "supplier": "LabelTech",
+     "supplierAr": "ليبل تك",
+     "material": "Rating label",
+     "materialAr": "ليبل المواصفات",
+     "inspected": 500,
+     "defects": 2,
+     "topDefect": "Missing field",
+     "topDefectAr": "بيان ناقص"
+    },
+    {
+     "supplier": "ConnectCo",
+     "supplierAr": "كونكت كو",
+     "material": "Connector housing",
+     "materialAr": "بيت الموصل",
+     "inspected": 800,
+     "defects": 8,
+     "topDefect": "Terminal push-back",
+     "topDefectAr": "رجوع الطرف"
+    }
+   ],
+   "actionEn": "open an 8D with EPG for the solder bridges and hold the next two mainboard lots",
+   "actionAr": "نفتح 8D مع EPG على كوبري اللحام ونعلّق لوطي البوردات الجايين"
+  },
+  {
+   "id": "2026-06",
+   "monthEn": "June 2026",
+   "monthAr": "يونيو ٢٠٢٦",
+   "lineEn": "Incoming inspection, TV assembly · AQL 0.65, general level II",
+   "lineAr": "فحص الوارد، خط تجميع التلفزيونات · AQL 0.65، مستوى II",
+   "rows": [
+    {
+     "supplier": "EPG (in-house)",
+     "supplierAr": "EPG (داخلي)",
+     "material": "Mainboard",
+     "materialAr": "البوردة الرئيسية",
+     "inspected": 2400,
+     "defects": 55,
+     "topDefect": "Wrong component",
+     "topDefectAr": "مكون غلط"
+    },
+    {
+     "supplier": "Al-Nour",
+     "supplierAr": "النور",
+     "material": "Painted metal back cover",
+     "materialAr": "الغطا المعدني المطلي",
+     "inspected": 1500,
+     "defects": 24,
+     "topDefect": "Dust in the paint",
+     "topDefectAr": "غبار في الدهان"
+    },
+    {
+     "supplier": "Delta Plastics",
+     "supplierAr": "دلتا للبلاستيك",
+     "material": "Front frame",
+     "materialAr": "الفريم الأمامي",
+     "inspected": 2000,
+     "defects": 50,
+     "topDefect": "Warping",
+     "topDefectAr": "التواء"
+    },
+    {
+     "supplier": "LabelTech",
+     "supplierAr": "ليبل تك",
+     "material": "Rating label",
+     "materialAr": "ليبل المواصفات",
+     "inspected": 700,
+     "defects": 7,
+     "topDefect": "Print misregistration",
+     "topDefectAr": "انزياح الطباعة"
+    },
+    {
+     "supplier": "ConnectCo",
+     "supplierAr": "كونكت كو",
+     "material": "Connector housing",
+     "materialAr": "بيت الموصل",
+     "inspected": 1600,
+     "defects": 16,
+     "topDefect": "Missing seal",
+     "topDefectAr": "سيل ناقص"
+    },
+    {
+     "supplier": "Nile Metal",
+     "supplierAr": "النيل للمعادن",
+     "material": "Metal bracket",
+     "materialAr": "كتيفة معدنية",
+     "inspected": 1200,
+     "defects": 6,
+     "topDefect": "Bent edge",
+     "topDefectAr": "حرف متبعج"
+    }
+   ],
+   "actionEn": "ask Delta Plastics to correct the mould temperature and verify the next lot with a dimensional check",
+   "actionAr": "نطلب من دلتا تصحيح حرارة القالب والتحقق من اللوط الجاي بقياس الأبعاد"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "aql",
+   "compact": true,
+   "category": "sampling",
+   "titleEn": "The AQL table you use",
+   "titleAr": "جدول الـAQL اللي بتستخدمه",
+   "introEn": "ISO 2859-1, general level II, AQL 0.65, single sampling, normal inspection. Read the lot size, take the code, then the sample and the accept/reject numbers.",
+   "introAr": "ISO 2859-1، مستوى التفتيش العام II، AQL 0.65، عينة واحدة، تفتيش عادي. اقرا حجم اللوط، خد الحرف، وبعده حجم العينة وأرقام القبول والرفض.",
+   "headA": "Lot size",
+   "headAAr": "حجم اللوط",
+   "headB": "Code",
+   "headBAr": "الحرف",
+   "headC": "Sample · accept/reject",
+   "headCAr": "العينة · اقبل/ارفض",
+   "rows": [
+    {
+     "a": "26–50",
+     "aAr": "26–50",
+     "b": "D",
+     "bAr": "D",
+     "c": "8 · 0/1",
+     "cAr": "8 · 0/1"
+    },
+    {
+     "a": "51–90",
+     "aAr": "51–90",
+     "b": "E",
+     "bAr": "E",
+     "c": "13 · 0/1",
+     "cAr": "13 · 0/1"
+    },
+    {
+     "a": "91–150",
+     "aAr": "91–150",
+     "b": "F",
+     "bAr": "F",
+     "c": "20 · 0/1",
+     "cAr": "20 · 0/1"
+    },
+    {
+     "a": "151–280",
+     "aAr": "151–280",
+     "b": "G",
+     "bAr": "G",
+     "c": "32 · 0/1",
+     "cAr": "32 · 0/1"
+    },
+    {
+     "a": "281–500",
+     "aAr": "281–500",
+     "b": "H",
+     "bAr": "H",
+     "c": "50 · 1/2",
+     "cAr": "50 · 1/2"
+    },
+    {
+     "a": "501–1,200",
+     "aAr": "501–1,200",
+     "b": "J",
+     "bAr": "J",
+     "c": "80 · 1/2",
+     "cAr": "80 · 1/2"
+    },
+    {
+     "a": "1,201–3,200",
+     "aAr": "1,201–3,200",
+     "b": "K",
+     "bAr": "K",
+     "c": "125 · 2/3",
+     "cAr": "125 · 2/3"
+    },
+    {
+     "a": "3,201–10,000",
+     "aAr": "3,201–10,000",
+     "b": "L",
+     "bAr": "L",
+     "c": "200 · 3/4",
+     "cAr": "200 · 3/4"
+    }
+   ],
+   "notesEn": [
+    "Accept at or under the accept number; reject at the reject number. There is no \"between\".",
+    "A critical defect has zero acceptance, whatever this table says.",
+    "Classes are counted separately: majors against the major plan, minors against the minor plan."
+   ],
+   "notesAr": [
+    "اقبل لو العدد في حدود رقم القبول؛ ارفض عند رقم الرفض. مفيش \"بين الاتنين\".",
+    "العيب الـcritical قبوله صفر، مهما كان الجدول بيقول.",
+    "كل فئة بتتحسب لوحدها: الـmajor على خطة الـmajor، والـminor على خطة الـminor."
+   ]
+  },
+  {
+   "id": "classes",
+   "compact": true,
+   "category": "defects",
+   "titleEn": "Critical, major, minor",
+   "titleAr": "critical و major و minor",
+   "introEn": "The class decides the acceptance number before the count does. Say the class out loud when you record the defect.",
+   "introAr": "الفئة هي اللي بتحدد رقم القبول قبل العدد. قول الفئة بصوت واضح وإنت بتسجل العيب.",
+   "headA": "Class",
+   "headAAr": "الفئة",
+   "headB": "What it means",
+   "headBAr": "معناها",
+   "headC": "From a TV plant",
+   "headCAr": "من مصنع تلفزيونات",
+   "rows": [
+    {
+     "a": "Critical",
+     "aAr": "Critical",
+     "b": "Safety, regulation, or the product cannot work at all. Zero acceptance.",
+     "bAr": "أمان أو قانون أو المنتج مش شغال خالص. قبول صفر.",
+     "c": "Exposed mains wiring, a short between live parts, a missing earth, a sharp edge that cuts.",
+     "cAr": "أسلاك كهربا مكشوفة، قصر بين أجزاء حاملة للتيار، أرضي ناقص، حرف حاد بيجرح."
+    },
+    {
+     "a": "Major",
+     "aAr": "Major",
+     "b": "The customer would return it: it does not work as sold, or it is visibly wrong.",
+     "bAr": "العميل هيرجعه: مش شغال زي ما اتباع، أو غلط بشكل ظاهر.",
+     "c": "Dead board, wrong model label, a deep scratch on the visible face, a terminal that pushes back.",
+     "cAr": "بوردة ميتة، ليبل موديل غلط، خدش غويط على الوش الظاهر، طرف بيرجع لورا."
+    },
+    {
+     "a": "Minor",
+     "aAr": "Minor",
+     "b": "Cosmetic or slight: no effect on function or sale.",
+     "bAr": "شكلي أو بسيط: مفيش تأثير على الوظيفة أو البيع.",
+     "c": "Light orange peel inside the boundary sample, a hidden sink mark, print 0.5 mm off centre.",
+     "cAr": "قشرة برتقال خفيفة جوه عينة الحد، انخفاض مخفي، طباعة متزحزحة ٠٫٥ مم."
+    }
+   ],
+   "notesEn": [
+    "A lot can pass on majors and still fail on minors: they are separate counts.",
+    "If you are not sure of the class, hold it and ask. Guessing a class is how a reject becomes a return."
+   ],
+   "notesAr": [
+    "اللوط ممكن يعدي في الـmajor ويفشل في الـminor: كل واحد عدد لوحده.",
+    "لو مش متأكد من الفئة، علّق واسأل. التخمين في الفئة هو اللي بيحوّل الرفض لمرتجع."
+   ]
+  },
+  {
+   "id": "defect-words",
+   "compact": true,
+   "category": "defects",
+   "titleEn": "The words for what you see",
+   "titleAr": "كلمات اللي بتشوفه",
+   "introEn": "Name the defect in English the way the supplier's quality team names it, so the NCR cannot be argued about.",
+   "introAr": "سمّي العيب بالإنجليزي زي ما فريق الجودة عند المورد بيسميه، عشان الـNCR ما يبقاش قابل للجدل.",
+   "headA": "English",
+   "headAAr": "إنجليزي",
+   "headB": "Arabic",
+   "headBAr": "عربي",
+   "headC": "Where you see it",
+   "headCAr": "بتشوفه فين",
+   "rows": [
+    {
+     "a": "Scratch",
+     "aAr": "Scratch",
+     "b": "خدش",
+     "bAr": "خدش",
+     "c": "Painted cover, front frame",
+     "cAr": "الغطا المطلي، الفريم"
+    },
+    {
+     "a": "Dent",
+     "aAr": "Dent",
+     "b": "انبعاج",
+     "bAr": "انبعاج",
+     "c": "Metal cover, bracket",
+     "cAr": "الغطا المعدني، الكتيفة"
+    },
+    {
+     "a": "Flash",
+     "aAr": "Flash",
+     "b": "زوائد",
+     "bAr": "زوائد",
+     "c": "Moulded plastic edges",
+     "cAr": "حواف البلاستيك"
+    },
+    {
+     "a": "Burr",
+     "aAr": "Burr",
+     "b": "شوكة معدنية",
+     "bAr": "شوكة",
+     "c": "Stamped metal, holes",
+     "cAr": "المعادن المخرمة والفتحات"
+    },
+    {
+     "a": "Short shot",
+     "aAr": "Short shot",
+     "b": "نقص حقن",
+     "bAr": "نقص حقن",
+     "c": "Plastic corners, ribs",
+     "cAr": "أركان وضلوع البلاستيك"
+    },
+    {
+     "a": "Sink mark",
+     "aAr": "Sink mark",
+     "b": "انخفاض سطحي",
+     "bAr": "انخفاض",
+     "c": "Thick plastic sections",
+     "cAr": "أجزاء البلاستيك السميكة"
+    },
+    {
+     "a": "Warping",
+     "aAr": "Warping",
+     "b": "التواء",
+     "bAr": "التواء",
+     "c": "Large frames after moulding",
+     "cAr": "الفريمات الكبيرة بعد الحقن"
+    },
+    {
+     "a": "Colour mismatch",
+     "aAr": "Colour mismatch",
+     "b": "اختلاف لون",
+     "bAr": "اختلاف لون",
+     "c": "Painted cover against the standard panel",
+     "cAr": "الغطا المطلي مقابل لوحة اللون"
+    },
+    {
+     "a": "Orange peel",
+     "aAr": "Orange peel",
+     "b": "قشرة برتقال",
+     "bAr": "قشرة برتقال",
+     "c": "Paint surface",
+     "cAr": "سطح الدهان"
+    },
+    {
+     "a": "Paint run",
+     "aAr": "Paint run (sag)",
+     "b": "سيلان دهان",
+     "bAr": "سيلان",
+     "c": "Vertical painted faces",
+     "cAr": "الأسطح المطلية الرأسية"
+    },
+    {
+     "a": "Dust inclusion",
+     "aAr": "Dust in the paint",
+     "b": "غبار في الدهان",
+     "bAr": "غبار",
+     "c": "Painted cover under light",
+     "cAr": "الغطا المطلي تحت النور"
+    },
+    {
+     "a": "Cold joint",
+     "aAr": "Cold joint",
+     "b": "لحام بارد",
+     "bAr": "لحام بارد",
+     "c": "Through-hole and wave solder",
+     "cAr": "اللحام الموجي والمخترق"
+    },
+    {
+     "a": "Solder bridge",
+     "aAr": "Solder bridge",
+     "b": "كوبري لحام",
+     "bAr": "كوبري لحام",
+     "c": "Fine-pitch IC pins",
+     "cAr": "أطراف IC المسافات الضيقة"
+    },
+    {
+     "a": "Insufficient solder",
+     "aAr": "Insufficient solder",
+     "b": "لحام غير كافي",
+     "bAr": "لحام ناقص",
+     "c": "Pad fillets",
+     "cAr": "لحام البادات"
+    },
+    {
+     "a": "Tombstone",
+     "aAr": "Tombstone",
+     "b": "وقوف المكون",
+     "bAr": "وقوف المكون",
+     "c": "Small chip components",
+     "cAr": "المكونات الصغيرة"
+    },
+    {
+     "a": "Wrong component",
+     "aAr": "Wrong component",
+     "b": "مكون غلط",
+     "bAr": "مكون غلط",
+     "c": "SMT placement",
+     "cAr": "تركيب SMT"
+    },
+    {
+     "a": "Reversed polarity",
+     "aAr": "Reversed polarity",
+     "b": "قطبية معكوسة",
+     "bAr": "قطبية معكوسة",
+     "c": "Diodes, electrolytic caps",
+     "cAr": "الدايود والمكثفات"
+    },
+    {
+     "a": "Lifted pad",
+     "aAr": "Lifted pad",
+     "b": "باد مرفوع",
+     "bAr": "باد مرفوع",
+     "c": "After rework",
+     "cAr": "بعد إعادة الشغل"
+    },
+    {
+     "a": "Terminal push-back",
+     "aAr": "Terminal push-back",
+     "b": "رجوع الطرف",
+     "bAr": "رجوع الطرف",
+     "c": "Crimped connectors",
+     "cAr": "الموصلات المجدولة"
+    },
+    {
+     "a": "Bent pin",
+     "aAr": "Bent pin",
+     "b": "طرف معوج",
+     "bAr": "طرف معوج",
+     "c": "Connector housings",
+     "cAr": "بيوت الموصلات"
+    },
+    {
+     "a": "Missing seal",
+     "aAr": "Missing seal",
+     "b": "سيل ناقص",
+     "bAr": "سيل ناقص",
+     "c": "Sealed connectors",
+     "cAr": "الموصلات المحكمة"
+    },
+    {
+     "a": "Misregistration",
+     "aAr": "Print misregistration",
+     "b": "انزياح الطباعة",
+     "bAr": "انزياح طباعة",
+     "c": "Rating labels",
+     "cAr": "ليبل المواصفات"
+    },
+    {
+     "a": "Illegible date code",
+     "aAr": "Illegible date code",
+     "b": "كود تاريخ غير مقروء",
+     "bAr": "كود تاريخ غير مقروء",
+     "c": "Labels and cartons",
+     "cAr": "الليبل والكراتين"
+    },
+    {
+     "a": "Crushed carton",
+     "aAr": "Crushed carton",
+     "b": "كرتونة متكسرة",
+     "bAr": "كرتونة متكسرة",
+     "c": "Inbound packaging",
+     "cAr": "تغليف الوارد"
+    }
+   ],
+   "notesEn": [
+    "One name per defect. \"Bad quality\" is not a defect name and cannot be closed."
+   ],
+   "notesAr": [
+    "اسم واحد لكل عيب. \"جودة وحشة\" مش اسم عيب ومش بيتقفل."
+   ]
+  },
+  {
+   "id": "ncr-flow",
+   "category": "ncr",
+   "titleEn": "NCR from detection to closure",
+   "titleAr": "الـNCR من الاكتشاف للقفل",
+   "introEn": "Seven steps. Each one needs something on paper before the next one starts.",
+   "introAr": "سبع خطوات. كل خطوة محتاجة حاجة مكتوبة قبل اللي بعدها.",
+   "headA": "Step",
+   "headAAr": "الخطوة",
+   "headB": "What it needs",
+   "headBAr": "محتاجة إيه",
+   "rows": [
+    {
+     "a": "1. Detect and stop",
+     "aAr": "١. اكتشف ووقّف",
+     "b": "Part, lot, quantity, the finding with its evidence (photo, measurement), and the lot on hold.",
+     "bAr": "القطعة، اللوط، الكمية، الملاحظة بدليلها (صورة أو قياس)، واللوط معلّق.",
+     "c": null,
+     "cAr": null
+    },
+    {
+     "a": "2. Record",
+     "aAr": "٢. سجّل",
+     "b": "NCR reference, the requirement it breaks (WI or spec, with revision), observed against required.",
+     "bAr": "رقم الـNCR، المواصفة اللي اتكسرت (WI أو spec بالمراجعة)، الملاحظ مقابل المطلوب.",
+     "c": null,
+     "cAr": null
+    },
+    {
+     "a": "3. Dispose",
+     "aAr": "٣. قرر",
+     "b": "Reject, return, 100% sort, rework, or accept under a written deviation — and who authorised it.",
+     "bAr": "رفض، إرجاع، فرز ١٠٠٪، إعادة شغل، أو قبول بانحراف مكتوب — ومين اللي اعتمده.",
+     "c": null,
+     "cAr": null
+    },
+    {
+     "a": "4. Notify the supplier",
+     "aAr": "٤. بلّغ المورد",
+     "b": "The NCR line plus the ask: containment, root cause, corrective action, a date for each.",
+     "bAr": "سطر الـNCR مع الطلب: احتواء، سبب جذري، إجراء تصحيحي، وميعاد لكل واحد.",
+     "c": null,
+     "cAr": null
+    },
+    {
+     "a": "5. Supplier response",
+     "aAr": "٥. رد المورد",
+     "b": "Root cause with evidence, containment of the shipped stock, the action with an owner and a date.",
+     "bAr": "سبب جذري بالدليل، احتواء للمخزون المشحون، الإجراء بمسؤول وميعاد.",
+     "c": null,
+     "cAr": null
+    },
+    {
+     "a": "6. Verify",
+     "aAr": "٦. تحقق",
+     "b": "The next lots checked against the same defect, and the data that shows the fix held.",
+     "bAr": "اللوطات الجاية تتفحص على نفس العيب، والبيانات اللي بتثبت إن الإصلاح صمد.",
+     "c": null,
+     "cAr": null
+    },
+    {
+     "a": "7. Close",
+     "aAr": "٧. اقفل",
+     "b": "The evidence file, the scorecard updated, and the lesson that goes into the next audit.",
+     "bAr": "ملف الأدلة، تحديث كارت المورد، والدرس اللي يدخل التدقيق الجاي.",
+     "c": null,
+     "cAr": null
+    }
+   ],
+   "notesEn": [
+    "An NCR without a requirement and evidence is an opinion. It will come back.",
+    "Closing is a decision with evidence, not a date on a form."
+   ],
+   "notesAr": [
+    "الـNCR من غير مواصفة ودليل رأي. وهيرجعلك.",
+    "القفل قرار بدليل، مش تاريخ على ورقة."
+   ],
+   "headC": null,
+   "headCAr": null,
+   "compact": false
+  },
+  {
+   "id": "eight-d",
+   "category": "eight_d",
+   "titleEn": "The eight disciplines, and the evidence each one carries",
+   "titleAr": "الـ8D والثمانية، والدليل اللي كل واحدة بتحمله",
+   "introEn": "Each D answers one question. If the evidence is missing, the D is not done, whatever the form says.",
+   "introAr": "كل D بتجاوب على سؤال واحد. لو الدليل ناقص، الـD مش خلصت، مهما كان الفورم بيقول.",
+   "headA": "Discipline",
+   "headAAr": "المرحلة",
+   "headB": "The question it answers",
+   "headBAr": "السؤال اللي بتجاوبه",
+   "headC": "The evidence it carries",
+   "headCAr": "الدليل اللي بتحمله",
+   "rows": [
+    {
+     "a": "D1 Team",
+     "aAr": "D1 الفريق",
+     "b": "Who owns this, and who has to be in the room?",
+     "bAr": "مين المسؤول، ومين لازم يكون موجود؟",
+     "c": "Names, roles, a champion and a sponsor.",
+     "cAr": "أسماء وأدوار، مسؤول ومُعتمد."
+    },
+    {
+     "a": "D2 Problem",
+     "aAr": "D2 المشكلة",
+     "b": "What is wrong, where, when, and how many?",
+     "bAr": "إيه الغلط، فين، إمتى، وكام؟",
+     "c": "The defect statement with counts, lots, dates and a photo.",
+     "cAr": "وصف العيب بعدد ولوطات وتواريخ وصورة."
+    },
+    {
+     "a": "D3 Containment",
+     "aAr": "D3 الاحتواء",
+     "b": "What stops it reaching the customer today?",
+     "bAr": "إيه اللي بيمنعه يوصل للعميل النهاردة؟",
+     "c": "Scope, quantities, the sort record, and the verification that it worked.",
+     "cAr": "النطاق والكميات وسجل الفرز والتحقق إنه نفع."
+    },
+    {
+     "a": "D4 Root cause",
+     "aAr": "D4 السبب الجذري",
+     "b": "Why did it happen, and why did we not catch it?",
+     "bAr": "ليه حصل، وليه ممسكناهوش؟",
+     "c": "The hypothesis, the test, the verified cause — occurrence and escape.",
+     "cAr": "الفرض، الاختبار، السبب المتحقق — الحدوث والهروب."
+    },
+    {
+     "a": "D5 Action",
+     "aAr": "D5 الإجراء",
+     "b": "Which fix, and why that one?",
+     "bAr": "أي إصلاح، وليه ده؟",
+     "c": "The options considered, the choice, the risk of each.",
+     "cAr": "البدائل اللي اتدرست، الاختيار، ومخاطر كل واحد."
+    },
+    {
+     "a": "D6 Implementation",
+     "aAr": "D6 التنفيذ",
+     "b": "What changed in the process, and when?",
+     "bAr": "إيه اللي اتغير في العملية، وإمتى؟",
+     "c": "The change record, the date, the owner, the training if needed.",
+     "cAr": "سجل التغيير، التاريخ، المسؤول، والتدريب لو محتاج."
+    },
+    {
+     "a": "D7 Prevention",
+     "aAr": "D7 المنع",
+     "b": "What stops it coming back in another product?",
+     "bAr": "إيه اللي يمنع رجوعه في منتج تاني؟",
+     "c": "The document or system updated: PFMEA, control plan, WI, checklist.",
+     "cAr": "المستند أو النظام اللي اتحدث: PFMEA، خطة التحكم، WI، تشيك ليست."
+    },
+    {
+     "a": "D8 Closure",
+     "aAr": "D8 القفل",
+     "b": "How do we know it is fixed, and who signs?",
+     "bAr": "إزاي نعرف إنه اتصلح، ومين بيعتمد؟",
+     "c": "Effectiveness data over the agreed lots, and the authorised signature.",
+     "cAr": "بيانات الفعالية على اللوطات المتفق عليها، والتوقيع المعتمد."
+    }
+   ],
+   "notesEn": [
+    "D4 without a test is a guess with a heading.",
+    "D6 without D7 means the same problem returns on the next program."
+   ],
+   "notesAr": [
+    "D4 من غير اختبار تخمين بعنوان.",
+    "D6 من غير D7 معناه إن نفس المشكلة ترجع في البرنامج اللي بعده."
+   ],
+   "compact": false
+  },
+  {
+   "id": "sampling-practice",
+   "category": "sampling",
+   "titleEn": "Sampling decisions that come up at the bench",
+   "titleAr": "قرارات العينات اللي بتقابلك على الترابيزة",
+   "introEn": "The table gives the plan. These are the situations the table does not draw for you.",
+   "introAr": "الجدول بيديك الخطة. دي المواقف اللي الجدول مش بيرسمها لك.",
+   "headA": "Situation",
+   "headAAr": "الموقف",
+   "headB": "What you do",
+   "headBAr": "تعمل إيه",
+   "rows": [
+    {
+     "a": "The lot arrives in mixed dates",
+     "aAr": "اللوط بيوصل بتواريخ مختلفة",
+     "b": "Sample across the dates. A suspect date is its own lot.",
+     "bAr": "خد العينة على التواريخ كلها. أي تاريخ مشكوك فيه يبقى لوط لوحده.",
+     "c": null,
+     "cAr": null
+    },
+    {
+     "a": "Production wants it today",
+     "aAr": "الإنتاج عايزه النهاردة",
+     "b": "Release only the part you inspected, and record who took the decision.",
+     "bAr": "افرِج عن الجزء اللي فحصته بس، وسجل مين خد القرار.",
+     "c": null,
+     "cAr": null
+    },
+    {
+     "a": "\"The last lot passed\"",
+     "aAr": "\"اللوط اللي فات عدّى\"",
+     "b": "Each lot stands on its own sample. The last lot is not evidence for this one.",
+     "bAr": "كل لوط بيتحكم بعينته. اللوط اللي فات مش دليل على ده.",
+     "c": null,
+     "cAr": null
+    },
+    {
+     "a": "Only minors, above the limit",
+     "aAr": "minor بس، أكتر من الحد",
+     "b": "Reject. Minors are counted separately and they still fail the lot.",
+     "bAr": "ارفض. الـminor بيتحسب لوحده ولسه بيفشّل اللوط.",
+     "c": null,
+     "cAr": null
+    },
+    {
+     "a": "One critical found",
+     "aAr": "لقيت critical واحد",
+     "b": "Reject at once. No AQL arithmetic, no sample size argument.",
+     "bAr": "ارفض فورًا. مفيش حساب AQL ولا جدال في حجم العينة.",
+     "c": null,
+     "cAr": null
+    },
+    {
+     "a": "Rework, then re-inspect",
+     "aAr": "إعادة شغل وبعدها فحص",
+     "b": "A new sample from the reworked lot, and the rework written on the record.",
+     "bAr": "عينة جديدة من اللوط المعاد شغله، وإعادة الشغل مكتوبة في السجل.",
+     "c": null,
+     "cAr": null
+    },
+    {
+     "a": "The sample is bigger than the lot",
+     "aAr": "العينة أكبر من اللوط",
+     "b": "Inspect 100%. Say so on the record.",
+     "bAr": "افحص ١٠٠٪. واكتب كده في السجل.",
+     "c": null,
+     "cAr": null
+    },
+    {
+     "a": "Two defects, different classes",
+     "aAr": "عيبين من فئتين",
+     "b": "Count each class against its own plan; do not add them together.",
+     "bAr": "احسب كل فئة على خطتها؛ متجمعهمش مع بعض.",
+     "c": null,
+     "cAr": null
+    }
+   ],
+   "notesEn": [
+    "When the situation is not in the table, hold the lot and write down why. The decision can be defended; a guess cannot."
+   ],
+   "notesAr": [
+    "لما الموقف مش في الجدول، علّق اللوط واكتب السبب. القرار يتدافع عنه؛ التخمين لأ."
+   ],
+   "headC": null,
+   "headCAr": null,
+   "compact": false
+  }
+ ],
+ "interview": [
+  {
+   "id": "iqc-sample",
+   "track": "IQC",
+   "question": "How do you decide how many units to inspect when a lot arrives?",
+   "points": [
+    {
+     "label": "names the sampling plan",
+     "words": [
+      "aql",
+      "sampling plan",
+      "iso 2859",
+      "sample size",
+      "inspection level"
+     ]
+    },
+    {
+     "label": "says what the lot size does to the sample",
+     "words": [
+      "lot size",
+      "batch size",
+      "quantity",
+      "how many units"
+     ]
+    },
+    {
+     "label": "separates critical from major and minor",
+     "words": [
+      "critical",
+      "major",
+      "minor",
+      "class"
+     ]
+    },
+    {
+     "label": "says what happens to the lot while you wait",
+     "words": [
+      "hold",
+      "on hold",
+      "quarantine",
+      "reject",
+      "pending"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iqc-repeat",
+   "track": "IQC",
+   "question": "A supplier ships the same scratch defect three lots in a row. What do you do?",
+   "points": [
+    {
+     "label": "contains the lot first",
+     "words": [
+      "contain",
+      "hold",
+      "quarantine",
+      "stop the line",
+      "segregate"
+     ]
+    },
+    {
+     "label": "asks for root cause, not just a fix",
+     "words": [
+      "root cause",
+      "why",
+      "5 why",
+      "fishbone",
+      "cause"
+     ]
+    },
+    {
+     "label": "asks for a corrective action with an owner and a date",
+     "words": [
+      "owner",
+      "due date",
+      "deadline",
+      "8d",
+      "capa",
+      "action plan"
+     ]
+    },
+    {
+     "label": "checks the fix worked",
+     "words": [
+      "verify",
+      "effectiveness",
+      "follow up",
+      "next lots",
+      "monitor"
+     ]
+    },
+    {
+     "label": "escalates or records it",
+     "words": [
+      "ncr",
+      "escalat",
+      "scorecard",
+      "report",
+      "meeting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ncr-write",
+   "track": "IQC",
+   "question": "Tell me how you write an NCR that nobody can argue with.",
+   "points": [
+    {
+     "label": "states part, lot and quantity",
+     "words": [
+      "part",
+      "lot",
+      "quantity",
+      "serial"
+     ]
+    },
+    {
+     "label": "describes the defect in measurable terms",
+     "words": [
+      "mm",
+      "measure",
+      "spec",
+      "tolerance",
+      "dimension",
+      "visual"
+     ]
+    },
+    {
+     "label": "names the requirement it breaks",
+     "words": [
+      "spec",
+      "requirement",
+      "drawing",
+      "standard",
+      "wi",
+      "work instruction"
+     ]
+    },
+    {
+     "label": "separates fact from suspicion",
+     "words": [
+      "fact",
+      "evidence",
+      "not verified",
+      "suspect",
+      "hypothesis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sqe-supplier-day",
+   "track": "SQE",
+   "question": "Walk me through a normal week as a supplier quality engineer.",
+   "points": [
+    {
+     "label": "incoming and line issues",
+     "words": [
+      "incoming",
+      "iqc",
+      "line",
+      "reject",
+      "defect"
+     ]
+    },
+    {
+     "label": "supplier follow-up",
+     "words": [
+      "supplier",
+      "vendor",
+      "follow up",
+      "call",
+      "audit"
+     ]
+    },
+    {
+     "label": "data and reports",
+     "words": [
+      "report",
+      "data",
+      "rate",
+      "pareto",
+      "ppm",
+      "trend"
+     ]
+    },
+    {
+     "label": "something with a deadline",
+     "words": [
+      "deadline",
+      "weekly",
+      "monthly",
+      "review",
+      "meeting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sqe-audit",
+   "track": "SQE",
+   "question": "You find a supplier storing conforming and rejected material together. How do you handle it?",
+   "points": [
+    {
+     "label": "stops the mix-up on the spot",
+     "words": [
+      "segregate",
+      "separate",
+      "identify",
+      "label",
+      "stop"
+     ]
+    },
+    {
+     "label": "raises it as a finding",
+     "words": [
+      "finding",
+      "ncr",
+      "audit report",
+      "nonconformity",
+      "observation"
+     ]
+    },
+    {
+     "label": "asks for a containment and a date",
+     "words": [
+      "contain",
+      "corrective",
+      "date",
+      "deadline",
+      "action"
+     ]
+    },
+    {
+     "label": "checks the stock already shipped",
+     "words": [
+      "shipped",
+      "traceab",
+      "affected",
+      "customer",
+      "stock"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sqe-ppap",
+   "track": "SQE",
+   "question": "What do you check before you approve a PPAP?",
+   "points": [
+    {
+     "label": "the dimensional report",
+     "words": [
+      "dimensional",
+      "layout",
+      "measurement",
+      "report"
+     ]
+    },
+    {
+     "label": "the material and performance results",
+     "words": [
+      "material",
+      "performance",
+      "test",
+      "certificate"
+     ]
+    },
+    {
+     "label": "the process controls",
+     "words": [
+      "control plan",
+      "pfmea",
+      "fmea",
+      "process flow",
+      "msa"
+     ]
+    },
+    {
+     "label": "the sample comes from a real run",
+     "words": [
+      "production run",
+      "actual",
+      "real",
+      "significant",
+      "same process"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8d-close",
+   "track": "8D",
+   "question": "Tell me about an 8D you closed. What was hard about it?",
+   "points": [
+    {
+     "label": "names the defect and where it was found",
+     "words": [
+      "defect",
+      "found",
+      "incoming",
+      "line",
+      "customer"
+     ]
+    },
+    {
+     "label": "says what contained it",
+     "words": [
+      "contain",
+      "sort",
+      "100%",
+      "hold",
+      "segregate"
+     ]
+    },
+    {
+     "label": "gives a root cause you verified",
+     "words": [
+      "root cause",
+      "verified",
+      "test",
+      "confirmed",
+      "cause"
+     ]
+    },
+    {
+     "label": "says how you proved the fix worked",
+     "words": [
+      "effectiveness",
+      "verify",
+      "next lots",
+      "monitor",
+      "closed"
+     ]
+    },
+    {
+     "label": "names the hard part honestly",
+     "words": [
+      "hard",
+      "difficult",
+      "delay",
+      "push back",
+      "argument",
+      "took"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "capa-argue",
+   "track": "8D",
+   "question": "A supplier disagrees with your NCR. What do you say to them?",
+   "points": [
+    {
+     "label": "goes back to the evidence",
+     "words": [
+      "evidence",
+      "photo",
+      "measure",
+      "sample",
+      "data",
+      "record"
+     ]
+    },
+    {
+     "label": "restates the requirement",
+     "words": [
+      "spec",
+      "drawing",
+      "standard",
+      "requirement",
+      "agreed"
+     ]
+    },
+    {
+     "label": "offers a joint check",
+     "words": [
+      "joint",
+      "together",
+      "visit",
+      "review",
+      "re-measure",
+      "recheck"
+     ]
+    },
+    {
+     "label": "keeps the decision rule",
+     "words": [
+      "still",
+      "hold",
+      "reject",
+      "decision",
+      "escalat",
+      "manager"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gulf-relocate",
+   "track": "Gulf",
+   "question": "Why do you want to work in the Gulf, and when could you start?",
+   "points": [
+    {
+     "label": "gives a work reason, not only money",
+     "words": [
+      "manufacturing",
+      "plant",
+      "factory",
+      "industry",
+      "quality",
+      "standards"
+     ]
+    },
+    {
+     "label": "says something concrete about the move",
+     "words": [
+      "relocat",
+      "visa",
+      "sponsor",
+      "notice period",
+      "ready to move",
+      "start"
+     ]
+    },
+    {
+     "label": "states his notice period honestly",
+     "words": [
+      "notice",
+      "weeks",
+      "month",
+      "immediately",
+      "days"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gulf-english",
+   "track": "Gulf",
+   "question": "Your English is not your first language. How do you handle a supplier call in English?",
+   "points": [
+    {
+     "label": "says what he does in practice",
+     "words": [
+      "prepare",
+      "notes",
+      "agenda",
+      "email first",
+      "written"
+     ]
+    },
+    {
+     "label": "names a real habit",
+     "words": [
+      "before the call",
+      "confirm",
+      "summar",
+      "minutes",
+      "follow up"
+     ]
+    },
+    {
+     "label": "is honest about the gap",
+     "words": [
+      "still learning",
+      "improve",
+      "practice",
+      "working on"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iqc-data",
+   "track": "IQC",
+   "question": "Show me how you would report defect rate for a supplier over a month.",
+   "points": [
+    {
+     "label": "defines the denominator",
+     "words": [
+      "inspected",
+      "received",
+      "quantity",
+      "total",
+      "lot"
+     ]
+    },
+    {
+     "label": "gives the rate in ppm or percent",
+     "words": [
+      "ppm",
+      "percent",
+      "%",
+      "rate"
+     ]
+    },
+    {
+     "label": "separates defect types",
+     "words": [
+      "pareto",
+      "type",
+      "category",
+      "top",
+      "defect"
+     ]
+    },
+    {
+     "label": "ends with an action",
+     "words": [
+      "action",
+      "improve",
+      "target",
+      "next step",
+      "plan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iqc-pressure",
+   "track": "IQC",
+   "question": "Production needs the lot released today and inspection is not finished. What do you do?",
+   "points": [
+    {
+     "label": "does not release unchecked material",
+     "words": [
+      "cannot release",
+      "not release",
+      "hold",
+      "until",
+      "no"
+     ]
+    },
+    {
+     "label": "offers a way forward",
+     "words": [
+      "partial",
+      "priority",
+      "extra inspector",
+      "overtime",
+      "sample faster",
+      "plan"
+     ]
+    },
+    {
+     "label": "gets the decision recorded",
+     "words": [
+      "record",
+      "email",
+      "approval",
+      "sign",
+      "document",
+      "manager"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iqc-record",
+   "track": "IQC",
+   "question": "What do you write on the inspection record, and why does it matter a year later?",
+   "points": [
+    {
+     "label": "part, lot and quantity",
+     "words": [
+      "part",
+      "lot",
+      "quantity",
+      "date"
+     ]
+    },
+    {
+     "label": "the plan and the sample",
+     "words": [
+      "aql",
+      "sample",
+      "level",
+      "plan"
+     ]
+    },
+    {
+     "label": "the result and the disposition",
+     "words": [
+      "result",
+      "accept",
+      "reject",
+      "hold",
+      "disposition"
+     ]
+    },
+    {
+     "label": "who signed and when",
+     "words": [
+      "sign",
+      "name",
+      "date",
+      "who"
+     ]
+    },
+    {
+     "label": "the evidence behind it",
+     "words": [
+      "photo",
+      "measurement",
+      "data",
+      "evidence",
+      "record"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iqc-new-supplier",
+   "track": "IQC",
+   "question": "A new supplier sends its first lot. What is different about how you inspect it?",
+   "points": [
+    {
+     "label": "checks the documents",
+     "words": [
+      "certificate",
+      "coc",
+      "rohs",
+      "ppap",
+      "document"
+     ]
+    },
+    {
+     "label": "first article, not only the sample",
+     "words": [
+      "first article",
+      "full dimensional",
+      "layout",
+      "all dimensions"
+     ]
+    },
+    {
+     "label": "keeps the same plan for the rest",
+     "words": [
+      "aql",
+      "same plan",
+      "sample",
+      "level"
+     ]
+    },
+    {
+     "label": "watches the next lots",
+     "words": [
+      "next lots",
+      "monitor",
+      "trend",
+      "following"
+     ]
+    },
+    {
+     "label": "raises findings early",
+     "words": [
+      "escalat",
+      "early",
+      "report",
+      "meeting",
+      "ncr"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sqe-rate-doubles",
+   "track": "SQE",
+   "question": "A supplier's defect rate doubles in one month. What do you check first?",
+   "points": [
+    {
+     "label": "checks the data before the supplier",
+     "words": [
+      "data",
+      "denominator",
+      "same defect",
+      "count",
+      "verify"
+     ]
+    },
+    {
+     "label": "looks for a process change",
+     "words": [
+      "change",
+      "material",
+      "staff",
+      "tool",
+      "shift",
+      "new"
+     ]
+    },
+    {
+     "label": "confirms containment is in place",
+     "words": [
+      "contain",
+      "sort",
+      "hold",
+      "segregat"
+     ]
+    },
+    {
+     "label": "separates incoming from line defects",
+     "words": [
+      "incoming",
+      "line",
+      "iqc",
+      "where"
+     ]
+    },
+    {
+     "label": "agrees a plan with a date",
+     "words": [
+      "plan",
+      "date",
+      "owner",
+      "deadline"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sqe-first-audit",
+   "track": "SQE",
+   "question": "How do you plan an audit of a supplier you have never visited?",
+   "points": [
+    {
+     "label": "sets the scope and the criteria",
+     "words": [
+      "scope",
+      "criteria",
+      "standard",
+      "iso 9001",
+      "checklist"
+     ]
+    },
+    {
+     "label": "reads their history first",
+     "words": [
+      "ncr",
+      "history",
+      "defects",
+      "data",
+      "previous"
+     ]
+    },
+    {
+     "label": "sends the agenda and the document list",
+     "words": [
+      "agenda",
+      "documents",
+      "request",
+      "before"
+     ]
+    },
+    {
+     "label": "names the team and the roles",
+     "words": [
+      "team",
+      "auditor",
+      "who",
+      "roles"
+     ]
+    },
+    {
+     "label": "closes with findings and dates",
+     "words": [
+      "finding",
+      "closing",
+      "date",
+      "action"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8d-escape",
+   "track": "8D",
+   "question": "Your 8D fixed the cause, but the same defect still reached the customer. What went wrong?",
+   "points": [
+    {
+     "label": "the escape point was not fixed",
+     "words": [
+      "escape",
+      "detection",
+      "inspection",
+      "not caught"
+     ]
+    },
+    {
+     "label": "containment was not verified",
+     "words": [
+      "contain",
+      "verify",
+      "sort",
+      "scope"
+     ]
+    },
+    {
+     "label": "the control plan did not change",
+     "words": [
+      "control plan",
+      "pfmea",
+      "wi",
+      "document"
+     ]
+    },
+    {
+     "label": "effectiveness was never proven",
+     "words": [
+      "effectiveness",
+      "evidence",
+      "data",
+      "lots"
+     ]
+    },
+    {
+     "label": "nobody told the customer in time",
+     "words": [
+      "customer",
+      "inform",
+      "notify",
+      "communicat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8d-repeat",
+   "track": "8D",
+   "question": "A defect you closed comes back six months later. What do you do?",
+   "points": [
+    {
+     "label": "reopens it with the data",
+     "words": [
+      "reopen",
+      "data",
+      "compare",
+      "record"
+     ]
+    },
+    {
+     "label": "checks whether the system change held",
+     "words": [
+      "d7",
+      "system",
+      "document",
+      "control plan",
+      "held"
+     ]
+    },
+    {
+     "label": "confirms it is the same cause",
+     "words": [
+      "same cause",
+      "root cause",
+      "verify",
+      "test"
+     ]
+    },
+    {
+     "label": "re-audits the process",
+     "words": [
+      "audit",
+      "process",
+      "check",
+      "walk"
+     ]
+    },
+    {
+     "label": "escalates the repeat",
+     "words": [
+      "escalat",
+      "manager",
+      "review",
+      "meeting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gulf-line-language",
+   "track": "Gulf",
+   "question": "You join a Gulf plant and the line speaks a different Arabic from yours. How do you work with them?",
+   "points": [
+    {
+     "label": "English is the work language",
+     "words": [
+      "english",
+      "work language",
+      "documented"
+     ]
+    },
+    {
+     "label": "keeps instructions simple",
+     "words": [
+      "simple",
+      "short",
+      "clear",
+      "one step"
+     ]
+    },
+    {
+     "label": "checks understanding",
+     "words": [
+      "confirm",
+      "repeat back",
+      "ask",
+      "understand"
+     ]
+    },
+    {
+     "label": "learns their words",
+     "words": [
+      "learn",
+      "their terms",
+      "listen",
+      "respect"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gulf-why-you",
+   "track": "Gulf",
+   "question": "Why should we hire you over someone with more years?",
+   "points": [
+    {
+     "label": "gives evidence, not adjectives",
+     "words": [
+      "closed",
+      "data",
+      "reduced",
+      "rate",
+      "example"
+     ]
+    },
+    {
+     "label": "names what he does well",
+     "words": [
+      "iqc",
+      "supplier",
+      "inspection",
+      "ncr",
+      "8d"
+     ]
+    },
+    {
+     "label": "says English is for the supplier calls",
+     "words": [
+      "english",
+      "email",
+      "call",
+      "meeting"
+     ]
+    },
+    {
+     "label": "is honest about the gap",
+     "words": [
+      "learning",
+      "still",
+      "working on",
+      "improve"
+     ]
+    }
+   ]
+  }
+ ]
+}

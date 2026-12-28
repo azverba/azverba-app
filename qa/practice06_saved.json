@@ -1,0 +1,278 @@
+{
+  "attempts": [
+    {
+      "id": "61742b5c-62da-4ee0-8226-3ce1f683bcff",
+      "created_at": "2026-11-22T15:52:31.751005+02:00",
+      "text": "Hassan inspected 120 cartons from lot N32 before dispatch. Seven had torn corners. He recorded the sample result and held the lot for review. No comparison with the loading record is available. The cause remains unverified. The finding does not describe cartons outside the sample, and no dispatch approval is recorded. Please review the recorded sample, confirm who owns the next evidence check and identify the person authorized to review the hold. The cause and any release decision must remain open until their separate reviews are recorded. Please preserve the documented inspection scope.",
+      "stage": "revised",
+      "checks": {
+        "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance.",
+        "checks": [
+          {
+            "id": "length",
+            "label": "Stay within 60-180 words",
+            "detail": "93 words",
+            "detected": true
+          },
+          {
+            "id": "facts",
+            "label": "Include the case identifier, inspected count and named person",
+            "detail": "Detected: N32, 120, Hassan",
+            "detected": true
+          },
+          {
+            "id": "quantity",
+            "label": "Include the recorded finding count",
+            "detail": "Detected: seven",
+            "detected": true
+          },
+          {
+            "id": "request",
+            "label": "Include a request or conditional next step",
+            "detail": "Detected: please",
+            "detected": true
+          }
+        ],
+        "retrieval": [
+          {
+            "index": 0,
+            "answered": false,
+            "detected": false,
+            "explanation": "Preserve the identifier of this case.",
+            "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+          },
+          {
+            "index": 1,
+            "answered": false,
+            "detected": false,
+            "explanation": "Keep the inspected denominator, not only the defect count.",
+            "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+          },
+          {
+            "index": 2,
+            "answered": false,
+            "detected": false,
+            "explanation": "Use was with one lot and were with several items: The lot was held; five covers were rejected. Passive voice need not invent an actor. Use the active when the record names the responsible person.",
+            "explanation_ar": "was للمفرد وwere للجمع. المبني للمجهول مش مبرر لاختراع منفذ، والمعلوم مفيد لما السجل يحدد الشخص."
+          },
+          {
+            "index": 3,
+            "answered": false,
+            "detected": false,
+            "explanation": "An observation reports what was recorded. A hypothesis offers an explanation to investigate. A release decision needs its own authority. Keep these three jobs separate. Report the inspected denominator, not just the defect count. If only a sample was checked, do not turn a finding about that sample into a claim about every item. A short, precise finding is more useful than an impressive sentence that changes the evidence.",
+            "explanation_ar": "الملاحظة بتقول إيه اللي اتسجل. الفرضية تفسير محتاج اختبار. وقرار الاستخدام محتاج صلاحية مستقلة. حافظ على عدد المفحوص والعيب، وما تعممش نتيجة العينة على كل القطع."
+          }
+        ],
+        "word_count": 93
+      },
+      "answers": {},
+      "unit_id": "work-writing-observations-guided",
+      "client_id": "2d88ed1f-afb6-4a4f-8174-0d26d3154687",
+      "comparison": {
+        "note": "Descriptive changes, not verified improvement. Older records without a matching rubric version have no feature comparison.",
+        "feature_changes": [
+          {
+            "id": "length",
+            "after": true,
+            "label": "Stay within 60-180 words",
+            "before": false
+          },
+          {
+            "id": "facts",
+            "after": true,
+            "label": "Include the case identifier, inspected count and named person",
+            "before": false
+          },
+          {
+            "id": "quantity",
+            "after": true,
+            "label": "Include the recorded finding count",
+            "before": false
+          },
+          {
+            "id": "request",
+            "after": true,
+            "label": "Include a request or conditional next step",
+            "before": false
+          }
+        ],
+        "first_word_count": 8,
+        "retrieval_changes": [
+          {
+            "after": false,
+            "index": 0,
+            "before": false
+          },
+          {
+            "after": false,
+            "index": 1,
+            "before": false
+          },
+          {
+            "after": false,
+            "index": 2,
+            "before": false
+          },
+          {
+            "after": false,
+            "index": 3,
+            "before": false
+          }
+        ],
+        "revised_word_count": 93,
+        "comparable_features": true
+      },
+      "practice05": "attempt",
+      "reflection": "I restored the sample quantities and separated the finding from the decision.",
+      "fingerprint": "5d12260742705017cf9778ab05482912cce0ef0af2e73f22e3b30bbb0e9b9ccc",
+      "exposure_basis": "Client-reported session state, not verified unaided performance.",
+      "model_exposure": "opened_before_save",
+      "rubric_version": "specified-features-1",
+      "content_version": "work-writing-1",
+      "baseline_client_id": "f122432a-da05-439d-9df1-1501c3f588b3",
+      "first_draft": {
+        "text": "A short first draft with missing sample details.",
+        "checks": {
+          "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance.",
+          "checks": [
+            {
+              "id": "length",
+              "label": "Stay within 60-180 words",
+              "detail": "8 words",
+              "detected": false
+            },
+            {
+              "id": "facts",
+              "label": "Include the case identifier, inspected count and named person",
+              "detail": "Detected: none",
+              "detected": false
+            },
+            {
+              "id": "quantity",
+              "label": "Include the recorded finding count",
+              "detail": "Detected: none",
+              "detected": false
+            },
+            {
+              "id": "request",
+              "label": "Include a request or conditional next step",
+              "detail": "Detected: none",
+              "detected": false
+            }
+          ],
+          "retrieval": [
+            {
+              "index": 0,
+              "answered": false,
+              "detected": false,
+              "explanation": "Preserve the identifier of this case.",
+              "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+            },
+            {
+              "index": 1,
+              "answered": false,
+              "detected": false,
+              "explanation": "Keep the inspected denominator, not only the defect count.",
+              "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+            },
+            {
+              "index": 2,
+              "answered": false,
+              "detected": false,
+              "explanation": "Use was with one lot and were with several items: The lot was held; five covers were rejected. Passive voice need not invent an actor. Use the active when the record names the responsible person.",
+              "explanation_ar": "was للمفرد وwere للجمع. المبني للمجهول مش مبرر لاختراع منفذ، والمعلوم مفيد لما السجل يحدد الشخص."
+            },
+            {
+              "index": 3,
+              "answered": false,
+              "detected": false,
+              "explanation": "An observation reports what was recorded. A hypothesis offers an explanation to investigate. A release decision needs its own authority. Keep these three jobs separate. Report the inspected denominator, not just the defect count. If only a sample was checked, do not turn a finding about that sample into a claim about every item. A short, precise finding is more useful than an impressive sentence that changes the evidence.",
+              "explanation_ar": "الملاحظة بتقول إيه اللي اتسجل. الفرضية تفسير محتاج اختبار. وقرار الاستخدام محتاج صلاحية مستقلة. حافظ على عدد المفحوص والعيب، وما تعممش نتيجة العينة على كل القطع."
+            }
+          ],
+          "word_count": 8
+        },
+        "client_id": "f122432a-da05-439d-9df1-1501c3f588b3",
+        "model_exposure": "not_opened_in_session"
+      }
+    },
+    {
+      "id": "6bf496e7-2818-4f75-bbf4-d020f13ec239",
+      "created_at": "2026-11-22T15:52:31.483425+02:00",
+      "text": "A short first draft with missing sample details.",
+      "stage": "first",
+      "checks": {
+        "note": "Original fictional practice, not independent educational/technical review or CEFR validation. Text features and accepted short answers are not free-writing correctness. Model exposure is client-reported, not proof of unaided performance.",
+        "checks": [
+          {
+            "id": "length",
+            "label": "Stay within 60-180 words",
+            "detail": "8 words",
+            "detected": false
+          },
+          {
+            "id": "facts",
+            "label": "Include the case identifier, inspected count and named person",
+            "detail": "Detected: none",
+            "detected": false
+          },
+          {
+            "id": "quantity",
+            "label": "Include the recorded finding count",
+            "detail": "Detected: none",
+            "detected": false
+          },
+          {
+            "id": "request",
+            "label": "Include a request or conditional next step",
+            "detail": "Detected: none",
+            "detected": false
+          }
+        ],
+        "retrieval": [
+          {
+            "index": 0,
+            "answered": false,
+            "detected": false,
+            "explanation": "Preserve the identifier of this case.",
+            "explanation_ar": "استخدم كود الحالة دي مش الحالة السابقة."
+          },
+          {
+            "index": 1,
+            "answered": false,
+            "detected": false,
+            "explanation": "Keep the inspected denominator, not only the defect count.",
+            "explanation_ar": "استخدم العدد المفحوص، مش عدد العيوب بس."
+          },
+          {
+            "index": 2,
+            "answered": false,
+            "detected": false,
+            "explanation": "Use was with one lot and were with several items: The lot was held; five covers were rejected. Passive voice need not invent an actor. Use the active when the record names the responsible person.",
+            "explanation_ar": "was للمفرد وwere للجمع. المبني للمجهول مش مبرر لاختراع منفذ، والمعلوم مفيد لما السجل يحدد الشخص."
+          },
+          {
+            "index": 3,
+            "answered": false,
+            "detected": false,
+            "explanation": "An observation reports what was recorded. A hypothesis offers an explanation to investigate. A release decision needs its own authority. Keep these three jobs separate. Report the inspected denominator, not just the defect count. If only a sample was checked, do not turn a finding about that sample into a claim about every item. A short, precise finding is more useful than an impressive sentence that changes the evidence.",
+            "explanation_ar": "الملاحظة بتقول إيه اللي اتسجل. الفرضية تفسير محتاج اختبار. وقرار الاستخدام محتاج صلاحية مستقلة. حافظ على عدد المفحوص والعيب، وما تعممش نتيجة العينة على كل القطع."
+          }
+        ],
+        "word_count": 8
+      },
+      "answers": {},
+      "unit_id": "work-writing-observations-guided",
+      "client_id": "f122432a-da05-439d-9df1-1501c3f588b3",
+      "practice05": "attempt",
+      "reflection": "",
+      "fingerprint": "5e27e2824551d5219ff8c66ba4d1f4e51d5945f9512d9f821ba667816f72e766",
+      "exposure_basis": "Client-reported session state, not verified unaided performance.",
+      "model_exposure": "not_opened_in_session",
+      "rubric_version": "specified-features-1",
+      "content_version": "work-writing-1",
+      "baseline_client_id": null
+    }
+  ],
+  "note": "Saved drafts and revisions, not certified proficiency or automatically verified writing quality."
+}

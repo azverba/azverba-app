@@ -1,0 +1,338 @@
+{
+  "version": "sentence-coach-1",
+  "note": "Controlled fictional sentence practice. Choice feedback applies only to the supplied options. Rewrites are self-reviewed, not automatically graded. Local account-scoped work only; no CEFR or mastery score.",
+  "modules": [
+    {
+      "id": "observations",
+      "title": "Keep a sample finding within its scope",
+      "title_ar": "حافظ على حدود نتيجة العينة",
+      "goal": "State the checked denominator and finding without making a claim about untested stock.",
+      "goal_ar": "اذكر المفحوص والنتيجة، من غير تعميم على مخزون ما اتفحصش.",
+      "cases": [
+        {
+          "id": "sample-1",
+          "record": "Mina inspected 80 covers from lot K24. Six had scratches. The remaining covers were not inspected.",
+          "review": "All K24 covers were scratched.",
+          "rewrite_prompt": "Rewrite the finding in one or two sentences. Preserve 80 checked and six scratched; do not invent a result for the rest.",
+          "model": "Six of the 80 inspected covers from lot K24 had scratches. The remaining covers were not inspected.",
+          "explanation": "Six of the 80 inspected covers limits the finding to the checked sample. All covers changes the evidence. Had reports the observed condition; were inspected is a passive description of the completed check.",
+          "explanation_ar": "ستة من الثمانين المفحوصين بتحدد نطاق النتيجة. كل الأغطية بتغيّر الدليل. had بتوصف الحالة، وwere inspected مبني للمجهول لفحص انتهى.",
+          "focus": "Use six of the 80 inspected covers, not all covers.",
+          "focus_ar": "استخدم جزء من العدد المفحوص، مش تعميم على كل القطع.",
+          "options": [
+            {
+              "id": "tense",
+              "text": "Only the verb tense is wrong.",
+              "text_ar": "المشكلة في زمن الفعل بس.",
+              "feedback": "The past tense can fit a completed inspection. The main problem is the unsupported word all.",
+              "feedback_ar": "الماضي مناسب لفحص انتهى. المشكلة الأساسية كلمة all من غير دليل.",
+              "correct": false
+            },
+            {
+              "id": "scope",
+              "text": "It extends a sample result to untested covers.",
+              "text_ar": "بتعمم نتيجة العينة على أغطية ما اتفحصتش.",
+              "feedback": "Yes. Report six scratches in the checked 80; leave the rest unclassified.",
+              "feedback_ar": "صح. اذكر ستة أغطية مخدوشة من ثمانين اتفحصوا، وسيب الباقي غير محدد.",
+              "correct": true
+            },
+            {
+              "id": "release",
+              "text": "It should add immediate release approval.",
+              "text_ar": "لازم نضيف موافقة إفراج فورية.",
+              "feedback": "The record gives no release decision. Adding approval would invent another fact.",
+              "feedback_ar": "السجل مفيهوش قرار إفراج. إضافة الموافقة هتضيف معلومة مش موجودة.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "sample-2",
+          "record": "Salma checked 45 cartons from lot H61. Three had damaged corners. No inspection result is recorded for the other cartons.",
+          "review": "H61 has no damaged cartons because most of the sample passed.",
+          "rewrite_prompt": "Write a finding that preserves both 45 checked and three damaged cartons. Keep the untested stock unknown.",
+          "model": "Three of the 45 checked cartons from lot H61 had damaged corners. The result for the other cartons is not recorded.",
+          "explanation": "Most passing items do not erase the three observed defects. Do not change no result recorded into no defects.",
+          "explanation_ar": "نجاح أغلب العينة ما بيلغيش التلاتة المعيوبين. عدم تسجيل نتيجة مش معناه مفيش عيوب.",
+          "focus": "Distinguish no result recorded from no defects found.",
+          "focus_ar": "فرّق بين مفيش نتيجة مسجلة ومفيش عيوب اتلاقت.",
+          "options": [
+            {
+              "id": "meaning",
+              "text": "It removes recorded defects and implies an unsupported all-clear.",
+              "text_ar": "بتمسح عيوب مسجلة وبتوحي إن كل الشحنة سليمة.",
+              "feedback": "Yes. Keep the three observed defects and the sample denominator.",
+              "feedback_ar": "صح. احتفظ بالتلاتة المعيوبين وبعدد العينة.",
+              "correct": true
+            },
+            {
+              "id": "length",
+              "text": "It is wrong only because it is too short.",
+              "text_ar": "غلط بس عشان قصيرة.",
+              "feedback": "A short finding can be precise. Here the meaning contradicts the recorded defects.",
+              "feedback_ar": "النتيجة القصيرة ممكن تكون دقيقة. هنا المعنى بيناقض العيوب المسجلة.",
+              "correct": false
+            },
+            {
+              "id": "cause",
+              "text": "It needs a definite supplier-cause statement.",
+              "text_ar": "محتاجة جملة مؤكدة إن المورد هو السبب.",
+              "feedback": "No cause is established. Adding a supplier cause would create another unsupported claim.",
+              "feedback_ar": "السبب مش مثبت. تحميل المورد السبب هيبقى ادعاء جديد من غير دليل.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chronology",
+      "title": "Separate sequence from cause",
+      "title_ar": "افصل ترتيب الأحداث عن السبب",
+      "goal": "Report the completed action and the missing follow-up evidence without claiming that the action worked.",
+      "goal_ar": "اذكر الإجراء اللي انتهى والدليل اللاحق الناقص، من غير ادعاء إن الإجراء نجح.",
+      "cases": [
+        {
+          "id": "sequence-1",
+          "record": "At 09:00, Omar found five loose connectors in a sample of 30. At 10:00, the team changed the fixture. No post-change check has been recorded.",
+          "review": "The fixture change eliminated the loose connectors.",
+          "rewrite_prompt": "Use a past-tense sentence for the completed change and a present-perfect sentence for the missing check.",
+          "model": "The team changed the fixture at 10:00. A post-change check has not yet been recorded.",
+          "explanation": "Changed tells the reader what happened. Has not yet been recorded identifies the current evidence gap. Neither sentence proves that the problem is eliminated.",
+          "explanation_ar": "changed بتقول إيه اللي حصل. has not yet been recorded بتوضح الدليل اللي لسه ناقص دلوقتي. ولا واحدة بتثبت إن المشكلة اختفت.",
+          "focus": "Completed action: changed. Open evidence gap: has not yet been recorded.",
+          "focus_ar": "إجراء انتهى: changed. دليل لسه ناقص: has not yet been recorded.",
+          "options": [
+            {
+              "id": "voice",
+              "text": "Every sentence must use passive voice.",
+              "text_ar": "كل الجمل لازم تبقى مبني للمجهول.",
+              "feedback": "Active and passive forms can both be useful. Voice is not the reason this claim is unsupported.",
+              "feedback_ar": "المعلوم والمجهول الاتنين ينفعوا. المشكلة مش في اختيار المبني للمجهول.",
+              "correct": false
+            },
+            {
+              "id": "time",
+              "text": "The two recorded times must be removed.",
+              "text_ar": "لازم نمسح الوقتين المسجلين.",
+              "feedback": "Times help preserve sequence. Removing them does not supply the missing follow-up check.",
+              "feedback_ar": "الأوقات بتوضح التسلسل. حذفها مش هيعوض الفحص اللاحق الناقص.",
+              "correct": false
+            },
+            {
+              "id": "proof",
+              "text": "It claims effectiveness before a follow-up check.",
+              "text_ar": "بتؤكد الفاعلية قبل الفحص اللاحق.",
+              "feedback": "Yes. A recorded change is an action, not evidence of its result.",
+              "feedback_ar": "صح. التغيير المسجل إجراء، مش دليل على نتيجته.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "sequence-2",
+          "record": "Nour recorded four label errors among 50 checked units. The guide was revised yesterday. The follow-up sample has not been checked.",
+          "review": "Since the guide was revised, there have been no label errors.",
+          "rewrite_prompt": "State the guide revision and what still needs checking. Do not turn an unchecked sample into zero errors.",
+          "model": "The guide was revised yesterday. The follow-up sample has not yet been checked, so its result is unknown.",
+          "explanation": "Since can imply that a result is known over a period. This record has no follow-up result. Unknown is different from zero.",
+          "explanation_ar": "since هنا بتوحي إن نتيجة الفترة معروفة. السجل مفيهوش نتيجة لاحقة. غير معروف غير صفر.",
+          "focus": "Use has not been checked for an unfinished check, not no errors for missing data.",
+          "focus_ar": "استخدم has not been checked لفحص لسه ما تمش، مش مفيش أخطاء بدل البيانات الناقصة.",
+          "options": [
+            {
+              "id": "unknown",
+              "text": "It treats missing follow-up data as a zero-error result.",
+              "text_ar": "بتحوّل غياب بيانات المتابعة لنتيجة صفر أخطاء.",
+              "feedback": "Yes. State that the sample is unchecked and its result unknown.",
+              "feedback_ar": "صح. اذكر إن العينة لسه ما اتفحصتش وإن النتيجة مش معروفة.",
+              "correct": true
+            },
+            {
+              "id": "date",
+              "text": "Yesterday can never appear with the past simple.",
+              "text_ar": "yesterday ما ينفعش تيجي مع الماضي البسيط.",
+              "feedback": "Yesterday commonly locates a completed action in the past. The unsupported outcome is the problem.",
+              "feedback_ar": "yesterday بتحدد إجراء انتهى في الماضي. المشكلة في النتيجة غير المدعومة.",
+              "correct": false
+            },
+            {
+              "id": "certainty",
+              "text": "The sentence should say the guide definitely caused the errors.",
+              "text_ar": "المفروض نؤكد إن الدليل هو سبب الأخطاء.",
+              "feedback": "The record establishes neither a cause nor a successful result.",
+              "feedback_ar": "السجل ما أثبتش سبب، ولا نتيجة نجاح.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "title": "Request an action without inventing agreement",
+      "title_ar": "اطلب إجراء من غير اختراع اتفاق",
+      "goal": "Make the action and proposed timing clear while asking the recipient to confirm what is feasible.",
+      "goal_ar": "وضح الإجراء والموعد المقترح، واطلب من المستلم يؤكد المتاح.",
+      "cases": [
+        {
+          "id": "request-1",
+          "record": "Lot D17 is held. Lina needs the supplier to identify an owner and provide a containment update. She proposes 15:00 tomorrow. The supplier has not agreed to that time.",
+          "review": "As agreed, you will send the containment update by 15:00 tomorrow.",
+          "rewrite_prompt": "Write a polite request for the update and responsible person, then ask the recipient to confirm the proposed time.",
+          "model": "Could you identify the responsible person for lot D17, send a containment update by 15:00 tomorrow and confirm whether this time is feasible?",
+          "explanation": "Could you takes the base verb send. By sets a deadline. Confirm whether keeps a proposed deadline separate from an agreed commitment.",
+          "explanation_ar": "بعد Could you استخدم الفعل الأساسي send. by بتحدد حد أقصى. confirm whether بتفصل الموعد المقترح عن الالتزام المتفق عليه.",
+          "focus": "Could you + base verb; proposed time + request for confirmation.",
+          "focus_ar": "Could you وبعدها الفعل الأساسي، والموعد المقترح محتاج تأكيد.",
+          "options": [
+            {
+              "id": "force",
+              "text": "It is too polite and should become an order.",
+              "text_ar": "مؤدبة زيادة ولازم تبقى أمر.",
+              "feedback": "The record does not grant authority to impose a deadline. A clear request can remain polite.",
+              "feedback_ar": "السجل ما ادّاش صلاحية لفرض موعد. الطلب الواضح ممكن يفضل مؤدب.",
+              "correct": false
+            },
+            {
+              "id": "agreement",
+              "text": "It presents a proposed time as already agreed.",
+              "text_ar": "بتعرض موعد مقترح كأنه متفق عليه.",
+              "feedback": "Yes. Ask for the update and confirmation; do not invent agreement.",
+              "feedback_ar": "صح. اطلب التحديث والتأكيد، من غير اختراع اتفاق.",
+              "correct": true
+            },
+            {
+              "id": "release",
+              "text": "It should say D17 is released.",
+              "text_ar": "المفروض تقول إن D17 اتفرج عنها.",
+              "feedback": "The recorded status is held. Changing it would contradict the record.",
+              "feedback_ar": "الحالة المسجلة إيقاف. تغييرها هيناقض السجل.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "request-2",
+          "record": "For lot V38, Karim needs the sorting scope and the name of the responsible person. No response deadline has been agreed.",
+          "review": "Could you confirmed the sorting scope by the agreed deadline?",
+          "rewrite_prompt": "Correct the verb after Could you and request a proposed response time instead of inventing an agreed deadline.",
+          "model": "Could you confirm the sorting scope for lot V38, identify the responsible person and propose a response time?",
+          "explanation": "Confirm is the base form after Could you. Propose a response time asks for a commitment instead of claiming one already exists.",
+          "explanation_ar": "confirm هو الفعل الأساسي بعد Could you. propose a response time بيطلب اقتراح التزام، مش بيدّعي وجوده.",
+          "focus": "Correct both the verb form and the unsupported agreement.",
+          "focus_ar": "صحح صيغة الفعل والاتفاق اللي مالوش دليل.",
+          "options": [
+            {
+              "id": "verb-only",
+              "text": "Changing confirmed to confirm fixes every problem.",
+              "text_ar": "تغيير confirmed لـ confirm بيصلح كل المشاكل.",
+              "feedback": "That fixes the verb, but the supposed agreed deadline is still unsupported.",
+              "feedback_ar": "ده بيصلح الفعل، بس الموعد اللي متقال إنه متفق عليه لسه مالوش دليل.",
+              "correct": false
+            },
+            {
+              "id": "remove-scope",
+              "text": "Remove the scope request so the sentence is shorter.",
+              "text_ar": "احذف طلب النطاق عشان الجملة تقصر.",
+              "feedback": "Scope is part of the requested information. Shortening should not remove the purpose.",
+              "feedback_ar": "النطاق جزء من المعلومات المطلوبة. الاختصار ما ينفعش يمسح الغرض.",
+              "correct": false
+            },
+            {
+              "id": "both",
+              "text": "It has a verb-form error and invents an agreed deadline.",
+              "text_ar": "فيها خطأ في الفعل وبتخترع موعد متفق عليه.",
+              "feedback": "Yes. Use confirm, and ask for a proposed response time.",
+              "feedback_ar": "صح. استخدم confirm واطلب موعد رد مقترح.",
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balanced-update",
+      "title": "Report an encouraging result without closing the case",
+      "title_ar": "انقل نتيجة إيجابية من غير إغلاق الحالة",
+      "goal": "Balance the initial result with the remaining evidence and the authority needed for a decision.",
+      "goal_ar": "وازن النتيجة الأولية بالدليل المنتظر والصلاحية المطلوبة للقرار.",
+      "cases": [
+        {
+          "id": "balance-1",
+          "record": "For CAPA C72, all 60 units in the initial sample passed. The agreed three-week monitoring period is incomplete. Hala owns the review. No closure approval is recorded.",
+          "review": "All 60 passed, so CAPA C72 is closed.",
+          "rewrite_prompt": "Use Although to retain the positive result and state why closure is still pending.",
+          "model": "Although all 60 units in the initial sample passed, the monitoring period is incomplete and closure remains pending.",
+          "explanation": "Although holds two compatible facts together. A successful first sample does not itself complete the agreed monitoring or grant closure.",
+          "explanation_ar": "Although بتجمع حقيقتين متوافقين. نجاح أول عينة مش بيكمل فترة المتابعة المتفق عليها، ولا بيدي موافقة إغلاق.",
+          "focus": "Although + positive result, remaining limit.",
+          "focus_ar": "Although مع النتيجة الإيجابية، وبعدها الحد اللي لسه موجود.",
+          "options": [
+            {
+              "id": "closure",
+              "text": "It turns an initial result into an unsupported closure decision.",
+              "text_ar": "بتحوّل نتيجة أولية لقرار إغلاق من غير دليل.",
+              "feedback": "Yes. Keep the positive sample result and the pending monitoring/approval separate.",
+              "feedback_ar": "صح. افصل نجاح العينة عن المتابعة والموافقة اللي لسه ما خلصوش.",
+              "correct": true
+            },
+            {
+              "id": "hide-result",
+              "text": "It should remove the passing result entirely.",
+              "text_ar": "لازم نمسح نتيجة النجاح خالص.",
+              "feedback": "The positive result is recorded and useful. Balance it with the limit rather than hiding it.",
+              "feedback_ar": "النتيجة الإيجابية مسجلة ومفيدة. وازنها بالحدود بدل ما تخبيها.",
+              "correct": false
+            },
+            {
+              "id": "cause",
+              "text": "It proves the root cause was correct.",
+              "text_ar": "بتثبت إن السبب الجذري كان صحيح.",
+              "feedback": "This record does not establish the root cause. A sample result alone cannot supply that proof.",
+              "feedback_ar": "السجل ده ما أثبتش السبب الجذري. نتيجة العينة لوحدها ما توفرش الإثبات ده.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "balance-2",
+          "record": "CAPA P46 has zero failures in the first 90 checked units. Customer-stock coverage is unverified. The authorized reviewer has not approved closure.",
+          "review": "If the first 90 passed, no further evidence is needed and closure is automatic.",
+          "rewrite_prompt": "Keep the encouraging result, identify the remaining coverage gap and leave closure to the authorized review.",
+          "model": "The first 90 checked units had no failures, but customer-stock coverage remains unverified. Closure requires the authorized review.",
+          "explanation": "If expresses a condition; it does not remove a separate evidence requirement or create authority. A zero in one checked group is not an all-stock conclusion.",
+          "explanation_ar": "If بتعبر عن شرط، مش بتمسح دليل مطلوب ولا بتخلق صلاحية. صفر عيوب في مجموعة مفحوصة مش نتيجة لكل المخزون.",
+          "focus": "A condition is not an automatic decision.",
+          "focus_ar": "الشرط مش قرار تلقائي.",
+          "options": [
+            {
+              "id": "more-numbers",
+              "text": "Adding another invented sample size would make it reliable.",
+              "text_ar": "إضافة حجم عينة من عندنا هتخليها موثوقة.",
+              "feedback": "Invented figures make the report less reliable. Preserve only recorded quantities.",
+              "feedback_ar": "الأرقام المخترعة بتقلل الموثوقية. احتفظ بالكميات المسجلة بس.",
+              "correct": false
+            },
+            {
+              "id": "automatic",
+              "text": "It removes a known evidence gap and invents automatic closure.",
+              "text_ar": "بتمسح فجوة دليل معروفة وبتخترع إغلاق تلقائي.",
+              "feedback": "Yes. State the unknown coverage and the remaining authorized review.",
+              "feedback_ar": "صح. اذكر النطاق المجهول والمراجعة المختصة اللي لسه مطلوبة.",
+              "correct": true
+            },
+            {
+              "id": "hide-zero",
+              "text": "The zero-failure result must never be mentioned.",
+              "text_ar": "ممنوع نذكر نتيجة صفر عيوب.",
+              "feedback": "It can be reported within the first 90 checked units. The problem is extending its scope.",
+              "feedback_ar": "ينفع تتذكر في نطاق أول تسعين اتفحصوا. المشكلة في توسيع النطاق.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

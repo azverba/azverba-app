@@ -1,0 +1,17 @@
+[
+ {"name":"adjacent words","input":"Incoming inspection found surface scratches.","expected":["Incoming inspection","inspection found","found surface","surface scratches"]},
+ {"name":"frequency and case","input":"surface scratches; Surface scratches, incoming inspection.","expected":["surface scratches","incoming inspection"]},
+ {"name":"stop words","input":"the incoming inspection is complete","expected":["incoming inspection"]},
+ {"name":"line breaks and tabs","input":"surface\nscratches and incoming\tinspection","expected":["incoming inspection"]},
+ {"name":"no numeric bridge","input":"pressure 500 drop voltage 24 failure","expected":["drop voltage"]},
+ {"name":"unicode word boundaries","input":"عيبsurface scratchesعربي q12fail code42 عيب","expected":[]},
+ {"name":"underscore boundaries","input":"_surface scratches_","expected":[]},
+ {"name":"punctuation gaps","input":"assembly-line fixture; factory's report","expected":["line fixture"]},
+ {"name":"space normalization","input":"surface    scratches","expected":["surface scratches"]},
+ {"name":"accented boundaries","input":"café quality check","expected":["quality check"]},
+ {"name":"numbers and repetition","input":"Zone 3 pressure drop; pressure drop","expected":["pressure drop"]},
+ {"name":"stopword boundary","input":"OK to reject NOK parts","expected":["reject NOK","NOK parts"]},
+ {"name":"emoji gap","input":"surface 🧪 scratches","expected":[]},
+ {"name":"empty","input":"","expected":[]},
+ {"name":"no cross comma","input":"surface, scratches. pressure: drop","expected":[]}
+]

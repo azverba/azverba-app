@@ -1,0 +1,426 @@
+[
+  {
+    "id": "presence",
+    "title": "Stand, breathe and start",
+    "ar": "الوقفة والصوت وبداية الكلام",
+    "concept": "Choose a comfortable, balanced position, standing or seated. Relax your shoulders, keep notes at a readable height and use small purposeful gestures. Pause before a key number. Look towards different parts of the audience in a way that is comfortable for you; sustained eye contact is not a requirement.",
+    "concept_ar": "اختار وقفة متوازنة ومريحة أو اقعد لو أنسب ليك. ريّح كتفك وخلي ورقة النقاط في مستوى تقدر تقراه. ابدأ بعد وقفة قصيرة، وخد نفس طبيعي، وافصل الجمل. وزع انتباهك على الحضور من غير إجبار نفسك على تواصل بصري مستمر. الحركة وسيلة لتوضيح الكلام مش اختبار لشخصيتك.",
+    "guided": {
+      "goal": "Deliver a clear opening without reading a paragraph.",
+      "goal_ar": "تبدأ بهدوء من غير ما تقرأ فقرة كاملة",
+      "script": "Good morning. [pause] I will give a short update on today's inspection. [pause] The main issue is a crack finding in lot D17. I will cover the results, the current status and the next action.",
+      "grammar": "Use I will + base verb to signpost the talk: I will cover, not I will covering.",
+      "grammar_ar": "بعد will نستخدم الفعل في المصدر. وقفة قصيرة بعد الفكرة أهم من محاولة قول كل الكلام في نفس واحد.",
+      "task": "Rehearse the opening twice from four cue words: update, finding, status, action. Try a comfortable still position and one deliberate gesture. Ask a colleague whether the first sentence was audible, if available.",
+      "question": "Which is the clearest delivery plan?",
+      "options": [
+        "Read every word with your back to the audience.",
+        "Use cue words, face the audience comfortably and pause between points.",
+        "Walk continuously to prove confidence."
+      ],
+      "answer": 1,
+      "why": "Cue words and pauses are practice options, not a judgement of confidence or disability.",
+      "language_q": "Choose the correct opening.",
+      "language_options": [
+        "I will cover the results.",
+        "I will covering the results.",
+        "I will covered the results."
+      ],
+      "language_answer": 0
+    },
+    "independent": {
+      "goal": "Recover when you lose your place without inventing information.",
+      "goal_ar": "ترجع للنقطة بعد التوقف من غير تأليف",
+      "script": "Let me return to the key figure. [pause] We inspected 1,200 units. Eighteen were nonconforming. I will check the remaining figure in my notes before quoting it.",
+      "grammar": "Use let me + base verb for a calm reset. Separate a delivery pause from uncertainty about a fact.",
+      "grammar_ar": "Let me check أو Let me return بتديك مساحة ترجع. لو نسيت الرقم راجعه؛ البطء أو التوقف مش سبب لتأليف رقم.",
+      "task": "Put your notes down, deliberately stop after the first sentence, then use a reset phrase and check your notes. Self-check clarity and accuracy, not accent or body shape.",
+      "question": "You cannot remember a quantity. What should you say?",
+      "options": [
+        "It was probably around two thousand; write that down.",
+        "The number does not matter.",
+        "Let me check my notes before quoting the quantity."
+      ],
+      "answer": 2,
+      "why": "Checking preserves the evidence. A confident-sounding guess is still a guess.",
+      "language_q": "Choose the correct reset phrase.",
+      "language_options": [
+        "Let me to check the figure.",
+        "Let me check the figure.",
+        "Let me checking the figure."
+      ],
+      "language_answer": 1
+    }
+  },
+  {
+    "id": "structure",
+    "title": "A manager-focused opening",
+    "ar": "ترتيب العرض وافتتاح يشد المدير",
+    "concept": "Start with the headline and purpose, then results, risk/status, actions and a clear request. A daily briefing is not a chronological diary. State the scope and reporting period before a number could be mistaken for the whole factory.",
+    "concept_ar": "ابدأ بالخلاصة والهدف، بعدين الأرقام والحالة والإجراءات والطلب. التقرير الشفهي مش حكاية كل اللي عملته بالترتيب. حدد الفترة والخط أو العينة قبل الأرقام عشان ما تتفهمش على المصنع كله.",
+    "guided": {
+      "goal": "Open a one-minute daily briefing with a useful headline.",
+      "goal_ar": "تفتح تقرير يومي قصير بخلاصة واضحة",
+      "script": "Good morning. This is the Line 2 day-shift inspection update. The main issue is cracking in lot D17, which remains on hold. I will cover the inspected sample, containment and the review we need.",
+      "grammar": "Use this is + scope to identify the briefing; use which to add a status without starting a long list.",
+      "grammar_ar": "This is بتحدد موضوعك. which remains on hold بتضيف الحالة للدفعة بوضوح. خليك محدد بدل Today I did many things.",
+      "task": "Prepare a 45-60 second briefing. Start with one headline, then three cue points. Time yourself externally if useful; there is no automatic timing or speaking score.",
+      "question": "Which opening gives a manager the clearest purpose?",
+      "options": [
+        "First I arrived, then I opened my email.",
+        "This is the Line 2 day-shift inspection update; D17 remains on hold.",
+        "Everything everywhere is bad today."
+      ],
+      "answer": 1,
+      "why": "It states scope and the material issue before detail.",
+      "language_q": "Choose the correct sentence.",
+      "language_options": [
+        "This are the inspection update.",
+        "This be the inspection update.",
+        "This is the inspection update."
+      ],
+      "language_answer": 2
+    },
+    "independent": {
+      "goal": "Adapt a briefing when the available time changes.",
+      "goal_ar": "تختصر التقرير حسب وقت الحضور",
+      "script": "In brief, D17 remains on hold following a crack finding. The immediate decision is whether to authorize additional inspection. I can give the sample results now and the supporting detail after the meeting.",
+      "grammar": "Use whether to introduce a decision with alternatives; distinguish a request from an approval.",
+      "grammar_ar": "whether to authorize معناها هل نوافق أو لا، مش إن الموافقة حصلت. لو الوقت قل حافظ على الحالة والطلب والدليل الأساسي قبل التفاصيل.",
+      "task": "Give a three-minute version and a thirty-second version using the same fictional facts. Do not delete the hold status or turn an open decision into an approval.",
+      "question": "The manager has only thirty seconds. What should stay?",
+      "options": [
+        "Headline, current status, key evidence and the decision needed.",
+        "Every inspection step in time order.",
+        "A release promise to save discussion time."
+      ],
+      "answer": 0,
+      "why": "Shortening a report must not remove a material status or invent an authorization.",
+      "language_q": "Which wording leaves the decision open?",
+      "language_options": [
+        "Additional inspection has been authorized.",
+        "The decision is whether to authorize additional inspection.",
+        "We already approved additional inspection."
+      ],
+      "language_answer": 1
+    }
+  },
+  {
+    "id": "numbers",
+    "title": "Present counts, rates and comparisons",
+    "ar": "تقديم الأعداد والنسب والمقارنات",
+    "concept": "A count needs a denominator and scope. In the fictional case, 18 nonconforming units among 1,200 inspected units is 1.5%. This counts units, not individual defects. A change from 2.0% to 1.5% is 0.5 percentage points, or a 25% relative reduction. A comparison also needs a compatible inspection basis.",
+    "concept_ar": "عدد الوحدات غير المطابقة غير عدد العيوب؛ الوحدة ممكن فيها أكتر من عيب. في المثال الخيالي 18 من 1200 وحدة مفحوصة = 1.5%. النزول من 2% إلى 1.5% فرق 0.5 نقطة مئوية، أو انخفاض نسبي 25%. المقارنة محتاجة نفس تعريف القياس وفترة وخطة فحص قابلة للمقارنة.",
+    "guided": {
+      "goal": "Say a number with its denominator and reporting scope.",
+      "goal_ar": "تقول الرقم ومعاه المقام ونطاق الفحص",
+      "script": "During the Line 2 day shift, we inspected one thousand two hundred units. Eighteen inspected units were nonconforming, giving a sample nonconforming rate of one point five percent. These results do not describe uninspected stock.",
+      "grammar": "Use eighteen of the inspected units or eighteen out of twelve hundred. Say one point five percent, not one five percent.",
+      "grammar_ar": "قول eighteen out of twelve hundred. ما تقولش eighteen defects لو أنت بتعد وحدات غير مطابقة. اقرأ العلامة العشرية point.",
+      "task": "Say the result aloud once as a count and once as a rate, then add a sentence about uninspected stock. Write the denominator beside every rate in your notes.",
+      "question": "What does 18/1,200 represent in this case?",
+      "options": [
+        "A 1.5% sample nonconforming-unit rate.",
+        "Eighteen defects in the whole factory.",
+        "A 15% rate for all shipped units."
+      ],
+      "answer": 0,
+      "why": "18 divided by 1,200 times 100 is 1.5; the unit and inspected scope still matter.",
+      "language_q": "How do you say 1.5%?",
+      "language_options": [
+        "One five percent.",
+        "One point five percent.",
+        "Fifteen percent."
+      ],
+      "language_answer": 1
+    },
+    "independent": {
+      "goal": "Explain a change without confusing percentage points and percent.",
+      "goal_ar": "تشرح التحسن من غير خلط النسبة بالنقطة المئوية",
+      "script": "The previous shift recorded 24 nonconforming units out of 1,200 inspected, or 2.0%. This shift recorded 18 out of 1,200, or 1.5%. That is 0.5 percentage points lower, equivalent to a 25% relative reduction. This comparison assumes a consistent definition and comparable inspection basis; it does not establish the cause of the change.",
+      "grammar": "Use lower than for a comparison and by for the amount of change. State the baseline when using a relative reduction.",
+      "grammar_ar": "lower than للمقارنة وby لمقدار التغير. 0.5 نقطة مش 0.5% انخفاض نسبي. تساوي حجم العينة وحده مش دليل إن كل ظروف المقارنة متساوية.",
+      "task": "Explain both measures of change, then name two checks needed before comparing shifts. Do not claim an action caused the change unless verified.",
+      "question": "From 2.0% to 1.5% is:",
+      "options": [
+        "A 0.5% relative reduction.",
+        "A 50 percentage-point reduction.",
+        "A 0.5 percentage-point reduction and a 25% relative reduction."
+      ],
+      "answer": 2,
+      "why": "(2.0 - 1.5) / 2.0 = 0.25. The absolute difference is 0.5 percentage points.",
+      "language_q": "Choose the precise comparison.",
+      "language_options": [
+        "The rate is lower than the previous shift's rate by 0.5 percentage points.",
+        "The rate is lower that yesterday by 25 points.",
+        "The rate proves containment caused the improvement."
+      ],
+      "language_answer": 0
+    }
+  },
+  {
+    "id": "evidence",
+    "title": "Finding, impact and uncertainty",
+    "ar": "النتيجة والتأثير وحدود اليقين",
+    "concept": "Separate observed finding, verified status, potential impact and suspected cause. A hold is not a release. An unverified cause must remain a hypothesis. Use clear language about what has and has not been checked.",
+    "concept_ar": "افصل بين اللي اتشاف فعلا، والحالة المؤكدة، والتأثير المحتمل، والسبب المشتبه فيه. الدفعة المعلقة مش مفرج عنها. لو السبب لسه ما اتثبتش قول كده، وما تحولش نتيجة عينة لحكم على المخزون كله.",
+    "guided": {
+      "goal": "Present a finding and preserve its limits.",
+      "goal_ar": "تعرض النتيجة من غير تعميم",
+      "script": "We found cracks in six of eighty sampled housings from D17. The lot is on hold pending authorized review. The remaining stock has not been fully inspected. The cause is not yet verified.",
+      "grammar": "Use has not been + past participle for an unfinished verification: has not been inspected, has not been verified.",
+      "grammar_ar": "has not been verified معناها ما اتثبتش لحد دلوقتي. بلاش definitely لو الدليل ناقص.",
+      "task": "Make four cue cards: finding, scope, status, unknown. Give one sentence for each, using only the fictional record.",
+      "question": "Which statement is supported?",
+      "options": [
+        "All D17 housings are cracked.",
+        "Six of eighty sampled housings had cracks; the cause is unverified.",
+        "The supplier definitely caused the cracks."
+      ],
+      "answer": 1,
+      "why": "The sample observation does not establish lot-wide prevalence or cause.",
+      "language_q": "Choose the correct uncertainty sentence.",
+      "language_options": [
+        "The cause has not been verified.",
+        "The cause have not verify.",
+        "The cause has not verifying."
+      ],
+      "language_answer": 0
+    },
+    "independent": {
+      "goal": "Connect a potential business impact to a conditional statement.",
+      "goal_ar": "تشرح أثر محتمل بصياغة مشروطة",
+      "script": "If D17 is needed before the review is complete, the line may face a material shortage. Planning has not confirmed the remaining coverage. I recommend checking stock coverage now rather than presenting a delay as certain.",
+      "grammar": "Use if + present tense and may + base verb for a conditional risk, not a confirmed outcome.",
+      "grammar_ar": "may face تعبر عن احتمال. ما تقولش will stop كحقيقة لو التغطية لسه ما اتأكدتش. قدم طلب تحقق واضح.",
+      "task": "Explain the risk to a manager, then identify the missing fact and who should verify it. Do not invent a stock quantity or customer impact.",
+      "question": "Planning has not confirmed stock coverage. Which is best?",
+      "options": [
+        "The customer will definitely shut down.",
+        "There is no risk of any delay.",
+        "A shortage is possible if the held lot is needed; coverage needs checking."
+      ],
+      "answer": 2,
+      "why": "A conditional statement keeps the known status separate from unverified impact.",
+      "language_q": "Choose the cautious risk statement.",
+      "language_options": [
+        "If the lot is needed, the line may face a shortage.",
+        "If the lot needed, the line may faces a shortage.",
+        "The line definitely stops because I feel it will."
+      ],
+      "language_answer": 0
+    }
+  },
+  {
+    "id": "actions",
+    "title": "Actions, owners and a clear request",
+    "ar": "الإجراءات والمسؤول والطلب الواضح",
+    "concept": "An action update should identify scope, owner, status and a dated next checkpoint. A proposed action is not an approved action; containment is not proof of root-cause removal. Close the briefing with a request the audience can answer.",
+    "concept_ar": "كل إجراء محتاج نطاق ومسؤول وحالة وموعد متابعة بتاريخ وتوقيت. المقترح مش موافقة، والاحتواء مش إثبات إزالة السبب الجذري. خلي طلبك محدد بدل Please do the needful.",
+    "guided": {
+      "goal": "Give an actionable daily status update.",
+      "goal_ar": "تقدم متابعة يقدر الحضور يتصرفوا بناء عليها",
+      "script": "The D17 hold is active. In this fictional plan, Salma owns the sorting proposal and will submit the scope by 14:00 Cairo time on 25 November 2026. Approval is still pending. Could you confirm who is authorized to review the proposal?",
+      "grammar": "Use owns for present responsibility, will submit for a planned next step and is pending for an unresolved approval.",
+      "grammar_ar": "owns للمسؤولية الحالية، وwill submit لخطوة مخططة. خلي الفرق واضح بين planned وcompleted وapproved.",
+      "task": "Create an action row with action, scope, owner, status and exact checkpoint. Read it aloud, then ask one specific question about approval authority.",
+      "question": "What is still pending in this fictional plan?",
+      "options": [
+        "The proposal approval.",
+        "A confirmed release that has already happened.",
+        "Every action is complete."
+      ],
+      "answer": 0,
+      "why": "An owner and submission time do not authorize the proposed work or release.",
+      "language_q": "Choose the correct responsibility sentence.",
+      "language_options": [
+        "Salma own the proposal.",
+        "Salma owns the proposal.",
+        "Salma owning the proposal yesterday."
+      ],
+      "language_answer": 1
+    },
+    "independent": {
+      "goal": "Present an option and ask for a decision without committing for others.",
+      "goal_ar": "تعرض اختيار وتطلب قرار من غير التزام بالنيابة عن حد",
+      "script": "One option is additional inspection of the held lot. It may require extra capacity; the duration and cost have not been confirmed. Could the authorized manager review the scope and resource request? Until that review, the current hold remains unchanged.",
+      "grammar": "Use could + subject + base verb for a request. Avoid changing a conditional option into a promise.",
+      "grammar_ar": "Could the manager review ... طلب مش قرار. ما توعدش بوقت أو تكلفة لسه ما اتراجعوش، وحافظ على الحالة الحالية لحد الموافقة.",
+      "task": "Give a recommendation with one benefit, one unresolved trade-off and the decision owner. End by restating what remains unchanged.",
+      "question": "Which request respects authority and uncertainty?",
+      "options": [
+        "I promise sorting is free and release is guaranteed.",
+        "Could the authorized manager review the scope and resource request?",
+        "We approved everything because the meeting is short."
+      ],
+      "answer": 1,
+      "why": "The option needs review; unconfirmed cost, time and release must not become commitments.",
+      "language_q": "Choose the correct request.",
+      "language_options": [
+        "Could the manager reviews the scope?",
+        "Could the manager to review the scope?",
+        "Could the manager review the scope?"
+      ],
+      "language_answer": 2
+    }
+  },
+  {
+    "id": "visuals",
+    "title": "Use a slide without reading it",
+    "ar": "استخدام الشريحة من غير قراءة حرفية",
+    "concept": "Use one message per slide as a practice rule. Label the measure, units, period, scope and data source. Say the takeaway, point to the evidence, then explain the next step. A chart does not prove causation just because two lines move together.",
+    "concept_ar": "كقاعدة تدريب، خلي لكل شريحة رسالة واحدة. اكتب تعريف المؤشر والوحدة والفترة والنطاق ومصدر البيانات. قول الخلاصة وبعدين الدليل وبعدها المطلوب. شكل الرسم لوحده ما يثبتش إن إجراء معين سبب التحسن.",
+    "guided": {
+      "goal": "Explain a simple two-row results table.",
+      "goal_ar": "تشرح جدول مختصر برسالة واحدة",
+      "script": "This table covers inspected Line 2 units only. The previous shift recorded 24 nonconforming units out of 1,200; this shift recorded 18 out of 1,200. The takeaway is a lower recorded sample rate, not a release decision. The source is the fictional shift inspection log.",
+      "grammar": "Use this table shows/covers for visual signposting. Do not say as you can see instead of naming the actual measure.",
+      "grammar_ar": "سمّي الحاجة اللي بتعرضها بدل ما تقول زي ما أنتوا شايفين وخلاص. covers inspected units بتحدد النطاق بوضوح.",
+      "task": "Sketch a table with shift, inspected units, nonconforming units and rate. Use a readable size for your room, explain one message, and face the audience rather than the screen.",
+      "question": "Which information belongs beside the 1.5% figure?",
+      "options": [
+        "Only a decorative arrow.",
+        "No denominator because percentages are universal.",
+        "Measure definition, inspected scope, reporting period and source."
+      ],
+      "answer": 2,
+      "why": "Labels help the audience interpret the number within its recorded scope.",
+      "language_q": "Choose the correct visual signpost.",
+      "language_options": [
+        "This table covers inspected units only.",
+        "This table cover inspected units only.",
+        "This tables covers all possible stock."
+      ],
+      "language_answer": 0
+    },
+    "independent": {
+      "goal": "Challenge an unsupported story suggested by a chart.",
+      "goal_ar": "تمنع استنتاج أكبر من دليل الرسم",
+      "script": "The recorded rate fell after the containment action, but timing alone does not show that the action caused the change. Before comparing the periods, we need to check inspection definitions, sampling and product mix. I suggest keeping the cause statement open until that review.",
+      "grammar": "Use although/but to contrast an observation with its limit. After does not mean because of.",
+      "grammar_ar": "بعد الإجراء مش معناها بسبب الإجراء. but بتفصل الملاحظة عن حدود الاستنتاج من غير ما تنكر البيانات.",
+      "task": "Give a chart explanation with one observation, one limit and one verification request. Practise replacing a misleading title such as Action solved the problem with a factual title.",
+      "question": "A chart falls after an action. What follows from timing alone?",
+      "options": [
+        "The action caused the fall.",
+        "A sequence is observed, but causation is not established.",
+        "All later stock is conforming."
+      ],
+      "answer": 1,
+      "why": "Timing is not enough to establish cause or release status.",
+      "language_q": "Which title stays within the evidence?",
+      "language_options": [
+        "Problem permanently solved.",
+        "Zero future risk guaranteed.",
+        "Recorded sample rate fell from 2.0% to 1.5%."
+      ],
+      "language_answer": 2
+    }
+  },
+  {
+    "id": "questions",
+    "title": "Handle questions and interruptions",
+    "ar": "الرد على الأسئلة والمقاطعات",
+    "concept": "Listen, clarify the question if needed, answer the known part, state what is unknown and agree a follow-up only within your authority. It is acceptable to check a figure. Never use polished English to hide missing evidence.",
+    "concept_ar": "اسمع السؤال، وضحه لو محتاج، جاوب بالمؤكد وسمّي اللي لسه مجهول. المراجعة أحسن من التخمين. حدد متابعة تقدر تلتزم بيها فعلا، وما تستخدمش إنجليزي قوي عشان تغطي نقص الدليل.",
+    "guided": {
+      "goal": "Answer a release question without inventing approval.",
+      "goal_ar": "ترد على سؤال الإفراج من غير وعد غير مصرح",
+      "script": "Manager: Can we release D17 now? Engineer: The lot remains on hold. The sample finding needs authorized review before a release decision. Are you asking about the review timing or the stock coverage?",
+      "grammar": "Use are you asking about ... to clarify. Use remains on hold to keep the current status explicit.",
+      "grammar_ar": "Are you asking about ... بتحدد المطلوب بدل الرد على سؤال تاني. السؤال عن الوقت غير السؤال عن التغطية أو موافقة الإفراج.",
+      "task": "Ask a partner to interrupt after your first number. Acknowledge the question, clarify it and answer only from the fictional record.",
+      "question": "What is the best answer to an unsupported release request?",
+      "options": [
+        "Yes, because the presentation went well.",
+        "I cannot promise release; authorized review is still required.",
+        "The sample size is enough to ignore approval."
+      ],
+      "answer": 1,
+      "why": "Presentation quality does not change product disposition authority.",
+      "language_q": "Choose the clear clarification question.",
+      "language_options": [
+        "Are you asking about review timing or stock coverage?",
+        "You asking about timing are?",
+        "Why do you ask anything?"
+      ],
+      "language_answer": 0
+    },
+    "independent": {
+      "goal": "Respond to a challenge and return to the briefing.",
+      "goal_ar": "تتعامل مع اعتراض وترجع لمسار العرض",
+      "script": "Manager: Why did your action fail? Engineer: We have not verified that conclusion. The current sample rate is 1.5%, but it does not by itself measure action effectiveness. I can check the agreed effectiveness criteria and return with the evidence. May I finish the current status first?",
+      "grammar": "Use have not verified for the evidence gap. Use may I + base verb to request a return to the main point.",
+      "grammar_ar": "صحح الافتراض بهدوء من غير لوم. I can check اقتراح متابعة؛ لو هتحدد موعد فعلي لازم تتأكد إنه مناسب ومصرح بيه.",
+      "task": "Practise three responses: a known fact, an unknown cause and a question outside your authority. Keep each response under three sentences, then return to the report.",
+      "question": "Which answer handles the loaded question best?",
+      "options": [
+        "Admit failure without checking the criteria.",
+        "Blame the operator immediately.",
+        "State the unverified assumption and offer to check effectiveness evidence."
+      ],
+      "answer": 2,
+      "why": "The wording of a question is not proof of its premise.",
+      "language_q": "Choose the correct transition.",
+      "language_options": [
+        "May I finish the current status first?",
+        "May I finishing the current status?",
+        "May I to finish the current status?"
+      ],
+      "language_answer": 0
+    }
+  },
+  {
+    "id": "capstone",
+    "title": "Close and deliver the daily report",
+    "ar": "الخاتمة والتقرير الكامل والتدريب العملي",
+    "concept": "Close with the verified headline, the current risk/status, the specific decision needed and the next checkpoint. Rehearse aloud from cue points, not only by reading silently. Self-review clarity, scope, pacing and request. This course does not assess pronunciation, posture or presentation performance.",
+    "concept_ar": "اختم بالخلاصة والحالة والطلب وموعد المتابعة. اتدرب بصوتك من نقاط قصيرة، وراجع وضوح الأرقام والوقفة بين الأفكار. مفيش تقييم آلي للنطق أو الوقفة أو أدائك؛ أسئلة الدرس بتختبر الفهم فقط.",
+    "guided": {
+      "goal": "Close without adding an unsupported promise.",
+      "goal_ar": "تختم بملخص وطلب من غير وعود زيادة",
+      "script": "To sum up, we found cracks in the D17 sample and the lot remains on hold. The cause is not yet verified. Could the authorized manager confirm the review owner and next checkpoint? Thank you. I am ready for questions.",
+      "grammar": "Use to sum up for a summary. Keep an unresolved decision as a request, not as a completed action.",
+      "grammar_ar": "To sum up بتقفل الفكرة. ممنوع الخاتمة تضيف إن المشكلة اتحلت أو الدفعة اتفرج عنها من غير دليل.",
+      "task": "Give an opening and closing back to back. Check that the same lot, scope and status appear in both. Ask a listener to repeat the decision you requested.",
+      "question": "Which closing is accurate?",
+      "options": [
+        "The issue is solved forever; thank you.",
+        "D17 remains on hold; please confirm the authorized review owner.",
+        "There is no need for a follow-up."
+      ],
+      "answer": 1,
+      "why": "A closing should preserve the known status and make the request clear.",
+      "language_q": "Choose the natural closing.",
+      "language_options": [
+        "To summing up, all done.",
+        "To sum up, the lot remains on hold.",
+        "For sum up, lot release guaranteed."
+      ],
+      "language_answer": 1
+    },
+    "independent": {
+      "goal": "Deliver an evidence-led report and handle follow-up questions.",
+      "goal_ar": "تقدم تقرير كامل وترد على أسئلة المتابعة",
+      "script": "Good morning. This is the Line 2 day-shift inspection update. The main issue is the D17 crack finding; the lot remains on hold. Across the shift, we inspected 1,200 units and found 18 nonconforming units, a sample rate of 1.5%. The previous shift recorded 24 out of 1,200, or 2.0%. The difference is 0.5 percentage points, subject to checking a comparable inspection basis. Within the current shift total, D17 accounted for six nonconforming units among eighty sampled housings. The rest of D17 has not been fully inspected, and its cause is unverified. Salma is preparing a sorting proposal; approval is pending. Could the authorized manager confirm the review owner and checkpoint? To sum up, the recorded sample rate is lower, but D17 remains on hold. Thank you. What would you like me to clarify?",
+      "grammar": "Use transitions for contrast and scope: across the shift, within the total, subject to, but. Do not add the D17 six again to the shift total of eighteen.",
+      "grammar_ar": "Across the shift للنطاق الكلي للفحص، وwithin the total لحالة جوه نفس الإجمالي. الست وحدات بتوع D17 جزء من الـ18، مش نضيفهم تاني. تحسن النسبة ما يغيرش حالة التعليق.",
+      "task": "Rehearse a roughly three-minute version using this plan: headline 20 seconds, results 40, issue and limits 40, actions and request 40, summary 20, reserve 20. Adjust the timing yourself. Then answer: Can we release D17? What caused the change? What decision do you need? Use fictional or properly approved, non-sensitive facts only.",
+      "question": "How many nonconforming units were found across this fictional shift?",
+      "options": [
+        "24, because the D17 six must be added again.",
+        "18, including the six in the D17 sample.",
+        "Six in every lot."
+      ],
+      "answer": 1,
+      "why": "The script explicitly makes the D17 finding part of the eighteen-unit shift total.",
+      "language_q": "Which summary preserves both the trend and status?",
+      "language_options": [
+        "The rate is lower, so D17 has been released.",
+        "D17 is released although nobody reviewed it.",
+        "The recorded sample rate is lower, but D17 remains on hold."
+      ],
+      "language_answer": 2
+    }
+  }
+]

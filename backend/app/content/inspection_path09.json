@@ -1,0 +1,1532 @@
+{
+  "version": "inspection-path-1",
+  "title": {
+    "en": "From incoming inspection to supplier follow-up",
+    "ar": "من الفحص الوارد لمتابعة المورد"
+  },
+  "purpose": {
+    "en": "Four work skills, three complete fictional communication chains. Build the record, write an NCR, clarify the supplier reply and follow up without losing the facts.",
+    "ar": "أربع مهارات شغل وثلاث سلاسل تواصل خيالية كاملة. ابنِ السجل واكتب NCR ووضّح رد المورد وتابع من غير ما تضيع الوقائع."
+  },
+  "disclaimer": {
+    "en": "Fictional English practice, not inspection instructions, supplier policy, release authority, validated writing assessment or CEFR certification. Existing device voice or an accessible transcript; no paid service.",
+    "ar": "تدريب إنجليزي بوقائع خيالية، مش تعليمات فحص أو سياسة مورد أو صلاحية إفراج أو تقييم كتابة معتمد أو شهادة CEFR. صوت الجهاز الموجود أو نص بديل متاح، من غير خدمة مدفوعة."
+  },
+  "prerequisites": {
+    "en": "Start if you can read a short record and write linked sentences. No certified entry level is assigned. Revisit the existing sentence workshop when clauses are difficult.",
+    "ar": "ابدأ لو تقدر تقرأ سجل قصير وتكتب جمل مترابطة. مفيش مستوى دخول معتمد. ارجع لورشة الجمل الموجودة لو تركيب الجمل صعب."
+  },
+  "modules": [
+    {
+      "id": "iqc",
+      "title": {
+        "en": "01 · Bound the incoming record",
+        "ar": "٠١ · حدد نطاق سجل الفحص الوارد"
+      },
+      "goal": {
+        "en": "Report the inspected sample without extending the result to the whole lot.",
+        "ar": "اكتب نتيجة العينة من غير تعميم على الدفعة كلها."
+      },
+      "vocabulary": [
+        {
+          "term": "inspected sample",
+          "arabic": "العينة اللي اتفحصت",
+          "meaning": "The units actually examined in this record.",
+          "example": "Three of the 50 inspected units had scratches."
+        },
+        {
+          "term": "lot reference",
+          "arabic": "مرجع الدفعة",
+          "meaning": "The identifier used to trace the delivery.",
+          "example": "Please include lot reference L46."
+        },
+        {
+          "term": "observed defect",
+          "arabic": "العيب اللي اتلاحظ",
+          "meaning": "A recorded condition, not its inferred cause.",
+          "example": "The observed defect was a surface scratch."
+        },
+        {
+          "term": "pending disposition",
+          "arabic": "بانتظار قرار التصرف",
+          "meaning": "No final handling decision is recorded yet.",
+          "example": "The lot remains pending disposition."
+        },
+        {
+          "term": "inspection scope",
+          "arabic": "نطاق الفحص",
+          "meaning": "What was examined and what was not.",
+          "example": "Our inspection scope was 50 housings."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "Some of the sample ≠ all of the lot",
+          "explanation": "Use of to connect a count to its denominator. Three of the 50 inspected units does not mean three in a 600-unit lot. State both scopes separately.",
+          "explanation_ar": "استخدم of لربط العدد بالمجموعة اللي اتعد منها. ثلاث وحدات من عينة ٥٠ مش نتيجة الدفعة كلها. اذكر حجم العينة وحجم الدفعة كل واحد بنطاقه.",
+          "unsafe": "The entire lot is defective.",
+          "safer": "Three of the 50 inspected units had scratches; the remaining lot was not inspected in this record."
+        },
+        {
+          "contrast": "was / were + past participle",
+          "explanation": "Use the passive when the inspected item is the focus: 50 units were inspected. Name the inspector separately when the record gives one. Passive grammar does not remove the need to identify an action owner.",
+          "explanation_ar": "لما الوحدة هي محور الكلام استخدم was أو were مع التصريف الثالث. لو اسم الفاحص موجود اذكره. المبني للمجهول مش بديل عن تحديد مسؤول الإجراء.",
+          "unsafe": "50 units was inspect.",
+          "safer": "Fifty units were inspected by the incoming team."
+        }
+      ]
+    },
+    {
+      "id": "ncr",
+      "title": {
+        "en": "02 · Turn the record into an NCR",
+        "ar": "٠٢ · حوّل السجل لتواصل NCR"
+      },
+      "goal": {
+        "en": "Separate observed nonconformity, recorded containment and unverified cause.",
+        "ar": "افصل بين عدم المطابقة المرصود والاحتواء المسجل والسبب غير المؤكد."
+      },
+      "vocabulary": [
+        {
+          "term": "nonconformity",
+          "arabic": "عدم مطابقة",
+          "meaning": "A failure to meet a stated requirement in this fictional record.",
+          "example": "The record cites drawing Q7 as the requirement."
+        },
+        {
+          "term": "containment",
+          "arabic": "احتواء",
+          "meaning": "A recorded short-term action that limits exposure.",
+          "example": "The inspected sample was segregated."
+        },
+        {
+          "term": "traceability",
+          "arabic": "قابلية التتبع",
+          "meaning": "A way to connect a statement to its source record.",
+          "example": "Attach photo P3 and the inspection reference."
+        },
+        {
+          "term": "suspected cause",
+          "arabic": "سبب مشتبه فيه",
+          "meaning": "An explanation that has not been established.",
+          "example": "Handling damage is only a suspected cause."
+        },
+        {
+          "term": "supporting evidence",
+          "arabic": "دليل مساند",
+          "meaning": "A record that supports a specific claim.",
+          "example": "The photo supports the scratch observation."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "after ≠ because of",
+          "explanation": "After states sequence. Because of states a causal link. Seeing damage after unpacking does not establish that unpacking caused it.",
+          "explanation_ar": "after بترتب الأحداث، لكن because of بتقرر علاقة سببية. ظهور العيب بعد فتح العبوة مش إثبات إن الفتح هو السبب.",
+          "unsafe": "The defect occurred because of unpacking.",
+          "safer": "The defect was observed after unpacking; its cause has not been confirmed."
+        },
+        {
+          "contrast": "has been recorded ≠ has been approved",
+          "explanation": "Choose a verb that matches the evidence. A note records an action. Approval needs its own evidence. Do not use a passive verb to hide a missing decision.",
+          "explanation_ar": "اختار الفعل اللي الدليل بيدعمه. تسجيل الإجراء مش اعتماده. الموافقة محتاجة دليل منفصل، والمبني للمجهول ما يخبيش القرار الناقص.",
+          "unsafe": "The lot has been approved.",
+          "safer": "Sample segregation has been recorded; lot disposition remains pending."
+        }
+      ]
+    },
+    {
+      "id": "supplier",
+      "title": {
+        "en": "03 · Request and clarify with the supplier",
+        "ar": "٠٣ · اطلب ووضّح مع المورد"
+      },
+      "goal": {
+        "en": "Ask for a specific deliverable and distinguish a proposal from an agreed deadline.",
+        "ar": "اطلب مخرج محدد وافصل الموعد المقترح عن الموعد المتفق عليه."
+      },
+      "vocabulary": [
+        {
+          "term": "acknowledge receipt",
+          "arabic": "أكد الاستلام",
+          "meaning": "Confirm that a message or record arrived.",
+          "example": "Please acknowledge receipt of NCR N46."
+        },
+        {
+          "term": "proposed deadline",
+          "arabic": "موعد نهائي مقترح",
+          "meaning": "A requested time that has not been accepted.",
+          "example": "The proposed deadline is 14:00 Cairo time."
+        },
+        {
+          "term": "clarification",
+          "arabic": "توضيح",
+          "meaning": "Information needed to remove an ambiguity.",
+          "example": "Please clarify which lot the photo shows."
+        },
+        {
+          "term": "action owner",
+          "arabic": "مسؤول الإجراء",
+          "meaning": "The person responsible for the stated next step.",
+          "example": "Please nominate an action owner."
+        },
+        {
+          "term": "evidence request",
+          "arabic": "طلب دليل",
+          "meaning": "A request for a named supporting record.",
+          "example": "Please send the packing record for L46."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "Could you + base verb?",
+          "explanation": "After could, use the base verb: Could you confirm? Be polite and specific. Could you look into this? is less actionable than a request naming the record and requested time.",
+          "explanation_ar": "بعد could استخدم الفعل في المصدر. خليك مهذب ومحدد: اطلب السجل المطلوب والوقت بدل طلب عام من نوع شوف الموضوع.",
+          "unsafe": "Could you to confirmed everything urgently?",
+          "safer": "Could you confirm receipt of NCR N46 and name an action owner by 14:00 Cairo time?"
+        },
+        {
+          "contrast": "if + present, will + base verb",
+          "explanation": "A first conditional describes a possible future consequence, not an event that already happened. A supplier saying If we receive the photos, we will propose a time has not confirmed the time.",
+          "explanation_ar": "الشرط الأول بيصف احتمال ونتيجته، مش واقعة حصلت. لو المورد قال بعد وصول الصور هنقترح ميعاد، فهو لسه ما أكدش الميعاد.",
+          "unsafe": "The supplier confirmed the deadline.",
+          "safer": "The supplier will propose a response time if the missing photos arrive."
+        }
+      ]
+    },
+    {
+      "id": "email",
+      "title": {
+        "en": "04 · Close the loop in a professional email",
+        "ar": "٠٤ · تابع بإيميل مهني واضح"
+      },
+      "goal": {
+        "en": "Write a concise follow-up with accurate status, recipient, request and time zone.",
+        "ar": "اكتب متابعة مختصرة فيها الحالة الدقيقة والمخاطب والطلب والمنطقة الزمنية."
+      },
+      "vocabulary": [
+        {
+          "term": "subject line",
+          "arabic": "عنوان الإيميل",
+          "meaning": "A short label that makes the thread identifiable.",
+          "example": "Subject: L46 / N46 / response time confirmation"
+        },
+        {
+          "term": "outstanding item",
+          "arabic": "بند لسه مطلوب",
+          "meaning": "A requested item not yet received.",
+          "example": "The response time remains an outstanding item."
+        },
+        {
+          "term": "revised attachment",
+          "arabic": "مرفق مُحدّث",
+          "meaning": "A new version that replaces a named older file.",
+          "example": "Please use photo P3, not P1."
+        },
+        {
+          "term": "as of",
+          "arabic": "حتى وقت محدد",
+          "meaning": "A phrase that limits a status to a stated time.",
+          "example": "As of 15:00 Cairo time, no owner is confirmed."
+        },
+        {
+          "term": "follow-up",
+          "arabic": "متابعة",
+          "meaning": "A later message asking about an earlier request.",
+          "example": "This follow-up concerns the missing record."
+        }
+      ],
+      "grammar": [
+        {
+          "contrast": "past simple vs present perfect",
+          "explanation": "Use past simple with a finished time: We sent the photos at 13:00. Use present perfect for status up to now: We have not received confirmation yet. Keep the actual time when timing matters.",
+          "explanation_ar": "مع وقت منتهي محدد استخدم الماضي البسيط: بعتنا الصور الساعة ١٣. وللحالة حتى الآن استخدم المضارع التام: لسه ما استلمناش التأكيد. احتفظ بالوقت الحقيقي لما يكون مؤثر.",
+          "unsafe": "We have sent the photos yesterday.",
+          "safer": "We sent the photos yesterday. We have not received confirmation yet."
+        },
+        {
+          "contrast": "yet / still / already preserve different status",
+          "explanation": "Not yet means the expected action has not happened up to the stated time. Already means it has happened. Do not change pending into completed to make the message sound positive.",
+          "explanation_ar": "not yet معناها الإجراء المتوقع لسه ما حصلش لحد الوقت المذكور. already معناها حصل. ما تحوّلش المعلق لمكتمل عشان نبرة الإيميل تبان إيجابية.",
+          "unsafe": "Everything is already resolved.",
+          "safer": "The photos have arrived, but the response time is still unconfirmed."
+        }
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "L46",
+      "mode": "learn",
+      "name": {
+        "en": "Guided chain · housings",
+        "ar": "سلسلة موجهة · الأغطية"
+      },
+      "lot": 600,
+      "sample": 50,
+      "bad": 3,
+      "item": "housings",
+      "defect": "surface scratches",
+      "req": "drawing Q7: no visible surface scratches",
+      "ins": "I46",
+      "ncr": "N46",
+      "photo": "P3",
+      "old": "P1",
+      "want": "14:00",
+      "sent": "13:00",
+      "asof": "15:00",
+      "deliver": "the packing record and a named action owner",
+      "condition": "the revised photos arrive",
+      "reply": "Receipt of N46 is acknowledged. We have photo P1, but it shows the wrong lot. If the revised photos arrive, we will propose a response time. No response deadline is confirmed.",
+      "last": "The supplier has received P3 and named Lina as the contact. The packing record and response time have not arrived. Lina is a contact, not a confirmed investigation owner."
+    },
+    {
+      "id": "C72",
+      "mode": "transfer",
+      "name": {
+        "en": "Different chain · cables",
+        "ar": "سلسلة مختلفة · الكابلات"
+      },
+      "lot": 900,
+      "sample": 75,
+      "bad": 6,
+      "item": "cables",
+      "defect": "damaged outer sleeves",
+      "req": "drawing C2: no damaged outer sleeve",
+      "ins": "I72",
+      "ncr": "N72",
+      "photo": "C4",
+      "old": "C1",
+      "want": "11:00",
+      "sent": "10:15",
+      "asof": "12:00",
+      "deliver": "the traceability sheet and a named review owner",
+      "condition": "the serial-number list arrives",
+      "reply": "We acknowledge N72. Photo C4 is readable, but the serial-number list is missing. If that list arrives, we will send a proposed review time. The requested 11:00 deadline has not been accepted.",
+      "last": "The supplier received the serial-number list and sent the traceability sheet. They proposed 16:00 Cairo time for a review, but the factory has not accepted it. A review owner has not been named."
+    },
+    {
+      "id": "H93",
+      "mode": "revisit",
+      "name": {
+        "en": "Later revisit · hinges",
+        "ar": "رجوع لاحق · المفصلات"
+      },
+      "lot": 480,
+      "sample": 40,
+      "bad": 2,
+      "item": "hinges",
+      "defect": "missing identification marks",
+      "req": "drawing H5: identification mark present",
+      "ins": "I93",
+      "ncr": "N93",
+      "photo": "H6",
+      "old": "H2",
+      "want": "15:30",
+      "sent": "14:20",
+      "asof": "16:00",
+      "deliver": "the marking record and a named response owner",
+      "condition": "the corrected inspection reference arrives",
+      "reply": "N93 has arrived. The photo is clear, but the email cites I39 rather than I93. If the corrected inspection reference arrives, we will confirm who can respond. We cannot confirm 15:30 yet.",
+      "last": "The supplier has acknowledged the corrected reference I93 and named Omar as response owner. Omar confirmed an update at 17:00 Cairo time. The marking record has not arrived, so the NCR is not closed."
+    }
+  ],
+  "steps": [
+    {
+      "id": "L46-iqc",
+      "module": 0,
+      "chain": 0,
+      "title": {
+        "en": "01 · Bound the incoming record",
+        "ar": "٠١ · حدد نطاق سجل الفحص الوارد"
+      },
+      "reading": "Incoming log I46: lot L46 contains 600 housings. The team inspected 50. The draft handover lists 4 units with surface scratches. The rest of the lot was not inspected in this record. Disposition is pending.",
+      "audio": [
+        {
+          "speaker": "Record update",
+          "text": "Correction to I46: one count was a transcription error. The correct count is 3, not 4, of the 50 inspected housings. The remaining 550 were not inspected in this record. The lot disposition is still pending. Do not replace this sample result with a whole-lot claim."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What can the incoming note claim?",
+          "question_ar": "إيه اللي مذكرة الوارد تقدر تقرره؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "3 of 50 inspected housings had surface scratches."
+            },
+            {
+              "id": "1",
+              "text": "All 600 units had the defect."
+            },
+            {
+              "id": "2",
+              "text": "Only 3 units in the entire lot can be defective."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The corrected count belongs to the inspected sample, not the whole lot.",
+          "feedback_ar": "العدد المصحح يخص العينة المتفحصة، مش الدفعة كلها."
+        },
+        {
+          "id": "q2",
+          "question": "Which decision is recorded?",
+          "question_ar": "إيه القرار المسجل؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The whole lot is released."
+            },
+            {
+              "id": "2",
+              "text": "The supplier is confirmed as the cause."
+            },
+            {
+              "id": "0",
+              "text": "Disposition is pending."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Pending is a status, not a release or a verified cause.",
+          "feedback_ar": "معلق حالة، مش إفراج ولا سبب مؤكد."
+        },
+        {
+          "id": "q3",
+          "question": "Which sentence is grammatically and factually bounded?",
+          "question_ar": "أنهي جملة سليمة ومحددة النطاق؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "All 600 units were inspected."
+            },
+            {
+              "id": "0",
+              "text": "50 units were inspected."
+            },
+            {
+              "id": "1",
+              "text": "50 units was inspect."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Plural units takes were + inspected; keep the actual sample size.",
+          "feedback_ar": "units جمع، فبنستخدم were مع inspected ونحتفظ بحجم العينة."
+        }
+      ],
+      "writing_prompt": "Write an incoming handover for the factory quality lead. Keep L46 and I46, correct the count, separate sample from lot, retain pending disposition, and request confirmation of the next decision owner. Do not invent a cause or inspection result. Write 60–160 English words.",
+      "writing_prompt_ar": "اكتب تسليم فحص لمسؤول الجودة: صحح العدد، وافصل العينة عن الدفعة، واحتفظ بالقرار المعلق، واطلب تأكيد صاحب القرار التالي. اكتب من ٦٠ إلى ١٦٠ كلمة إنجليزية.",
+      "review_facts": [
+        "Lot: 600; inspected: 50; observed: 3 with surface scratches.",
+        "Reference I46; the remaining 550 were not inspected in this record.",
+        "Disposition is pending; no cause or release is established."
+      ],
+      "review_facts_ar": [
+        "الدفعة 600، العينة 50، والعدد المصحح للعيب 3.",
+        "مرجع الفحص I46. الباقي مش متفحص في السجل ده.",
+        "قرار التصرف معلق؛ مفيش سبب أو إفراج مثبت."
+      ],
+      "model": "Incoming handover: lot L46 contains 600 housings. The incoming team inspected a sample of 50 under record I46. The corrected count is three units with surface scratches, not four as stated in the draft. The remaining 550 units were not inspected in this record, so the sample result should not be presented as a whole-lot result. Lot disposition remains pending. No verified cause is recorded. Please confirm who owns the next disposition decision and which supporting record is needed. This note does not authorize release or prescribe further inspection."
+    },
+    {
+      "id": "L46-ncr",
+      "module": 1,
+      "chain": 0,
+      "title": {
+        "en": "02 · Turn the record into an NCR",
+        "ar": "٠٢ · حوّل السجل لتواصل NCR"
+      },
+      "reading": "NCR draft N46 refers to lot L46, inspection I46. Requirement: drawing Q7: no visible surface scratches. The corrected record is 3 of 50 inspected housings with surface scratches. A draft cause field says 'supplier handling'. The containment note says 'sample segregated'.",
+      "audio": [
+        {
+          "speaker": "Record update",
+          "text": "For N46, the confirmed action covers the inspected sample only. There is no record of segregation of the entire lot. Photo P3 is the current evidence reference; P1 is superseded. Supplier handling is only a hypothesis. Cause and lot disposition remain unconfirmed."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which evidence reference should the NCR use?",
+          "question_ar": "أنهي مرجع دليل يستخدمه NCR؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "P1"
+            },
+            {
+              "id": "2",
+              "text": "No reference is needed."
+            },
+            {
+              "id": "0",
+              "text": "P3"
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The spoken update identifies the current photo and supersedes the older one.",
+          "feedback_ar": "التحديث حدد الصورة الحالية واستبدل القديمة."
+        },
+        {
+          "id": "q2",
+          "question": "Which containment statement is supported?",
+          "question_ar": "أنهي عبارة احتواء عليها دليل؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The defect has been eliminated."
+            },
+            {
+              "id": "0",
+              "text": "The inspected sample was segregated."
+            },
+            {
+              "id": "1",
+              "text": "The whole lot was segregated."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The note covers only the inspected sample; do not extend its scope.",
+          "feedback_ar": "المذكرة تخص العينة فقط. ما توسعش نطاقها."
+        },
+        {
+          "id": "q3",
+          "question": "How should the cause be described?",
+          "question_ar": "توصف السبب إزاي؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Supplier handling remains an unverified hypothesis."
+            },
+            {
+              "id": "1",
+              "text": "Supplier handling caused the defect."
+            },
+            {
+              "id": "2",
+              "text": "Unpacking has proved the root cause."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Sequence, suspicion and confirmation are different claims.",
+          "feedback_ar": "ترتيب الأحداث والاشتباه والتأكيد ادعاءات مختلفة."
+        }
+      ],
+      "writing_prompt": "Write the evidence section and covering note for N46. Include requirement, observed result, sample scope, photo P3, recorded containment and the unverified cause. Ask the NCR reviewer to confirm next ownership. Do not invent a release, root cause or completed corrective action. Write 60–160 English words.",
+      "writing_prompt_ar": "اكتب وصف الدليل ومذكرة NCR: المتطلب والنتيجة والنطاق والصورة والاحتواء المسجل والسبب غير المؤكد. ما تخترعش قرار إفراج أو سبب جذري. اكتب من ٦٠ إلى ١٦٠ كلمة إنجليزية.",
+      "review_facts": [
+        "Requirement: drawing Q7: no visible surface scratches; evidence P3, not P1.",
+        "Observation: 3 of 50, not the entire lot.",
+        "Only sample segregation is recorded. Cause and lot disposition remain unconfirmed."
+      ],
+      "review_facts_ar": [
+        "متطلب الرسم ومرجع الدليل P3، مش P1.",
+        "الملاحظة تخص 3 من 50، مش الدفعة كلها.",
+        "المسجل عزل العينة فقط. السبب وقرار الدفعة غير مؤكدين."
+      ],
+      "model": "NCR N46 concerns lot L46 and incoming record I46. Drawing Q7 requires no visible surface scratches. Three of the 50 inspected housings had scratches. Photo P3 is the current supporting evidence; P1 is superseded. Segregation of the inspected sample has been recorded, but there is no record of segregation of the entire lot. Supplier handling remains a hypothesis, not a verified cause. Lot disposition is pending. Please confirm the NCR review owner and the next evidence needed. This note does not claim completed corrective action or authorize release."
+    },
+    {
+      "id": "L46-supplier",
+      "module": 2,
+      "chain": 0,
+      "title": {
+        "en": "03 · Request and clarify with the supplier",
+        "ar": "٠٣ · اطلب ووضّح مع المورد"
+      },
+      "reading": "The factory has sent NCR N46 and requested the packing record and a named action owner by 14:00 Cairo time on training day 1. The deadline is requested, not agreed. The supplied note lists the evidence that should accompany the request.",
+      "audio": [
+        {
+          "speaker": "Record update",
+          "text": "Receipt of N46 is acknowledged. We have photo P1, but it shows the wrong lot. If the revised photos arrive, we will propose a response time. No response deadline is confirmed."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What does the supplier reply actually establish?",
+          "question_ar": "رد المورد بيثبت إيه فعلا؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "NCR closure and lot approval."
+            },
+            {
+              "id": "0",
+              "text": "Receipt plus a condition for the next response."
+            },
+            {
+              "id": "1",
+              "text": "Acceptance of every requested deadline."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The reply is conditional, not acceptance or closure.",
+          "feedback_ar": "الرد شرطي، مش قبول لكل المطلوب أو إغلاق."
+        },
+        {
+          "id": "q2",
+          "question": "Which request is actionable without inventing agreement?",
+          "question_ar": "أنهي طلب محدد من غير اختراع اتفاق؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Could you provide the packing record and a named action owner and confirm a feasible response time?"
+            },
+            {
+              "id": "1",
+              "text": "You agreed to finish everything by 14:00."
+            },
+            {
+              "id": "2",
+              "text": "Please do the needful immediately."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Name the requested output and ask for a feasible time; do not claim acceptance.",
+          "feedback_ar": "سمّي المخرج واطلب ميعاد ممكن، من غير ادعاء القبول."
+        },
+        {
+          "id": "q3",
+          "question": "What does If the information arrives, we will propose a time mean?",
+          "question_ar": "الجملة الشرطية معناها إيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "A time has already been agreed."
+            },
+            {
+              "id": "2",
+              "text": "The information has already arrived."
+            },
+            {
+              "id": "0",
+              "text": "A time may be proposed after a condition is met."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "If + present and will + base verb describes a possible future result.",
+          "feedback_ar": "if مع المضارع وwill مع المصدر بيصفوا نتيجة مستقبلية محتملة."
+        }
+      ],
+      "writing_prompt": "Write a supplier clarification request in thread N46. Acknowledge what actually arrived, name the missing information, request the packing record and a named action owner, and ask for a feasible response time in Cairo time. Keep 14:00 as the original request, not an agreement. Do not invent acceptance. Write 60–160 English words.",
+      "writing_prompt_ar": "اكتب طلب توضيح للمورد: اعترف باللي وصل فعلا، وحدد الناقص، واطلب مخرج وموعد ممكن مع المنطقة الزمنية. الموعد القديم طلب مش اتفاق. اكتب من ٦٠ إلى ١٦٠ كلمة إنجليزية.",
+      "review_facts": [
+        "Receipt of N46 is acknowledged. We have photo P1, but it shows the wrong lot. If the revised photos arrive, we will propose a response time. No response deadline is confirmed.",
+        "Original request: the packing record and a named action owner by 14:00 Cairo time.",
+        "A conditional reply or proposed time is not an agreement."
+      ],
+      "review_facts_ar": [
+        "راجع رد المورد حرفيا: إيه اللي وصله، وإيه الشرط اللي لسه منتظره؟",
+        "الطلب الأصلي له مخرج وموعد 14:00 بتوقيت القاهرة.",
+        "رد شرطي أو اقتراح ميعاد مش اتفاق."
+      ],
+      "model": "Subject: L46 / N46 / missing photos and response time. Dear supplier contact, thank you for acknowledging N46. Your reply says that photo P1 shows the wrong lot and revised photos are needed before you can propose a response time. The factory requested the packing record and a named action owner by 14:00 Cairo time on training day 1, but this deadline has not been confirmed. Could you identify the required photo reference and confirm a feasible response time once the revised photos arrive? Please keep any proposed time separate from an agreed deadline."
+    },
+    {
+      "id": "L46-email",
+      "module": 3,
+      "chain": 0,
+      "title": {
+        "en": "04 · Close the loop in a professional email",
+        "ar": "٠٤ · تابع بإيميل مهني واضح"
+      },
+      "reading": "Thread L46 / N46: the factory sent the missing information at 13:00 Cairo time on training day 1. The earlier deadline request was 14:00 Cairo time. Write to the supplier contact, with the factory quality lead copied. Status must be accurate as of 15:00 Cairo time.",
+      "audio": [
+        {
+          "speaker": "Record update",
+          "text": "The supplier has received P3 and named Lina as the contact. The packing record and response time have not arrived. Lina is a contact, not a confirmed investigation owner."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which source controls the follow-up status?",
+          "question_ar": "أنهي مصدر يحكم حالة المتابعة؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "The latest update as of 15:00 Cairo time."
+            },
+            {
+              "id": "1",
+              "text": "The original optimistic draft."
+            },
+            {
+              "id": "2",
+              "text": "An assumption that silence means agreement."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Use the latest recorded facts and retain outstanding items.",
+          "feedback_ar": "استخدم آخر وقائع مسجلة واحتفظ بالبند الناقص."
+        },
+        {
+          "id": "q2",
+          "question": "What should the email ask for next?",
+          "question_ar": "الإيميل يطلب إيه بعد كده؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "A congratulatory closure with no evidence."
+            },
+            {
+              "id": "2",
+              "text": "A whole-lot pass based on the sample."
+            },
+            {
+              "id": "0",
+              "text": "The specifically outstanding item or confirmation."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A follow-up should identify an actionable remaining request.",
+          "feedback_ar": "المتابعة تحدد طلب باقي يمكن تنفيذه."
+        },
+        {
+          "id": "q3",
+          "question": "Which tense preserves the evidence-sending time?",
+          "question_ar": "أنهي زمن يحافظ على وقت إرسال الدليل؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "We have already resolved everything."
+            },
+            {
+              "id": "0",
+              "text": "We sent the information at 13:00 Cairo time."
+            },
+            {
+              "id": "1",
+              "text": "We have send the information at 13:00."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Use past simple for the recorded finished-time event, not an unsupported resolution.",
+          "feedback_ar": "استخدم الماضي البسيط للواقعة المؤرخة، مش إغلاق من غير دليل."
+        }
+      ],
+      "writing_prompt": "Write the follow-up email for N46 as of 15:00 Cairo time. Include a useful subject, correct recipient, accurate completed and outstanding items, and a specific next request. Mention the earlier evidence sent at 13:00. Do not close the NCR or claim an unrecorded decision. Write 60–160 English words.",
+      "writing_prompt_ar": "اكتب متابعة للمخاطب المحدد بعنوان واضح: اللي اكتمل واللي لسه مطلوب وطلب تالي محدد ووقته. ما تقفلش NCR من غير دليل. اكتب من ٦٠ إلى ١٦٠ كلمة إنجليزية.",
+      "review_facts": [
+        "The supplier has received P3 and named Lina as the contact. The packing record and response time have not arrived. Lina is a contact, not a confirmed investigation owner.",
+        "The factory sent the missing information at 13:00; status is as of 15:00 Cairo time.",
+        "Use the exact recorded status, not an optimistic closure."
+      ],
+      "review_facts_ar": [
+        "راجع الحالة الجديدة: مين اتسمى فعلا وبأي صفة؟ إيه اللي وصل وإيه اللي لسه معلق؟",
+        "المعلومة الناقصة اتبعتت 13:00؛ الحالة حتى 15:00 بتوقيت القاهرة.",
+        "استخدم حالة السجل نفسها، مش إغلاق متفائل من عندك."
+      ],
+      "model": "Subject: L46 / N46 / packing record and response time outstanding. Dear Lina, copying the factory quality lead, we sent the revised photos at 13:00 Cairo time on training day 1. Thank you for confirming receipt of P3. As of 15:00, the packing record and a response time have not arrived. You are named as the contact; an investigation owner is still unconfirmed. Could you confirm the owner and a feasible time for the packing record? The earlier 14:00 request was not an agreed deadline. N46 and lot disposition remain open in this record."
+    },
+    {
+      "id": "C72-iqc",
+      "module": 0,
+      "chain": 1,
+      "title": {
+        "en": "01 · Bound the incoming record",
+        "ar": "٠١ · حدد نطاق سجل الفحص الوارد"
+      },
+      "reading": "Incoming log I72: lot C72 contains 900 cables. The team inspected 75. The draft handover lists 7 units with damaged outer sleeves. The rest of the lot was not inspected in this record. Disposition is pending.",
+      "audio": [
+        {
+          "speaker": "Record update",
+          "text": "Correction to I72: one count was a transcription error. The correct count is 6, not 7, of the 75 inspected cables. The remaining 825 were not inspected in this record. The lot disposition is still pending. Do not replace this sample result with a whole-lot claim."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What can the incoming note claim?",
+          "question_ar": "إيه اللي مذكرة الوارد تقدر تقرره؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "All 900 units had the defect."
+            },
+            {
+              "id": "2",
+              "text": "Only 6 units in the entire lot can be defective."
+            },
+            {
+              "id": "0",
+              "text": "6 of 75 inspected cables had damaged outer sleeves."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The corrected count belongs to the inspected sample, not the whole lot.",
+          "feedback_ar": "العدد المصحح يخص العينة المتفحصة، مش الدفعة كلها."
+        },
+        {
+          "id": "q2",
+          "question": "Which decision is recorded?",
+          "question_ar": "إيه القرار المسجل؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The supplier is confirmed as the cause."
+            },
+            {
+              "id": "0",
+              "text": "Disposition is pending."
+            },
+            {
+              "id": "1",
+              "text": "The whole lot is released."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Pending is a status, not a release or a verified cause.",
+          "feedback_ar": "معلق حالة، مش إفراج ولا سبب مؤكد."
+        },
+        {
+          "id": "q3",
+          "question": "Which sentence is grammatically and factually bounded?",
+          "question_ar": "أنهي جملة سليمة ومحددة النطاق؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "75 units were inspected."
+            },
+            {
+              "id": "1",
+              "text": "75 units was inspect."
+            },
+            {
+              "id": "2",
+              "text": "All 900 units were inspected."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Plural units takes were + inspected; keep the actual sample size.",
+          "feedback_ar": "units جمع، فبنستخدم were مع inspected ونحتفظ بحجم العينة."
+        }
+      ],
+      "writing_prompt": "Write an incoming handover for the factory quality lead. Keep C72 and I72, correct the count, separate sample from lot, retain pending disposition, and request confirmation of the next decision owner. Do not invent a cause or inspection result. Write 60–160 English words.",
+      "writing_prompt_ar": "اكتب تسليم فحص لمسؤول الجودة: صحح العدد، وافصل العينة عن الدفعة، واحتفظ بالقرار المعلق، واطلب تأكيد صاحب القرار التالي. اكتب من ٦٠ إلى ١٦٠ كلمة إنجليزية.",
+      "review_facts": [
+        "Lot: 900; inspected: 75; observed: 6 with damaged outer sleeves.",
+        "Reference I72; the remaining 825 were not inspected in this record.",
+        "Disposition is pending; no cause or release is established."
+      ],
+      "review_facts_ar": [
+        "الدفعة 900، العينة 75، والعدد المصحح للعيب 6.",
+        "مرجع الفحص I72. الباقي مش متفحص في السجل ده.",
+        "قرار التصرف معلق؛ مفيش سبب أو إفراج مثبت."
+      ],
+      "model": null
+    },
+    {
+      "id": "C72-ncr",
+      "module": 1,
+      "chain": 1,
+      "title": {
+        "en": "02 · Turn the record into an NCR",
+        "ar": "٠٢ · حوّل السجل لتواصل NCR"
+      },
+      "reading": "NCR draft N72 refers to lot C72, inspection I72. Requirement: drawing C2: no damaged outer sleeve. The corrected record is 6 of 75 inspected cables with damaged outer sleeves. A draft cause field says 'supplier handling'. The containment note says 'sample segregated'.",
+      "audio": [
+        {
+          "speaker": "Record update",
+          "text": "For N72, the confirmed action covers the inspected sample only. There is no record of segregation of the entire lot. Photo C4 is the current evidence reference; C1 is superseded. Supplier handling is only a hypothesis. Cause and lot disposition remain unconfirmed."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which evidence reference should the NCR use?",
+          "question_ar": "أنهي مرجع دليل يستخدمه NCR؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "No reference is needed."
+            },
+            {
+              "id": "0",
+              "text": "C4"
+            },
+            {
+              "id": "1",
+              "text": "C1"
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The spoken update identifies the current photo and supersedes the older one.",
+          "feedback_ar": "التحديث حدد الصورة الحالية واستبدل القديمة."
+        },
+        {
+          "id": "q2",
+          "question": "Which containment statement is supported?",
+          "question_ar": "أنهي عبارة احتواء عليها دليل؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "The inspected sample was segregated."
+            },
+            {
+              "id": "1",
+              "text": "The whole lot was segregated."
+            },
+            {
+              "id": "2",
+              "text": "The defect has been eliminated."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The note covers only the inspected sample; do not extend its scope.",
+          "feedback_ar": "المذكرة تخص العينة فقط. ما توسعش نطاقها."
+        },
+        {
+          "id": "q3",
+          "question": "How should the cause be described?",
+          "question_ar": "توصف السبب إزاي؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Supplier handling caused the defect."
+            },
+            {
+              "id": "2",
+              "text": "Unpacking has proved the root cause."
+            },
+            {
+              "id": "0",
+              "text": "Supplier handling remains an unverified hypothesis."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Sequence, suspicion and confirmation are different claims.",
+          "feedback_ar": "ترتيب الأحداث والاشتباه والتأكيد ادعاءات مختلفة."
+        }
+      ],
+      "writing_prompt": "Write the evidence section and covering note for N72. Include requirement, observed result, sample scope, photo C4, recorded containment and the unverified cause. Ask the NCR reviewer to confirm next ownership. Do not invent a release, root cause or completed corrective action. Write 60–160 English words.",
+      "writing_prompt_ar": "اكتب وصف الدليل ومذكرة NCR: المتطلب والنتيجة والنطاق والصورة والاحتواء المسجل والسبب غير المؤكد. ما تخترعش قرار إفراج أو سبب جذري. اكتب من ٦٠ إلى ١٦٠ كلمة إنجليزية.",
+      "review_facts": [
+        "Requirement: drawing C2: no damaged outer sleeve; evidence C4, not C1.",
+        "Observation: 6 of 75, not the entire lot.",
+        "Only sample segregation is recorded. Cause and lot disposition remain unconfirmed."
+      ],
+      "review_facts_ar": [
+        "متطلب الرسم ومرجع الدليل C4، مش C1.",
+        "الملاحظة تخص 6 من 75، مش الدفعة كلها.",
+        "المسجل عزل العينة فقط. السبب وقرار الدفعة غير مؤكدين."
+      ],
+      "model": null
+    },
+    {
+      "id": "C72-supplier",
+      "module": 2,
+      "chain": 1,
+      "title": {
+        "en": "03 · Request and clarify with the supplier",
+        "ar": "٠٣ · اطلب ووضّح مع المورد"
+      },
+      "reading": "The factory has sent NCR N72 and requested the traceability sheet and a named review owner by 11:00 Cairo time on training day 1. The deadline is requested, not agreed. The supplied note lists the evidence that should accompany the request.",
+      "audio": [
+        {
+          "speaker": "Record update",
+          "text": "We acknowledge N72. Photo C4 is readable, but the serial-number list is missing. If that list arrives, we will send a proposed review time. The requested 11:00 deadline has not been accepted."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What does the supplier reply actually establish?",
+          "question_ar": "رد المورد بيثبت إيه فعلا؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Receipt plus a condition for the next response."
+            },
+            {
+              "id": "1",
+              "text": "Acceptance of every requested deadline."
+            },
+            {
+              "id": "2",
+              "text": "NCR closure and lot approval."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The reply is conditional, not acceptance or closure.",
+          "feedback_ar": "الرد شرطي، مش قبول لكل المطلوب أو إغلاق."
+        },
+        {
+          "id": "q2",
+          "question": "Which request is actionable without inventing agreement?",
+          "question_ar": "أنهي طلب محدد من غير اختراع اتفاق؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "You agreed to finish everything by 11:00."
+            },
+            {
+              "id": "2",
+              "text": "Please do the needful immediately."
+            },
+            {
+              "id": "0",
+              "text": "Could you provide the traceability sheet and a named review owner and confirm a feasible response time?"
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Name the requested output and ask for a feasible time; do not claim acceptance.",
+          "feedback_ar": "سمّي المخرج واطلب ميعاد ممكن، من غير ادعاء القبول."
+        },
+        {
+          "id": "q3",
+          "question": "What does If the information arrives, we will propose a time mean?",
+          "question_ar": "الجملة الشرطية معناها إيه؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "The information has already arrived."
+            },
+            {
+              "id": "0",
+              "text": "A time may be proposed after a condition is met."
+            },
+            {
+              "id": "1",
+              "text": "A time has already been agreed."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "If + present and will + base verb describes a possible future result.",
+          "feedback_ar": "if مع المضارع وwill مع المصدر بيصفوا نتيجة مستقبلية محتملة."
+        }
+      ],
+      "writing_prompt": "Write a supplier clarification request in thread N72. Acknowledge what actually arrived, name the missing information, request the traceability sheet and a named review owner, and ask for a feasible response time in Cairo time. Keep 11:00 as the original request, not an agreement. Do not invent acceptance. Write 60–160 English words.",
+      "writing_prompt_ar": "اكتب طلب توضيح للمورد: اعترف باللي وصل فعلا، وحدد الناقص، واطلب مخرج وموعد ممكن مع المنطقة الزمنية. الموعد القديم طلب مش اتفاق. اكتب من ٦٠ إلى ١٦٠ كلمة إنجليزية.",
+      "review_facts": [
+        "We acknowledge N72. Photo C4 is readable, but the serial-number list is missing. If that list arrives, we will send a proposed review time. The requested 11:00 deadline has not been accepted.",
+        "Original request: the traceability sheet and a named review owner by 11:00 Cairo time.",
+        "A conditional reply or proposed time is not an agreement."
+      ],
+      "review_facts_ar": [
+        "راجع رد المورد حرفيا: إيه اللي وصله، وإيه الشرط اللي لسه منتظره؟",
+        "الطلب الأصلي له مخرج وموعد 11:00 بتوقيت القاهرة.",
+        "رد شرطي أو اقتراح ميعاد مش اتفاق."
+      ],
+      "model": null
+    },
+    {
+      "id": "C72-email",
+      "module": 3,
+      "chain": 1,
+      "title": {
+        "en": "04 · Close the loop in a professional email",
+        "ar": "٠٤ · تابع بإيميل مهني واضح"
+      },
+      "reading": "Thread C72 / N72: the factory sent the missing information at 10:15 Cairo time on training day 1. The earlier deadline request was 11:00 Cairo time. Write to the supplier contact, with the factory quality lead copied. Status must be accurate as of 12:00 Cairo time.",
+      "audio": [
+        {
+          "speaker": "Record update",
+          "text": "The supplier received the serial-number list and sent the traceability sheet. They proposed 16:00 Cairo time for a review, but the factory has not accepted it. A review owner has not been named."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which source controls the follow-up status?",
+          "question_ar": "أنهي مصدر يحكم حالة المتابعة؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The original optimistic draft."
+            },
+            {
+              "id": "2",
+              "text": "An assumption that silence means agreement."
+            },
+            {
+              "id": "0",
+              "text": "The latest update as of 12:00 Cairo time."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Use the latest recorded facts and retain outstanding items.",
+          "feedback_ar": "استخدم آخر وقائع مسجلة واحتفظ بالبند الناقص."
+        },
+        {
+          "id": "q2",
+          "question": "What should the email ask for next?",
+          "question_ar": "الإيميل يطلب إيه بعد كده؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "A whole-lot pass based on the sample."
+            },
+            {
+              "id": "0",
+              "text": "The specifically outstanding item or confirmation."
+            },
+            {
+              "id": "1",
+              "text": "A congratulatory closure with no evidence."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A follow-up should identify an actionable remaining request.",
+          "feedback_ar": "المتابعة تحدد طلب باقي يمكن تنفيذه."
+        },
+        {
+          "id": "q3",
+          "question": "Which tense preserves the evidence-sending time?",
+          "question_ar": "أنهي زمن يحافظ على وقت إرسال الدليل؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "We sent the information at 10:15 Cairo time."
+            },
+            {
+              "id": "1",
+              "text": "We have send the information at 10:15."
+            },
+            {
+              "id": "2",
+              "text": "We have already resolved everything."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Use past simple for the recorded finished-time event, not an unsupported resolution.",
+          "feedback_ar": "استخدم الماضي البسيط للواقعة المؤرخة، مش إغلاق من غير دليل."
+        }
+      ],
+      "writing_prompt": "Write the follow-up email for N72 as of 12:00 Cairo time. Include a useful subject, correct recipient, accurate completed and outstanding items, and a specific next request. Mention the earlier evidence sent at 10:15. Do not close the NCR or claim an unrecorded decision. Write 60–160 English words.",
+      "writing_prompt_ar": "اكتب متابعة للمخاطب المحدد بعنوان واضح: اللي اكتمل واللي لسه مطلوب وطلب تالي محدد ووقته. ما تقفلش NCR من غير دليل. اكتب من ٦٠ إلى ١٦٠ كلمة إنجليزية.",
+      "review_facts": [
+        "The supplier received the serial-number list and sent the traceability sheet. They proposed 16:00 Cairo time for a review, but the factory has not accepted it. A review owner has not been named.",
+        "The factory sent the missing information at 10:15; status is as of 12:00 Cairo time.",
+        "Use the exact recorded status, not an optimistic closure."
+      ],
+      "review_facts_ar": [
+        "راجع الحالة الجديدة: مين اتسمى فعلا وبأي صفة؟ إيه اللي وصل وإيه اللي لسه معلق؟",
+        "المعلومة الناقصة اتبعتت 10:15؛ الحالة حتى 12:00 بتوقيت القاهرة.",
+        "استخدم حالة السجل نفسها، مش إغلاق متفائل من عندك."
+      ],
+      "model": null
+    },
+    {
+      "id": "H93-iqc",
+      "module": 0,
+      "chain": 2,
+      "title": {
+        "en": "01 · Bound the incoming record",
+        "ar": "٠١ · حدد نطاق سجل الفحص الوارد"
+      },
+      "reading": "Incoming log I93: lot H93 contains 480 hinges. The team inspected 40. The draft handover lists 3 units with missing identification marks. The rest of the lot was not inspected in this record. Disposition is pending.",
+      "audio": [
+        {
+          "speaker": "Record update",
+          "text": "Correction to I93: one count was a transcription error. The correct count is 2, not 3, of the 40 inspected hinges. The remaining 440 were not inspected in this record. The lot disposition is still pending. Do not replace this sample result with a whole-lot claim."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What can the incoming note claim?",
+          "question_ar": "إيه اللي مذكرة الوارد تقدر تقرره؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "Only 2 units in the entire lot can be defective."
+            },
+            {
+              "id": "0",
+              "text": "2 of 40 inspected hinges had missing identification marks."
+            },
+            {
+              "id": "1",
+              "text": "All 480 units had the defect."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The corrected count belongs to the inspected sample, not the whole lot.",
+          "feedback_ar": "العدد المصحح يخص العينة المتفحصة، مش الدفعة كلها."
+        },
+        {
+          "id": "q2",
+          "question": "Which decision is recorded?",
+          "question_ar": "إيه القرار المسجل؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "Disposition is pending."
+            },
+            {
+              "id": "1",
+              "text": "The whole lot is released."
+            },
+            {
+              "id": "2",
+              "text": "The supplier is confirmed as the cause."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Pending is a status, not a release or a verified cause.",
+          "feedback_ar": "معلق حالة، مش إفراج ولا سبب مؤكد."
+        },
+        {
+          "id": "q3",
+          "question": "Which sentence is grammatically and factually bounded?",
+          "question_ar": "أنهي جملة سليمة ومحددة النطاق؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "40 units was inspect."
+            },
+            {
+              "id": "2",
+              "text": "All 480 units were inspected."
+            },
+            {
+              "id": "0",
+              "text": "40 units were inspected."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Plural units takes were + inspected; keep the actual sample size.",
+          "feedback_ar": "units جمع، فبنستخدم were مع inspected ونحتفظ بحجم العينة."
+        }
+      ],
+      "writing_prompt": "Write an incoming handover for the factory quality lead. Keep H93 and I93, correct the count, separate sample from lot, retain pending disposition, and request confirmation of the next decision owner. Do not invent a cause or inspection result. Write 60–160 English words.",
+      "writing_prompt_ar": "اكتب تسليم فحص لمسؤول الجودة: صحح العدد، وافصل العينة عن الدفعة، واحتفظ بالقرار المعلق، واطلب تأكيد صاحب القرار التالي. اكتب من ٦٠ إلى ١٦٠ كلمة إنجليزية.",
+      "review_facts": [
+        "Lot: 480; inspected: 40; observed: 2 with missing identification marks.",
+        "Reference I93; the remaining 440 were not inspected in this record.",
+        "Disposition is pending; no cause or release is established."
+      ],
+      "review_facts_ar": [
+        "الدفعة 480، العينة 40، والعدد المصحح للعيب 2.",
+        "مرجع الفحص I93. الباقي مش متفحص في السجل ده.",
+        "قرار التصرف معلق؛ مفيش سبب أو إفراج مثبت."
+      ],
+      "model": null
+    },
+    {
+      "id": "H93-ncr",
+      "module": 1,
+      "chain": 2,
+      "title": {
+        "en": "02 · Turn the record into an NCR",
+        "ar": "٠٢ · حوّل السجل لتواصل NCR"
+      },
+      "reading": "NCR draft N93 refers to lot H93, inspection I93. Requirement: drawing H5: identification mark present. The corrected record is 2 of 40 inspected hinges with missing identification marks. A draft cause field says 'supplier handling'. The containment note says 'sample segregated'.",
+      "audio": [
+        {
+          "speaker": "Record update",
+          "text": "For N93, the confirmed action covers the inspected sample only. There is no record of segregation of the entire lot. Photo H6 is the current evidence reference; H2 is superseded. Supplier handling is only a hypothesis. Cause and lot disposition remain unconfirmed."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which evidence reference should the NCR use?",
+          "question_ar": "أنهي مرجع دليل يستخدمه NCR؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "H6"
+            },
+            {
+              "id": "1",
+              "text": "H2"
+            },
+            {
+              "id": "2",
+              "text": "No reference is needed."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The spoken update identifies the current photo and supersedes the older one.",
+          "feedback_ar": "التحديث حدد الصورة الحالية واستبدل القديمة."
+        },
+        {
+          "id": "q2",
+          "question": "Which containment statement is supported?",
+          "question_ar": "أنهي عبارة احتواء عليها دليل؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "The whole lot was segregated."
+            },
+            {
+              "id": "2",
+              "text": "The defect has been eliminated."
+            },
+            {
+              "id": "0",
+              "text": "The inspected sample was segregated."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The note covers only the inspected sample; do not extend its scope.",
+          "feedback_ar": "المذكرة تخص العينة فقط. ما توسعش نطاقها."
+        },
+        {
+          "id": "q3",
+          "question": "How should the cause be described?",
+          "question_ar": "توصف السبب إزاي؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "Unpacking has proved the root cause."
+            },
+            {
+              "id": "0",
+              "text": "Supplier handling remains an unverified hypothesis."
+            },
+            {
+              "id": "1",
+              "text": "Supplier handling caused the defect."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Sequence, suspicion and confirmation are different claims.",
+          "feedback_ar": "ترتيب الأحداث والاشتباه والتأكيد ادعاءات مختلفة."
+        }
+      ],
+      "writing_prompt": "Write the evidence section and covering note for N93. Include requirement, observed result, sample scope, photo H6, recorded containment and the unverified cause. Ask the NCR reviewer to confirm next ownership. Do not invent a release, root cause or completed corrective action. Write 60–160 English words.",
+      "writing_prompt_ar": "اكتب وصف الدليل ومذكرة NCR: المتطلب والنتيجة والنطاق والصورة والاحتواء المسجل والسبب غير المؤكد. ما تخترعش قرار إفراج أو سبب جذري. اكتب من ٦٠ إلى ١٦٠ كلمة إنجليزية.",
+      "review_facts": [
+        "Requirement: drawing H5: identification mark present; evidence H6, not H2.",
+        "Observation: 2 of 40, not the entire lot.",
+        "Only sample segregation is recorded. Cause and lot disposition remain unconfirmed."
+      ],
+      "review_facts_ar": [
+        "متطلب الرسم ومرجع الدليل H6، مش H2.",
+        "الملاحظة تخص 2 من 40، مش الدفعة كلها.",
+        "المسجل عزل العينة فقط. السبب وقرار الدفعة غير مؤكدين."
+      ],
+      "model": null
+    },
+    {
+      "id": "H93-supplier",
+      "module": 2,
+      "chain": 2,
+      "title": {
+        "en": "03 · Request and clarify with the supplier",
+        "ar": "٠٣ · اطلب ووضّح مع المورد"
+      },
+      "reading": "The factory has sent NCR N93 and requested the marking record and a named response owner by 15:30 Cairo time on training day 1. The deadline is requested, not agreed. The supplied note lists the evidence that should accompany the request.",
+      "audio": [
+        {
+          "speaker": "Record update",
+          "text": "N93 has arrived. The photo is clear, but the email cites I39 rather than I93. If the corrected inspection reference arrives, we will confirm who can respond. We cannot confirm 15:30 yet."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What does the supplier reply actually establish?",
+          "question_ar": "رد المورد بيثبت إيه فعلا؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Acceptance of every requested deadline."
+            },
+            {
+              "id": "2",
+              "text": "NCR closure and lot approval."
+            },
+            {
+              "id": "0",
+              "text": "Receipt plus a condition for the next response."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "The reply is conditional, not acceptance or closure.",
+          "feedback_ar": "الرد شرطي، مش قبول لكل المطلوب أو إغلاق."
+        },
+        {
+          "id": "q2",
+          "question": "Which request is actionable without inventing agreement?",
+          "question_ar": "أنهي طلب محدد من غير اختراع اتفاق؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "Please do the needful immediately."
+            },
+            {
+              "id": "0",
+              "text": "Could you provide the marking record and a named response owner and confirm a feasible response time?"
+            },
+            {
+              "id": "1",
+              "text": "You agreed to finish everything by 15:30."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Name the requested output and ask for a feasible time; do not claim acceptance.",
+          "feedback_ar": "سمّي المخرج واطلب ميعاد ممكن، من غير ادعاء القبول."
+        },
+        {
+          "id": "q3",
+          "question": "What does If the information arrives, we will propose a time mean?",
+          "question_ar": "الجملة الشرطية معناها إيه؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "A time may be proposed after a condition is met."
+            },
+            {
+              "id": "1",
+              "text": "A time has already been agreed."
+            },
+            {
+              "id": "2",
+              "text": "The information has already arrived."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "If + present and will + base verb describes a possible future result.",
+          "feedback_ar": "if مع المضارع وwill مع المصدر بيصفوا نتيجة مستقبلية محتملة."
+        }
+      ],
+      "writing_prompt": "Write a supplier clarification request in thread N93. Acknowledge what actually arrived, name the missing information, request the marking record and a named response owner, and ask for a feasible response time in Cairo time. Keep 15:30 as the original request, not an agreement. Do not invent acceptance. Write 60–160 English words.",
+      "writing_prompt_ar": "اكتب طلب توضيح للمورد: اعترف باللي وصل فعلا، وحدد الناقص، واطلب مخرج وموعد ممكن مع المنطقة الزمنية. الموعد القديم طلب مش اتفاق. اكتب من ٦٠ إلى ١٦٠ كلمة إنجليزية.",
+      "review_facts": [
+        "N93 has arrived. The photo is clear, but the email cites I39 rather than I93. If the corrected inspection reference arrives, we will confirm who can respond. We cannot confirm 15:30 yet.",
+        "Original request: the marking record and a named response owner by 15:30 Cairo time.",
+        "A conditional reply or proposed time is not an agreement."
+      ],
+      "review_facts_ar": [
+        "راجع رد المورد حرفيا: إيه اللي وصله، وإيه الشرط اللي لسه منتظره؟",
+        "الطلب الأصلي له مخرج وموعد 15:30 بتوقيت القاهرة.",
+        "رد شرطي أو اقتراح ميعاد مش اتفاق."
+      ],
+      "model": null
+    },
+    {
+      "id": "H93-email",
+      "module": 3,
+      "chain": 2,
+      "title": {
+        "en": "04 · Close the loop in a professional email",
+        "ar": "٠٤ · تابع بإيميل مهني واضح"
+      },
+      "reading": "Thread H93 / N93: the factory sent the missing information at 14:20 Cairo time on training day 1. The earlier deadline request was 15:30 Cairo time. Write to the supplier contact, with the factory quality lead copied. Status must be accurate as of 16:00 Cairo time.",
+      "audio": [
+        {
+          "speaker": "Record update",
+          "text": "The supplier has acknowledged the corrected reference I93 and named Omar as response owner. Omar confirmed an update at 17:00 Cairo time. The marking record has not arrived, so the NCR is not closed."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which source controls the follow-up status?",
+          "question_ar": "أنهي مصدر يحكم حالة المتابعة؟",
+          "options": [
+            {
+              "id": "2",
+              "text": "An assumption that silence means agreement."
+            },
+            {
+              "id": "0",
+              "text": "The latest update as of 16:00 Cairo time."
+            },
+            {
+              "id": "1",
+              "text": "The original optimistic draft."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Use the latest recorded facts and retain outstanding items.",
+          "feedback_ar": "استخدم آخر وقائع مسجلة واحتفظ بالبند الناقص."
+        },
+        {
+          "id": "q2",
+          "question": "What should the email ask for next?",
+          "question_ar": "الإيميل يطلب إيه بعد كده؟",
+          "options": [
+            {
+              "id": "0",
+              "text": "The specifically outstanding item or confirmation."
+            },
+            {
+              "id": "1",
+              "text": "A congratulatory closure with no evidence."
+            },
+            {
+              "id": "2",
+              "text": "A whole-lot pass based on the sample."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "A follow-up should identify an actionable remaining request.",
+          "feedback_ar": "المتابعة تحدد طلب باقي يمكن تنفيذه."
+        },
+        {
+          "id": "q3",
+          "question": "Which tense preserves the evidence-sending time?",
+          "question_ar": "أنهي زمن يحافظ على وقت إرسال الدليل؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "We have send the information at 14:20."
+            },
+            {
+              "id": "2",
+              "text": "We have already resolved everything."
+            },
+            {
+              "id": "0",
+              "text": "We sent the information at 14:20 Cairo time."
+            }
+          ],
+          "correct_option": "0",
+          "feedback": "Use past simple for the recorded finished-time event, not an unsupported resolution.",
+          "feedback_ar": "استخدم الماضي البسيط للواقعة المؤرخة، مش إغلاق من غير دليل."
+        }
+      ],
+      "writing_prompt": "Write the follow-up email for N93 as of 16:00 Cairo time. Include a useful subject, correct recipient, accurate completed and outstanding items, and a specific next request. Mention the earlier evidence sent at 14:20. Do not close the NCR or claim an unrecorded decision. Write 60–160 English words.",
+      "writing_prompt_ar": "اكتب متابعة للمخاطب المحدد بعنوان واضح: اللي اكتمل واللي لسه مطلوب وطلب تالي محدد ووقته. ما تقفلش NCR من غير دليل. اكتب من ٦٠ إلى ١٦٠ كلمة إنجليزية.",
+      "review_facts": [
+        "The supplier has acknowledged the corrected reference I93 and named Omar as response owner. Omar confirmed an update at 17:00 Cairo time. The marking record has not arrived, so the NCR is not closed.",
+        "The factory sent the missing information at 14:20; status is as of 16:00 Cairo time.",
+        "Use the exact recorded status, not an optimistic closure."
+      ],
+      "review_facts_ar": [
+        "راجع الحالة الجديدة: مين اتسمى فعلا وبأي صفة؟ إيه اللي وصل وإيه اللي لسه معلق؟",
+        "المعلومة الناقصة اتبعتت 14:20؛ الحالة حتى 16:00 بتوقيت القاهرة.",
+        "استخدم حالة السجل نفسها، مش إغلاق متفائل من عندك."
+      ],
+      "model": null
+    }
+  ],
+  "self_review": [
+    {
+      "en": "Can every count and reference be traced to one of the supplied sources?",
+      "ar": "هل كل عدد ومرجع ليه أصل في واحد من المصدرين؟"
+    },
+    {
+      "en": "Have I separated sample, lot, confirmed action, proposed action and unknown cause?",
+      "ar": "هل فصلت العينة والدفعة والإجراء المؤكد والمقترح والسبب المجهول؟"
+    },
+    {
+      "en": "Does the recipient know the exact remaining request, owner and proposed or agreed time?",
+      "ar": "هل المخاطب فاهم الطلب المتبقي والمسؤول والميعاد المقترح أو المتفق عليه؟"
+    },
+    {
+      "en": "Which sentence did I change, and what misunderstanding did that prevent?",
+      "ar": "غيرت أنهي جملة والتعديل منع أنهي سوء فهم؟"
+    }
+  ],
+  "sources": [
+    {
+      "title": "British Council: Passives",
+      "url": "https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/passives"
+    },
+    {
+      "title": "British Council: First conditional",
+      "url": "https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/conditionals-zero-first-second"
+    },
+    {
+      "title": "British Council: Organising emails",
+      "url": "https://learnenglish.britishcouncil.org/business-english/english-emails/unit-7-organising-your-writing"
+    }
+  ]
+}

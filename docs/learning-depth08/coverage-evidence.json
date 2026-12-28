@@ -1,0 +1,184 @@
+{
+  "source_commit": "e784d55f3eb06ca943005619c117f0e27f536700",
+  "catalog_count": 224,
+  "course_entries": {
+    "Quality English: B2 to C1": 12,
+    "Quality Engineering English Library": 14,
+    "Graded Quality English 0.4": 144,
+    "Advanced Presentations and Daily QE Practice 0.4.1": 54
+  },
+  "skill_labels": {
+    "grammar": 76,
+    "writing": 31,
+    "business_communication": 5,
+    "listening": 5,
+    "reading": 80,
+    "quality_terminology": 2,
+    "vocabulary": 25
+  },
+  "cefr_labels_not_validation": {
+    "B2": 89,
+    "C1": 77,
+    "A2": 58
+  },
+  "domain_introductions": [
+    {
+      "domain": "Incoming Quality Control",
+      "id": "6a10df20-fe42-5dbb-b15b-a09c3b8e37f1",
+      "vocabulary_terms": 1,
+      "teaching_blocks": 3,
+      "script_turns": 2,
+      "comprehension_items": 1,
+      "writing_prompt": true
+    },
+    {
+      "domain": "Outgoing Quality Control",
+      "id": "3c2cd15b-1d9c-5c39-9b45-06ffcd550bb2",
+      "vocabulary_terms": 1,
+      "teaching_blocks": 3,
+      "script_turns": 2,
+      "comprehension_items": 1,
+      "writing_prompt": true
+    },
+    {
+      "domain": "Supplier Quality Management",
+      "id": "b0d4ac23-3ef6-5e69-99aa-bad8f45ab482",
+      "vocabulary_terms": 1,
+      "teaching_blocks": 3,
+      "script_turns": 2,
+      "comprehension_items": 1,
+      "writing_prompt": true
+    },
+    {
+      "domain": "Non-Conformity Reports",
+      "id": "65ee0d38-9260-568c-8b8c-9d3dd9a817cd",
+      "vocabulary_terms": 1,
+      "teaching_blocks": 3,
+      "script_turns": 2,
+      "comprehension_items": 1,
+      "writing_prompt": true
+    },
+    {
+      "domain": "Corrective and Preventive Actions",
+      "id": "e4965caf-6837-5f9e-9714-e5b44afaeb21",
+      "vocabulary_terms": 1,
+      "teaching_blocks": 3,
+      "script_turns": 2,
+      "comprehension_items": 1,
+      "writing_prompt": true
+    },
+    {
+      "domain": "Root Cause Analysis",
+      "id": "d800786c-58d6-50fb-971a-61ba95e759a6",
+      "vocabulary_terms": 1,
+      "teaching_blocks": 3,
+      "script_turns": 2,
+      "comprehension_items": 1,
+      "writing_prompt": true
+    },
+    {
+      "domain": "8D Problem Solving",
+      "id": "445612c9-4eed-57a4-be3c-ed0d78b23518",
+      "vocabulary_terms": 1,
+      "teaching_blocks": 3,
+      "script_turns": 2,
+      "comprehension_items": 1,
+      "writing_prompt": true
+    },
+    {
+      "domain": "Failure Analysis",
+      "id": "bab7e7b3-e1cc-5952-a948-1b8c5db612d9",
+      "vocabulary_terms": 1,
+      "teaching_blocks": 3,
+      "script_turns": 2,
+      "comprehension_items": 1,
+      "writing_prompt": true
+    },
+    {
+      "domain": "Technical Reports",
+      "id": "7e23f6ea-4969-526e-a6a2-c138c5f450f1",
+      "vocabulary_terms": 1,
+      "teaching_blocks": 3,
+      "script_turns": 2,
+      "comprehension_items": 1,
+      "writing_prompt": true
+    },
+    {
+      "domain": "Quality Meetings",
+      "id": "434de37c-27ec-5244-b9d7-66983dc67c65",
+      "vocabulary_terms": 1,
+      "teaching_blocks": 3,
+      "script_turns": 2,
+      "comprehension_items": 1,
+      "writing_prompt": true
+    },
+    {
+      "domain": "Professional Emails",
+      "id": "4f6f9809-9d5d-5426-bd08-51e5fb356baa",
+      "vocabulary_terms": 1,
+      "teaching_blocks": 3,
+      "script_turns": 2,
+      "comprehension_items": 1,
+      "writing_prompt": true
+    },
+    {
+      "domain": "Customer and Supplier Communication",
+      "id": "635322e6-7776-5bff-9772-dff5e671f5af",
+      "vocabulary_terms": 1,
+      "teaching_blocks": 3,
+      "script_turns": 2,
+      "comprehension_items": 1,
+      "writing_prompt": true
+    },
+    {
+      "domain": "ISO 9001 Terminology",
+      "id": "b91b6a9f-47e9-57a4-860d-93d9feb4ec9e",
+      "vocabulary_terms": 1,
+      "teaching_blocks": 3,
+      "script_turns": 2,
+      "comprehension_items": 1,
+      "writing_prompt": true
+    },
+    {
+      "domain": "Lean Six Sigma Terminology",
+      "id": "36f8e220-a210-525d-b035-98bc30f31b14",
+      "vocabulary_terms": 1,
+      "teaching_blocks": 3,
+      "script_turns": 2,
+      "comprehension_items": 1,
+      "writing_prompt": true
+    }
+  ],
+  "graded_topic_counts": {
+    "iqc": 6,
+    "oqc": 6,
+    "pqc": 6,
+    "supplier": 6,
+    "ncr": 6,
+    "capa": 6,
+    "8d": 6,
+    "rca": 6,
+    "five-why": 6,
+    "fishbone": 6,
+    "fmea": 6,
+    "control-plan": 6,
+    "spc": 6,
+    "msa": 6,
+    "ppap": 6,
+    "apqp": 6,
+    "audit": 6,
+    "iso": 6,
+    "lean": 6,
+    "six-sigma": 6,
+    "coq": 6,
+    "performance": 6,
+    "meetings": 6,
+    "reports": 6
+  },
+  "repetition": {
+    "graded_teaching_review_pairs": 72,
+    "identical_listening_pairs": 72,
+    "grammar_blocks": 72,
+    "distinct_grammar_explanations": 3
+  }
+}
