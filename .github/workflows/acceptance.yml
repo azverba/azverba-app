@@ -1208,6 +1208,7 @@ jobs:
             emulator-logcat.txt
             activity-state.txt
             ui-dumps
+            uvicorn.log
       - name: Put the screenshots on a branch, so they can be fetched without a login
         if: always()
         run: |
