@@ -53,7 +53,18 @@ class FailureAnalysisUiTest {
   compose.onNodeWithTag("failure-draft").performScrollTo().performTextReplacement(case.s("model").replace("initially checked","first examined"))
   compose.onNodeWithTag("failure-reflection").performScrollTo().performTextInput("I preserved the distinct units and retest scope.")
   compose.onNodeWithText("Keep a revised local snapshot").performScrollTo().performClick()
-  compose.waitUntil(10000){runBlocking{runCatching{JSONObject(repo.draft(storage)).a("cases").getJSONObject(0).a("snapshots").length()==2}.getOrDefault(false)}}
+  // The revised snapshot is written by the screen's own LaunchedEffect, not by the click, so the wait
+  // has to let the composition and the main looper run between reads. Waiting on a fixed deadline
+  // without idling them reported a Compose timeout instead of the state it actually found.
+  var snapshotCount=-1
+  val savedDeadline=System.currentTimeMillis()+30_000
+  while(System.currentTimeMillis()<savedDeadline){
+   org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();compose.waitForIdle()
+   snapshotCount=runCatching{JSONObject(runBlocking{repo.draft(storage)}).a("cases").getJSONObject(0).a("snapshots").length()}.getOrDefault(-1)
+   if(snapshotCount==2)break
+   Thread.sleep(20)
+  }
+  Assert.assertEquals("the revised local snapshot was never saved: expected 2 snapshots in $storage, found $snapshotCount",2L,snapshotCount.toLong())
   val saved=JSONObject(runBlocking{repo.draft(storage)}).a("cases").getJSONObject(0).a("snapshots")
   Assert.assertFalse(saved.getJSONObject(0).getJSONObject("help").getBoolean("model"));Assert.assertTrue(saved.getJSONObject(1).getJSONObject("help").getBoolean("model"));Assert.assertTrue(saved.getJSONObject(0).getJSONObject("help").getBoolean("transcript"))
   compose.onNodeWithText("Apply it to a different record").performScrollTo().performClick()
