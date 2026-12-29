@@ -548,22 +548,110 @@ jobs:
           OUT=shots
           DUMPS=ui-dumps
           mkdir -p "$OUT" "$DUMPS"
-          STEP=0
-          FAILURES=()
+          # The dump counter and the dialog give-up flag live in files: dump() is always read in a
+          # subshell, so variables set inside it do not survive.
+          STEPFILE=/tmp/gate-dump-step
+          STUCKFILE=/tmp/gate-dialog-stuck
+          rm -f "$STEPFILE" "$STUCKFILE"
+          # The reasons live in a file, not in an array: dump() is always read in a subshell, and a
+          # failure raised inside it (a system dialog that will not go away) has to reach the summary
+          # and fail the run, not just print a line.
+          FAILFILE=/tmp/gate-failures
+          rm -f "$FAILFILE"
 
           say() { echo "[gate] $*"; }
           fail() {
-            FAILURES+=("$1")
+            echo "$1" >>"$FAILFILE"
             say "GATE FAIL: $1"
             echo "::error::gate: $1"
           }
 
+          # A system window on top of the app - the launcher's "isn't responding" dialog, an app-alert
+          # dialog - answers every uiautomator dump with its own nodes and hides the app, because the
+          # dump only ever contains the topmost window. One emulator hiccup used to turn into a run
+          # full of false failures, so the dump below puts the app back in front before it returns.
+          #
+          # top_window <xml> -> "app" | "wait x y" | "close x y" | "back" | "other"
+          top_window() {
+            TOP_PKG="$PKG" python3 - "$1" <<'PY'
+          import os, re, sys
+          import xml.etree.ElementTree as ET
+          want = os.environ["TOP_PKG"]
+          try:
+              root = ET.parse(sys.argv[1]).getroot()
+          except Exception:
+              print("other"); raise SystemExit
+          nodes = list(root.iter("node"))
+          pkg = ""
+          for n in nodes:
+              if n.get("package"):
+                  pkg = n.get("package"); break
+          if pkg == want:
+              print("app"); raise SystemExit
+          hay = " ".join(((n.get("text") or "") + " " + (n.get("resource-id") or "") + " "
+                          + (n.get("content-desc") or "")) for n in nodes).lower()
+          alert = (pkg == "android" and "aerr" in hay) or "responding" in hay or "keeps stopping" in hay \
+              or "aerr_wait" in hay or "aerr_close" in hay
+          if not alert:
+              print("other"); raise SystemExit
+          def centre(n):
+              m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds") or "")
+              if not m:
+                  return ""
+              return "%d %d" % ((int(m.group(1)) + int(m.group(3))) // 2,
+                                (int(m.group(2)) + int(m.group(4))) // 2)
+          for rid, word in (("android:id/aerr_wait", "wait"), ("android:id/aerr_close", "close")):
+              for n in nodes:
+                  if n.get("resource-id") == rid:
+                      c = centre(n)
+                      if c:
+                          print(word + " " + c); raise SystemExit
+          for n in nodes:
+              if (n.get("text") or "").strip().lower() in ("wait", "close app"):
+                  c = centre(n)
+                  if c:
+                      print(("wait" if "wait" in (n.get("text") or "").lower() else "close") + " " + c)
+                      raise SystemExit
+          print("back")
+          PY
+          }
+
           # One uiautomator dump per call, numbered so the sequence of screens can be replayed later.
+          # The number lives in a file, not in a variable: every caller reads dump() in a subshell, so
+          # a variable would be incremented and thrown away and every dump would overwrite 1.xml.
           dump() {
-            STEP=$((STEP + 1))
-            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-            adb shell cat /sdcard/ui.xml >"$DUMPS/$STEP.xml" 2>/dev/null || true
-            echo "$DUMPS/$STEP.xml"
+            local n action coords tries=0
+            while : ; do
+              n=$(($(cat "$STEPFILE" 2>/dev/null || echo 0) + 1))
+              echo "$n" >"$STEPFILE"
+              adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+              adb shell cat /sdcard/ui.xml >"$DUMPS/$n.xml" 2>/dev/null || true
+              # Once the dialog has been given up on, the dump is still taken and returned; it just
+              # stops trying to dismiss and stops failing again on every later dump.
+              if [ -f "$STUCKFILE" ]; then break; fi
+              action="$(top_window "$DUMPS/$n.xml")"
+              coords="${action#* }"
+              action="${action%% *}"
+              if [ "$action" = "app" ] || [ "$action" = "other" ]; then break; fi
+              if [ "$tries" -ge 4 ]; then
+                : >"$STUCKFILE"
+                fail "a system dialog stayed on top of the app through $tries dismissals (the top window is not $PKG), so the app could not be read"
+                break
+              fi
+              tries=$((tries + 1))
+              case "$action" in
+                wait) say "dismissing a system dialog: Wait" ;;
+                close) say "dismissing a system dialog: Close app" ;;
+                *) say "dismissing a system dialog: back" ;;
+              esac
+              if [ "$coords" = "$action" ] || [ -z "$coords" ]; then
+                adb shell input keyevent 4
+              else
+                adb shell input tap $coords
+              fi
+              sleep 2
+            done
+            echo "$DUMPS/$n.xml"
           }
 
           shot() {
@@ -1204,9 +1292,9 @@ jobs:
           echo "--- screenshots"
           ls -l "$OUT"
           echo
-          if [ ${#FAILURES[@]} -gt 0 ]; then
-            say "gate result: FAILED (${#FAILURES[@]} reasons)"
-            for reason in "${FAILURES[@]}"; do say "  - $reason"; done
+          if [ -s "$FAILFILE" ]; then
+            say "gate result: FAILED ($(grep -c . "$FAILFILE") reasons)"
+            while IFS= read -r reason; do say "  - $reason"; done <"$FAILFILE"
             exit 1
           fi
           say "gate result: PASSED (every screen captured, no crash, no ANR)"
