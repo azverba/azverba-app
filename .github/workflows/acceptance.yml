@@ -931,69 +931,128 @@ jobs:
             if [ -n "$wrote" ]; then
               tap_node "Write it here" || fail "the writing field could not be tapped"
               sleep 2
-              # Three sentences that answer a quality-work task: what was found, what was done about it, and
-              # what happens next. input text sends %s as a space.
-              adb shell input text "I%schecked%sthe%slot%sof%s480%shousings%sand%s12%swere%sscratched.%sI%sstopped%sthe%sline%sand%smoved%sthe%sbatch%sto%sthe%shold%sarea.%sI%swill%ssend%sthe%ssupplier%sa%sreport%swith%sthe%sphotos%stoday."
+              # Three sentences that do this lesson's own task: identify the incoming inspection,
+              # state the recorded status, and ask one question. The lot number is the identifier the
+              # task asks for. input text sends %s as a space.
+              adb shell input text "Incoming%sinspection%sfound%seight%sscratched%shousings%sin%slot%sH81.%sThe%slot%sis%son%shold%sand%sthe%sbatch%sis%sin%sthe%shold%sarea.%sCould%syou%sconfirm%sthe%sexpected%sdelivery%sdate%sfor%sreplacement%shousings?"
               sleep 2
               hide_keyboard
               sleep 1
               shot "10-lesson-writing-en"
-              # Diagnostics only: the buffer is cleared just before the tap, so what is dumped below is the
-              # window of the check itself and nothing older.
-              adb logcat -c >/dev/null 2>&1 || true
-              say "logcat cleared just before the check tap"
-              checked=""
-              for _ in $(seq 1 10); do
-                if tap_node "Check my sentence"; then checked=yes; break; fi
-                scroll_down
-              done
-              if [ -n "$checked" ]; then
-                verdict=""
-                for _ in $(seq 1 60); do
-                  for v in "You did the task." "One fix below."; do
-                    if [ "$(on_screen "$v")" = "yes" ]; then verdict="$v"; break 2; fi
+              # The app grades this task one correction at a time and will not finish a lesson on an
+              # answer that misses it, so the gate does what the learner does: check, apply the one
+              # fix the app gives, and check again until the verdict reads as done. Each round is a
+              # graded attempt against the provider, so the loop is capped.
+              verdict=""
+              round=0
+              stopped=""
+              while [ "$round" -lt 4 ] && [ -z "$stopped" ]; do
+                round=$((round + 1))
+                say "== the writing check, attempt $round"
+                # Diagnostics only: the buffer is cleared just before the tap, so what is dumped below
+                # is the window of the check itself and nothing older.
+                adb logcat -c >/dev/null 2>&1 || true
+                say "logcat cleared just before the check tap"
+                tapped=""
+                for _ in $(seq 1 10); do
+                  if tap_node "Check my sentence"; then tapped=yes; break; fi
+                  if tap_node "Check it again"; then tapped=yes; break; fi
+                  scroll_down
+                done
+                if [ -z "$tapped" ]; then
+                  fail "the 'Check my sentence' button was never on screen"
+                  stopped=yes
+                  continue
+                fi
+                # The verdict already on screen stays there until the new one replaces it, so the new
+                # verdict is read only after the app has finished: the button reads "Reading your
+                # sentence" while the request is in flight.
+                reading=""
+                for _ in $(seq 1 12); do
+                  if [ "$(on_screen "Reading your sentence")" = "yes" ]; then reading=yes; break; fi
+                  sleep 1
+                done
+                if [ -n "$reading" ]; then
+                  for _ in $(seq 1 30); do
+                    if [ "$(on_screen "Reading your sentence")" = "no" ]; then break; fi
+                    sleep 2
                   done
+                else
+                  say "the reading label was not caught, so the check is given time to land"
+                  sleep 10
+                fi
+                verdict=""
+                for _ in $(seq 1 30); do
+                  for v in "You did the task." "One fix below."; do
+                    if [ "$(on_screen "$v")" = "yes" ]; then verdict="$v"; break; fi
+                  done
+                  if [ -n "$verdict" ]; then break; fi
                   if [ "$(on_screen "free AI allowance")" = "yes" ]; then
-                    fail "the writing check did not run: the app said the free AI allowance is used up"; break
+                    fail "the writing check did not run: the app said the free AI allowance is used up"
+                    stopped=yes; break
                   fi
                   if [ "$(on_screen "The AI service refused")" = "yes" ]; then
-                    fail "the writing check did not run: the app said the AI service refused the request"; break
+                    fail "the writing check did not run: the app said the AI service refused the request"
+                    stopped=yes; break
                   fi
                   if [ "$(on_screen "could not be read")" = "yes" ]; then
-                    fail "the writing check did not run: the app could not read the AI's answer"; break
+                    fail "the writing check did not run: the app could not read the AI's answer"
+                    stopped=yes; break
                   fi
                   if [ "$(on_screen "The check did not finish")" = "yes" ]; then
-                    fail "the writing check did not run: the app said the check did not finish"; break
+                    fail "the writing check did not run: the app said the check did not finish"
+                    stopped=yes; break
                   fi
                   if [ "$(on_screen "You are offline")" = "yes" ]; then
-                    fail "the writing check did not run: the app said it was offline"; break
+                    fail "the writing check did not run: the app said it was offline"
+                    stopped=yes; break
                   fi
                   sleep 2
                 done
-                # Diagnostics only: the app's own log for the window of the check, printed into the run log
-                # so the service's answer is visible even when the app only shows its summary.
-                adb logcat -d -v threadtime >writing-logcat.txt 2>&1 || true
-                say "--- WRITING CHECK LOGCAT: window from just before the tap to after the check ---"
-                grep -inE "qenglish|lessons/|transfer|grade|okhttp|http|exception|timeout|connect|refused|5[0-9][0-9]" writing-logcat.txt 2>/dev/null | tail -400 || true
-                say "--- END WRITING CHECK LOGCAT ($(wc -l <writing-logcat.txt 2>/dev/null || echo 0) lines captured, $(grep -c . writing-logcat.txt 2>/dev/null || echo 0) non-empty) ---"
-                if [ -n "$verdict" ]; then
-                  say "the writing check returned a verdict: $verdict"
-                  correction=""
-                  for _ in $(seq 1 6); do
-                    if [ "$(on_screen "The one change to make now")" = "yes" ]; then correction=yes; break; fi
-                    scroll_down
-                  done
-                  if [ -n "$correction" ]; then
-                    shot "11-lesson-verdict-en"
-                  else
-                    fail "the verdict showed but the correction under it was never on screen"
-                    shot "11-lesson-verdict-no-correction-en"
-                  fi
-                else
+                # Diagnostics only: the app's own log for the window of the check, printed into the run
+                # log so the service's answer is visible even when the app only shows its summary.
+                adb logcat -d -v threadtime >"writing-logcat-round$round.txt" 2>&1 || true
+                say "--- WRITING CHECK LOGCAT (attempt $round): window from just before the tap to after the check ---"
+                grep -inE "qenglish|lessons/|transfer|grade|okhttp|http|exception|timeout|connect|refused|5[0-9][0-9]" "writing-logcat-round$round.txt" 2>/dev/null | tail -400 || true
+                say "--- END WRITING CHECK LOGCAT (attempt $round) ($(wc -l <"writing-logcat-round$round.txt" 2>/dev/null || echo 0) lines captured, $(grep -c . "writing-logcat-round$round.txt" 2>/dev/null || echo 0) non-empty) ---"
+                if [ -n "$stopped" ]; then break; fi
+                if [ -z "$verdict" ]; then
                   fail "the writing check never showed a verdict on screen"
+                  stopped=yes
+                  continue
                 fi
-              else
-                fail "the 'Check my sentence' button was never on screen"
+                say "the writing check returned a verdict: $verdict"
+                correction=""
+                for _ in $(seq 1 6); do
+                  if [ "$(on_screen "The one change to make now")" = "yes" ]; then correction=yes; break; fi
+                  scroll_down
+                done
+                if [ -n "$correction" ]; then
+                  shot "11-lesson-verdict-en-round$round"
+                else
+                  fail "the verdict showed but the correction under it was never on screen"
+                  shot "11-lesson-verdict-no-correction-en-round$round"
+                  stopped=yes
+                  continue
+                fi
+                if [ "$verdict" = "You did the task." ]; then
+                  say "the answer met the task on attempt $round"
+                  break
+                fi
+                # One correction came back: apply it to the sentence the way the learner does, then
+                # check again. The fix is a span edit of his own text, so the rest of it survives.
+                if tap_node "Use this fix and edit my sentence"; then
+                  sleep 1
+                  hide_keyboard
+                  sleep 1
+                  shot "11-lesson-fix-applied-en-round$round"
+                else
+                  say "no 'Use this fix and edit my sentence' control on screen, so the answer cannot be improved here"
+                  break
+                fi
+              done
+              if [ -z "$stopped" ] && [ "$verdict" != "You did the task." ]; then
+                fail "the writing check never read the answer as done (last verdict: ${verdict:-none})"
               fi
             else
               fail "the lesson never showed its 'Write it here' field"
