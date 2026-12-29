@@ -320,6 +320,7 @@ jobs:
         env:
           E2E_EMAIL: ${{ secrets.E2E_EMAIL }}
           E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+          QE_DB_URL: postgresql://postgres:postgres@127.0.0.1:5432/qenglish_gate
         run: |
           python3 - <<'PYSEED'
           import json
@@ -375,6 +376,25 @@ jobs:
               sys.exit(1)
           token = grant["access_token"]
           note("password grant: session issued")
+
+          # The local database is a shim of Supabase: scripts/pg_shim.sql creates an empty
+          # auth.users table, while production has a row there for every signed-in user. Without
+          # that row every write tied to the account fails on the learner tables' foreign key
+          # (progress_snapshots_user_id_fkey, assessments_user_id_fkey), which is what made
+          # /recommendations answer 500 and left Today with no plan. Seed it from the token's sub.
+          import base64
+          import subprocess
+
+          payload = token.split(".")[1]
+          payload += "=" * (-len(payload) % 4)
+          sub = json.loads(base64.urlsafe_b64decode(payload))["sub"]
+          subprocess.run(
+              ["psql", os.environ["QE_DB_URL"], "-v", "ON_ERROR_STOP=1", "-c",
+               "insert into auth.users(id,email) values('%s','%s') on conflict (id) do nothing"
+               % (sub, email.replace("'", "''"))],
+              check=True,
+          )
+          note(f"local auth.users row seeded for {sub}")
 
           # The API is on a free host that sleeps; wake it before the run, not during the screenshots.
           for attempt in range(6):
