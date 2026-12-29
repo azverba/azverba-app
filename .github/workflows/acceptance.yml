@@ -1434,4 +1434,20 @@ jobs:
             --title "Acceptance build ${{ github.run_id }}" \
             --notes "Built from ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }}" \
             --draft
-          find artifacts -type f -print0 | xargs -0 -r gh release upload "$TAG" --repo "${{ github.repository }}" --clobber
+          # A release asset name has to be unique, and these artifacts carry the same file name in
+          # more than one place: report/testDebugUnitTest/evidence/today-en.png and shots/today-en.png
+          # are both real, so uploading the paths as they are flattened the name and the second one
+          # failed with HTTP 422 "ReleaseAsset.name already exists". Each file is staged under a name
+          # built from its artifact and its own path, so nothing collides and where an asset came from
+          # is still readable in its name.
+          STAGE=release-assets
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE"
+          find artifacts -type f | sort | while IFS= read -r f; do
+            rel="${f#artifacts/}"
+            artifact="${rel%%/*}"
+            rest="${rel#*/}"
+            cp "$f" "$STAGE/${artifact}__${rest//\//__}"
+          done
+          echo "staged $(find "$STAGE" -type f | wc -l) files for $TAG"
+          find "$STAGE" -type f -print0 | xargs -0 -r gh release upload "$TAG" --repo "${{ github.repository }}" --clobber
