@@ -58,11 +58,23 @@ jobs:
           name: backend-tests
           path: backend/backend-tests.log
   android-unit:
-    name: Android unit tests
+    # The same mechanism the standalone Android workflow runs, so this repo has one way to run the
+    # suite: the classes are split across four chunks, every chunk gets a 2g test JVM, and the test
+    # JVM is restarted every 8 classes. This job used to run all 86 Robolectric classes in one test
+    # JVM on the 512m heap the build file keeps for the 2GB build box, which is not a heap a free
+    # runner can hold the whole suite in.
+    name: Android unit tests (chunk ${{ matrix.chunk }} of 4)
     runs-on: ubuntu-latest
     permissions:
       contents: read
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3]
+    env:
+      QE_TEST_HEAP: 2g
+      QE_FORK_EVERY: "8"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -105,23 +117,34 @@ jobs:
             yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
             "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
           fi
-      - name: Run the Android unit tests
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+      - name: Run chunk ${{ matrix.chunk }} of 4
         working-directory: android
         run: |
           set -o pipefail
-          echo "command: ./gradlew :app:testDebugUnitTest (tree at ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }})" | tee android-tests.log
-          ./gradlew --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx3g :app:testDebugUnitTest 2>&1 | tee -a android-tests.log
+          echo "command: ./ci/run-test-chunk.sh ${{ matrix.chunk }} 4 (tree at ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }})" | tee android-tests-chunk-${{ matrix.chunk }}.log
+          ./ci/run-test-chunk.sh ${{ matrix.chunk }} 4 2>&1 | tee -a android-tests-chunk-${{ matrix.chunk }}.log
       - name: Collect report and screenshots
         if: always()
         run: |
           mkdir -p out/report out/shots
           [ -d android/app/build/reports/tests ] && cp -r android/app/build/reports/tests/. out/report/ || true
           find android/app/build -type d -name 'screenshots*' -print0 | while IFS= read -r -d '' d; do cp -r "$d"/. out/shots/ 2>/dev/null || true; done
-          cp android/android-tests.log out/ || true
+          cp android/android-tests-chunk-${{ matrix.chunk }}.log out/ || true
           find out/shots -name '*.png' | wc -l
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: android-tests, path: out}
+        with:
+          name: android-tests-chunk-${{ matrix.chunk }}
+          path: out
+
   release-apk:
     name: Signed release APK
     runs-on: ubuntu-latest
