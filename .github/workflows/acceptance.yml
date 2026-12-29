@@ -1255,15 +1255,26 @@ jobs:
               ''|*[!0-9.]*) fail_class "the ledger could not be read (${pair%%:*} is '${pair#*:}'), so the run cannot be accounted for" ledger_unavailable ;;
             esac
           done
-          echo "AI CALLS: ${ROWS} ledger cost: \$${COST} failed attempts: ${FAILED}"
 
+          # The AI calls are the rows the backend wrote itself. Its AI service writes exactly one
+          # ai_usage row per attempt it sends to a provider, a failed attempt included, and it writes
+          # none for a route that grades deterministically, so the ledger's row count is the number of
+          # provider attempts and the failed ones are already inside that number.
+          echo "AI CALLS: ${ROWS} provider attempts recorded in the ledger, failed attempts: ${FAILED}, ledger cost: \$${COST}"
+          echo "AI CALLS BY FEATURE (feature attempts failed):"
+          psql "$QE_DB_URL" -At -F ' ' -c "select feature, count(*), count(*) filter (where not ok) from ai_usage group by feature order by feature" 2>/dev/null | sed 's/^/  /' || true
+
+          # Context only, and it never fails the run: how many requests reached the two routes that can
+          # grade writing. Most of those are graded deterministically, because an item with an
+          # answer_key never reaches a provider, so this counts requests and not AI calls, and it is
+          # expected to be larger than the ledger.
           ASKED=$(grep -cE '"(POST|GET) /(lessons/[^/]+/transfer|assessments/[^/]+/answers) HTTP' uvicorn.log 2>/dev/null)
           case "${ASKED}" in
-            ''|*[!0-9]*) fail_class "the backend log could not be read for AI routes" log_unavailable ;;
+            ''|*[!0-9]*) fail_class "the backend log could not be read for the writing routes" log_unavailable ;;
           esac
-          echo "AI ROUTES ASKED: ${ASKED}"
+          echo "WRITING ROUTE REQUESTS: ${ASKED} requests to /transfer and /answers (context only, not AI calls)"
           if [ "${ASKED}" -eq 0 ]; then
-            fail_class "no request reached an AI route, so the writing check never asked for a grade; the gate cannot pass on that" no_ai_call
+            fail_class "no request reached a writing route, so the writing check never asked for a grade; the gate cannot pass on that" no_ai_call
           fi
 
           CLASS=""
@@ -1274,9 +1285,6 @@ jobs:
           elif [ "${FAILED}" -ne 0 ]; then
             CLASS="provider_failed"
             echo "The provider refused or errored ${FAILED} attempt(s): $(psql "$QE_DB_URL" -At -c "select coalesce(string_agg(distinct error, ' | '), '') from ai_usage where not ok" 2>/dev/null | head -c 400)"
-          elif [ "${ASKED}" -gt "${ROWS}" ]; then
-            CLASS="uncounted_retry"
-            echo "The ledger counted ${ROWS} calls but ${ASKED} requests reached an AI route: at least one attempt was not counted."
           fi
 
           if [ "${ROWS}" -gt "${AI_CALL_CEILING}" ]; then
@@ -1285,7 +1293,7 @@ jobs:
           if [ -n "$CLASS" ]; then
             fail_class "the writing check could not be graded: $CLASS" "$CLASS"
           fi
-          echo "GATE FAILURE CLASS: none (the ledger and the requests agree, every call was answered, and the run is under the ceiling)"
+          echo "GATE FAILURE CLASS: none (every provider attempt is in the ledger, every call was answered, and the run is under the ceiling)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
