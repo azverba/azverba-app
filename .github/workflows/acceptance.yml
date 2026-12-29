@@ -264,6 +264,14 @@ jobs:
           psql "$QE_DB_URL" -v ON_ERROR_STOP=1 -f scripts/pg_shim.sql
           for f in supabase/migrations/*.sql; do psql "$QE_DB_URL" -v ON_ERROR_STOP=1 -f "$f"; done
           DATABASE_URL="$QE_DB_URL" python3 scripts/seed.py
+          # seed.py loads the assessment bank and vocabulary only. The lessons, modules, courses
+          # and checks live in four content seeders, and without them the gate's database has an
+          # empty library: /lessons answers 200 with nothing in it, the Learn tab falls back to the
+          # copy bundled in the app, and there is no lesson to open. Production runs them.
+          for seeder in seed_lessons seed_curriculum03 seed_curriculum04 seed_curriculum041; do
+            DATABASE_URL="$QE_DB_URL" python3 "scripts/$seeder.py"
+          done
+          echo "content: $(psql "$QE_DB_URL" -At -c "select (select count(*) from lessons)||' lessons, '||(select count(*) from exercises)||' checks'")"
           cd backend
           nohup env \
             APP_ENV=dev \
