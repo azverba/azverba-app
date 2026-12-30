@@ -38,6 +38,13 @@ class HandoffPathUiTest {
   if(raw.isNotBlank())runBlocking{repo.draft(storage,raw)}
   compose.setContent{QEnglishTheme(arabic=ar,dark=false){Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp)){InspectionPath(m,AppState(ready=true,arabic=ar),path=2)}}}
  }
+ // The app's saves run on Room's IO executor and post their result back to the main looper. A
+ // wait that blocks the main thread in runBlocking without pumping that looper lets a background
+ // save resume the compose apply on the IO thread, which throws CalledFromWrongThreadException
+ // ("Expected: SDK 34 Main Thread Calling: arch_disk_io_0"). Idling the looper on every turn is
+ // what the other UI tests here do, and it keeps the apply on the main thread.
+ private fun idle(){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()}
+ private fun saved(check:(JSONObject)->Boolean):Boolean{idle();return runBlocking{runCatching{check(JSONObject(repo.draft(storage)))}.getOrDefault(false)}}
  private fun shot(name:String){val f=File("build/screenshots11/$name.png");f.parentFile!!.mkdirs();val decor=compose.activity.window.decorView;val b=android.graphics.Bitmap.createBitmap(decor.width,decor.height,android.graphics.Bitmap.Config.ARGB_8888);compose.runOnIdle{decor.draw(android.graphics.Canvas(b))};f.outputStream().use{b.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it)}}
  @Test fun firstChoiceDraftModelRevisionAndNextSkill(){
   show();compose.onNodeWithText("Compare model after first snapshot").performScrollTo().assertIsNotEnabled()
@@ -47,15 +54,15 @@ class HandoffPathUiTest {
   compose.onNodeWithText("Check supplied choices").performScrollTo().performClick()
   compose.onNodeWithTag("path-draft").performScrollTo().performTextReplacement(c.s("model"))
   compose.onNodeWithTag("path-draft").assertTextContains(c.s("model"))
-  compose.waitUntil(10000){runBlocking{runCatching{JSONObject(repo.draft(storage)).a("steps").getJSONObject(0).s("text").isNotBlank()}.getOrDefault(false)}}
+  compose.waitUntil(10000){saved{w->w.a("steps").getJSONObject(0).s("text").isNotBlank()}}
   compose.onNodeWithText("Keep first snapshot").performScrollTo().assertIsEnabled().performClick()
-  compose.waitUntil(10000){runBlocking{runCatching{JSONObject(repo.draft(storage)).a("steps").getJSONObject(0).a("snapshots").length()==1}.getOrDefault(false)}}
+  compose.waitUntil(10000){saved{w->w.a("steps").getJSONObject(0).a("snapshots").length()==1}}
   compose.onNodeWithText("Compare model after first snapshot").performScrollTo().assertIsEnabled().performClick();compose.onNodeWithText("One possible response, not a grade").performScrollTo().assertExists();shot("path-model-en")
   compose.onNodeWithTag("path-choice:q1:0").performScrollTo().performClick();compose.onNodeWithText("Check supplied choices").performScrollTo().performClick()
   compose.onNodeWithTag("path-draft").performScrollTo().performTextReplacement(c.s("model")+" Updated.")
   compose.onNodeWithTag("path-reflection").performScrollTo().performTextInput("I corrected the sample scope and decision status.")
   compose.onNodeWithText("Keep revised snapshot").performScrollTo().performClick()
-  compose.waitUntil(10000){runBlocking{runCatching{JSONObject(repo.draft(storage)).a("steps").getJSONObject(0).a("snapshots").length()==2}.getOrDefault(false)}}
+  compose.waitUntil(10000){saved{w->w.a("steps").getJSONObject(0).a("snapshots").length()==2}}
   val w=JSONObject(runBlocking{repo.draft(storage)}).a("steps").getJSONObject(0);Assert.assertEquals("1",w.getJSONObject("firstChoices").s("q1"));Assert.assertFalse(w.a("snapshots").getJSONObject(0).getJSONObject("help").getBoolean("model"));Assert.assertTrue(w.a("snapshots").getJSONObject(1).getJSONObject("help").getBoolean("model"))
   compose.onNodeWithText("Continue to the next work step").performScrollTo().performClick();Assert.assertEquals("",compose.onNodeWithTag("path-draft").performScrollTo().fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
  }
@@ -64,7 +71,7 @@ class HandoffPathUiTest {
   compose.onNodeWithText("المفردات",substring=false).performScrollTo().performClick()
   compose.onNodeWithText("اعرض المعنى والمثال").performScrollTo().performClick();shot("path-word-ar-320")
   compose.onNodeWithText("افتكرت",substring=false).performScrollTo().performClick()
-  compose.waitUntil(10000){runBlocking{runCatching{JSONObject(repo.draft(storage)).getJSONObject("cards").has("0:0")}.getOrDefault(false)}}
+  compose.waitUntil(10000){saved{w->w.getJSONObject("cards").has("0:0")}}
   compose.onNodeWithText("امسح الخطوة دي فقط").performScrollTo().performClick();compose.onNodeWithText("إلغاء").performScrollTo().performClick();Assert.assertTrue(JSONObject(runBlocking{repo.draft(storage)}).getJSONObject("cards").has("0:0"))
  }
  @Test fun invalidRecordIsNotOverwritten(){show(raw="invalid preserved original");compose.onNodeWithTag("path-draft").performScrollTo().performTextInput("Temporary text");compose.waitForIdle();Assert.assertEquals("invalid preserved original",runBlocking{repo.draft(storage)});compose.onNodeWithText("Replace unreadable local copy").performScrollTo().performClick();compose.onNodeWithText("Cancel").performScrollTo().performClick();Assert.assertEquals("invalid preserved original",runBlocking{repo.draft(storage)})}

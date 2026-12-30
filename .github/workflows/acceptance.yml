@@ -311,17 +311,31 @@ jobs:
           # number the seeded course must contain, not a margin: 224 lessons is what the four
           # seeders produce, so anything below it means a seeder stopped working and the gate would
           # otherwise fail later as an app that "has no lesson to open".
+          # The reason a count could not be read is the whole diagnostic, so it is kept: psql's
+          # stderr and exit status go into the message instead of into /dev/null. The helper
+          # returns 1 rather than exiting, because it runs inside $( ), where exit would only end
+          # the subshell and leave the caller with an empty variable; every caller checks.
           content_count() {
-            local n
-            n=$(psql "$QE_DB_URL" -At -c "select count(*) from $1" 2>/dev/null || true)
+            local n rc errf detail
+            errf=$(mktemp)
+            n=$(psql "$QE_DB_URL" -At -c "select count(*) from $1" 2>"$errf"); rc=$?
+            detail=$(tr '\n' ' ' < "$errf" | cut -c1-500); rm -f "$errf"
+            if [ "$rc" -ne 0 ]; then
+              echo "::error::gate: psql failed reading the $1 count (exit ${rc})${detail:+: $detail}"
+              echo "CONTENT FAILURE: $1 read failed (psql exit ${rc})${detail:+: $detail}"
+              return 1
+            fi
             case "$n" in
-              ''|*[!0-9]*) echo "::error::gate: the $1 count could not be read ('$n'), so the content of this database is unknown"; echo "CONTENT FAILURE: $1 unreadable"; exit 1 ;;
+              ''|*[!0-9]*)
+                echo "::error::gate: the $1 count could not be read (psql exit ${rc}, returned '${n}')${detail:+: $detail}"
+                echo "CONTENT FAILURE: $1 unreadable (returned '${n}')${detail:+: $detail}"
+                return 1 ;;
             esac
             echo "$n"
           }
-          LESSONS=$(content_count lessons)
-          EXERCISES=$(content_count exercises)
-          ITEMS=$(content_count assessment_items)
+          LESSONS=$(content_count lessons) || exit 1
+          EXERCISES=$(content_count exercises) || exit 1
+          ITEMS=$(content_count assessment_items) || exit 1
           echo "content: ${LESSONS} lessons, ${EXERCISES} checks, ${ITEMS} assessment items"
           if [ "$LESSONS" -lt 224 ]; then
             echo "::error::gate: the database holds ${LESSONS} lessons, fewer than the 224 the seeded course must contain"

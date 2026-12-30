@@ -191,10 +191,14 @@ class LearnProgressCopyTest {
      * What this was meant to prove: after a learner signs in mid-screen, the library asks the
      * server again instead of keeping the copy it already had on screen.
      *
-     * Skipped 2026-12-22: the app's own sign-in cannot complete inside this test runner. It
-     * receives the token from the test server and then suspends with no error and the app still
-     * busy. The keystore and the settings store were both replaced with stand-ins and it still
-     * suspends, so the blocker is deeper in the runner than the seams a test can replace.
+     * Unannotated from 2026-12-22 until 2026-12-30, so it never ran: the app's own sign-in could
+     * not complete inside this test runner. It receives the token from the test server and then
+     * suspends with no error and the app still busy. The keystore and the settings store were both
+     * replaced with stand-ins and it still suspends, so the blocker looked deeper in the runner
+     * than the seams a test can replace. The waits below now idle the main looper on every turn,
+     * which is the other candidate for the hang, so the test is annotated again and runs. If it
+     * fails, the failure is the answer: it is left in place either way, because a test that never
+     * executes is a hole and this is the only thing that measures the reload.
      *
      * This is not evidence that the product fails. What is verified instead: on 22 December a real
      * browser signed in to the deployed app, the app called /recommendations, and the learner's
@@ -211,6 +215,7 @@ class LearnProgressCopyTest {
      * hung this test, not the product. The waits below idle the looper on every turn, the way
      * SignInScreenTest does, so the sign-in lands and the test measures what it was written for.
      */
+    @Test
     fun theLibraryLoadsAgainWhenTheLearnerSignsIn() {
         // A first run can compose the screen before the session is restored; the copy built into
         // the app must not be what the learner is left with once the account is there.
