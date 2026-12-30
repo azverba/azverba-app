@@ -448,15 +448,24 @@ fun WritingTools(m: AppModel, s: AppState, text: String, doc: String, onUse: (St
     }
 }
 
+/**
+ * The study-band chips.
+ *
+ * `picked` is what makes "nothing chosen yet" expressible. The empty id is a real choice here -
+ * it is the "All lessons" chip - so `path == id` alone reported a selection the learner had not
+ * made, and the empty initial path drew "All lessons" as selected before anyone touched the row.
+ * The caller knows whether a path has been chosen; this is the component that decides what
+ * "selected" means, so it has to be told.
+ */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-fun PathSelector(path: String, s: AppState, onSelect: (String)->Unit) {
+fun PathSelector(path: String, s: AppState, picked: Boolean = true, onSelect: (String)->Unit) {
     var details by remember { mutableStateOf(false) }
     Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Text(tr(s,"Learning paths","مسارات التعلّم"),fontWeight=FontWeight.Bold)
         androidx.compose.foundation.layout.FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             listOf("beginner" to "Beginner A1/A2", "intermediate" to "Intermediate B1/B2", "advanced" to "Advanced C1/C2", "presentations" to "Presentations / العروض", "" to "All lessons / كل الدروس").forEach { (id,title) ->
-                FilterChip(selected=path==id,onClick={onSelect(id)},label={Ltr { Text(title) }})
+                FilterChip(selected=picked&&path==id,onClick={onSelect(id)},label={Ltr { Text(title) }})
             }
         }
         TextButton(onClick={details=!details}){Text(tr(s,"About study bands","عن مسارات الدراسة"))}

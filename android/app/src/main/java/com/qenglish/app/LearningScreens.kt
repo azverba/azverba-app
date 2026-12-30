@@ -88,7 +88,14 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
                         { fresh -> rec = runCatching { JSONObject(fresh) }.getOrNull() },
                     )
                 if (rec == null) rec = JSONObject(recResult.first)
-                offline = offline || recResult.second
+                // cacheGetWaking's second value says "this is the saved copy and a refresh is
+                // running", not "this failed": with a saved recommendation it is true on the
+                // healthy path, every time the screen is opened or refreshed. Folding it into
+                // `offline` recorded a progress failure for a refresh that was working, and the
+                // learner got "your progress could not be loaded" over a library that had loaded.
+                // A recommendation that really cannot be fetched still shows up the honest way:
+                // the lessons and learning-path reads report their own failures below, and the
+                // device's network state decides the offline wording.
             }
             if (!seeded) {
                 seeded = true
@@ -176,7 +183,9 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
     if (offline || bandsUnknown) Empty(progressNotice(s, online))
     TextButton(onClick = { load() }, enabled = !s.busy) { Text("Refresh") }
     Text(tr(s, "Browse the library", "تصفّح المكتبة"), style = MaterialTheme.typography.titleMedium)
-    PathSelector(path, s) { path = it; pathPicked = true }
+    // pathPicked travels with the path: until the learner chooses, no chip is selected, including
+    // the "All lessons" chip whose id is the empty string.
+    PathSelector(path, s, pathPicked) { path = it; pathPicked = true }
     if (!pathPicked)
         Empty(
             tr(

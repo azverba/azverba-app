@@ -125,7 +125,12 @@ class LearnProgressCopyTest {
         set("signedIn", true)
     }
 
-    private fun showLearn(deviceHasNetwork: Boolean, signedInNow: Boolean = true, direct: Boolean = false) {
+    private fun showLearn(
+        deviceHasNetwork: Boolean,
+        signedInNow: Boolean = true,
+        direct: Boolean = false,
+        onOpen: (String, String) -> Unit = { _, _ -> },
+    ) {
         // The model's restore signs out first and then reads the device's saved session. A
         // sign-in written before it lands is wiped by it, and the screen then correctly draws
         // nothing for a learner it cannot see.
@@ -147,7 +152,7 @@ class LearnProgressCopyTest {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     if (direct) {
                         Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp)) {
-                            Lessons(model, s, { _, _ -> }, showVocabulary = false)
+                            Lessons(model, s, onOpen, showVocabulary = false)
                         }
                     } else {
                         Home(model, s, initialRoute = "learn")
@@ -249,6 +254,72 @@ class LearnProgressCopyTest {
         assertTrue(
             "signing in must ask the server again, not keep the packaged copy",
             server.requestCount > before,
+        )
+    }
+
+    /**
+     * A learner who already has a recommendation saved on this phone opens Learn. The saved copy is
+     * drawn and a refresh runs behind it, which is the healthy path - and it used to be recorded as
+     * a progress failure, so the screen said the progress could not be loaded over a library that
+     * had loaded fine. Nothing may report a failure here, and the saved next step must still open
+     * its lesson.
+     */
+    @Test
+    fun successfulProgressLoadOpensALessonWithoutTheFailureNotice() {
+        val fixtures = JSONObject(javaClass.getResource("/fixtures042.json")!!.readText())
+        val calls = java.util.Collections.synchronizedList(mutableListOf<String>())
+        server.dispatcher =
+            object : Dispatcher() {
+                override fun dispatch(r: RecordedRequest): MockResponse {
+                    val path = r.requestUrl!!.encodedPath
+                    calls.add(path)
+                    val body = fixtures.getJSONObject("get").optJSONObject(path)?.opt("body")
+                    return if (body != null) {
+                        MockResponse()
+                            .setResponseCode(200)
+                            .setHeader("Content-Type", "application/json")
+                            .setBody(body.toString())
+                    } else {
+                        MockResponse()
+                            .setResponseCode(503)
+                            .setHeader("Content-Type", "application/json")
+                            .setBody("{\"detail\":\"synthetic unconfigured route\"}")
+                    }
+                }
+            }
+        var opened = ""
+        showLearn(deviceHasNetwork = true, direct = true) { route, id -> opened = "$route/$id" }
+        waitForText("Your next step")
+        assertEquals(
+            "a successful load must not report a progress failure",
+            0,
+            count("could not be loaded just now"),
+        )
+        // Refresh is the same healthy path with a saved copy already on the phone: the saved
+        // recommendation is drawn and the refresh runs behind it.
+        val before = calls.count { it == "/recommendations" }
+        compose.onNodeWithText("Refresh").performScrollTo().performClick()
+        compose.waitUntil(30_000) {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            calls.count { it == "/recommendations" } > before
+        }
+        val settle = System.currentTimeMillis() + 20_000
+        while (System.currentTimeMillis() < settle && model.state.value.busy) {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            Thread.sleep(20)
+        }
+        compose.waitForIdle()
+        assertEquals(
+            "a saved recommendation drawn during a refresh is not a progress failure",
+            0,
+            count("could not be loaded just now"),
+        )
+        assertEquals(0, count("unavailable offline"))
+        // The saved next step still opens its lesson.
+        compose.onNodeWithText("Start here").performScrollTo().performClick()
+        assertTrue(
+            "Start here must open the recommended lesson, got '$opened'",
+            opened.startsWith("lesson/") && opened.removePrefix("lesson/").isNotBlank(),
         )
     }
 
