@@ -17,6 +17,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.*
 import org.json.JSONObject
 import org.junit.*
@@ -49,6 +50,7 @@ class LearnProgressCopyTest {
     private lateinit var repo: Repository
     private lateinit var wire: Wire
     private lateinit var signedInState: MutableState<Boolean>
+    private var successfulLibrary = false
 
     @Before
     fun start() {
@@ -66,6 +68,23 @@ class LearnProgressCopyTest {
                                 "{\"access_token\":\"synthetic-not-a-live-token\",\"expires_in\":3600," +
                                     "\"user\":{\"id\":\"synthetic-learn-copy\"}}",
                             )
+                    if (successfulLibrary) {
+                        val lesson =
+                            """{"id":"lesson-1","title":"Describe the defect","skill":"writing","cefr":"A1","minutes":5,"seq":1,"path":"beginner","module_title":"Quality basics","objective":"Name the defect and the lot.","completed":false,"progress_unavailable":false,"completion_state":"none"}"""
+                        val body =
+                            when (r.requestUrl!!.encodedPath) {
+                                "/lessons" -> "[$lesson]"
+                                "/learning-paths" ->
+                                    """{"paths":[{"id":"beginner","title":"Beginner","completed_modules":0,"progress_unavailable":false,"modules":[{}]}]}"""
+                                "/recommendations" ->
+                                    """{"has_assessment":true,"lessons":[{"id":"lesson-1","title":"Describe the defect","cefr":"A1","minutes":5,"reason":""}]}"""
+                                else -> """{"detail":"not found"}"""
+                            }
+                        return MockResponse()
+                            .setResponseCode(if (body.contains("not found")) 404 else 200)
+                            .setHeader("Content-Type", "application/json")
+                            .setBody(body)
+                    }
                     return MockResponse()
                         .setResponseCode(503)
                         .setHeader("Content-Type", "application/json")
@@ -125,7 +144,13 @@ class LearnProgressCopyTest {
         set("signedIn", true)
     }
 
-    private fun showLearn(deviceHasNetwork: Boolean, signedInNow: Boolean = true, direct: Boolean = false) {
+    private fun showLearn(
+        deviceHasNetwork: Boolean,
+        signedInNow: Boolean = true,
+        direct: Boolean = false,
+        precacheRecommendations: Boolean = false,
+        go: (String, String) -> Unit = { _, _ -> },
+    ) {
         // The model's restore signs out first and then reads the device's saved session. A
         // sign-in written before it lands is wiped by it, and the screen then correctly draws
         // nothing for a learner it cannot see.
@@ -138,6 +163,7 @@ class LearnProgressCopyTest {
         // A repo that is already signed in makes the first frame behave like a signed-in learner,
         // and then "signing in" has nothing left to ask the server for.
         if (signedInNow) signIn()
+        if (precacheRecommendations) runBlocking { repo.cacheGet("recommendations") }
         repo.networkAvailable = { deviceHasNetwork }
         signedInState = mutableStateOf(signedInNow)
         compose.setContent {
@@ -147,7 +173,7 @@ class LearnProgressCopyTest {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     if (direct) {
                         Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp)) {
-                            Lessons(model, s, { _, _ -> }, showVocabulary = false)
+                            Lessons(model, s, go, showVocabulary = false)
                         }
                     } else {
                         Home(model, s, initialRoute = "learn")
@@ -180,6 +206,31 @@ class LearnProgressCopyTest {
         // And nothing on the screen calls the learner offline while they are online.
         assertEquals(0, count("unavailable offline"))
         assertEquals(0, count("You are offline"))
+    }
+
+    @Test
+    fun successfulProgressLoadOpensALessonWithoutTheFailureNotice() {
+        successfulLibrary = true
+        var openedRoute = ""
+        var openedId = ""
+        // Today can leave recommendations in the cache before Learn opens. Painting that
+        // saved copy while it refreshes must not be reported as failed progress when the
+        // catalogue and paths themselves loaded from the server.
+        showLearn(
+            deviceHasNetwork = true,
+            direct = true,
+            precacheRecommendations = true,
+            go = { route, id ->
+                openedRoute = route
+                openedId = id
+            },
+        )
+        waitForText("Start here")
+        waitForText("Open lesson")
+        assertEquals(0, count("Your progress could not be loaded just now"))
+        compose.onNodeWithText("Open lesson").performScrollTo().performClick()
+        assertEquals("lesson", openedRoute)
+        assertEquals("lesson-1", openedId)
     }
 
     /**

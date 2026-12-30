@@ -88,7 +88,8 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
                         { fresh -> rec = runCatching { JSONObject(fresh) }.getOrNull() },
                     )
                 if (rec == null) rec = JSONObject(recResult.first)
-                offline = offline || recResult.second
+                // A saved recommendations copy painted while it refreshes is not failed
+                // progress; the notice is for catalogue/paths falling back.
             }
             if (!seeded) {
                 seeded = true
@@ -176,7 +177,7 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
     if (offline || bandsUnknown) Empty(progressNotice(s, online))
     TextButton(onClick = { load() }, enabled = !s.busy) { Text("Refresh") }
     Text(tr(s, "Browse the library", "تصفّح المكتبة"), style = MaterialTheme.typography.titleMedium)
-    PathSelector(path, s) { path = it; pathPicked = true }
+    PathSelector(if (pathPicked) path else "__unpicked__", s) { path = it; pathPicked = true }
     if (!pathPicked)
         Empty(
             tr(
