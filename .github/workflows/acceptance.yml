@@ -131,6 +131,18 @@ jobs:
           set -o pipefail
           echo "command: ./ci/run-test-chunk.sh ${{ matrix.chunk }} 4 (tree at ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }})" | tee android-tests-chunk-${{ matrix.chunk }}.log
           ./ci/run-test-chunk.sh ${{ matrix.chunk }} 4 2>&1 | tee -a android-tests-chunk-${{ matrix.chunk }}.log
+      - name: Pin the release variant's API base
+        # The suite in the step above runs the debug variant only, so the shipping variant's pin in
+        # ApiBaseVariantTest never executes there. This runs that one class against the release
+        # variant, once per acceptance run, on the chunk-0 leg. It is deliberately not the whole
+        # release suite: the suite is the debug variant's job, this is the one assertion that only
+        # the shipping variant can make.
+        if: matrix.chunk == 0
+        working-directory: android
+        run: |
+          set -o pipefail
+          echo "command: ./gradlew :app:testReleaseUnitTest --tests com.qenglish.app.ApiBaseVariantTest (tree at ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }})" | tee release-api-base.log
+          ./gradlew --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx3g :app:testReleaseUnitTest --tests "com.qenglish.app.ApiBaseVariantTest" 2>&1 | tee -a release-api-base.log
       - name: Collect report and screenshots
         if: always()
         run: |
