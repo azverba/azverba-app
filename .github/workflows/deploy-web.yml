@@ -1,12 +1,13 @@
 name: Deploy web to Vercel
 
-# Every push to main builds the Next.js app in web/ and ships it to the
-# qenglish-web Vercel project. The build runs here, not inside Vercel, because
-# Vercel's own Git builds are blocked for this team; the CLI uploads a
-# prebuilt deployment instead.
+# Ships the Next.js app in web/ to the qenglish-web Vercel project. The build
+# runs here, not inside Vercel, because Vercel's own Git builds are blocked for
+# this team; the CLI uploads a prebuilt deployment instead.
+#
+# Manual only: a merge and a deploy are separate decisions. A push to main used
+# to run this, which shipped production on every merge. Start it from the Actions
+# tab, or `gh workflow run deploy-web.yml --ref main`.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
