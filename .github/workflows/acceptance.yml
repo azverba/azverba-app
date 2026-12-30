@@ -306,7 +306,38 @@ jobs:
           for seeder in seed_lessons seed_curriculum03 seed_curriculum04 seed_curriculum041; do
             DATABASE_URL="$QE_DB_URL" python3 "scripts/$seeder.py"
           done
-          echo "content: $(psql "$QE_DB_URL" -At -c "select (select count(*) from lessons)||' lessons, '||(select count(*) from exercises)||' checks'")"
+          # A printed count is not a check: the gate used to print the content it had loaded and
+          # carry on whatever the number was. These are assertions. The lesson floor is the exact
+          # number the seeded course must contain, not a margin: 224 lessons is what the four
+          # seeders produce, so anything below it means a seeder stopped working and the gate would
+          # otherwise fail later as an app that "has no lesson to open".
+          content_count() {
+            local n
+            n=$(psql "$QE_DB_URL" -At -c "select count(*) from $1" 2>/dev/null || true)
+            case "$n" in
+              ''|*[!0-9]*) echo "::error::gate: the $1 count could not be read ('$n'), so the content of this database is unknown"; echo "CONTENT FAILURE: $1 unreadable"; exit 1 ;;
+            esac
+            echo "$n"
+          }
+          LESSONS=$(content_count lessons)
+          EXERCISES=$(content_count exercises)
+          ITEMS=$(content_count assessment_items)
+          echo "content: ${LESSONS} lessons, ${EXERCISES} checks, ${ITEMS} assessment items"
+          if [ "$LESSONS" -lt 224 ]; then
+            echo "::error::gate: the database holds ${LESSONS} lessons, fewer than the 224 the seeded course must contain"
+            echo "CONTENT FAILURE: lessons ${LESSONS} < 224"
+            exit 1
+          fi
+          if [ "$EXERCISES" -le 0 ]; then
+            echo "::error::gate: the database holds no exercises, so no lesson has a check"
+            echo "CONTENT FAILURE: exercises ${EXERCISES}"
+            exit 1
+          fi
+          if [ "$ITEMS" -le 0 ]; then
+            echo "::error::gate: the database holds no assessment items, so the diagnostic has no questions"
+            echo "CONTENT FAILURE: assessment_items ${ITEMS}"
+            exit 1
+          fi
           cd backend
           nohup env \
             APP_ENV=dev \
