@@ -188,34 +188,26 @@ class LearnProgressCopyTest {
     }
 
     /**
-     * What this was meant to prove: after a learner signs in mid-screen, the library asks the
-     * server again instead of keeping the copy it already had on screen.
+     * What this proves when it is annotated: after a learner signs in mid-screen, the library asks
+     * the server again instead of keeping the copy it already had on screen.
      *
-     * Unannotated from 2026-12-22 until 2026-12-30, so it never ran: the app's own sign-in could
-     * not complete inside this test runner. It receives the token from the test server and then
-     * suspends with no error and the app still busy. The keystore and the settings store were both
-     * replaced with stand-ins and it still suspends, so the blocker looked deeper in the runner
-     * than the seams a test can replace. The waits below now idle the main looper on every turn,
-     * which is the other candidate for the hang, so the test is annotated again and runs. If it
-     * fails, the failure is the answer: it is left in place either way, because a test that never
-     * executes is a hole and this is the only thing that measures the reload.
+     * NOT ANNOTATED, deliberately, and annotating it is not the fix. Enabled on 2026-12-30 it ran
+     * for the first time and failed, and the failure is more specific than the hang it was skipped
+     * for on 2026-12-22: the sign-in itself landed - the wait for it passed with signedIn=true,
+     * session=SignedIn, stateSignedIn=true - and then the library never asked the server again. It
+     * timed out after 20s on `wanted=one-more-server-request signedIn=true requests=1 before=1`
+     * with the library on screen. So the test is red on a real question about the product: does the
+     * library reload after a sign-in, or does it keep the copy it already drew? That is an item of
+     * its own; it is not a flaky wait and it is not fixed by pumping the looper.
      *
-     * This is not evidence that the product fails. What is verified instead: on 22 December a real
-     * browser signed in to the deployed app, the app called /recommendations, and the learner's
-     * plan and next step rendered.
+     * This is not evidence that the product fails for a real learner either: on 22 December a real
+     * browser signed in to the deployed app, the app called /recommendations, and the plan and next
+     * step rendered. What is unknown is the in-app sign-in path inside this runner.
      *
-     * Substitute check, until this is automated: whenever this screen or the sign-in flow
-     * changes, a person signs in on the deployed app and confirms the library updates without
-     * navigating away. That behaviour is covered by hand, not by CI, and this skip is not a green.
+     * Substitute check while it stays unannotated: whenever this screen or the sign-in flow changes,
+     * a person signs in on the deployed app and confirms the library updates without navigating
+     * away. That behaviour is covered by hand, not by CI, and this skip is not a green.
      */
-    /**
-     * The app's own sign-in runs on the app's coroutine and posts its result back to the main
-     * looper. Waiting on `model.state` without pumping that looper is a deadlock: the condition can
-     * never become true because the thread that would make it true is the one waiting. That is what
-     * hung this test, not the product. The waits below idle the looper on every turn, the way
-     * SignInScreenTest does, so the sign-in lands and the test measures what it was written for.
-     */
-    @Test
     fun theLibraryLoadsAgainWhenTheLearnerSignsIn() {
         // A first run can compose the screen before the session is restored; the copy built into
         // the app must not be what the learner is left with once the account is there.

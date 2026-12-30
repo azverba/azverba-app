@@ -312,23 +312,28 @@ jobs:
           # seeders produce, so anything below it means a seeder stopped working and the gate would
           # otherwise fail later as an app that "has no lesson to open".
           # The reason a count could not be read is the whole diagnostic, so it is kept: psql's
-          # stderr and exit status go into the message instead of into /dev/null. The helper
-          # returns 1 rather than exiting, because it runs inside $( ), where exit would only end
-          # the subshell and leave the caller with an empty variable; every caller checks.
+          # stderr and exit status go into the message instead of into /dev/null.
+          #
+          # Two traps here, both of which hid the message once. This function is called as
+          # $(content_count ...), and command substitution captures stdout: a diagnostic echoed to
+          # stdout is swallowed into the variable and never printed, so the failure lines go to
+          # stderr (>&2), which the substitution leaves alone. And `exit` inside $( ) only ends the
+          # subshell, leaving the caller with an empty variable, so the function returns 1 and every
+          # caller checks it.
           content_count() {
             local n rc errf detail
             errf=$(mktemp)
             n=$(psql "$QE_DB_URL" -At -c "select count(*) from $1" 2>"$errf"); rc=$?
             detail=$(tr '\n' ' ' < "$errf" | cut -c1-500); rm -f "$errf"
             if [ "$rc" -ne 0 ]; then
-              echo "::error::gate: psql failed reading the $1 count (exit ${rc})${detail:+: $detail}"
-              echo "CONTENT FAILURE: $1 read failed (psql exit ${rc})${detail:+: $detail}"
+              echo "::error::gate: psql failed reading the $1 count (exit ${rc})${detail:+: $detail}" >&2
+              echo "CONTENT FAILURE: $1 read failed (psql exit ${rc})${detail:+: $detail}" >&2
               return 1
             fi
             case "$n" in
               ''|*[!0-9]*)
-                echo "::error::gate: the $1 count could not be read (psql exit ${rc}, returned '${n}')${detail:+: $detail}"
-                echo "CONTENT FAILURE: $1 unreadable (returned '${n}')${detail:+: $detail}"
+                echo "::error::gate: the $1 count could not be read (psql exit ${rc}, returned '${n}')${detail:+: $detail}" >&2
+                echo "CONTENT FAILURE: $1 unreadable (returned '${n}')${detail:+: $detail}" >&2
                 return 1 ;;
             esac
             echo "$n"
