@@ -1381,13 +1381,21 @@ jobs:
                 fi
                 # One correction came back: apply it to the sentence the way the learner does, then
                 # check again. The fix is a span edit of his own text, so the rest of it survives.
-                if tap_node "Use this fix and edit my sentence"; then
+                # The control sits under the correction, which can be below the fold: the tap is
+                # given the same scroll-until-found treatment as every other control in this gate,
+                # because a control that exists but is off-screen is not the app's fault.
+                fix=""
+                for _ in $(seq 1 10); do
+                  if tap_node "Use this fix and edit my sentence"; then fix=yes; break; fi
+                  scroll_down
+                done
+                if [ -n "$fix" ]; then
                   sleep 1
                   hide_keyboard
                   sleep 1
                   shot "11-lesson-fix-applied-en-round$round"
                 else
-                  say "no 'Use this fix and edit my sentence' control on screen, so the answer cannot be improved here"
+                  say "no 'Use this fix and edit my sentence' control could be found, even after scrolling, so the answer cannot be improved here"
                   break
                 fi
               done
