@@ -322,3 +322,26 @@ jobs:
           path: android/app/build/reports/tests/testDebugUnitTest
           retention-days: 14
           if-no-files-found: ignore
+
+  gate:
+    name: gate (Android)
+    needs: [build, release, tests]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Assert every job in this workflow succeeded
+        env:
+          RESULTS: "build=${{ needs.build.result }} release=${{ needs.release.result }} tests=${{ needs.tests.result }}"
+        run: |
+          set -uo pipefail
+          fail=0
+          for pair in $RESULTS; do
+            job="${pair%%=*}"
+            result="${pair#*=}"
+            if [ "$result" != "success" ]; then
+              echo "::error::$job ended as $result; production requires success"
+              fail=1
+            fi
+          done
+          echo "results: $RESULTS"
+          [ "$fail" -eq 0 ]
