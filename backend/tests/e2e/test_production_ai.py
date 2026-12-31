@@ -129,8 +129,9 @@ def test_lesson_transfer_grading_returns_a_verdict(api):
     accepts. It is deliberately not required for a deploy, so it is loud when red and it is never
     re-run until green.
     """
-    status, lessons = api("GET", "/lessons")
-    assert status == 200, f"the lesson list did not load: {status}"
+    r = api("GET", "/lessons")
+    assert r.status_code == 200, f"{r.status_code} {r.text[:300]}"
+    lessons = r.json()
     rows = lessons.get("lessons") if isinstance(lessons, dict) else lessons
     assert isinstance(rows, list) and rows, f"the lesson list came back empty: {str(lessons)[:300]}"
 
@@ -139,18 +140,20 @@ def test_lesson_transfer_grading_returns_a_verdict(api):
         lid = row.get("id") if isinstance(row, dict) else None
         if not lid:
             continue
-        code, detail = api("GET", f"/lessons/{lid}")
-        if code != 200 or not isinstance(detail, dict):
+        detail = api("GET", f"/lessons/{lid}")
+        if detail.status_code != 200:
             continue
-        if ((detail.get("body") or {}).get("transfer") or "").strip():
-            lesson = detail
+        body = detail.json()
+        if isinstance(body, dict) and ((body.get("body") or {}).get("transfer") or "").strip():
+            lesson = body
             break
     assert lesson is not None, "no lesson in the first forty carries a writing task"
 
     sentence = ("I checked the slots of 480 housings and 12 were scratched. "
                 "I stopped the line and moved the batch to the hold area.")
-    status, body = api("POST", f"/lessons/{lesson['id']}/transfer", json={"text": sentence})
-    assert status == 200, f"the writing check was not graded: {status} {str(body)[:300]}"
+    r = api("POST", f"/lessons/{lesson['id']}/transfer", json={"text": sentence})
+    assert r.status_code == 200, f"the writing check was not graded: {r.status_code} {r.text[:300]}"
+    body = r.json()
     assert body.get("verdict") in ("meets", "partly", "needs_work"), f"no verdict: {str(body)[:300]}"
     correction = body.get("correction") or {}
     assert isinstance(correction.get("corrected"), str) and correction["corrected"].strip(), (

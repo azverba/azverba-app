@@ -10,12 +10,22 @@ name: AI end to end
 #          a pull request carrying the ai-e2e-full label.
 #
 # The suite spends the same daily allowance the app itself draws on, so it is not on every push.
+#
+# What a green means here, in the reviewer's words: the real provider answered this prompt with a
+# payload we accept, on the build production was serving at that moment. It is narrower than "this
+# commit is verified", and a run whose served build is not the commit it is attached to says so in an
+# annotation. The live job also prints how many live checks went to the real provider and fails when
+# that count is zero or a live check was skipped.
 
 on:
   workflow_dispatch:
     inputs:
       base_url:
         description: 'API to test. Leave empty for production.'
+        required: false
+        default: ''
+      expect_commit:
+        description: 'Commit production must be serving. Leave empty to test whatever is live and name it.'
         required: false
         default: ''
   schedule:
@@ -49,6 +59,9 @@ jobs:
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The live check proves what is live belongs to main's history, which needs that history.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -60,6 +73,7 @@ jobs:
       - name: Run the free checks and one real AI call
         env:
           E2E_BASE_URL: 'https://qenglish-api.onrender.com'
+          E2E_EXPECT_COMMIT: ${{ github.event.inputs.expect_commit }}
           E2E_EMAIL: ${{ secrets.E2E_EMAIL }}
           E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
           E2E_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
@@ -87,6 +101,9 @@ jobs:
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The live check proves what is live belongs to main's history, which needs that history.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -98,6 +115,7 @@ jobs:
       - name: Run the live checks
         env:
           E2E_BASE_URL: ${{ github.event.inputs.base_url || 'https://qenglish-api.onrender.com' }}
+          E2E_EXPECT_COMMIT: ${{ github.event.inputs.expect_commit }}
           E2E_EMAIL: ${{ secrets.E2E_EMAIL }}
           E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
           E2E_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
