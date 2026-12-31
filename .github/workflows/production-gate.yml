@@ -35,18 +35,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: No workflow may soften a check on the path to production
-        run: python3 scripts/production_guard.py
-
-      - name: Every gated workflow is wired to its own coverage check
-        run: |
-          python3 -m pip install --quiet pyyaml==6.0.2
-          python3 scripts/workflow_gate_wiring.py
-
+      # One step on purpose. The wiring check and the softener guard run inside production_gate.py,
+      # so there is no second step to soften or delete. What is left is the floor described in that
+      # file: this step itself, and the review plus branch protection that back it.
       - name: Assert every check on this commit is green
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_RUN_ID: ${{ github.run_id }}
-        run: python3 scripts/production_gate.py
+        run: |
+          set -euo pipefail
+          python3 scripts/production_gate.py

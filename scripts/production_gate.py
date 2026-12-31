@@ -12,6 +12,15 @@ treats a skipped, neutral or cancelled check as passing, so Render is not the ga
   * every check run on the commit must be success, except the named entries in ALLOWED_SKIPS,
     which may be skipped or neutral only when their workflow run finished green.
 
+Before it looks at GitHub at all, it runs the wiring check and the softener guard in process,
+not as separate workflow steps: a step can be softened with "|| true" or deleted, and a call inside
+this process cannot be edited from a workflow line.
+
+The floor that leaves, stated rather than implied: the single step that runs this file could still
+be neutered, or this file itself edited to skip its checks. No script can prevent that, because the
+thing that would have to be trusted is the same workflow being checked. The last line of defence is
+review of every workflow change plus branch protection on main.
+
 If the API cannot be read, the gate fails. It never passes on an error.
 """
 
@@ -24,6 +33,9 @@ import sys
 import time
 import urllib.error
 import urllib.request
+
+import production_guard
+import workflow_gate_wiring
 
 API = "https://api.github.com"
 REPO = os.environ["GITHUB_REPOSITORY"]
@@ -124,9 +136,19 @@ def checks_for_commit() -> list:
     return list(latest.values())
 
 
+def run_local_checks() -> None:
+    problems = workflow_gate_wiring.collect() + production_guard.collect()
+    if problems:
+        for problem in problems:
+            print(f"::error::{problem}")
+        fail("the tree softens or unwires a check on the path to production")
+    print("wiring and softener guard: clean (run in process)")
+
+
 def main() -> int:
     started = time.time()
     print(f"production gate: commit {SHA} in {REPO}")
+    run_local_checks()
 
     while True:
         all_runs = runs_for_commit()

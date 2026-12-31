@@ -33,6 +33,12 @@ Known gaps, deliberately not closed here:
 
 A green guard means none of the known softeners is present. It does not mean the suite is whole.
 
+The floor this leaves, stated rather than implied: the step that runs the gate could itself be
+neutered (a "|| true", a step deleted, this script edited to skip the guard). Nothing in these
+scripts can make that impossible, because the thing that would have to be trusted is the same
+workflow being checked. The last line of defence is review of every workflow change plus branch
+protection on main, which is why the gate asks for it.
+
 Patterns are assembled from fragments so that this file does not match itself.
 """
 
@@ -116,7 +122,8 @@ def scan_addopts(path: pathlib.Path, findings: list[str]) -> None:
             findings.append(f"{path}:{number}: addopts excludes tests")
 
 
-def main() -> int:
+def collect() -> list[str]:
+    """Return every finding in the tree, for callers that run this in process."""
     findings: list[str] = []
 
     for path in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
@@ -147,6 +154,11 @@ def main() -> int:
                 if stripped.startswith("@Ignore") or stripped.startswith("@Disabled"):
                     findings.append(f"{path}:{number}: a test is disabled")
 
+    return findings
+
+
+def main() -> int:
+    findings = collect()
     if findings:
         for finding in findings:
             print(f"::error::{finding}")
