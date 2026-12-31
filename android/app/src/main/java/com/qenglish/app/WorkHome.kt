@@ -43,6 +43,9 @@ private fun activityDate(value:String,ar:Boolean,pattern:String="d MMM"):String 
 fun WorkHome(m:AppModel,s:AppState,go:(String,String)->Unit){
  var plan by remember {mutableStateOf<JSONObject?>(null)}
  var analytics by remember {mutableStateOf<JSONObject?>(null)}
+ // What was finished on this phone. Signed out there is no account to ask, so this is the count;
+ // signed in it carries only what the queue has not sent yet, so nothing is counted twice.
+ var localProgress by remember {mutableStateOf<JSONObject?>(null)}
  var rec by remember {mutableStateOf<JSONObject?>(null)}
  var catalog by remember {mutableStateOf<org.json.JSONArray?>(null)}
  var mistakes by remember {mutableStateOf<List<Mistake>>(emptyList())}
@@ -67,6 +70,9 @@ fun WorkHome(m:AppModel,s:AppState,go:(String,String)->Unit){
   // enough to show him the number he already earned, and a learner who opens the app offline must
   // still see what he did this week.
   m.read {try{val result=m.repo.cacheGetWaking("analytics",{m.note(it)},{fresh->analytics=JSONObject(fresh);historyFromSaved=false});analytics=JSONObject(result.first);historyFromSaved=result.second}catch(_:Exception){}finally{historyLoading=false}}
+  // Read after the account's figures, so a signed-out learner's count comes from this phone and a
+  // signed-in learner's adds only what is still queued.
+  m.read {localProgress=runCatching{m.repo.localProgress(onlyUnsynced=s.signedIn)}.getOrNull()}
   if(!s.signedIn){planLoading=false;recLoading=false;return@LaunchedEffect}
   m.read {mistakes=MistakeBook.load(m.repo)}
   m.read {try{val r=m.repo.cacheGetWaking("today",{m.note(it)},{fresh->plan=JSONObject(fresh);planFromSaved=false;noPlan=false});plan=JSONObject(r.first);planFromSaved=r.second;noPlan=false}catch(e:ApiFailure){if(e.code==404){noPlan=true;plan=null}else throw e}finally{planLoading=false}}
@@ -85,7 +91,7 @@ fun WorkHome(m:AppModel,s:AppState,go:(String,String)->Unit){
  // and nothing else competes with it. The eight sections are the app's navigation, so they sit one
  // tap away behind "More for today" rather than in the learner's first view: he opens the app, sees
  // what to do, does it, and sees it counted, without choosing a section first.
- OneThingCard(s,OneThingPicker.pick(rec,analytics,catalog,s.arabic),analytics,go)
+ OneThingCard(s,OneThingPicker.pick(rec,analytics,catalog,s.arabic),analytics,go,localProgress)
  TodayDecisionCard(decision,s,planLoading,go)
  MistakeRecallCard(s,mistakes,go)
  WeekStrip(s,analytics)
@@ -382,7 +388,7 @@ fun SectionPreview(s:AppState,key:String,go:(String,String)->Unit){
 }
 
 @Composable
-fun OneThingCard(s:AppState,thing:OneThing?,analytics:JSONObject?,go:(String,String)->Unit){
+fun OneThingCard(s:AppState,thing:OneThing?,analytics:JSONObject?,go:(String,String)->Unit,local:JSONObject?=null){
  Panel{
   Text(tr(s,"ONE THING WAITING","حاجة واحدة مستنياك"),fontSize=11.sp,fontWeight=FontWeight.Bold,letterSpacing=1.2.sp,color=MaterialTheme.colorScheme.primary)
   if(thing==null){
@@ -398,17 +404,23 @@ fun OneThingCard(s:AppState,thing:OneThing?,analytics:JSONObject?,go:(String,Str
    Button(onClick={go(thing.route,thing.detail)},shape=RoundedCornerShape(14.dp),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).qeTag("one-thing-start")){
     Text(tr(s,"Start now","ابدأ دلوقتي"))
    }
-   TodayCountLine(s,analytics,"one-thing-count")
+   TodayCountLine(s,analytics,"one-thing-count",local)
   }
  }
 }
 
 @Composable
-fun TodayCountLine(s:AppState,analytics:JSONObject?,tag:String){
+fun TodayCountLine(s:AppState,analytics:JSONObject?,tag:String,local:JSONObject?=null){
  // One figure, one wording, one place. Today and the lesson's finish screen both draw this, so the
  // number he sees the moment he finishes cannot disagree with the number he sees on opening.
- val streak=(analytics?.opt("streak") as? Number)?.toInt() ?: 0
- val weekDays=analytics?.a("activity")?.objects()?.count{it.optInt("actions")>0} ?: 0
+ //
+ // Two sources, one number: the account's figures when there is an account, and the days finished
+ // on this phone. The days are merged as a set of dates, so a completion that is both in the queue
+ // and already in the account's answer cannot be counted twice, and the longer streak wins.
+ val serverDays=analytics?.a("activity")?.objects()?.filter{it.optInt("actions")>0}?.map{it.s("date")}?.toSet()?:emptySet()
+ val localDays=local?.a("activity")?.objects()?.filter{it.optInt("actions")>0}?.map{it.s("date")}?.toSet()?:emptySet()
+ val streak=maxOf((analytics?.opt("streak") as? Number)?.toInt() ?: 0,(local?.opt("streak") as? Number)?.toInt() ?: 0)
+ val weekDays=(serverDays+localDays).size
  if(streak<=0&&weekDays<=0)return
  if(s.arabic){
   // An Arabic sentence, not an Arabic frame around English punctuation. Each figure is isolated
