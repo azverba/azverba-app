@@ -1,0 +1,90 @@
+name: five class measure
+
+# THROWAWAY. Measures the five classes that asserted the transcript label on the frame after the
+# click: 30 runs of each, one class at a time, on one runner. Not part of the gate, not for merging.
+on:
+  push:
+    branches: [measure-arrow-flake]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    name: Five classes, 30 times each
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      QE_TEST_HEAP: 2g
+      QE_FORK_EVERY: "8"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache the Robolectric Android jar
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-android-all-14-robolectric-10818077-i7
+      - name: Pre-fetch the Robolectric Android jar, retried
+        run: |
+          set -euo pipefail
+          V=14-robolectric-10818077-i7
+          JAR=android-all-instrumented-$V.jar
+          D="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$V"
+          mkdir -p "$D"
+          if [ -s "$D/$JAR" ]; then echo "already present"; else
+            for i in 1 2 3 4 5 6; do
+              for base in https://maven-central.storage-download.googleapis.com/maven2 https://repo1.maven.org/maven2; do
+                if curl -fsSL --retry 2 --retry-delay 3 --max-time 240 -o "$D/$JAR.part" "$base/org/robolectric/android-all-instrumented/$V/$JAR"; then
+                  mv "$D/$JAR.part" "$D/$JAR"; echo "fetched from $base on attempt $i"; break 2
+                fi
+                echo "attempt $i failed on $base"; rm -f "$D/$JAR.part"
+              done
+              sleep 15
+            done
+          fi
+          test -s "$D/$JAR"
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
+      - name: Prepare Android SDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          if [ ! -d "$SDK/platforms/android-35" ]; then
+            yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-five-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-five-
+      - name: Run the five classes, 30 times each
+        working-directory: android
+        run: |
+          set -uo pipefail
+          chmod +x gradlew
+          ITER="${{ github.event.inputs.iterations }}"; ITER="${ITER:-30}"
+          TOTAL_PASS=0; TOTAL_FAIL=0
+          for CLASS in FailureAnalysisUiTest HandoffPathUiTest InspectionPathUiTest InvestigationPathUiTest SystemsPathUiTest; do
+            TEST="com.qenglish.app.$CLASS"
+            echo "===== $CLASS"
+            pass=0; fail=0
+            for i in $(seq 1 "$ITER"); do
+              rm -rf app/build/test-results/testDebugUnitTest app/build/reports/tests/testDebugUnitTest
+              if ./gradlew :app:testDebugUnitTest --tests "$TEST" -Dorg.gradle.jvmargs=-Xmx2g > "/tmp/$CLASS-$i.log" 2>&1; then
+                pass=$((pass+1))
+              else
+                fail=$((fail+1)); echo "$CLASS run $i: FAIL"
+                grep -m3 -E 'FAILED$|AssertionError|ComposeTimeoutException|Failed to inject' "/tmp/$CLASS-$i.log" || true
+                grep -A6 'failing tests:' "/tmp/$CLASS-$i.log" || true
+              fi
+            done
+            echo "$CLASS MEASURE: ${pass} passed, ${fail} failed of $((pass+fail))"
+            TOTAL_PASS=$((TOTAL_PASS+pass)); TOTAL_FAIL=$((TOTAL_FAIL+fail))
+          done
+          echo "FIVE CLASS MEASURE: ${TOTAL_PASS} passed, ${TOTAL_FAIL} failed of $((TOTAL_PASS+TOTAL_FAIL))"
