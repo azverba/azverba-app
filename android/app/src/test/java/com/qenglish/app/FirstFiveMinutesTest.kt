@@ -58,6 +58,33 @@ class FirstFiveMinutesTest {
         org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
     }
 
+    /**
+     * Wait for a node the way Compose wants to be waited on: poll the real condition and idle the
+     * main looper on every turn, so the wait survives a loaded runner instead of racing it. No
+     * fixed sleeps, and nothing is asserted here - the assertions stay where they are.
+     */
+    private fun waitForTag(tag: String, unmerged: Boolean = false, why: String = "") {
+        compose.waitUntil(30_000) {
+            idle()
+            compose.onAllNodesWithTag(tag, useUnmergedTree = unmerged).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    private fun waitForText(text: String, substring: Boolean = false) {
+        compose.waitUntil(30_000) {
+            idle()
+            compose.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    private fun waitForDescription(description: String) {
+        compose.waitUntil(30_000) {
+            idle()
+            compose.onAllNodesWithContentDescription(description, useUnmergedTree = true)
+                .fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
     private fun shot(name: String) {
         val f = File("build/screenshots-first5/$name.png")
         f.parentFile!!.mkdirs()
@@ -97,50 +124,34 @@ class FirstFiveMinutesTest {
                 }
             }
         }
-        compose.waitForIdle()
-        repeat(10) { Thread.sleep(40); compose.waitForIdle() }
-
         // 1. The cold open: one thing, named, with one way to start it.
-        compose.waitUntil(20_000) {
-            idle()
-            compose.onAllNodesWithTag("one-thing-title").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("one-thing-title")
         compose.onNodeWithTag("one-thing-title").assertIsDisplayed()
         compose.onAllNodesWithText("Start now").assertCountEquals(1)
         compose.onNodeWithTag("one-thing-start").assertIsDisplayed()
         shot("1-cold-open-one-thing")
 
         // 2. Start it.
+        waitForTag("one-thing-start")
         compose.onNodeWithTag("one-thing-start").performClick()
-        compose.waitUntil(20_000) {
-            idle()
-            compose.onAllNodesWithTag("transfer-field").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("transfer-field")
         shot("2-the-task")
 
         // 3. Do the task. The writing check needs an account, and the screen says so instead of
         //    leaving him with a finish button he cannot reach.
+        waitForTag("transfer-field")
         compose.onNodeWithTag("transfer-field").performTextInput(
             "The lot is on hold and the batch is in the hold area. Could you confirm the expected delivery date?",
         )
-        compose.waitUntil(20_000) {
-            idle()
-            compose.onAllNodesWithTag("transfer-account-note").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("transfer-account-note")
         shot("3-task-written")
 
-        // 4. Finish it, on this phone.
+        // 4. Finish it, on this phone. The button is found by its own words, after waiting for it.
+        waitForText("Finish — saved on this phone")
         compose.onNodeWithText("Finish — saved on this phone").performScrollTo().performClick()
-        compose.waitUntil(20_000) {
-            idle()
-            compose.onAllNodesWithText("✓ Saved on this phone — syncs when you sign in", substring = true)
-                .fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForText("✓ Saved on this phone — syncs when you sign in", substring = true)
         // 5. See it counted: the same line Today draws, showing the day he just finished.
-        compose.waitUntil(20_000) {
-            idle()
-            compose.onAllNodesWithTag("lesson-count").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("lesson-count")
         val count = textOf("lesson-count")
         assertTrue("the finish screen must show what he just did, not a blank line: '$count'", count.contains("1 this week"))
         shot("4-finished-and-counted")
@@ -149,12 +160,10 @@ class FirstFiveMinutesTest {
         //    number he sees when he opens the app again.
         // Back through the app's own navigation, the way he would: the Today item in the bar.
         // The nav item merges its icon's description into the item's own semantics, so the icon is
-        // only findable in the unmerged tree.
+        // only findable in the unmerged tree - and only after it has been laid out.
+        waitForDescription("today")
         compose.onNodeWithContentDescription("today", useUnmergedTree = true).performClick()
-        compose.waitUntil(20_000) {
-            idle()
-            compose.onAllNodesWithTag("one-thing-count").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("one-thing-count")
         val todayCount = textOf("one-thing-count")
         assertTrue("Today must show the completion he just made: '$todayCount'", todayCount.contains("1 this week"))
         shot("5-today-after-finishing")
@@ -306,11 +315,7 @@ class FirstFiveMinutesTest {
                     }
                 }
             }
-            compose.waitForIdle()
-            compose.waitUntil(20_000) {
-                idle()
-                compose.onAllNodesWithTag("one-thing-count").fetchSemanticsNodes().isNotEmpty()
-            }
+            waitForTag("one-thing-count")
             assertTrue(
                 "before signing in the phone's own count must be on screen: '${textOf("one-thing-count")}'",
                 textOf("one-thing-count").contains("1 this week"),
