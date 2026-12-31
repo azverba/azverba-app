@@ -1,20 +1,29 @@
-name: five class measure
+name: one class measure
 
-# THROWAWAY. Measures the five classes that asserted the transcript label on the frame after the
-# click: 30 runs of each, one class at a time, on one runner. Not part of the gate, not for merging.
+# THROWAWAY. Measures one test class's failure rate by running it repeatedly on one runner, so a
+# flaky test can be described with a number instead of "it passed the second time". Not part of the
+# gate, not for merging.
 on:
-  push:
-    branches: [measure-arrow-flake]
   workflow_dispatch:
+    inputs:
+      class_name:
+        description: 'Test class to run 30 times'
+        required: true
+        default: 'FailureAnalysisUiTest'
+    inputs:
+      iterations:
+        description: 'How many times to run the one test class'
+        required: false
+        default: '30'
 
 permissions:
   contents: read
 
 jobs:
   measure:
-    name: Five classes, 30 times each
+    name: Measure the test class
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     env:
       QE_TEST_HEAP: 2g
       QE_FORK_EVERY: "8"
@@ -61,30 +70,25 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-five-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-          restore-keys: gradle-five-
-      - name: Run the five classes, 30 times each
+          key: gradle-arrow-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-arrow-
+      - name: Run the class, repeatedly
         working-directory: android
         run: |
           set -uo pipefail
           chmod +x gradlew
+          TEST="com.qenglish.app.${{ github.event.inputs.class_name }}"
+          ./gradlew :app:testDebugUnitTest --tests "$TEST" -Dorg.gradle.jvmargs=-Xmx2g > /tmp/first.log 2>&1 \
+            && echo "first run: pass" || { echo "first run: FAIL (compile or test)"; tail -40 /tmp/first.log; }
+          pass=0; fail=0
           ITER="${{ github.event.inputs.iterations }}"; ITER="${ITER:-30}"
-          TOTAL_PASS=0; TOTAL_FAIL=0
-          for CLASS in FailureAnalysisUiTest HandoffPathUiTest InspectionPathUiTest InvestigationPathUiTest SystemsPathUiTest; do
-            TEST="com.qenglish.app.$CLASS"
-            echo "===== $CLASS"
-            pass=0; fail=0
-            for i in $(seq 1 "$ITER"); do
-              rm -rf app/build/test-results/testDebugUnitTest app/build/reports/tests/testDebugUnitTest
-              if ./gradlew :app:testDebugUnitTest --tests "$TEST" -Dorg.gradle.jvmargs=-Xmx2g > "/tmp/$CLASS-$i.log" 2>&1; then
-                pass=$((pass+1))
-              else
-                fail=$((fail+1)); echo "$CLASS run $i: FAIL"
-                grep -m3 -E 'FAILED$|AssertionError|ComposeTimeoutException|Failed to inject' "/tmp/$CLASS-$i.log" || true
-                grep -A6 'failing tests:' "/tmp/$CLASS-$i.log" || true
-              fi
-            done
-            echo "$CLASS MEASURE: ${pass} passed, ${fail} failed of $((pass+fail))"
-            TOTAL_PASS=$((TOTAL_PASS+pass)); TOTAL_FAIL=$((TOTAL_FAIL+fail))
+          for i in $(seq 1 "$ITER"); do
+            rm -rf app/build/test-results/testDebugUnitTest app/build/reports/tests/testDebugUnitTest
+            if ./gradlew :app:testDebugUnitTest --tests "$TEST" -Dorg.gradle.jvmargs=-Xmx2g > "/tmp/run-$i.log" 2>&1; then
+              pass=$((pass+1)); echo "run $i: pass"
+            else
+              fail=$((fail+1)); echo "run $i: FAIL"
+              grep -m3 -E 'FAILED$|AssertionError|ComposeTimeoutException|Failed to inject' "/tmp/run-$i.log" || true
+            fi
           done
-          echo "FIVE CLASS MEASURE: ${TOTAL_PASS} passed, ${TOTAL_FAIL} failed of $((TOTAL_PASS+TOTAL_FAIL))"
+          echo "ONE CLASS MEASURE: ${pass} passed, ${fail} failed of $((pass+fail))"

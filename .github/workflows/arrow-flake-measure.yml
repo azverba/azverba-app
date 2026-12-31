@@ -4,8 +4,6 @@ name: arrow flake measure
 # flaky test can be described with a number instead of "it passed the second time". Not part of the
 # gate, not for merging.
 on:
-  push:
-    branches: [measure-arrow-flake]
   workflow_dispatch:
     inputs:
       iterations:
