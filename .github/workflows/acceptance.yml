@@ -1196,7 +1196,7 @@ jobs:
             # well as read: looking only at the viewport is how a message that exists reads as one that never
             # appeared.
             for _ in $(seq 1 40); do
-              if [ "$(on_screen "The check did not finish")" = "yes" ]; then outage=yes; break; fi
+              if [ "$(on_screen "The AI could not finish this check")" = "yes" ]; then outage=yes; break; fi
               if [ "$(on_screen "Reading your sentence")" = "yes" ]; then sleep 2; continue; fi
               scroll_down
               sleep 1
@@ -1204,7 +1204,7 @@ jobs:
             adb logcat -d -v threadtime >"outage-logcat.txt" 2>&1 || true
             if [ -z "$outage" ]; then
               shot "10b-outage-no-message-en"
-              fail "with the grader down the app showed no failure message: it must say the check did not finish and that the sentence is kept"
+              fail "with the grader down the app showed no failure message: it must say the AI could not finish the check and that the sentence is still in the box"
             fi
             say "the app reported the outage"
             shot "10b-lesson-provider-down-en"

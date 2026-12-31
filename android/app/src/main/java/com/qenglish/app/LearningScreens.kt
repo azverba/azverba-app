@@ -602,11 +602,12 @@ fun Lesson(m: AppModel, s: AppState, id: String) {
                     "provider" -> tr(s, "The AI service refused this one. Your sentence is safe; try again in a minute.", "خدمة الذكاء الاصطناعي رفضت الطلب. جملتك محفوظة؛ جرّب بعد دقيقة.")
                     "unreadable" -> tr(s, "The AI's answer could not be read. Your sentence is safe; try again in a minute.", "رد الذكاء الاصطناعي ما اتقريش. جملتك محفوظة؛ جرّب بعد دقيقة.")
                     // The provider failed without a more specific reason: a 5xx, a dead key, a timeout.
-                    // This used to fall through to "The check did not finish", which told him nothing
-                    // about his own sentence and read like his fault. The backend already says the
-                    // answer is safe and can be tried again; this is that sentence, and it says the
-                    // draft is kept as needs-review, which is what actually happens on the server.
-                    "ai_failed" -> tr(s, "The AI could not finish this check. Your sentence is safe and saved as needs-review; try again in a minute.", "الذكاء الاصطناعي ما خلّصش المراجعة. جملتك محفوظة كمحتاج مراجعة؛ جرّب بعد دقيقة.")
+                    // This used to fall through to "The check did not finish", which said nothing about
+                    // his sentence and read like his fault. The wording is chosen to be true in both
+                    // cases: a first attempt is also stored as needs-review, but an answer that was
+                    // already graded keeps its grade, so this promises only what is always true - the
+                    // sentence is still in the box and the check can be tried again.
+                    "ai_failed" -> tr(s, "The AI could not finish this check. Your sentence is still in the box; try again in a minute.", "الذكاء الاصطناعي ما خلّصش المراجعة. جملتك لسه في الخانة؛ جرّب بعد دقيقة.")
                     else -> tr(s, "The check did not finish. Your sentence is safe; try again.", "المراجعة ما كملتش. جملتك محفوظة؛ جرّب تاني.")
                 }
                 Text(reason, color = MaterialTheme.colorScheme.secondary, modifier = Modifier.qeTag("transfer-failure"))
