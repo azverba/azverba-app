@@ -72,7 +72,7 @@ fun WorkHome(m:AppModel,s:AppState,go:(String,String)->Unit){
   m.read {try{val result=m.repo.cacheGetWaking("analytics",{m.note(it)},{fresh->analytics=JSONObject(fresh);historyFromSaved=false});analytics=JSONObject(result.first);historyFromSaved=result.second}catch(_:Exception){}finally{historyLoading=false}}
   // Read after the account's figures, so a signed-out learner's count comes from this phone and a
   // signed-in learner's adds only what is still queued.
-  m.read {localProgress=runCatching{m.repo.localProgress(onlyUnsynced=s.signedIn)}.getOrNull()}
+  m.read {localProgress=runCatching{m.repo.localProgress()}.getOrNull()}
   if(!s.signedIn){planLoading=false;recLoading=false;return@LaunchedEffect}
   m.read {mistakes=MistakeBook.load(m.repo)}
   m.read {try{val r=m.repo.cacheGetWaking("today",{m.note(it)},{fresh->plan=JSONObject(fresh);planFromSaved=false;noPlan=false});plan=JSONObject(r.first);planFromSaved=r.second;noPlan=false}catch(e:ApiFailure){if(e.code==404){noPlan=true;plan=null}else throw e}finally{planLoading=false}}

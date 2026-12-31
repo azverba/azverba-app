@@ -682,22 +682,16 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
      * What he finished on this phone, in the shape the screens already read: a streak and one entry
      * per day, the same two figures the server sends.
      *
-     * Signed out this is the only source, and it is the whole of his progress. Signed in it carries
-     * only the completions still waiting in the queue (`onlyUnsynced`), so a day he finished offline
-     * is counted once here and then once by the server after the queue drains - never both at the
-     * same time.
+     * Every completion made on this phone stays in here, drained or not. The screens merge these
+     * days with the account's days as a set of dates, so a day that is in both is still one day -
+     * and a day the server has not caught up with yet cannot disappear from the count in the
+     * meantime. Removing drained days here is what would make the number drop to zero for a moment
+     * after signing in, which reads as his work vanishing.
      */
-    suspend fun localProgress(onlyUnsynced: Boolean): JSONObject = withContext(Dispatchers.IO) {
-        val queued =
-            dao.pending(owner)
-                .filter { it.path.startsWith("lessons/") && it.path.endsWith("/complete") }
-                .map { it.path.removePrefix("lessons/").removeSuffix("/complete") }
-                .toSet()
+    suspend fun localProgress(): JSONObject = withContext(Dispatchers.IO) {
         val days = HashMap<String, Int>()
         for (row in dao.all(owner)) {
             if (!row.path.startsWith("lessons/")) continue
-            val lessonId = row.path.removePrefix("lessons/")
-            if (onlyUnsynced && lessonId !in queued) continue
             val j = runCatching { JSONObject(row.body) }.getOrNull() ?: continue
             if (!j.optBoolean("completed")) continue
             val at = j.optLong("completed_local_at", 0L)
@@ -761,9 +755,28 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
 suspend fun drainQueue(dao: LocalDao, owner: String, send: suspend (Pending) -> Unit): Int {
     var sent = 0
     for (p in dao.pending(owner)) {
-        send(p)
-        dao.remove(p.id)
-        sent++
+        try {
+            send(p)
+            dao.remove(p.id)
+            sent++
+        } catch (e: ApiFailure) {
+            val completion = p.path.startsWith("lessons/") && p.path.endsWith("/complete")
+            // A refusal that will not change by trying again (4xx, other than a dead session) leaves
+            // the queue so it cannot spin forever. It does not leave his count: the completion stays
+            // in the lesson's copy on this phone, still counted, because he did the work. A network
+            // failure or a 5xx is not a refusal - it stays queued and is sent again later.
+            if (!completion || e.code !in 400..499 || e.code == 401 || e.code == 403) throw e
+            val lessonPath = p.path.removeSuffix("/complete")
+            val current = dao.cached(owner, lessonPath)?.body
+            if (current != null) {
+                val j = runCatching { JSONObject(current) }.getOrNull()
+                if (j != null) {
+                    j.put("completion_refused", e.code)
+                    dao.save(Cached(owner, lessonPath, j.toString()))
+                }
+            }
+            dao.remove(p.id)
+        }
     }
     return sent
 }

@@ -10,7 +10,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.runBlocking
+import okhttp3.mockwebserver.Dispatcher
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
+import org.json.JSONObject
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -18,6 +25,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import retrofit2.Retrofit
 import java.io.File
 
 /**
@@ -147,5 +155,177 @@ class FirstFiveMinutesTest {
         val todayCount = textOf("one-thing-count")
         assertTrue("Today must show the completion he just made: '$todayCount'", todayCount.contains("1 this week"))
         shot("5-today-after-finishing")
+    }
+
+    /**
+     * Edge 1: the number must not dip when the queue drains.
+     *
+     * Signed out he earned "1 this week" on the phone. He signs in, the completion is sent, and the
+     * account's figures are fetched. If the account's answer has not caught up yet, the day must
+     * still be counted from the phone - the count is merged as a set of dates, so the same day in
+     * both places is one day, and a day missing from the account is not a day lost.
+     */
+    @Test
+    fun theCountHoldsWhileTheAccountHasNotCaughtUp() {
+        val s = AppState(ready = true, arabic = false)
+        val today = java.time.LocalDate.now().toString()
+        val accountBehind = JSONObject().put("streak", 0).put("activity", org.json.JSONArray())
+        val phone = JSONObject().put("streak", 1)
+            .put("activity", org.json.JSONArray().put(JSONObject().put("date", today).put("actions", 1)))
+        compose.setContent {
+            QEnglishTheme(dark = false, arabic = false) {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    androidx.compose.foundation.layout.Column {
+                        TodayCountLine(s, accountBehind, "behind", phone)
+                        // The same day in both places is still one day, not two.
+                        TodayCountLine(s, phone, "both", phone)
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        val behind = textOf("behind")
+        val both = textOf("both")
+        assertTrue("a day the account has not caught up with must still count: '$behind'", behind.contains("1 this week"))
+        assertTrue("the same day in both places must count once: '$both'", both.contains("1 this week"))
+    }
+
+    /**
+     * Edge 2: a refused completion leaves the queue but not his count.
+     *
+     * The drain posts the completion, the server refuses it with a 4xx that will not change by
+     * trying again, and the item must not spin in the queue forever - and must not take the day with
+     * it. A network failure or a 5xx is not a refusal: it stays queued and is retried.
+     */
+    @Test
+    fun aRefusedCompletionLeavesTheQueueAndKeepsTheDay() {
+        val server = MockWebServer()
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(r: RecordedRequest): MockResponse {
+                val path = r.requestUrl!!.encodedPath
+                return when {
+                    path.contains("auth/v1/token") ->
+                        MockResponse().setResponseCode(200).setHeader("Content-Type", "application/json")
+                            .setBody("""{"access_token":"synthetic-not-a-live-token","expires_in":3600,"user":{"id":"synthetic-first5"}}""")
+                    path.endsWith("/complete") ->
+                        MockResponse().setResponseCode(422).setHeader("Content-Type", "application/json")
+                            .setBody("""{"detail":"this lesson is not in the account's course"}""")
+                    else -> MockResponse().setResponseCode(503)
+                }
+            }
+        }
+        server.start()
+        try {
+            val repo = Repository(context)
+            val wire = Retrofit.Builder().baseUrl(server.url("/")).build().create(Wire::class.java)
+            fun set(k: String, v: Any) {
+                Repository::class.java.getDeclaredField(k).apply { isAccessible = true }.set(repo, v)
+            }
+            set("wire", wire)
+            set("auth", wire)
+            set("owner", "synthetic-first5")
+            set("signedIn", true)
+            set("session", JSONObject().put("access_token", "synthetic-not-a-live-token")
+                .put("expires_local", System.currentTimeMillis() + 3_600_000))
+            runBlocking {
+                repo.completeLessonLocally("synthetic-refused-lesson")
+                assertEquals("one completion is queued", 1, repo.queued())
+                // The drain is expected to come back without throwing: a refusal is handled, not
+                // raised into whatever screen happened to call sync.
+                repo.sync()
+                assertEquals("a refused completion must not stay in the queue", 0, repo.queued())
+                val progress = repo.localProgress()
+                val days = progress.optJSONArray("activity")!!.length()
+                assertEquals("the day he did the work must still be counted", 1, days)
+                assertEquals("and the streak with it", 1, progress.optInt("streak"))
+            }
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    /**
+     * The transition itself: he finishes signed out, then signs in, and the number does not move.
+     *
+     * The account's analytics answer here is deliberately behind - zero streak, no days - because
+     * that is the moment that used to zero the count: the queue drains, the day leaves the queue, and
+     * the account has not counted it yet. The day is still on the phone, so it is still counted.
+     */
+    @Test
+    fun signingInAfterFinishingDoesNotZeroTheCount() {
+        val server = MockWebServer()
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(r: RecordedRequest): MockResponse {
+                val path = r.requestUrl!!.encodedPath
+                val body = when {
+                    path.contains("auth/v1/token") ->
+                        """{"access_token":"synthetic-not-a-live-token","expires_in":3600,"user":{"id":"synthetic-first5"}}"""
+                    path == "/analytics" -> """{"streak":0,"activity":[]}"""
+                    path == "/today" -> """{"target_minutes":10,"actual_minutes":0,"activities":[]}"""
+                    path == "/recommendations" -> """{"has_assessment":true,"lessons":[]}"""
+                    path == "/learning-paths" -> """{"paths":[]}"""
+                    path == "/lessons" -> "[]"
+                    else -> null
+                }
+                return if (body == null) MockResponse().setResponseCode(503)
+                else MockResponse().setResponseCode(200).setHeader("Content-Type", "application/json").setBody(body)
+            }
+        }
+        server.start()
+        try {
+            val repo = Repository(context)
+            repo.networkAvailable = { false }
+            WelcomePrefs.finish(context)
+            val model = AppModel(repo)
+            val deadline = System.currentTimeMillis() + 15_000
+            while (System.currentTimeMillis() < deadline && !model.state.value.ready) {
+                idle()
+                Thread.sleep(20)
+            }
+            // One completion earned on this phone, in the state a learner leaves it in.
+            runBlocking { repo.completeLessonLocally("synthetic-first5-lesson") }
+            compose.setContent {
+                val base by model.state.collectAsState()
+                val s = base.copy(arabic = false, signedIn = base.signedIn)
+                QEnglishTheme(dark = false, arabic = false) {
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                        Home(model, s, initialRoute = "today")
+                    }
+                }
+            }
+            compose.waitForIdle()
+            compose.waitUntil(20_000) {
+                idle()
+                compose.onAllNodesWithTag("one-thing-count").fetchSemanticsNodes().isNotEmpty()
+            }
+            assertTrue(
+                "before signing in the phone's own count must be on screen: '${textOf("one-thing-count")}'",
+                textOf("one-thing-count").contains("1 this week"),
+            )
+            // Sign in the way the app signs in, with the account's figures still behind.
+            val wire = Retrofit.Builder().baseUrl(server.url("/")).build().create(Wire::class.java)
+            Repository::class.java.getDeclaredField("wire").apply { isAccessible = true }.set(repo, wire)
+            Repository::class.java.getDeclaredField("auth").apply { isAccessible = true }.set(repo, wire)
+            repo.networkAvailable = { true }
+            compose.runOnUiThread { model.login("synthetic@example.test", "not-a-real-password") }
+            compose.waitUntil(20_000) {
+                idle()
+                model.state.value.signedIn
+            }
+            // Watch the figure across the transition: it must exist and must not read zero.
+            val seen = mutableListOf<String>()
+            repeat(30) {
+                Thread.sleep(40)
+                compose.waitForIdle()
+                idle()
+                if (compose.onAllNodesWithTag("one-thing-count").fetchSemanticsNodes().isNotEmpty())
+                    seen.add(textOf("one-thing-count"))
+            }
+            assertTrue("the count must not disappear after signing in: $seen", seen.isNotEmpty())
+            assertTrue("the count must never read zero for a day he finished: $seen", seen.none { it.contains("0 this week") })
+            assertTrue("the day he finished must still be counted after signing in: $seen", seen.any { it.contains("1 this week") })
+        } finally {
+            server.shutdown()
+        }
     }
 }

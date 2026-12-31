@@ -278,7 +278,7 @@ fun Lesson(m: AppModel, s: AppState, id: String) {
         return
     }
     LaunchedEffect(id) {
-        m.read { localProgress = runCatching { m.repo.localProgress(onlyUnsynced = s.signedIn) }.getOrNull() }
+        m.read { localProgress = runCatching { m.repo.localProgress() }.getOrNull() }
     }
     LaunchedEffect(id, l.optBoolean("completed")) {
         if (!l.optBoolean("completed") || analytics != null) return@LaunchedEffect
@@ -679,7 +679,7 @@ fun Lesson(m: AppModel, s: AppState, id: String) {
             analytics = try {
                 JSONObject(m.repo.cacheGetWaking("analytics", { m.note(it) }, { fresh -> analytics = JSONObject(fresh) }).first)
             } catch (e: Exception) { analytics }
-            localProgress = runCatching { m.repo.localProgress(onlyUnsynced = s.signedIn) }.getOrNull()
+            localProgress = runCatching { m.repo.localProgress() }.getOrNull()
         }
     }
     if (l.optBoolean("completed")) TodayCountLine(s, analytics, "lesson-count", localProgress)
