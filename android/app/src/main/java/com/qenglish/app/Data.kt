@@ -702,7 +702,7 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
             }.getOrDefault(false)
         val confirmed =
             if (accountCounts) runCatching {
-                JSONObject(dao.cached(owner, "lessons")?.body ?: "[]").objects()
+                JSONArray(dao.cached(owner, "lessons")?.body ?: "[]").objects()
                     .filter { it.optBoolean("completed") }
                     .map { it.s("id") }
                     .toSet()
