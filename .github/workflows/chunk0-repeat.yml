@@ -1,0 +1,80 @@
+name: chunk 0 repeat
+
+# THROWAWAY. Runs the real chunk 0 class set, exactly as the acceptance workflow runs it, three
+# times in a row on one otherwise idle runner, so "fails only when it shares the machine" can be
+# told apart from "fails on its own". Not part of the gate, not for merging.
+on:
+  push:
+    branches: [measure-arrow-flake]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repeat:
+    name: Chunk 0, three times, alone
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      QE_TEST_HEAP: 2g
+      QE_FORK_EVERY: "8"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache the Robolectric Android jar
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-android-all-14-robolectric-10818077-i7
+      - name: Pre-fetch the Robolectric Android jar, retried
+        run: |
+          set -euo pipefail
+          V=14-robolectric-10818077-i7
+          JAR=android-all-instrumented-$V.jar
+          D="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$V"
+          mkdir -p "$D"
+          if [ -s "$D/$JAR" ]; then echo "already present"; else
+            for i in 1 2 3 4 5 6; do
+              for base in https://maven-central.storage-download.googleapis.com/maven2 https://repo1.maven.org/maven2; do
+                if curl -fsSL --retry 2 --retry-delay 3 --max-time 240 -o "$D/$JAR.part" "$base/org/robolectric/android-all-instrumented/$V/$JAR"; then
+                  mv "$D/$JAR.part" "$D/$JAR"; echo "fetched from $base on attempt $i"; break 2
+                fi
+                echo "attempt $i failed on $base"; rm -f "$D/$JAR.part"
+              done
+              sleep 15
+            done
+          fi
+          test -s "$D/$JAR"
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
+      - name: Prepare Android SDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          if [ ! -d "$SDK/platforms/android-35" ]; then
+            yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-chunk0-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-chunk0-
+      - name: Chunk 0, three times
+        run: |
+          set -uo pipefail
+          pass=0; fail=0
+          for i in 1 2 3; do
+            rm -rf android/app/build/test-results/testDebugUnitTest android/app/build/reports/tests/testDebugUnitTest
+            if bash android/ci/run-test-chunk.sh 0 4 > "/tmp/chunk0-$i.log" 2>&1; then
+              pass=$((pass+1)); echo "chunk 0 attempt $i: pass"; tail -1 "/tmp/chunk0-$i.log"
+            else
+              fail=$((fail+1)); echo "chunk 0 attempt $i: FAIL"
+              grep -E 'FAILED$|tests completed|chunk 0/4:' "/tmp/chunk0-$i.log" | tail -8
+            fi
+          done
+          echo "CHUNK 0 REPEAT: ${pass} passed, ${fail} failed of 3"
