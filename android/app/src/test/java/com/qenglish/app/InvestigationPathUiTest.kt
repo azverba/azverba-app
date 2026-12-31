@@ -55,7 +55,10 @@ class InvestigationPathUiTest {
   compose.waitUntil(10000){runBlocking{runCatching{JSONObject(repo.draft(storage)).a("steps").getJSONObject(0).s("text").isNotBlank()}.getOrDefault(false)}}
   compose.onNodeWithText("Keep first snapshot").performScrollTo().assertIsEnabled().performClick()
   compose.waitUntil(10000){runBlocking{runCatching{JSONObject(repo.draft(storage)).a("steps").getJSONObject(0).a("snapshots").length()==1}.getOrDefault(false)}}
-  compose.onNodeWithText("Compare model after first snapshot").performScrollTo().assertIsEnabled().performClick();compose.onNodeWithText("One possible response, not a grade").performScrollTo().assertExists();shot("path-model-en")
+  compose.onNodeWithText("Compare model after first snapshot").performScrollTo().assertIsEnabled().performClick()
+  // The panel appears on the next recomposition, not on the click: wait for it, then assert as before.
+  compose.waitUntil(10_000){compose.onAllNodesWithText("One possible response, not a grade").fetchSemanticsNodes().isNotEmpty()}
+  compose.onNodeWithText("One possible response, not a grade").performScrollTo().assertExists();shot("path-model-en")
   compose.onNodeWithTag("path-choice:q1:0").performScrollTo().performClick();compose.onNodeWithText("Check supplied choices").performScrollTo().performClick()
   compose.onNodeWithTag("path-draft").performScrollTo().performTextReplacement(c.s("model")+" Updated.")
   compose.onNodeWithTag("path-reflection").performScrollTo().performTextInput("I corrected the sample scope and decision status.")
