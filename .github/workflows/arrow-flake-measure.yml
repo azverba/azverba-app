@@ -1,0 +1,91 @@
+name: arrow flake measure
+
+# THROWAWAY. Measures one test class's failure rate by running it repeatedly on one runner, so a
+# flaky test can be described with a number instead of "it passed the second time". Not part of the
+# gate, not for merging.
+on:
+  push:
+    branches: [measure-arrow-flake]
+  workflow_dispatch:
+    inputs:
+      iterations:
+        description: 'How many times to run the one test class'
+        required: false
+        default: '30'
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    name: Measure the test class
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      QE_TEST_HEAP: 2g
+      QE_FORK_EVERY: "8"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache the Robolectric Android jar
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-android-all-14-robolectric-10818077-i7
+      - name: Pre-fetch the Robolectric Android jar, retried
+        run: |
+          set -euo pipefail
+          V=14-robolectric-10818077-i7
+          JAR=android-all-instrumented-$V.jar
+          D="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$V"
+          mkdir -p "$D"
+          if [ -s "$D/$JAR" ]; then echo "already present"; else
+            for i in 1 2 3 4 5 6; do
+              for base in https://maven-central.storage-download.googleapis.com/maven2 https://repo1.maven.org/maven2; do
+                if curl -fsSL --retry 2 --retry-delay 3 --max-time 240 -o "$D/$JAR.part" "$base/org/robolectric/android-all-instrumented/$V/$JAR"; then
+                  mv "$D/$JAR.part" "$D/$JAR"; echo "fetched from $base on attempt $i"; break 2
+                fi
+                echo "attempt $i failed on $base"; rm -f "$D/$JAR.part"
+              done
+              sleep 15
+            done
+          fi
+          test -s "$D/$JAR"
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
+      - name: Prepare Android SDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          if [ ! -d "$SDK/platforms/android-35" ]; then
+            yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-arrow-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-arrow-
+      - name: Run the class, repeatedly
+        working-directory: android
+        run: |
+          set -uo pipefail
+          chmod +x gradlew
+          TEST='com.qenglish.app.FirstFiveMinutesTest'
+          ./gradlew :app:testDebugUnitTest --tests "$TEST" -Dorg.gradle.jvmargs=-Xmx2g > /tmp/first.log 2>&1 \
+            && echo "first run: pass" || { echo "first run: FAIL (compile or test)"; tail -40 /tmp/first.log; }
+          pass=0; fail=0
+          ITER="${{ github.event.inputs.iterations }}"; ITER="${ITER:-30}"
+          for i in $(seq 1 "$ITER"); do
+            rm -rf app/build/test-results/testDebugUnitTest app/build/reports/tests/testDebugUnitTest
+            if ./gradlew :app:testDebugUnitTest --tests "$TEST" -Dorg.gradle.jvmargs=-Xmx2g > "/tmp/run-$i.log" 2>&1; then
+              pass=$((pass+1)); echo "run $i: pass"
+            else
+              fail=$((fail+1)); echo "run $i: FAIL"
+              grep -m3 -E 'FAILED$|AssertionError|ComposeTimeoutException|Failed to inject' "/tmp/run-$i.log" || true
+            fi
+          done
+          echo "CLASS FLAKE MEASURE: ${pass} passed, ${fail} failed of $((pass+fail))"
