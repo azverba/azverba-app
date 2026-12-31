@@ -5,11 +5,19 @@
 #   the app or the checks broke    -> exit 1, a plain error
 #   the provider refused for quota -> one retry after a wait, then exit 1 with an annotation
 #                                     that says the refusal was quota and nothing was proven
-#   production is not the commit   -> exit 1 before any check runs, saying what is live instead,
-#   this run names                    because a result here would describe a different build
+#   production is not this commit  -> on a dispatch that names a commit: exit 1 before any check
+#                                     runs, saying what is live instead, because a result here
+#                                     would describe a different build
+#   production is not on main      -> exit 1 before any check runs: a build that is not in main's
+#                                     history is not this project's production
 #
 # Whatever happens, the run reports the commit production actually served, so a green run names the
 # build it proved and never leaves the reader guessing.
+#
+# What a green here means, and all it means: the real provider answered this prompt with a payload we
+# accept, on the build production was serving at that moment. It is not "this commit is verified",
+# and when the served build is not the commit the run is attached to, the run says so in an
+# annotation rather than letting the check's name do the overstating.
 #
 # A quota refusal must never read as success, and must never read as a broken feature either:
 # the free tier is shared with real learners, and a busy day here is not a code defect.
@@ -19,11 +27,48 @@ set -uo pipefail
 
 MARKERS="${1:-free or live}"
 LOG=/tmp/e2e.log
+# The live invocation keeps its own log: counting from the combined one let the free run's "N passed"
+# stand in for live checks that never ran, which is the overstatement this is meant to stop.
+LIVE_LOG=/tmp/e2e-live.log
 
 run_once() {
   # tee keeps the log the workflow prints; PIPESTATUS[0] is pytest's own exit code.
+  #
+  # The live checks run as their own invocation when the selection includes them, so the log can say
+  # how many checks actually went to the real provider. Selected together with the free ones, a
+  # skipped live test sat next to a passing free test and the run read as green: a green that could
+  # be a skip is the same defect as a check that cannot fail.
+  if [ "$MARKERS" = "free or live" ]; then
+    python -m pytest backend/tests/e2e/test_production_ai.py -q -rs -m "free" 2>&1 | tee "$LOG"
+    local rc="${PIPESTATUS[0]}"
+    [ "$rc" -ne 0 ] && return "$rc"
+    rm -f "$LIVE_LOG"
+    python -m pytest backend/tests/e2e/test_production_ai.py -q -rs -m "live" 2>&1 | tee -a "$LOG" "$LIVE_LOG"
+    return "${PIPESTATUS[0]}"
+  fi
   python -m pytest backend/tests/e2e/test_production_ai.py -q -rs -m "$MARKERS" 2>&1 | tee "$LOG"
   return "${PIPESTATUS[0]}"
+}
+
+live_proof() {
+  # What the run is allowed to claim: how many live checks went to the real provider and passed.
+  # Nothing here counts a skip as a pass.
+  [ "$MARKERS" = "free or live" ] || return 0
+  local passed
+  passed=$(grep -oE '[0-9]+ passed' "$LIVE_LOG" 2>/dev/null | tail -1 | grep -oE '[0-9]+')
+  if [ -z "$passed" ] || [ "$passed" -lt 1 ]; then
+    echo "::error::No live AI check ran against the real provider: the run reported no passing live test. A free check passing is not that. This run proves nothing about the provider."
+    return 1
+  fi
+  if grep -qE '[0-9]+ skipped' "$LIVE_LOG" 2>/dev/null; then
+    echo "::error::A live AI check was skipped ($(grep -oE '[0-9]+ skipped' "$LIVE_LOG" | tail -1)). A skip is not a pass: this run cannot claim the provider answered. Check the credentials and re-run."
+    return 1
+  fi
+  echo "live AI checks that ran against the real provider and passed: ${passed}"
+  if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+    echo "- live AI checks that ran against the real provider and passed: ${passed}" >> "$GITHUB_STEP_SUMMARY"
+  fi
+  return 0
 }
 
 quota_refused() {
@@ -36,14 +81,13 @@ passed_something() {
 }
 
 BASE_URL="${E2E_BASE_URL:-https://qenglish-api.onrender.com}"
-# GitHub sets GITHUB_EVENT_NAME and GITHUB_SHA on every step, so a push run knows the commit it is
-# meant to be testing without the workflow having to pass it. E2E_EXPECT_COMMIT overrides it for a
-# hand-run. A pull request, the nightly and a manual dispatch do not wait: their commit is not meant
-# to be live, and waiting would only turn a real answer into a timeout.
+# A run demands one specific commit only when it is told which: E2E_EXPECT_COMMIT, set by a hand-run
+# that is checking a deploy it just made. Everything else tests what production actually serves and
+# names it, which is what a push to main needs: deploys are gated now, so a push is not live when the
+# run starts and may not be live for a while. Demanding the pushed commit here made every merge that
+# touches AI code unshippable: the gate failed the live check because the deploy had not happened,
+# and the deploy could not happen because the gate was red.
 EXPECT="${E2E_EXPECT_COMMIT:-}"
-if [ -z "$EXPECT" ] && [ "${GITHUB_EVENT_NAME:-}" = "push" ]; then
-  EXPECT="${GITHUB_SHA:-}"
-fi
 WAIT_SECONDS="${E2E_WAIT_SECONDS:-600}"
 
 live_commit() {
@@ -86,6 +130,26 @@ if [ -n "$EXPECT" ]; then
     exit 1
   fi
   echo "Production is serving ${LIVE_COMMIT}, the commit this run names."
+else
+  # No commit was demanded, so this run proves what is actually deployed. It is not a licence to
+  # test anything: what is live has to belong to main's history, or the answer describes a build
+  # this project never shipped.
+  if [ -z "$LIVE_COMMIT" ]; then
+    echo "::error::Production did not report a commit at /health, so this run cannot say what it tested. No check was run."
+    exit 1
+  fi
+  TARGET="$(git rev-parse --verify -q origin/main || git rev-parse HEAD)"
+  if ! git merge-base --is-ancestor "$LIVE_COMMIT" "$TARGET" 2>/dev/null; then
+    echo "::error::Production is serving ${LIVE_COMMIT}, which is not in main's history (checked against ${TARGET}). That is not this project's production build, so no check was run. Fetch main's history (checkout fetch-depth: 0) or deploy main, then re-run."
+    exit 1
+  fi
+  echo "Production is serving ${LIVE_COMMIT}, which is on main; this run tests that build and names it."
+  # The green lands on the pushed commit, whoever's build was tested. If those are not the same, say
+  # so where the check is read, or "Live AI checks: success" on that commit reads as "this commit was
+  # verified live", which is exactly what it does not mean.
+  if ! matches "${LIVE_COMMIT}" "${GITHUB_SHA:-}"; then
+    echo "::warning::This run tested ${LIVE_COMMIT}, the build production is serving, not ${GITHUB_SHA:-the pushed commit}. The green on this commit means the live build is healthy and belongs to main; it does not mean this commit was deployed or tested live."
+  fi
 fi
 
 # The commit that was actually tested, in the log and on the run page.
@@ -96,6 +160,7 @@ fi
 
 if run_once; then
   if passed_something; then
+    live_proof || exit 1
     exit 0
   fi
   echo "::error::No live check passed. The suite skipped or never started, and a silent skip is not health."
@@ -106,6 +171,7 @@ if quota_refused; then
   echo "::warning::The AI provider refused this run for quota (429). Waiting 120s and trying once more."
   sleep 120
   if run_once && passed_something; then
+    live_proof || exit 1
     exit 0
   fi
   if quota_refused; then
