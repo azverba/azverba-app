@@ -188,70 +188,93 @@ class LearnProgressCopyTest {
     }
 
     /**
-     * What this proves when it is annotated: after a learner signs in mid-screen, the library asks
-     * the server again instead of keeping the copy it already had on screen.
+     * After a learner signs in mid-screen, the library asks the account's endpoints and draws what
+     * comes back, without leaving the screen.
      *
-     * NOT ANNOTATED, deliberately, and annotating it is not the fix. Enabled on 2026-12-30 it ran
-     * for the first time and failed, and the failure is more specific than the hang it was skipped
-     * for on 2026-12-22: the sign-in itself landed - the wait for it passed with signedIn=true,
-     * session=SignedIn, stateSignedIn=true - and then the library never asked the server again. It
-     * timed out after 20s on `wanted=one-more-server-request signedIn=true requests=1 before=1`
-     * with the library on screen. So the test is red on a real question about the product: does the
-     * library reload after a sign-in, or does it keep the copy it already drew? That is an item of
-     * its own; it is not a flaky wait and it is not fixed by pumping the looper.
-     *
-     * This is not evidence that the product fails for a real learner either: on 22 December a real
-     * browser signed in to the deployed app, the app called /recommendations, and the plan and next
-     * step rendered. What is unknown is the in-app sign-in path inside this runner.
-     *
-     * Substitute check while it stays unannotated: whenever this screen or the sign-in flow changes,
-     * a person signs in on the deployed app and confirms the library updates without navigating
-     * away. That behaviour is covered by hand, not by CI, and this skip is not a green.
+     * The old version of this test could not answer that question. It counted requests on the test
+     * server, but only `auth` was pointed at that server: the repository's own `wire` still pointed
+     * at the deployed API, so the sign-in POST was counted and the reload the app then made went
+     * somewhere the counter could not see. `requests=1 before=1` was that blind spot, not the app
+     * keeping a stale copy. The app does reload - `Lessons` has `LaunchedEffect(s.signedIn) { load() }`
+     * and `cacheGet` calls the server whenever `signedIn` is true - so this is the reload asserted
+     * the way the app actually performs it.
      */
-    fun theLibraryLoadsAgainWhenTheLearnerSignsIn() {
-        // A first run can compose the screen before the session is restored; the copy built into
-        // the app must not be what the learner is left with once the account is there.
-        // Mounted directly, the way the offline reading test mounts its screen: the shell around
-        // it has its own route and session state, and this test is about the library's own reload.
+    @Test
+    fun theLibraryAsksTheServerAgainAfterASignIn() {
+        // The repository's data calls go to the test server too, so "did the screen ask again" is a
+        // question this test can answer.
+        set("wire", wire)
+        val paths = java.util.Collections.synchronizedList(mutableListOf<String>())
+        server.dispatcher =
+            object : Dispatcher() {
+                override fun dispatch(r: RecordedRequest): MockResponse {
+                    val path = r.requestUrl!!.encodedPath
+                    paths.add(path)
+                    return when {
+                        path.contains("auth/v1/token") ->
+                            MockResponse()
+                                .setResponseCode(200)
+                                .setHeader("Content-Type", "application/json")
+                                .setBody(
+                                    "{\"access_token\":\"synthetic-not-a-live-token\",\"expires_in\":3600," +
+                                        "\"user\":{\"id\":\"synthetic-learn-copy\"}}",
+                                )
+                        path == "/lessons" ->
+                            MockResponse()
+                                .setResponseCode(200)
+                                .setHeader("Content-Type", "application/json")
+                                .setBody(
+                                    """[{"id":"synthetic-lesson","title":"The account's own lesson",
+                                    "title_ar":"","cefr":"B1","minutes":10,"path":"","module_title":"Account module",
+                                    "objective":"Drawn from the account, not from the bundle.","objective_ar":"",
+                                    "completed":false,"module_final":false,"progress_unavailable":false,
+                                    "completion_state":"not_started"}]""",
+                                )
+                        path == "/learning-paths" ->
+                            MockResponse()
+                                .setResponseCode(200)
+                                .setHeader("Content-Type", "application/json")
+                                .setBody("""{"paths":[]}""")
+                        path == "/recommendations" ->
+                            MockResponse()
+                                .setResponseCode(200)
+                                .setHeader("Content-Type", "application/json")
+                                .setBody("""{"has_assessment":false,"lessons":[]}""")
+                        else ->
+                            MockResponse()
+                                .setResponseCode(503)
+                                .setHeader("Content-Type", "application/json")
+                                .setBody("""{"detail":"synthetic outage"}""")
+                    }
+                }
+            }
         showLearn(deviceHasNetwork = true, signedInNow = false, direct = true)
         compose.waitForIdle()
-        // Signed in the way the app signs in, not by writing the repo's fields: the same call the
-        // sign-in screen makes, so the same state and the same owner land as they do in the app.
+        // Signed out there is no account to read, so the account's endpoints are not called at all.
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        assertTrue(
+            "signed out the screen must not call the account's endpoints: $paths",
+            paths.none { it == "/lessons" || it == "/recommendations" },
+        )
         compose.runOnUiThread { model.login("synthetic@example.test", "not-a-real-password") }
-        try {
-            compose.waitUntil(20_000) {
+        compose.waitUntil(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             model.state.value.signedIn
         }
-        } catch (e: Throwable) {
-            throw AssertionError(
-                "AWAIT-FAIL sign-in-never-landed requests=" + server.requestCount +
-                    " error=" + model.state.value.error + " busy=" + model.state.value.busy +
-                    " repo=" + repo.signedIn,
-                e,
-            )
+        // The reload, on the same screen: the account's lessons are asked for and the answer is drawn.
+        compose.waitUntil(20_000) {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            paths.contains("/lessons")
         }
-        val before = server.requestCount
-        try {
-            compose.waitUntil(20_000) {
-                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-                server.requestCount > before
-            }
-        } catch (e: Throwable) {
-            throw AssertionError(
-                "AWAIT-FAIL wanted=one-more-server-request signedIn=" + repo.signedIn +
-                    " requests=" + server.requestCount + " before=" + before +
-                    " stateFlag=" + signedInState.value + " session=" + model.state.value.session +
-                    " stateSignedIn=" + model.state.value.signedIn +
-                    " libraryOnScreen=" + (count("Your learning library") > 0) + " tree=" +
-                    runCatching { compose.onRoot().printToString(8) }.getOrDefault("no tree"),
-                e,
-            )
+        compose.waitUntil(20_000) {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            paths.contains("/recommendations")
         }
-        assertTrue(
-            "signing in must ask the server again, not keep the packaged copy",
-            server.requestCount > before,
-        )
+        // The screen redrew from the account's answer rather than the copy it already had: the
+        // diagnostic panel only exists when a recommendation came back, and signed out there was
+        // none.
+        waitForText("Start with your diagnostic")
+        assertEquals(0, count("could not be loaded just now"))
     }
 
     /**
