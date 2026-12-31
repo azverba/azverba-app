@@ -240,7 +240,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     # Write, because this job pushes its screenshots to an acceptance-shots-<run> branch. Nothing else
-    # in it needs write, and it holds no repository secret beyond the provider key.
+    # in it needs write, and it holds no repository secret at all: the grader is scripted locally and
+    # the sign-in uses the app's public anon key.
     permissions:
       contents: write
     services:
@@ -283,16 +284,30 @@ jobs:
           QE_DB_URL: postgresql://postgres:postgres@127.0.0.1:5432/qenglish_gate
           SUPABASE_URL: https://xduwtuqoavzthltcodmw.supabase.co
           SUPABASE_JWKS_URL: https://xduwtuqoavzthltcodmw.supabase.co/auth/v1/.well-known/jwks.json
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           set -euo pipefail
-          # The writing check is graded by a provider, and the gate is not allowed to pretend
-          # otherwise: with no key the run stops here, by name, instead of failing later as an app
-          # that "did not finish". There is no mock fallback in this job.
-          if [ -z "${GROQ_API_KEY:-}" ]; then
-            echo "::error::gate: GROQ_API_KEY is not set on this repository, so the writing check has no grader and this gate cannot pass. Add the secret; no mock fallback is used here."
-            exit 1
-          fi
+          # The writing check is graded by a scripted stand-in, not by a real provider, so a deploy
+          # does not depend on a third party's uptime. On 31 December a provider 503 turned this gate
+          # red with "provider_failed" minutes after the same code passed the same suite, which is a
+          # gate reporting the provider's day and not ours.
+          #
+          # The stand-in grades through the same route, the same prompt and the same parsing the real
+          # provider goes through, and it can also fail on demand, which is how the app's own
+          # provider-failure branch is tested on a device. What it cannot prove is that the real model
+          # still returns a payload our validator accepts: that is the live AI checks
+          # (.github/workflows/ai-e2e.yml), which are loud when red and are not required for a deploy.
+          #
+          # One external dependency stays in this job, named rather than hidden: the sign-in step below
+          # creates a throwaway account against the live Supabase project and the backend verifies its
+          # token against that project's JWKS. Removing it means pointing the gate build at a local
+          # auth stub, which is a separate change with its own review.
+          nohup python3 scripts/stub_ai_provider.py --port 9100 > stub.log 2>&1 &
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:9100/__stats > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          echo "scripted grader: $(curl -fsS http://127.0.0.1:9100/__stats)"
+          echo "QE_STUB=http://127.0.0.1:9100" >> "$GITHUB_ENV"
           pip install -r backend/requirements.txt
           # APP_ENV=test would skip the schema load at startup, so the schema is loaded here, by
           # hand, from the same two sources the backend suite uses.
@@ -366,10 +381,10 @@ jobs:
             DATABASE_URL="$QE_DB_URL" \
             SUPABASE_URL="$SUPABASE_URL" \
             SUPABASE_JWKS_URL="$SUPABASE_JWKS_URL" \
-            AI_PROVIDERS=groq \
-            AI_MODEL=openai/gpt-oss-120b \
+            AI_BASE_URL=http://127.0.0.1:9100/v1 \
+            AI_API_KEY=stub-not-a-secret \
+            AI_MODEL=stub-grader \
             AI_FREE_TIER_ONLY=true \
-            GROQ_API_KEY="$GROQ_API_KEY" \
             AI_MONTHLY_BUDGET_USD=0.50 \
             AI_USER_MONTHLY_BUDGET_USD=0.05 \
             AI_DAILY_REQUESTS=50 \
@@ -1099,6 +1114,9 @@ jobs:
             # and read first, so the gate writes a real answer to that task, waits for the verdict and the
             # one correction, and only then completes the lesson.
             say "== the lesson's writing step: answer the task, then have it read"
+            # The scripted answer starts over here, so the learner's first check comes back "partly"
+            # with one correction and the gate walks the real path: apply the one fix, check again.
+            curl -fsS -X POST "$QE_STUB/__mode" -d '{"mode":"grade","reset":true}' > /dev/null
             wrote=""
             for _ in $(seq 1 40); do
               if [ "$(on_screen "Write it here")" = "yes" ]; then wrote=yes; break; fi
@@ -1230,6 +1248,86 @@ jobs:
               if [ -z "$stopped" ] && [ "$verdict" != "You did the task." ]; then
                 fail "the writing check never read the answer as done (last verdict: ${verdict:-none})"
               fi
+
+              # ------------------------------------------------------------------ the provider outage
+              # The app's failure branch, which until now was the one path nothing tested on a device:
+              # a real provider 503 used to arrive here as a broken gate, so the app's own handling of
+              # it was never exercised. The grader is switched to fail, the learner checks again, and
+              # the gate asserts what the app promises: it says the check did not finish, it keeps the
+              # sentence as needs-review, and it completes nothing on an answer nobody read.
+              say "== the provider outage: say so, keep the sentence, complete nothing"
+              curl -fsS -X POST "$QE_STUB/__mode" -d '{"mode":"fail"}' > /dev/null
+              say "the scripted grader is set to fail every request"
+              down=""
+              for _ in $(seq 1 10); do
+                if tap_node "Check it again"; then down=yes; break; fi
+                if tap_node "Check my sentence"; then down=yes; break; fi
+                scroll_down
+              done
+              if [ -z "$down" ]; then
+                fail "the check button was not on screen after a good verdict, so the outage pass never ran"
+              fi
+              outage=""
+              # The message is rendered under the verdict, which can sit below the fold, so the page
+              # is scrolled as well as read: looking only at the viewport is how a message that
+              # exists reads as a message that never appeared.
+              for _ in $(seq 1 40); do
+                if [ "$(on_screen "The check did not finish")" = "yes" ]; then outage=yes; break; fi
+                if [ "$(on_screen "Reading your sentence")" = "yes" ]; then sleep 2; continue; fi
+                scroll_down
+                sleep 1
+              done
+              adb logcat -d -v threadtime >"outage-logcat.txt" 2>&1 || true
+              if [ -z "$outage" ]; then
+                shot "11b-outage-no-message-en"
+                fail "with the grader down the app showed no failure message: it must tell the learner the check did not finish and that the sentence is safe"
+              fi
+              say "the app reported the outage"
+              shot "11b-lesson-provider-down-en"
+              # The promise is kept where it is made, not only on screen: the sentence is stored as
+              # needs-review, and no lesson was completed on an answer nobody graded.
+              REVIEW=$(psql "$QE_DB_URL" -At -c "select count(*) from quiz_results where client_id like 'lesson-transfer:%' and coalesce(response->>'graded','true')='false' and coalesce(response->>'needs_review','false')='true'")
+              COMPLETED=$(psql "$QE_DB_URL" -At -c "select count(*) from quiz_results where client_id like 'lesson-complete:%'")
+              say "during the outage: ${REVIEW} answer(s) stored as needs-review, ${COMPLETED} lesson(s) completed"
+              case "${REVIEW:-x}" in
+                ''|*[!0-9]*) fail "the outage answer could not be read from the database, so its promise was not checked" ;;
+              esac
+              if [ "${REVIEW}" -lt 1 ]; then
+                fail "the outage was reported on screen but the sentence was not stored as needs-review"
+              fi
+              if [ "${COMPLETED}" -ne 0 ]; then
+                fail "a lesson was completed while the grader was down (${COMPLETED} completion row(s)): an unread answer closed a lesson"
+              fi
+              # And it recovers: the grader comes back, the learner checks again, and the same answer is
+              # read as done. A failure that leaves the check stuck would be its own defect.
+              curl -fsS -X POST "$QE_STUB/__mode" -d '{"mode":"grade"}' > /dev/null
+              say "the scripted grader is set to grade again"
+              back=""
+              for _ in $(seq 1 10); do
+                if tap_node "Check it again"; then back=yes; break; fi
+                if tap_node "Check my sentence"; then back=yes; break; fi
+                scroll_down
+              done
+              if [ -z "$back" ]; then fail "the check button was not on screen after the outage, so the retry was never tried"; fi
+              recovered=""
+              for _ in $(seq 1 40); do
+                if [ "$(on_screen "You did the task.")" = "yes" ]; then recovered=yes; break; fi
+                if [ "$(on_screen "Reading your sentence")" = "yes" ]; then sleep 2; continue; fi
+                sleep 2
+              done
+              if [ -z "$recovered" ]; then
+                shot "11c-outage-no-recovery-en"
+                fail "after the grader came back the check did not read the answer as done, so a provider failure leaves the learner stuck"
+              fi
+              LEFT=$(psql "$QE_DB_URL" -At -c "select count(*) from quiz_results where client_id like 'lesson-transfer:%' and coalesce(response->>'graded','true')='false'")
+              say "after the recovery: ${LEFT} ungraded answer(s) left"
+              case "${LEFT:-x}" in
+                ''|*[!0-9]*) fail "the recovered grade could not be read from the database" ;;
+              esac
+              if [ "${LEFT}" -ne 0 ]; then
+                fail "the retry after the outage did not replace the needs-review answer with a real grade (${LEFT} left)"
+              fi
+              say "the outage pass: reported, kept, nothing completed, recovered"
             else
               fail "the lesson never showed its 'Write it here' field"
             fi
@@ -1396,6 +1494,9 @@ jobs:
       - name: Run the gate on a clean emulator
         env:
           SHA: ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }}
+          # The outage pass reads the database directly: the promise it checks is kept on the server,
+          # not on the screen, and a screen-only check would pass on a message with nothing behind it.
+          QE_DB_URL: postgresql://postgres:postgres@127.0.0.1:5432/qenglish_gate
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -1453,14 +1554,38 @@ jobs:
             fail_class "no request reached a writing route, so the writing check never asked for a grade; the gate cannot pass on that" no_ai_call
           fi
 
+          # The grader's own count, which is what the ledger is now measured against. It is a local
+          # process, so this is the number of provider attempts that actually happened, including the
+          # failures this gate injected on purpose.
+          STATS=$(curl -fsS "$QE_STUB/__stats" 2>/dev/null)
+          REACHED=$(printf '%s' "$STATS" | python3 -c 'import json,sys; print(json.load(sys.stdin)["requests"])' 2>/dev/null)
+          INJECTED=$(printf '%s' "$STATS" | python3 -c 'import json,sys; print(json.load(sys.stdin)["failures"])' 2>/dev/null)
+          for pair in "REACHED:$REACHED" "INJECTED:$INJECTED"; do
+            case "${pair#*:}" in
+              ''|*[!0-9]*) fail_class "the scripted grader's own count could not be read (${pair%%:*} is '${pair#*:}'), so the run cannot be accounted for" ledger_unavailable ;;
+            esac
+          done
+          echo "SCRIPTED GRADER: ${REACHED} request(s), ${INJECTED} failure(s) injected, stats ${STATS}"
+          if [ "${REACHED}" -eq 0 ]; then
+            fail_class "no request reached the grader, so the writing check never asked for a grade" no_ai_call
+          fi
+          if [ "${INJECTED}" -lt 1 ]; then
+            fail_class "the outage pass never reached the grader, so the app's provider-failure branch was not tested" failure_pass_missing
+          fi
+          if [ "${ROWS}" -ne "${REACHED}" ]; then
+            fail_class "the ledger holds ${ROWS} rows for ${REACHED} request(s) that reached the grader: an attempt went unrecorded, or one was recorded twice" ledger_mismatch
+          fi
+
           CLASS=""
           if grep -qE "Monthly AI budget|daily AI request budget|monthly AI request budget|Your monthly AI budget" uvicorn.log 2>/dev/null; then
             CLASS="cap_exhausted"
             echo "The AI cap refused a call: $(grep -oE '(Monthly AI budget[^.]*|daily AI request budget[^.]*|monthly AI request budget[^.]*|Your monthly AI budget[^.]*)' uvicorn.log | head -1)"
             echo "This is a cap, not a provider fault and not the app. The local database is fresh each run, so a per-user cap will not recur on the next run; a project cap has to be raised deliberately, and this run does not route around it."
-          elif [ "${FAILED}" -ne 0 ]; then
+          elif [ "${FAILED}" -ne "${INJECTED}" ]; then
             CLASS="provider_failed"
-            echo "The provider refused or errored ${FAILED} attempt(s): $(psql "$QE_DB_URL" -At -c "select coalesce(string_agg(distinct error, ' | '), '') from ai_usage where not ok" 2>/dev/null | head -c 400)"
+            echo "The ledger holds ${FAILED} failed attempt(s) but this gate injected ${INJECTED}: the extra ones were not ours: $(psql "$QE_DB_URL" -At -c "select coalesce(string_agg(distinct error, ' | '), '') from ai_usage where not ok" 2>/dev/null | head -c 400)"
+          else
+            echo "The ${INJECTED} failed attempt(s) in the ledger are the ones the outage pass injected, and no others."
           fi
 
           if [ "${ROWS}" -gt "${AI_CALL_CEILING}" ]; then
@@ -1469,7 +1594,7 @@ jobs:
           if [ -n "$CLASS" ]; then
             fail_class "the writing check could not be graded: $CLASS" "$CLASS"
           fi
-          echo "GATE FAILURE CLASS: none (every provider attempt is in the ledger, every call was answered, and the run is under the ceiling)"
+          echo "GATE FAILURE CLASS: none (every request the grader received is in the ledger, the only failed attempts are the ones this gate injected, and the run is under the ceiling)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1480,6 +1605,8 @@ jobs:
             activity-state.txt
             ui-dumps
             uvicorn.log
+            stub.log
+            outage-logcat.txt
       - name: Put the screenshots on a branch, so they can be fetched without a login
         if: always()
         run: |

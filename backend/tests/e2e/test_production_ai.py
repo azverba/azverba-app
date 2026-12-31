@@ -120,6 +120,47 @@ def test_writing_grading_returns_a_real_review(api):
     assert "20" in feedback["corrected_text"], "the rewrite lost the sample size"
 
 
+@pytest.mark.live
+def test_lesson_transfer_grading_returns_a_verdict(api):
+    """The lesson's writing task, graded by the real provider, through the route the app posts to.
+
+    This is the live twin of what the acceptance gate now does with a scripted grader: it is the only
+    check on the path that proves the real model still answers this prompt with a payload the app
+    accepts. It is deliberately not required for a deploy, so it is loud when red and it is never
+    re-run until green.
+    """
+    status, lessons = api("GET", "/lessons")
+    assert status == 200, f"the lesson list did not load: {status}"
+    rows = lessons.get("lessons") if isinstance(lessons, dict) else lessons
+    assert isinstance(rows, list) and rows, f"the lesson list came back empty: {str(lessons)[:300]}"
+
+    lesson = None
+    for row in rows[:40]:
+        lid = row.get("id") if isinstance(row, dict) else None
+        if not lid:
+            continue
+        code, detail = api("GET", f"/lessons/{lid}")
+        if code != 200 or not isinstance(detail, dict):
+            continue
+        if ((detail.get("body") or {}).get("transfer") or "").strip():
+            lesson = detail
+            break
+    assert lesson is not None, "no lesson in the first forty carries a writing task"
+
+    sentence = ("I checked the slots of 480 housings and 12 were scratched. "
+                "I stopped the line and moved the batch to the hold area.")
+    status, body = api("POST", f"/lessons/{lesson['id']}/transfer", json={"text": sentence})
+    assert status == 200, f"the writing check was not graded: {status} {str(body)[:300]}"
+    assert body.get("verdict") in ("meets", "partly", "needs_work"), f"no verdict: {str(body)[:300]}"
+    correction = body.get("correction") or {}
+    assert isinstance(correction.get("corrected"), str) and correction["corrected"].strip(), (
+        f"the answer came back with no correction: {str(body)[:300]}")
+    assert isinstance(body.get("right"), list), f"no list of what he did right: {str(body)[:300]}"
+    assert isinstance(body.get("wrong"), list), f"no list of what to fix: {str(body)[:300]}"
+    assert body.get("can_complete") is (body["verdict"] == "meets"), (
+        "the lesson can be completed on a verdict that does not meet the task")
+
+
 @pytest.mark.smoke
 @pytest.mark.live
 def test_interview_grading_returns_a_score(api):
