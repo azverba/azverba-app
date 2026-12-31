@@ -148,7 +148,9 @@ class FirstFiveMinutesTest {
         // 6. Back on Today the same figure is there: the number he saw when he finished is the
         //    number he sees when he opens the app again.
         // Back through the app's own navigation, the way he would: the Today item in the bar.
-        compose.onNodeWithContentDescription("today").performClick()
+        // The nav item merges its icon's description into the item's own semantics, so the icon is
+        // only findable in the unmerged tree.
+        compose.onNodeWithContentDescription("today", useUnmergedTree = true).performClick()
         compose.waitUntil(20_000) {
             idle()
             compose.onAllNodesWithTag("one-thing-count").fetchSemanticsNodes().isNotEmpty()
