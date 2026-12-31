@@ -689,9 +689,28 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
      * after signing in, which reads as his work vanishing.
      */
     suspend fun localProgress(): JSONObject = withContext(Dispatchers.IO) {
+        // Signed in, a lesson the account already records as completed is the account's to count.
+        // The queued completion is timestamped when the queue drains, not when he finished, so a
+        // lesson finished at 23:00 and sent the next morning is two different dates on the two
+        // sides; keeping the phone's copy of a lesson the account already has would count that one
+        // lesson on two days. It is dropped only once the account's own figures show activity, so
+        // the count cannot dip while the account's answer is still the empty one.
+        val accountCounts =
+            signedIn && runCatching {
+                JSONObject(dao.cached(owner, "analytics")?.body ?: "{}").a("activity").objects()
+                    .any { it.optInt("actions") > 0 }
+            }.getOrDefault(false)
+        val confirmed =
+            if (accountCounts) runCatching {
+                JSONObject(dao.cached(owner, "lessons")?.body ?: "[]").objects()
+                    .filter { it.optBoolean("completed") }
+                    .map { it.s("id") }
+                    .toSet()
+            }.getOrDefault(emptySet()) else emptySet()
         val days = HashMap<String, Int>()
         for (row in dao.all(owner)) {
             if (!row.path.startsWith("lessons/")) continue
+            if (row.path.removePrefix("lessons/") in confirmed) continue
             val j = runCatching { JSONObject(row.body) }.getOrNull() ?: continue
             if (!j.optBoolean("completed")) continue
             val at = j.optLong("completed_local_at", 0L)
@@ -708,6 +727,14 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
             activity.put(JSONObject().put("date", day).put("actions", n))
         }
         JSONObject().put("streak", localStreak(days.keys)).put("activity", activity)
+    }
+
+    /**
+     * Test seam: write a cache row directly, so a test can describe what is on the phone without a
+     * server. The same seam style as [networkAvailable] and [coldStartClock].
+     */
+    internal suspend fun saveCachedForTest(path: String, body: String) {
+        dao.save(Cached(owner, path, body))
     }
 
     /** Consecutive days ending today (or yesterday, so a morning open still shows yesterday's run). */

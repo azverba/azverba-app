@@ -328,4 +328,42 @@ class FirstFiveMinutesTest {
             server.shutdown()
         }
     }
+
+    /**
+     * A completion that reached the account is counted by the account, on whatever day the account
+     * recorded it - once.
+     *
+     * A queued completion carries the time it was sent, not the time he finished, so a lesson
+     * finished late at night and sent the next morning can sit on two different dates on the two
+     * sides. The phone's copy stops counting a lesson the account already records as completed, so
+     * one lesson is one day either way.
+     */
+    @Test
+    fun aCompletionTheAccountAlreadyHasIsNotCountedTwice() {
+        val repo = Repository(context)
+        fun set(k: String, v: Any) {
+            Repository::class.java.getDeclaredField(k).apply { isAccessible = true }.set(repo, v)
+        }
+        set("owner", "synthetic-first5-once")
+        set("signedIn", true)
+        val finishedAt = java.time.LocalDate.now().atTime(23, 30)
+            .atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        runBlocking {
+            // The phone finished it on one day...
+            val lesson = JSONObject().put("id", "synthetic-once").put("completed", true)
+                .put("completed_local_at", finishedAt)
+            repo.saveCachedForTest("lessons/synthetic-once", lesson.toString())
+            // ...and the account has it, recorded the next day, and its figures show that activity.
+            val yesterday = java.time.LocalDate.now().minusDays(1).toString()
+            repo.saveCachedForTest("analytics", JSONObject().put("streak", 1)
+                .put("activity", org.json.JSONArray().put(JSONObject().put("date", yesterday).put("actions", 1))).toString())
+            repo.saveCachedForTest("lessons", org.json.JSONArray().put(JSONObject().put("id", "synthetic-once").put("completed", true)).toString())
+            val local = repo.localProgress()
+            assertEquals(
+                "a lesson the account already records must not also be counted from the phone",
+                0,
+                local.optJSONArray("activity")!!.length(),
+            )
+        }
+    }
 }
