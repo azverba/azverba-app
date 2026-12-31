@@ -240,7 +240,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     # Write, because this job pushes its screenshots to an acceptance-shots-<run> branch. Nothing else
-    # in it needs write, and it holds no repository secret beyond the provider key.
+    # in it needs write, and it holds no repository secret at all: the grader is scripted locally and
+    # the sign-in uses the app's public anon key.
     permissions:
       contents: write
     services:
@@ -283,16 +284,30 @@ jobs:
           QE_DB_URL: postgresql://postgres:postgres@127.0.0.1:5432/qenglish_gate
           SUPABASE_URL: https://xduwtuqoavzthltcodmw.supabase.co
           SUPABASE_JWKS_URL: https://xduwtuqoavzthltcodmw.supabase.co/auth/v1/.well-known/jwks.json
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           set -euo pipefail
-          # The writing check is graded by a provider, and the gate is not allowed to pretend
-          # otherwise: with no key the run stops here, by name, instead of failing later as an app
-          # that "did not finish". There is no mock fallback in this job.
-          if [ -z "${GROQ_API_KEY:-}" ]; then
-            echo "::error::gate: GROQ_API_KEY is not set on this repository, so the writing check has no grader and this gate cannot pass. Add the secret; no mock fallback is used here."
-            exit 1
-          fi
+          # The writing check is graded by a scripted stand-in, not by a real provider, so a deploy
+          # does not depend on a third party's uptime. On 31 December a provider 503 turned this gate
+          # red with "provider_failed" minutes after the same code passed the same suite, which is a
+          # gate reporting the provider's day and not ours.
+          #
+          # The stand-in grades through the same route, the same prompt and the same parsing the real
+          # provider goes through, and it can also fail on demand, which is how the app's own
+          # provider-failure branch is tested on a device. What it cannot prove is that the real model
+          # still returns a payload our validator accepts: that is the live AI checks
+          # (.github/workflows/ai-e2e.yml), which are loud when red and are not required for a deploy.
+          #
+          # One external dependency stays in this job, named rather than hidden: the sign-in step below
+          # creates a throwaway account against the live Supabase project and the backend verifies its
+          # token against that project's JWKS. Removing it means pointing the gate build at a local
+          # auth stub, which is a separate change with its own review.
+          nohup python3 scripts/stub_ai_provider.py --port 9100 > stub.log 2>&1 &
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:9100/__stats > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          echo "scripted grader: $(curl -fsS http://127.0.0.1:9100/__stats)"
+          echo "QE_STUB=http://127.0.0.1:9100" >> "$GITHUB_ENV"
           pip install -r backend/requirements.txt
           # APP_ENV=test would skip the schema load at startup, so the schema is loaded here, by
           # hand, from the same two sources the backend suite uses.
@@ -366,10 +381,10 @@ jobs:
             DATABASE_URL="$QE_DB_URL" \
             SUPABASE_URL="$SUPABASE_URL" \
             SUPABASE_JWKS_URL="$SUPABASE_JWKS_URL" \
-            AI_PROVIDERS=groq \
-            AI_MODEL=openai/gpt-oss-120b \
+            AI_BASE_URL=http://127.0.0.1:9100/v1 \
+            AI_API_KEY=stub-not-a-secret \
+            AI_MODEL=stub-grader \
             AI_FREE_TIER_ONLY=true \
-            GROQ_API_KEY="$GROQ_API_KEY" \
             AI_MONTHLY_BUDGET_USD=0.50 \
             AI_USER_MONTHLY_BUDGET_USD=0.05 \
             AI_DAILY_REQUESTS=50 \
@@ -615,6 +630,47 @@ jobs:
           except Exception as exc:  # noqa: BLE001 - diagnostics only, the run must go on
               note(f"GRADING PROBE: the probe itself failed: {exc}")
 
+          # ------------------------------------------------------------------ a graded answer, and an outage
+          # The app's real guarantee, and the reason the device pass below runs on a first attempt:
+          # once an answer has been graded, a provider outage must not overwrite the grade with
+          # needs-review. lessons.py refuses that write on purpose. It is asserted here, at the API,
+          # because the row has to be read either side of the failed attempt and a device cannot.
+          if probe_lesson is not None:
+              import urllib.request
+
+              def stub_mode(mode):
+                  request = urllib.request.Request(
+                      os.environ["QE_STUB"] + "/__mode",
+                      data=json.dumps({"mode": mode}).encode(),
+                      headers={"Content-Type": "application/json"})
+                  urllib.request.urlopen(request, timeout=15).read()
+
+              def graded_state():
+                  return subprocess.run(
+                      ["psql", os.environ["QE_DB_URL"], "-At", "-c",
+                       "select coalesce(response->>'graded','?')||'/'||coalesce(response->>'verdict','?')"
+                       "||'/'||coalesce(response->>'needs_review','?') from quiz_results"
+                       " where client_id='lesson-transfer:" + probe_lesson["id"] + "'"],
+                      capture_output=True, text=True, check=True).stdout.strip()
+
+              before = graded_state()
+              stub_mode("fail")
+              status, _answer = req("POST", f"{API}/lessons/{probe_lesson['id']}/transfer",
+                                    {"text": sentence}, token=token, timeout=180)
+              after = graded_state()
+              stub_mode("grade")
+              note(f"POST-GRADE OUTAGE: before {before} | attempt answered {status} | after {after}")
+              if not before.startswith("true/meets"):
+                  note(f"::error::gate: the probe answer was not graded as meets before the outage ({before}), so the case was not tested")
+                  raise SystemExit(1)
+              if status != 503:
+                  note(f"::error::gate: the failing grader answered {status}, not 503, so the post-grade case was not tested")
+                  raise SystemExit(1)
+              if before != after:
+                  note(f"::error::gate: a provider outage changed a graded answer ({before} -> {after}); a grade must stand")
+                  raise SystemExit(1)
+              note("POST-GRADE OUTAGE: the grade stands and the row is unchanged")
+
           note("seeding done")
           PYSEED
       - name: Write the gate script
@@ -770,6 +826,36 @@ jobs:
 
           # tap_node <substring> [yes|no|any] - taps the centre of the first matching node. Compose merges
           # a control's semantics into a parent, so a clickable node is preferred when there is one.
+
+          # The text inside the writing field, read from the dump rather than from the screen at large.
+          # "Your sentence is still in the box" is a claim about the field's state, so the gate reads the
+          # field: a promise nothing reads is a promise nobody keeps.
+          field_text() {
+            local xml
+            xml=$(dump)
+            python3 - "$xml" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          try:
+              root = ET.parse(sys.argv[1]).getroot()
+          except Exception:
+              print("")
+              raise SystemExit
+          found = None
+          for n in root.iter("node"):
+              if (n.get("editable") or "") == "true" or "EditText" in (n.get("class") or ""):
+                  found = (n.get("text") or "").strip()
+                  break
+          if found is None:
+              # No editable node in the dump at all: a parse failure, or a screen in some other
+              # state. That is a fact about the harness, and it must not read as an empty field.
+              print("FIELD_NOT_FOUND")
+          elif not found:
+              print("FIELD_EMPTY")
+          else:
+              print(found)
+          PY
+          }
           tap_node() {
             local pat="$1" click="${2:-any}" xml coords
             xml=$(dump)
@@ -1099,6 +1185,9 @@ jobs:
             # and read first, so the gate writes a real answer to that task, waits for the verdict and the
             # one correction, and only then completes the lesson.
             say "== the lesson's writing step: answer the task, then have it read"
+            # The scripted answer starts over here, so the learner's first check comes back "partly"
+            # with one correction and the gate walks the real path: apply the one fix, check again.
+            curl -fsS -X POST "$QE_STUB/__mode" -d '{"mode":"grade","reset":true}' > /dev/null
             wrote=""
             for _ in $(seq 1 40); do
               if [ "$(on_screen "Write it here")" = "yes" ]; then wrote=yes; break; fi
@@ -1115,6 +1204,81 @@ jobs:
               hide_keyboard
               sleep 1
               shot "10-lesson-writing-en"
+
+            # ------------------------------------------------------------------ the provider outage, on a first attempt
+            # The learner's first attempt is the one that meets an outage here, because that is the real
+            # scenario and because it is the case where the app's promise is kept in full: an answer that was
+            # never graded is stored as needs-review and the lesson stays open. A graded answer is the other
+            # case, and the app is right to refuse to overwrite it: that is asserted at the API, in the seeding
+            # step above, where the row can be read either side of the failed attempt.
+            say "== the provider outage, on the first attempt"
+            curl -fsS -X POST "$QE_STUB/__mode" -d '{"mode":"fail"}' > /dev/null
+            say "the scripted grader is set to fail every request"
+            first=""
+            for _ in $(seq 1 10); do
+              if tap_node "Check my sentence"; then first=yes; break; fi
+              if tap_node "Check it again"; then first=yes; break; fi
+              scroll_down
+            done
+            if [ -z "$first" ]; then fail "the check button was not on screen, so the outage pass never ran"; fi
+            outage=""
+            # The message is rendered under the field, which can sit below the fold, so the page is scrolled as
+            # well as read: looking only at the viewport is how a message that exists reads as one that never
+            # appeared.
+            for _ in $(seq 1 40); do
+              if [ "$(on_screen "The AI could not finish this check")" = "yes" ]; then outage=yes; break; fi
+              if [ "$(on_screen "Reading your sentence")" = "yes" ]; then sleep 2; continue; fi
+              scroll_down
+              sleep 1
+            done
+            adb logcat -d -v threadtime >"outage-logcat.txt" 2>&1 || true
+            if [ -z "$outage" ]; then
+              shot "10b-outage-no-message-en"
+              fail "with the grader down the app showed no failure message: it must say the AI could not finish the check and that the sentence is still in the box"
+            fi
+            # The copy is two sentences and each is a separate claim. The first says what happened;
+            # the second says the sentence is still in the box. Asserting only the first left the
+            # sentence that carries the promise unread, so an app that dropped it would stay green.
+            if [ "$(on_screen "Your sentence is still in the box")" != "yes" ]; then
+              shot "10b-outage-no-promise-en"
+              fail "the app reported the outage but not the second half of its copy: it must say the sentence is still in the box"
+            fi
+            # And the claim is about the app's state, so the state is read too: the field must still
+            # hold the sentence he wrote. The search above scrolled the page looking for the message,
+            # which can leave the field above the fold, so the page is scrolled back to the top first:
+            # reading a field that the search scrolled away would fail this pass for the harness's
+            # reason and blame the app in the one place built to show the app is honest.
+            for _ in $(seq 1 12); do scroll_up; done
+            KEPT=$(field_text)
+            say "field read: $(printf '%s' "$KEPT" | cut -c1-110)"
+            case "$KEPT" in
+              FIELD_NOT_FOUND)
+                fail "the gate could not find the writing field on screen at all, so the promise could not be read; that is the harness, not the app" ;;
+              FIELD_EMPTY)
+                fail "the writing field is on screen and empty: the copy says the sentence is still in the box and it is not" ;;
+              *"Could you confirm the expected delivery"*)
+                say "the sentence is still in the field, as the copy promises" ;;
+              *)
+                fail "the field holds something other than the sentence he wrote: $(printf '%s' "$KEPT" | cut -c1-80)" ;;
+            esac
+            say "the app reported the outage"
+            shot "10b-lesson-provider-down-en"
+            REVIEW=$(psql "$QE_DB_URL" -At -c "select count(*) from quiz_results where client_id like 'lesson-transfer:%' and coalesce(response->>'graded','true')='false' and coalesce(response->>'needs_review','false')='true'")
+            COMPLETED=$(psql "$QE_DB_URL" -At -c "select count(*) from quiz_results where client_id like 'lesson-complete:%'")
+            say "during the outage: ${REVIEW} answer(s) stored as needs-review, ${COMPLETED} lesson(s) completed"
+            case "${REVIEW:-x}" in
+              ''|*[!0-9]*) fail "the outage answer could not be read from the database, so its promise was not checked" ;;
+            esac
+            if [ "${REVIEW}" -lt 1 ]; then
+              fail "the outage was reported on screen but the first answer was not stored as needs-review"
+            fi
+            if [ "${COMPLETED}" -ne 0 ]; then
+              fail "a lesson was completed while the grader was down (${COMPLETED} completion row(s)): an unread answer closed a lesson"
+            fi
+            # The grader comes back and the learner checks the same sentence again. The scripted sequence starts
+            # over, so the flow continues into the normal loop below with a verdict and one fix to apply.
+            curl -fsS -X POST "$QE_STUB/__mode" -d '{"mode":"grade","reset":true}' > /dev/null
+            say "the scripted grader is set to grade again, and the sequence starts at one fix"
               # The app grades this task one correction at a time and will not finish a lesson on an
               # answer that misses it, so the gate does what the learner does: check, apply the one
               # fix the app gives, and check again until the verdict reads as done. Each round is a
@@ -1175,8 +1339,8 @@ jobs:
                     fail "the writing check did not run: the app could not read the AI's answer"
                     stopped=yes; break
                   fi
-                  if [ "$(on_screen "The check did not finish")" = "yes" ]; then
-                    fail "the writing check did not run: the app said the check did not finish"
+                  if [ "$(on_screen "The AI could not finish this check")" = "yes" ]; then
+                    fail "the writing check did not run: the app said the AI could not finish the check"
                     stopped=yes; break
                   fi
                   if [ "$(on_screen "You are offline")" = "yes" ]; then
@@ -1217,20 +1381,29 @@ jobs:
                 fi
                 # One correction came back: apply it to the sentence the way the learner does, then
                 # check again. The fix is a span edit of his own text, so the rest of it survives.
-                if tap_node "Use this fix and edit my sentence"; then
+                # The control sits under the correction, which can be below the fold: the tap is
+                # given the same scroll-until-found treatment as every other control in this gate,
+                # because a control that exists but is off-screen is not the app's fault.
+                fix=""
+                for _ in $(seq 1 10); do
+                  if tap_node "Use this fix and edit my sentence"; then fix=yes; break; fi
+                  scroll_down
+                done
+                if [ -n "$fix" ]; then
                   sleep 1
                   hide_keyboard
                   sleep 1
                   shot "11-lesson-fix-applied-en-round$round"
                 else
-                  say "no 'Use this fix and edit my sentence' control on screen, so the answer cannot be improved here"
+                  say "no 'Use this fix and edit my sentence' control could be found, even after scrolling, so the answer cannot be improved here"
                   break
                 fi
               done
               if [ -z "$stopped" ] && [ "$verdict" != "You did the task." ]; then
                 fail "the writing check never read the answer as done (last verdict: ${verdict:-none})"
               fi
-            else
+
+              else
               fail "the lesson never showed its 'Write it here' field"
             fi
 
@@ -1396,6 +1569,9 @@ jobs:
       - name: Run the gate on a clean emulator
         env:
           SHA: ${{ github.event.inputs.sha || github.event.client_payload.sha || github.sha }}
+          # The outage pass reads the database directly: the promise it checks is kept on the server,
+          # not on the screen, and a screen-only check would pass on a message with nothing behind it.
+          QE_DB_URL: postgresql://postgres:postgres@127.0.0.1:5432/qenglish_gate
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -1453,14 +1629,38 @@ jobs:
             fail_class "no request reached a writing route, so the writing check never asked for a grade; the gate cannot pass on that" no_ai_call
           fi
 
+          # The grader's own count, which is what the ledger is now measured against. It is a local
+          # process, so this is the number of provider attempts that actually happened, including the
+          # failures this gate injected on purpose.
+          STATS=$(curl -fsS "$QE_STUB/__stats" 2>/dev/null)
+          REACHED=$(printf '%s' "$STATS" | python3 -c 'import json,sys; print(json.load(sys.stdin)["requests"])' 2>/dev/null)
+          INJECTED=$(printf '%s' "$STATS" | python3 -c 'import json,sys; print(json.load(sys.stdin)["failures"])' 2>/dev/null)
+          for pair in "REACHED:$REACHED" "INJECTED:$INJECTED"; do
+            case "${pair#*:}" in
+              ''|*[!0-9]*) fail_class "the scripted grader's own count could not be read (${pair%%:*} is '${pair#*:}'), so the run cannot be accounted for" ledger_unavailable ;;
+            esac
+          done
+          echo "SCRIPTED GRADER: ${REACHED} request(s), ${INJECTED} failure(s) injected, stats ${STATS}"
+          if [ "${REACHED}" -eq 0 ]; then
+            fail_class "no request reached the grader, so the writing check never asked for a grade" no_ai_call
+          fi
+          if [ "${INJECTED}" -lt 1 ]; then
+            fail_class "the outage pass never reached the grader, so the app's provider-failure branch was not tested" failure_pass_missing
+          fi
+          if [ "${ROWS}" -ne "${REACHED}" ]; then
+            fail_class "the ledger holds ${ROWS} rows for ${REACHED} request(s) that reached the grader: an attempt went unrecorded, or one was recorded twice" ledger_mismatch
+          fi
+
           CLASS=""
           if grep -qE "Monthly AI budget|daily AI request budget|monthly AI request budget|Your monthly AI budget" uvicorn.log 2>/dev/null; then
             CLASS="cap_exhausted"
             echo "The AI cap refused a call: $(grep -oE '(Monthly AI budget[^.]*|daily AI request budget[^.]*|monthly AI request budget[^.]*|Your monthly AI budget[^.]*)' uvicorn.log | head -1)"
             echo "This is a cap, not a provider fault and not the app. The local database is fresh each run, so a per-user cap will not recur on the next run; a project cap has to be raised deliberately, and this run does not route around it."
-          elif [ "${FAILED}" -ne 0 ]; then
+          elif [ "${FAILED}" -ne "${INJECTED}" ]; then
             CLASS="provider_failed"
-            echo "The provider refused or errored ${FAILED} attempt(s): $(psql "$QE_DB_URL" -At -c "select coalesce(string_agg(distinct error, ' | '), '') from ai_usage where not ok" 2>/dev/null | head -c 400)"
+            echo "The ledger holds ${FAILED} failed attempt(s) but this gate injected ${INJECTED}: the extra ones were not ours: $(psql "$QE_DB_URL" -At -c "select coalesce(string_agg(distinct error, ' | '), '') from ai_usage where not ok" 2>/dev/null | head -c 400)"
+          else
+            echo "The ${INJECTED} failed attempt(s) in the ledger are the ones the outage pass injected, and no others."
           fi
 
           if [ "${ROWS}" -gt "${AI_CALL_CEILING}" ]; then
@@ -1469,7 +1669,7 @@ jobs:
           if [ -n "$CLASS" ]; then
             fail_class "the writing check could not be graded: $CLASS" "$CLASS"
           fi
-          echo "GATE FAILURE CLASS: none (every provider attempt is in the ledger, every call was answered, and the run is under the ceiling)"
+          echo "GATE FAILURE CLASS: none (every request the grader received is in the ledger, the only failed attempts are the ones this gate injected, and the run is under the ceiling)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1480,6 +1680,8 @@ jobs:
             activity-state.txt
             ui-dumps
             uvicorn.log
+            stub.log
+            outage-logcat.txt
       - name: Put the screenshots on a branch, so they can be fetched without a login
         if: always()
         run: |

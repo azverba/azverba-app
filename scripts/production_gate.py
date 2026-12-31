@@ -21,6 +21,23 @@ be neutered, or this file itself edited to skip its checks. No script can preven
 thing that would have to be trusted is the same workflow being checked. The last line of defence is
 review of every workflow change plus branch protection on main.
 
+What this gate is measuring, and what it deliberately is not:
+
+  * the required set is our code and our app's behaviour. The acceptance gate grades its writing
+    check with a scripted stand-in (scripts/stub_ai_provider.py) rather than a real provider, so a
+    provider outage cannot turn a commit red, and the app's own handling of a provider failure is
+    tested on a device instead of being reported as a broken gate;
+  * third-party uptime lives outside the required set. The real provider is checked by the live AI
+    checks (.github/workflows/ai-e2e.yml), which are scheduled and on demand, are loud when red, and
+    are not in EXPECTED_WORKFLOWS. A red live check is stop-the-line for a human, not a retry: it is
+    the only thing that proves the real model still answers our prompt with a payload we accept, so
+    re-running it until it goes green would throw away the one signal it carries;
+  * one external dependency remains inside the required set and is named rather than hidden: the
+    emulator gate signs in against the live Supabase project and the backend verifies the token
+    against that project's JWKS. Removing it is a separate change with its own review;
+  * the residual, stated plainly: a scripted grader proves our handling of a shape we chose. It will
+    not notice the real model drifting away from that shape. Only the live check does.
+
 If the API cannot be read, the gate fails. It never passes on an error.
 """
 
@@ -117,9 +134,15 @@ def latest_run_by_name(runs: list) -> dict:
     return latest
 
 
-def other_runs(runs: list) -> list:
-    """Every run for this commit except this gate's own run."""
-    return [run for run in runs if str(run.get("id")) != RUN_ID]
+def other_runs(runs: list, expected_ids: set) -> list:
+    """Every run for this commit except this gate's own and the expected workflows.
+
+    The expected workflows are already reported as "waiting on" by name, and listing them a second
+    time from the general set printed "waiting on: acceptance, acceptance (in_progress)", which read
+    like a bug in the gate rather than like one workflow that had not finished.
+    """
+    return [run for run in runs
+            if str(run.get("id")) != RUN_ID and run.get("id") not in expected_ids]
 
 
 def checks_for_commit() -> list:
@@ -158,9 +181,10 @@ def main() -> int:
             name for name in EXPECTED_WORKFLOWS
             if name in by_name and by_name[name].get("status") != "completed"
         ]
+        expected_ids = {by_name[name].get("id") for name in EXPECTED_WORKFLOWS if name in by_name}
         pending_others = [
             f"{run.get('name')} ({run.get('status')})"
-            for run in other_runs(all_runs)
+            for run in other_runs(all_runs, expected_ids)
             if run.get("status") != "completed"
         ]
         if not pending_expected and not pending_others and not missing_expected:
