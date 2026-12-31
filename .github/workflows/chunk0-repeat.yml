@@ -68,13 +68,16 @@ jobs:
         run: |
           set -uo pipefail
           pass=0; fail=0
-          for i in 1 2 3; do
+          for i in 1 2 3 4; do
             rm -rf android/app/build/test-results/testDebugUnitTest android/app/build/reports/tests/testDebugUnitTest
             if bash android/ci/run-test-chunk.sh 0 4 > "/tmp/chunk0-$i.log" 2>&1; then
               pass=$((pass+1)); echo "chunk 0 attempt $i: pass"; tail -1 "/tmp/chunk0-$i.log"
             else
               fail=$((fail+1)); echo "chunk 0 attempt $i: FAIL"
               grep -E 'FAILED$|tests completed|chunk 0/4:' "/tmp/chunk0-$i.log" | tail -8
+              echo "--- full report for attempt $i ---"
+              grep -A14 'failing tests:' "/tmp/chunk0-$i.log" || true
+              echo "--- end report attempt $i ---"
             fi
           done
-          echo "CHUNK 0 REPEAT: ${pass} passed, ${fail} failed of 3"
+          echo "CHUNK 0 REPEAT: ${pass} passed, ${fail} failed of $((pass+fail))"
