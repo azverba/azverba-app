@@ -6,11 +6,13 @@ name: production gate
 # neutral or cancelled check as passing, and it deploys nothing if it detects no checks at all.
 # That is a trigger, not a gate. This workflow is the gate.
 #
-# It runs on every push to main, so its check is always present on the commit. It waits for the
-# workflows that must run for that commit, then fails unless every one of them finished green and
-# every one of their gate jobs is present and green. A workflow that did not run, a gate check
-# that disappeared, a skipped or neutral check, or an API read that fails all fail this gate.
-# It reads the other workflows' results; it never dispatches or triggers them.
+# It runs on every push to main, so its check is always present on the commit. It first waits for
+# every workflow run that exists for that commit to finish, so nothing is judged while it is still
+# running and nothing is judged before it has appeared. Then it fails unless every required
+# workflow finished green, every one of their gate jobs is present and green, and every check on
+# the commit is success (the single exception is named in ALLOWED_SKIPS). A workflow that did not
+# run, a gate check that disappeared, a skipped or neutral check, or an API read that fails all
+# fail this gate. It reads the other workflows' results; it never dispatches or triggers them.
 
 on:
   push:
@@ -29,23 +31,12 @@ jobs:
   gate:
     name: production gate
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
 
       - name: No workflow may soften a check on the path to production
-        run: |
-          set -uo pipefail
-          fail=0
-          if grep -Rn "continue-on-error" .github/workflows/ --exclude=production-gate.yml; then
-            echo "::error::continue-on-error is not allowed in a workflow on the path to production"
-            fail=1
-          fi
-          if grep -RnE "pytest[^#]*(--ignore|--deselect|-k )" .github/workflows/ --exclude=production-gate.yml; then
-            echo "::error::a test command excludes tests on the path to production"
-            fail=1
-          fi
-          [ "$fail" -eq 0 ]
+        run: python3 scripts/production_guard.py
 
       - name: Assert every check on this commit is green
         env:

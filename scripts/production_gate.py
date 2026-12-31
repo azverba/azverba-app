@@ -4,11 +4,13 @@
 Run by .github/workflows/production-gate.yml on every push to main. Render's own auto-deploy
 treats a skipped, neutral or cancelled check as passing, so Render is not the gate. This is:
 
-  * every expected workflow must have a completed run for this exact commit, and its conclusion
-    must be success (a workflow that never ran is a failure, not a pass);
+  * every workflow run that exists for this commit must finish before the commit is judged, and
+    every workflow that must run for a commit on main must have a completed run whose conclusion
+    is success (a workflow that never ran is a failure, not a pass);
   * every per-workflow gate job must be present on the commit and successful (a gate check that
     disappears is a failure, not a pass);
-  * no check run on the commit may end in anything other than success.
+  * every check run on the commit must be success, except the named entries in ALLOWED_SKIPS,
+    which may be skipped or neutral only when their workflow run finished green.
 
 If the API cannot be read, the gate fails. It never passes on an error.
 """
@@ -29,17 +31,24 @@ SHA = os.environ["GITHUB_SHA"]
 RUN_ID = os.environ.get("GITHUB_RUN_ID", "")
 TOKEN = os.environ["GITHUB_TOKEN"]
 
-# Workflows that must run for every commit on main. ai-e2e is deliberately absent: it is
-# path-filtered and spends the daily provider allowance. If it does run, a failure in it still
-# fails this gate, because every check on the commit must be green.
+# Workflows that must run for every commit on main. ai-e2e is deliberately absent from this list:
+# it is path-filtered and spends the daily provider allowance. When it does run, it is waited for
+# like any other run, and a failure in it still fails this gate.
 EXPECTED_WORKFLOWS = ["CI", "Android", "Android emulator gate", "acceptance"]
 
 # The last job of each of those workflows. Each fails unless every job in its workflow succeeded.
 EXPECTED_GATES = ["gate (CI)", "gate (Android)", "gate (emulator)", "gate (acceptance)"]
 
+# The only checks allowed to be skipped or neutral, and only when their workflow run is green.
+# ai-e2e skips its gate job on a push by design; that job is the single case. Everything else on
+# the commit, including a third-party check that reports neutral, must be success.
+ALLOWED_SKIPS = {"AI gate (free checks + interview grade)"}
+
 POLL_SECONDS = int(os.environ.get("POLL_SECONDS", "30"))
 MISSING_GRACE_SECONDS = int(os.environ.get("MISSING_GRACE_SECONDS", "300"))
-MAX_WAIT_SECONDS = int(os.environ.get("MAX_WAIT_SECONDS", "2700"))
+# Acceptance alone took about 22 minutes and the slowest workflow can run for an hour, so the cap
+# leaves room for a slow queue day. It still fails safe: a timeout never deploys.
+MAX_WAIT_SECONDS = int(os.environ.get("MAX_WAIT_SECONDS", "5400"))
 
 
 def fail(message: str) -> None:
@@ -96,6 +105,11 @@ def latest_run_by_name(runs: list) -> dict:
     return latest
 
 
+def other_runs(runs: list) -> list:
+    """Every run for this commit except this gate's own run."""
+    return [run for run in runs if str(run.get("id")) != RUN_ID]
+
+
 def checks_for_commit() -> list:
     checks = get_pages(f"/repos/{REPO}/commits/{SHA}/check-runs?filter=all", "check_runs")
     mine = f"/actions/runs/{RUN_ID}" if RUN_ID else None
@@ -110,76 +124,74 @@ def checks_for_commit() -> list:
     return list(latest.values())
 
 
-def describe(check: dict) -> str:
-    return f"{check.get('status')}/{check.get('conclusion')}"
-
-
 def main() -> int:
     started = time.time()
     print(f"production gate: commit {SHA} in {REPO}")
 
     while True:
         all_runs = runs_for_commit()
-        runs = latest_run_by_name(all_runs)
-        pending = [
-            name
-            for name in EXPECTED_WORKFLOWS
-            if name not in runs or runs[name].get("status") != "completed"
+        by_name = latest_run_by_name(all_runs)
+        missing_expected = [name for name in EXPECTED_WORKFLOWS if name not in by_name]
+        pending_expected = [
+            name for name in EXPECTED_WORKFLOWS
+            if name in by_name and by_name[name].get("status") != "completed"
         ]
-        if not pending:
+        pending_others = [
+            f"{run.get('name')} ({run.get('status')})"
+            for run in other_runs(all_runs)
+            if run.get("status") != "completed"
+        ]
+        if not pending_expected and not pending_others and not missing_expected:
             break
         elapsed = time.time() - started
-        absent = [name for name in EXPECTED_WORKFLOWS if name not in runs]
-        if absent and elapsed > MISSING_GRACE_SECONDS:
+        if missing_expected and elapsed > MISSING_GRACE_SECONDS:
             fail(
                 "no run at all for this commit from: "
-                + ", ".join(absent)
+                + ", ".join(missing_expected)
                 + " (a workflow that does not run is a failure, not a pass)"
             )
         if elapsed > MAX_WAIT_SECONDS:
-            fail("timed out waiting for: " + ", ".join(pending))
-        print(f"waiting on: {', '.join(pending)}")
+            waiting = pending_expected + pending_others + [f"{name} (no run)" for name in missing_expected]
+            fail("timed out after " + str(MAX_WAIT_SECONDS) + "s waiting for: " + ", ".join(waiting))
+        waiting = pending_expected + pending_others + [f"{name} (no run)" for name in missing_expected]
+        print(f"waiting on: {', '.join(waiting)}")
         time.sleep(POLL_SECONDS)
 
     problems: list[str] = []
 
     for name in EXPECTED_WORKFLOWS:
-        run = runs[name]
+        run = by_name[name]
         print(f"workflow {name}: {run.get('status')}/{run.get('conclusion')} ({run.get('html_url')})")
         if run.get("conclusion") != "success":
             problems.append(f"workflow {name} concluded {run.get('conclusion')}")
 
     checks = checks_for_commit()
-    by_name = {check.get("name"): check for check in checks}
+    by_check_name = {check.get("name"): check for check in checks}
     for name in EXPECTED_GATES:
-        check = by_name.get(name)
+        check = by_check_name.get(name)
         if check is None:
             problems.append(f"gate check {name} is missing from this commit")
         elif check.get("status") != "completed" or check.get("conclusion") != "success":
-            problems.append(f"gate check {name} is {describe(check)}")
+            problems.append(f"gate check {name} is {check.get('status')}/{check.get('conclusion')}")
 
-    # A check belonging to a workflow that must gate production has to be success, full stop.
-    # A check belonging to any other workflow may be skipped or neutral only when that whole
-    # workflow run finished green (ai-e2e skips its gate job on a push by design). Everything
-    # else, including a check whose workflow run cannot be resolved, has to be success.
     runs_by_id = {run.get("id"): run for run in all_runs}
     for check in sorted(checks, key=lambda c: c.get("name") or ""):
         name = check.get("name")
+        conclusion = check.get("conclusion")
+        if check.get("status") != "completed":
+            problems.append(f"check {name} never completed ({check.get('status')})")
+            continue
+        if conclusion == "success":
+            continue
         run_id = None
         match = re.search(r"/actions/runs/(\d+)", check.get("details_url") or "")
         if match:
             run_id = int(match.group(1))
         run = runs_by_id.get(run_id)
-        in_required = bool(run and (run.get("name") in EXPECTED_WORKFLOWS))
-        conclusion = check.get("conclusion")
-        if check.get("status") != "completed":
-            problems.append(f"check {name} never completed ({check.get('status')})")
-        elif conclusion == "success":
+        if name in ALLOWED_SKIPS and conclusion in ("skipped", "neutral") and run and run.get("conclusion") == "success":
+            print(f"check {name}: {conclusion}, allowed by ALLOWED_SKIPS because {run.get('name')} finished green")
             continue
-        elif (not in_required) and conclusion in ("skipped", "neutral") and run and run.get("conclusion") == "success":
-            print(f"check {name}: {conclusion}, allowed because {run.get('name')} finished green")
-        else:
-            problems.append(f"check {name} concluded {conclusion}")
+        problems.append(f"check {name} concluded {conclusion}")
 
     if problems:
         for problem in problems:

@@ -103,6 +103,11 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - name: This gate covers every job in this workflow
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 scripts/workflow_gate_coverage.py .github/workflows/ci.yml gate
       - name: Assert every job in this workflow succeeded
         env:
           RESULTS: "backend=${{ needs.backend.result }} web=${{ needs.web.result }}"
