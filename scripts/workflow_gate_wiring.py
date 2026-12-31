@@ -15,6 +15,12 @@ import sys
 
 import yaml
 
+# production-gate.yml is the workflow that judges everything else, so it has to carry both of its
+# own steps. Without this, deleting the guard step would leave every other check green while the
+# only thing that forbids a disabled check was gone.
+GATE_WORKFLOW = ".github/workflows/production-gate.yml"
+GATE_WORKFLOW_SCRIPTS = ["production_guard.py", "production_gate.py"]
+
 GATED = [
     ".github/workflows/ci.yml",
     ".github/workflows/android.yml",
@@ -45,12 +51,28 @@ def main() -> int:
                 continue
             if f"workflow_gate_coverage.py {other}" in text:
                 problems.append(f"{path}: its gate runs the coverage check of {other}")
+    gate_workflow = pathlib.Path(GATE_WORKFLOW)
+    if not gate_workflow.exists():
+        problems.append(f"{GATE_WORKFLOW}: missing")
+    else:
+        lines = [
+            line for line in gate_workflow.read_text().splitlines()
+            if not line.lstrip().startswith("#")
+        ]
+        for script in GATE_WORKFLOW_SCRIPTS:
+            invocation = f"python3 scripts/{script}"
+            if not any(invocation in line for line in lines):
+                problems.append(f"{GATE_WORKFLOW}: it does not run {script} ({invocation!r})")
+
     if problems:
         for problem in problems:
             print(f"::error::{problem}")
         print("PRODUCTION GATE WIRING: FAILED")
         return 1
-    print(f"PRODUCTION GATE WIRING: PASSED - {len(GATED)} workflows each cover themselves")
+    print(
+        f"PRODUCTION GATE WIRING: PASSED - {len(GATED)} workflows each cover themselves, "
+        f"and {GATE_WORKFLOW} runs both of its own steps"
+    )
     return 0
 
 

@@ -25,7 +25,11 @@ Known gaps, deliberately not closed here:
     than it is,
   * a test file that was deleted or renamed, a test that returns early, an assertion weakened by
     hand, an exclusion through a mechanism that does not exist yet, and anything outside the paths
-    scanned below.
+    scanned below,
+  * a script invoked without a leading ./ or a slash (bare "scripts/x.sh"): nothing in the repo is
+    written that way today, and the pattern requires the path separator,
+  * the gradle task is the first :app: token on the line, so a compile task placed before the test
+    task gives a false positive rather than a false pass.
 
 A green guard means none of the known softeners is present. It does not mean the suite is whole.
 
