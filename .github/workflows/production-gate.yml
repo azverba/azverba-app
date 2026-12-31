@@ -1,0 +1,49 @@
+name: production gate
+
+# The switch that lets a commit on main reach production.
+#
+# Render deploys qenglish-api when every check on the commit passes, but Render treats a skipped,
+# neutral or cancelled check as passing, and it deploys nothing if it detects no checks at all.
+# That is a trigger, not a gate. This workflow is the gate.
+#
+# It runs on every push to main, so its check is always present on the commit. It first waits for
+# every workflow run that exists for that commit to finish, so nothing is judged while it is still
+# running and nothing is judged before it has appeared. Then it fails unless every required
+# workflow finished green, every one of their gate jobs is present and green, and every check on
+# the commit is success (the single exception is named in ALLOWED_SKIPS). A workflow that did not
+# run, a gate check that disappeared, a skipped or neutral check, or an API read that fails all
+# fail this gate. It reads the other workflows' results; it never dispatches or triggers them.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+  checks: read
+
+concurrency:
+  group: production-gate-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: production gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+
+      # One step on purpose. The wiring check and the softener guard run inside production_gate.py,
+      # so there is no second step to soften or delete. What is left is the floor described in that
+      # file: this step itself, and the review plus branch protection that back it.
+      - name: Assert every check on this commit is green
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python3 scripts/production_gate.py

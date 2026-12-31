@@ -60,3 +60,31 @@ jobs:
           name: emulator-signin-evidence
           path: ${{ runner.temp }}/emulator-evidence
           if-no-files-found: warn
+
+  gate:
+    name: gate (emulator)
+    needs: [emulator]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: This gate covers every job in this workflow
+        run: |
+          python3 -m pip install --quiet pyyaml==6.0.2
+          python3 scripts/workflow_gate_coverage.py .github/workflows/android-emulator-gate.yml gate
+      - name: Assert every job in this workflow succeeded
+        env:
+          RESULTS: "emulator=${{ needs.emulator.result }}"
+        run: |
+          set -uo pipefail
+          fail=0
+          for pair in $RESULTS; do
+            job="${pair%%=*}"
+            result="${pair#*=}"
+            if [ "$result" != "success" ]; then
+              echo "::error::$job ended as $result; production requires success"
+              fail=1
+            fi
+          done
+          echo "results: $RESULTS"
+          [ "$fail" -eq 0 ]

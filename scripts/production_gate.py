@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""The gate a main commit must pass before Render may deploy it.
+
+Run by .github/workflows/production-gate.yml on every push to main. Render's own auto-deploy
+treats a skipped, neutral or cancelled check as passing, so Render is not the gate. This is:
+
+  * every workflow run that exists for this commit must finish before the commit is judged, and
+    every workflow that must run for a commit on main must have a completed run whose conclusion
+    is success (a workflow that never ran is a failure, not a pass);
+  * every per-workflow gate job must be present on the commit and successful (a gate check that
+    disappears is a failure, not a pass);
+  * every check run on the commit must be success, except the named entries in ALLOWED_SKIPS,
+    which may be skipped or neutral only when their workflow run finished green.
+
+Before it looks at GitHub at all, it runs the wiring check and the softener guard in process,
+not as separate workflow steps: a step can be softened with "|| true" or deleted, and a call inside
+this process cannot be edited from a workflow line.
+
+The floor that leaves, stated rather than implied: the single step that runs this file could still
+be neutered, or this file itself edited to skip its checks. No script can prevent that, because the
+thing that would have to be trusted is the same workflow being checked. The last line of defence is
+review of every workflow change plus branch protection on main.
+
+If the API cannot be read, the gate fails. It never passes on an error.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+
+import production_guard
+import workflow_gate_wiring
+
+API = "https://api.github.com"
+REPO = os.environ["GITHUB_REPOSITORY"]
+SHA = os.environ["GITHUB_SHA"]
+RUN_ID = os.environ.get("GITHUB_RUN_ID", "")
+TOKEN = os.environ["GITHUB_TOKEN"]
+
+# Workflows that must run for every commit on main. ai-e2e is deliberately absent from this list:
+# it is path-filtered and spends the daily provider allowance. When it does run, it is waited for
+# like any other run, and a failure in it still fails this gate.
+EXPECTED_WORKFLOWS = ["CI", "Android", "Android emulator gate", "acceptance"]
+
+# The last job of each of those workflows. Each fails unless every job in its workflow succeeded.
+EXPECTED_GATES = ["gate (CI)", "gate (Android)", "gate (emulator)", "gate (acceptance)"]
+
+# The only checks allowed to be skipped or neutral, and only when their workflow run is green.
+# ai-e2e skips its gate job on a push by design; that job is the single case. Everything else on
+# the commit, including a third-party check that reports neutral, must be success.
+ALLOWED_SKIPS = {"AI gate (free checks + interview grade)"}
+
+POLL_SECONDS = int(os.environ.get("POLL_SECONDS", "30"))
+MISSING_GRACE_SECONDS = int(os.environ.get("MISSING_GRACE_SECONDS", "300"))
+# Acceptance alone took about 22 minutes and the slowest workflow can run for an hour, so the cap
+# leaves room for a slow queue day. It still fails safe: a timeout never deploys.
+MAX_WAIT_SECONDS = int(os.environ.get("MAX_WAIT_SECONDS", "5400"))
+
+
+def fail(message: str) -> None:
+    print(f"::error::{message}")
+    print(f"PRODUCTION GATE: FAILED - {message}")
+    raise SystemExit(1)
+
+
+def get(path: str) -> dict:
+    request = urllib.request.Request(
+        API + path,
+        headers={
+            "Authorization": f"Bearer {TOKEN}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "production-gate",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as error:
+        body = error.read().decode("utf-8", "replace")[:300]
+        fail(f"GitHub API {path} returned {error.code}: {body}")
+    except Exception as error:  # noqa: BLE001 - any read failure must fail the gate
+        fail(f"GitHub API {path} could not be read: {error}")
+    raise AssertionError("unreachable")
+
+
+def get_pages(path: str, key: str, max_pages: int = 5) -> list:
+    items: list = []
+    for page in range(1, max_pages + 1):
+        separator = "&" if "?" in path else "?"
+        payload = get(f"{path}{separator}per_page=100&page={page}")
+        batch = payload.get(key) or []
+        items.extend(batch)
+        if len(batch) < 100:
+            break
+    return items
+
+
+def runs_for_commit() -> list:
+    runs = get_pages(f"/repos/{REPO}/actions/runs?head_sha={SHA}", "workflow_runs")
+    return [run for run in runs if run.get("head_sha") == SHA]
+
+
+def latest_run_by_name(runs: list) -> dict:
+    latest: dict = {}
+    for run in runs:
+        name = run.get("name") or ""
+        previous = latest.get(name)
+        if previous is None or (run.get("created_at") or "") > (previous.get("created_at") or ""):
+            latest[name] = run
+    return latest
+
+
+def other_runs(runs: list) -> list:
+    """Every run for this commit except this gate's own run."""
+    return [run for run in runs if str(run.get("id")) != RUN_ID]
+
+
+def checks_for_commit() -> list:
+    checks = get_pages(f"/repos/{REPO}/commits/{SHA}/check-runs?filter=all", "check_runs")
+    mine = f"/actions/runs/{RUN_ID}" if RUN_ID else None
+    latest: dict = {}
+    for check in checks:
+        if mine and mine in (check.get("details_url") or ""):
+            continue  # this gate does not judge itself
+        name = check.get("name") or ""
+        previous = latest.get(name)
+        if previous is None or (check.get("started_at") or "") > (previous.get("started_at") or ""):
+            latest[name] = check
+    return list(latest.values())
+
+
+def run_local_checks() -> None:
+    problems = workflow_gate_wiring.collect() + production_guard.collect()
+    if problems:
+        for problem in problems:
+            print(f"::error::{problem}")
+        fail("the tree softens or unwires a check on the path to production")
+    print("wiring and softener guard: clean (run in process)")
+
+
+def main() -> int:
+    started = time.time()
+    print(f"production gate: commit {SHA} in {REPO}")
+    run_local_checks()
+
+    while True:
+        all_runs = runs_for_commit()
+        by_name = latest_run_by_name(all_runs)
+        missing_expected = [name for name in EXPECTED_WORKFLOWS if name not in by_name]
+        pending_expected = [
+            name for name in EXPECTED_WORKFLOWS
+            if name in by_name and by_name[name].get("status") != "completed"
+        ]
+        pending_others = [
+            f"{run.get('name')} ({run.get('status')})"
+            for run in other_runs(all_runs)
+            if run.get("status") != "completed"
+        ]
+        if not pending_expected and not pending_others and not missing_expected:
+            break
+        elapsed = time.time() - started
+        if missing_expected and elapsed > MISSING_GRACE_SECONDS:
+            fail(
+                "no run at all for this commit from: "
+                + ", ".join(missing_expected)
+                + " (a workflow that does not run is a failure, not a pass)"
+            )
+        if elapsed > MAX_WAIT_SECONDS:
+            waiting = pending_expected + pending_others + [f"{name} (no run)" for name in missing_expected]
+            fail("timed out after " + str(MAX_WAIT_SECONDS) + "s waiting for: " + ", ".join(waiting))
+        waiting = pending_expected + pending_others + [f"{name} (no run)" for name in missing_expected]
+        print(f"waiting on: {', '.join(waiting)}")
+        time.sleep(POLL_SECONDS)
+
+    problems: list[str] = []
+
+    for name in EXPECTED_WORKFLOWS:
+        run = by_name[name]
+        print(f"workflow {name}: {run.get('status')}/{run.get('conclusion')} ({run.get('html_url')})")
+        if run.get("conclusion") != "success":
+            problems.append(f"workflow {name} concluded {run.get('conclusion')}")
+
+    checks = checks_for_commit()
+    by_check_name = {check.get("name"): check for check in checks}
+    for name in EXPECTED_GATES:
+        check = by_check_name.get(name)
+        if check is None:
+            problems.append(f"gate check {name} is missing from this commit")
+        elif check.get("status") != "completed" or check.get("conclusion") != "success":
+            problems.append(f"gate check {name} is {check.get('status')}/{check.get('conclusion')}")
+
+    runs_by_id = {run.get("id"): run for run in all_runs}
+    for check in sorted(checks, key=lambda c: c.get("name") or ""):
+        name = check.get("name")
+        conclusion = check.get("conclusion")
+        if check.get("status") != "completed":
+            problems.append(f"check {name} never completed ({check.get('status')})")
+            continue
+        if conclusion == "success":
+            continue
+        run_id = None
+        match = re.search(r"/actions/runs/(\d+)", check.get("details_url") or "")
+        if match:
+            run_id = int(match.group(1))
+        run = runs_by_id.get(run_id)
+        if name in ALLOWED_SKIPS and conclusion in ("skipped", "neutral") and run and run.get("conclusion") == "success":
+            print(f"check {name}: {conclusion}, allowed by ALLOWED_SKIPS because {run.get('name')} finished green")
+            continue
+        problems.append(f"check {name} concluded {conclusion}")
+
+    if problems:
+        for problem in problems:
+            print(f"::error::{problem}")
+        print("PRODUCTION GATE: FAILED")
+        for problem in problems:
+            print(f"  - {problem}")
+        return 1
+
+    print(f"PRODUCTION GATE: PASSED - {len(checks)} checks green on {SHA}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

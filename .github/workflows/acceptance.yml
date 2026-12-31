@@ -8,6 +8,9 @@ on:
         description: 'Commit to build and run. Empty means the dispatch payload sha, then the pinned build.'
         required: false
         default: ''
+  # Every merge to main: acceptance is part of what production means, so the gate waits for it.
+  push:
+    branches: [main]
 jobs:
   backend:
     name: Backend suite
@@ -1536,3 +1539,31 @@ jobs:
           done
           echo "staged $(find "$STAGE" -type f | wc -l) files for $TAG"
           find "$STAGE" -type f -print0 | xargs -0 -r gh release upload "$TAG" --repo "${{ github.repository }}" --clobber
+
+  gate:
+    name: gate (acceptance)
+    needs: [backend, android-unit, release-apk, emulator-gate, publish]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: This gate covers every job in this workflow
+        run: |
+          python3 -m pip install --quiet pyyaml==6.0.2
+          python3 scripts/workflow_gate_coverage.py .github/workflows/acceptance.yml gate
+      - name: Assert every job in this workflow succeeded
+        env:
+          RESULTS: "backend=${{ needs.backend.result }} android-unit=${{ needs['android-unit'].result }} release-apk=${{ needs['release-apk'].result }} emulator-gate=${{ needs['emulator-gate'].result }} publish=${{ needs.publish.result }}"
+        run: |
+          set -uo pipefail
+          fail=0
+          for pair in $RESULTS; do
+            job="${pair%%=*}"
+            result="${pair#*=}"
+            if [ "$result" != "success" ]; then
+              echo "::error::$job ended as $result; production requires success"
+              fail=1
+            fi
+          done
+          echo "results: $RESULTS"
+          [ "$fail" -eq 0 ]
