@@ -106,7 +106,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: This gate covers every job in this workflow
         run: |
-          python3 -m pip install --quiet pyyaml
+          python3 -m pip install --quiet pyyaml==6.0.2
           python3 scripts/workflow_gate_coverage.py .github/workflows/ci.yml gate
       - name: Assert every job in this workflow succeeded
         env:

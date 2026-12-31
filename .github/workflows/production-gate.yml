@@ -38,6 +38,11 @@ jobs:
       - name: No workflow may soften a check on the path to production
         run: python3 scripts/production_guard.py
 
+      - name: Every gated workflow is wired to its own coverage check
+        run: |
+          python3 -m pip install --quiet pyyaml==6.0.2
+          python3 scripts/workflow_gate_wiring.py
+
       - name: Assert every check on this commit is green
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -4,24 +4,30 @@
 This is a guard, not a proof. It catches the ways a check is weakened today:
 
   * continue-on-error in any workflow or helper script,
-  * a test command followed by "|| true" in any workflow or helper script,
-  * pytest exclusions (--ignore, --deselect, -k, -m, -p no:) on a pytest line in a workflow or
-    helper script, and the same flags inside addopts in pyproject.toml, pytest.ini, setup.cfg or
-    tox.ini,
-  * gradle ignoreFailures, and a gradle test command narrowed with --tests or skipping with -x,
+  * a test command, or a script under ci/ or scripts/, followed by "|| true" or "|| :",
+  * pytest exclusions (--ignore, --deselect, -p no:) on a pytest line, and a marker or name
+    selection (-k, -m) on a pytest line, plus the same flags inside addopts in pyproject.toml,
+    pytest.ini, setup.cfg or tox.ini,
+  * gradle ignoreFailures; a gradle test task narrowed with --tests, unless it is the one reviewed
+    narrowing named in ALLOWED_GRADLE_NARROWING; and a gradle test task skipped with -x,
   * @Ignore or @Disabled in Android test sources.
 
-It cannot see, and does not claim to see:
+Known gaps, deliberately not closed here:
 
-  * a test file that was deleted or renamed, because it reads the tree in front of it and has no
-    memory of what used to be there,
-  * a test that returns early, or a conditional inside a test, or an assertion weakened by hand,
-  * an exclusion added through a mechanism that does not exist yet (a new config format, a new
-    runner, a wrapper that swallows an exit code),
-  * anything outside the paths scanned below.
+  * the gate breaks its wait loop as soon as every known run is complete, without one quiet poll
+    first, so a check run that GitHub creates a moment after its workflow run completes could in
+    principle be missed on the first pass,
+  * pytest's norecursedirs and testpaths can hide tests without any flag appearing on a command
+    line, and this guard does not read them,
+  * "-p no:" is flagged on sight, which also flags a legitimate plugin disable such as
+    -p no:cacheprovider,
+  * the gate's own summary line counts an allowed skip among the green checks, which reads better
+    than it is,
+  * a test file that was deleted or renamed, a test that returns early, an assertion weakened by
+    hand, an exclusion through a mechanism that does not exist yet, and anything outside the paths
+    scanned below.
 
 A green guard means none of the known softeners is present. It does not mean the suite is whole.
-That is why the gate also requires every workflow to have actually run and finished green.
 
 Patterns are assembled from fragments so that this file does not match itself.
 """
@@ -39,9 +45,27 @@ PYTEST_FLAGS = ["--" + "ignore", "--" + "deselect", "-p no:"]
 # A marker or name selection, e.g. pytest -k "signin" or pytest -m "not slow". The -m that invokes
 # the pytest module (python -m pytest) is not a selection, which is why this looks after "pytest".
 PYTEST_SELECTION = re.compile(r"pytest\b[^\n]*\s(-k|-m)\s+[\"']?[^\s\"']")
-TEST_COMMAND = re.compile(r"\b(pytest|gradlew|npm\s+(run\s+)?test|go\s+test|ctest|tox)\b")
-SOFT_FAIL = re.compile(r"\|\|\s*(true|:)\s*$|\|\|\s*(true|:)\s*[;|]")
-GRADLE_TEST = re.compile(r"\bgradlew?\b.*\b(test|connectedAndroidTest|check)\b")
+
+# Test runners, plus any script under ci/ or scripts/, so a runner added later needs no new entry.
+TEST_COMMAND = re.compile(
+    r"\b(pytest|gradlew|npm\s+(run\s+)?test|go\s+test|ctest|tox)\b"
+    r"|(^|\s)(\./)?[\w./-]*(^|/)(ci|scripts)/[\w./-]+\.sh\b"
+)
+SOFT_FAIL = re.compile(r"\|\|\s*(true|:)\s*($|[;|&])")
+
+# Gradle: the tasks this repo actually runs are :app:testDebugUnitTest, :app:testReleaseUnitTest
+# and :app:check, invoked as ./gradlew ... :app:<task>.
+GRADLE = re.compile(r"\bgradlew?\b")
+GRADLE_TASK = re.compile(r"(?::[\w.-]+)*:(test[\w]*|check|connected[\w]*AndroidTest)\b|\btest(?:Debug|Release)UnitTest\b")
+GRADLE_TESTS_FLAG = re.compile(r"--tests\s+\"?([^\s\"]+)\"?")
+
+# The one reviewed narrowing: a single-class check of the API base variant that runs *alongside*
+# the full suite, not instead of it. Anything else narrowed is a finding.
+ALLOWED_GRADLE_NARROWING = {("testReleaseUnitTest", "com.qenglish.app.ApiBaseVariantTest")}
+
+# The only file exempt from the pytest-selection rule: it uses -m to choose free versus live AI
+# calls, which selects work rather than hiding it, and it is not on the production path.
+E2E_MARKER_SCRIPT = "backend/tests/e2e/run_live.sh"
 
 
 def read(path: pathlib.Path) -> list[str]:
@@ -52,7 +76,8 @@ def read(path: pathlib.Path) -> list[str]:
         raise SystemExit(1)
 
 
-def scan_shell_like(path: pathlib.Path, findings: list[str], allow_selection: bool = False) -> None:
+def scan_shell_like(path: pathlib.Path, findings: list[str]) -> None:
+    allow_selection = path.as_posix() == E2E_MARKER_SCRIPT
     for number, line in enumerate(read(path), start=1):
         stripped = line.strip()
         if stripped.startswith("#"):
@@ -65,8 +90,16 @@ def scan_shell_like(path: pathlib.Path, findings: list[str], allow_selection: bo
             findings.append(f"{path}:{number}: pytest selects a subset of tests")
         if TEST_COMMAND.search(line) and SOFT_FAIL.search(line):
             findings.append(f"{path}:{number}: a test command swallows its exit code")
-        if GRADLE_TEST.search(line) and ("--tests" in line or re.search(r"\s-x\s", line)):
-            findings.append(f"{path}:{number}: gradle test narrowed or skipped")
+        if GRADLE.search(line) and GRADLE_TASK.search(line):
+            if re.search(r"(^|\s)-x\s+\S", line):
+                findings.append(f"{path}:{number}: gradle test task excluded with -x")
+            task_match = re.search(r":app:(\w+)", line)
+            task = task_match.group(1) if task_match else ""
+            for narrowed in GRADLE_TESTS_FLAG.findall(line):
+                if (task, narrowed) not in ALLOWED_GRADLE_NARROWING:
+                    findings.append(
+                        f"{path}:{number}: gradle test narrowed with --tests {narrowed} on {task or 'a task'}"
+                    )
 
 
 def scan_addopts(path: pathlib.Path, findings: list[str]) -> None:
@@ -88,10 +121,7 @@ def main() -> int:
     for path in sorted((ROOT / "scripts").glob("*.sh")):
         scan_shell_like(path, findings)
     for path in sorted((ROOT / "backend").rglob("*.sh")):
-        # backend/tests/e2e is the AI harness: its -m marker chooses free vs live calls, which
-        # selects work rather than hiding it, and it is not on the production path. Every other
-        # rule still applies there.
-        scan_shell_like(path, findings, allow_selection="tests/e2e" in path.as_posix())
+        scan_shell_like(path, findings)
     for path in sorted((ROOT / "android" / "ci").rglob("*")):
         if path.is_file() and path.suffix in (".sh", ".yml", ".yaml"):
             scan_shell_like(path, findings)
