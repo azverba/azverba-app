@@ -44,8 +44,8 @@ PARTLY = {
     "right": ["You named the lot and the sample.", "You said what is on hold."],
     "wrong": [{"what": "The hold is stated twice", "why": "Say it once, in one sentence."}],
     "correction": {
-        "original": "The slot is on hold",
-        "corrected": "The slot is still on hold",
+        "original": "is on hold",
+        "corrected": "is still on hold",
         "why": "One short sentence carries the hold, and 'still' shows it has not lifted.",
     },
     "checks": {"states_observation": True, "no_invented_cause": True,
@@ -60,8 +60,8 @@ MEETS = {
     "right": ["You named the lot and the sample.", "You asked the one question the task needed."],
     "wrong": [],
     "correction": {
-        "original": "The slot is still on hold",
-        "corrected": "The slot is still on hold",
+        "original": "is still on hold",
+        "corrected": "is still on hold",
         "why": "Nothing to fix: the sentence does the task.",
     },
     "checks": {"states_observation": True, "no_invented_cause": True,
@@ -82,17 +82,45 @@ class Handler(BaseHTTPRequestHandler):
         # One line per request, with the mode it was answered in: the run log is the evidence.
         print(f"stub: {self.command} {self.path} mode={STATE['mode']} " + (fmt % args), flush=True)
 
+    def _raw_body(self) -> bytes:
+        """The request body, chunked or not.
+
+        The app's HTTP client sends chunked bodies. Reading only Content-Length leaves that body in
+        the socket, where it is parsed as the next request line: the run log filled with
+        "Bad request version" lines, and the client saw a 400 it never asked for on a connection it
+        was still using. Every response now closes the connection as well, so nothing is left over.
+        """
+        if "chunked" in (self.headers.get("Transfer-Encoding") or "").lower():
+            chunks = []
+            while True:
+                line = self.rfile.readline(65536).strip()
+                if not line:
+                    break
+                try:
+                    size = int(line.split(b";")[0], 16)
+                except ValueError:
+                    break
+                if size == 0:
+                    self.rfile.readline(65536)
+                    break
+                chunks.append(self.rfile.read(size))
+                self.rfile.read(2)
+            return b"".join(chunks)
+        length = int(self.headers.get("Content-Length") or 0)
+        return self.rfile.read(length) if length else b""
+
     def _send(self, status: int, body: dict) -> None:
         raw = json.dumps(body).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Connection", "close")
+        self.close_connection = True
         self.end_headers()
         self.wfile.write(raw)
 
     def _body(self) -> dict:
-        length = int(self.headers.get("Content-Length") or 0)
-        raw = self.rfile.read(length) if length else b""
+        raw = self._raw_body()
         try:
             parsed = json.loads(raw or b"{}")
         except ValueError:

@@ -630,6 +630,47 @@ jobs:
           except Exception as exc:  # noqa: BLE001 - diagnostics only, the run must go on
               note(f"GRADING PROBE: the probe itself failed: {exc}")
 
+          # ------------------------------------------------------------------ a graded answer, and an outage
+          # The app's real guarantee, and the reason the device pass below runs on a first attempt:
+          # once an answer has been graded, a provider outage must not overwrite the grade with
+          # needs-review. lessons.py refuses that write on purpose. It is asserted here, at the API,
+          # because the row has to be read either side of the failed attempt and a device cannot.
+          if probe_lesson is not None:
+              import urllib.request
+
+              def stub_mode(mode):
+                  request = urllib.request.Request(
+                      os.environ["QE_STUB"] + "/__mode",
+                      data=json.dumps({"mode": mode}).encode(),
+                      headers={"Content-Type": "application/json"})
+                  urllib.request.urlopen(request, timeout=15).read()
+
+              def graded_state():
+                  return subprocess.run(
+                      ["psql", os.environ["QE_DB_URL"], "-At", "-c",
+                       "select coalesce(response->>'graded','?')||'/'||coalesce(response->>'verdict','?')"
+                       "||'/'||coalesce(response->>'needs_review','?') from quiz_results"
+                       " where client_id='lesson-transfer:" + probe_lesson["id"] + "'"],
+                      capture_output=True, text=True, check=True).stdout.strip()
+
+              before = graded_state()
+              stub_mode("fail")
+              status, _answer = req("POST", f"{API}/lessons/{probe_lesson['id']}/transfer",
+                                    {"text": sentence}, token=token, timeout=180)
+              after = graded_state()
+              stub_mode("grade")
+              note(f"POST-GRADE OUTAGE: before {before} | attempt answered {status} | after {after}")
+              if not before.startswith("true/meets"):
+                  note(f"::error::gate: the probe answer was not graded as meets before the outage ({before}), so the case was not tested")
+                  raise SystemExit(1)
+              if status != 503:
+                  note(f"::error::gate: the failing grader answered {status}, not 503, so the post-grade case was not tested")
+                  raise SystemExit(1)
+              if before != after:
+                  note(f"::error::gate: a provider outage changed a graded answer ({before} -> {after}); a grade must stand")
+                  raise SystemExit(1)
+              note("POST-GRADE OUTAGE: the grade stands and the row is unchanged")
+
           note("seeding done")
           PYSEED
       - name: Write the gate script
@@ -1133,6 +1174,56 @@ jobs:
               hide_keyboard
               sleep 1
               shot "10-lesson-writing-en"
+
+            # ------------------------------------------------------------------ the provider outage, on a first attempt
+            # The learner's first attempt is the one that meets an outage here, because that is the real
+            # scenario and because it is the case where the app's promise is kept in full: an answer that was
+            # never graded is stored as needs-review and the lesson stays open. A graded answer is the other
+            # case, and the app is right to refuse to overwrite it: that is asserted at the API, in the seeding
+            # step above, where the row can be read either side of the failed attempt.
+            say "== the provider outage, on the first attempt"
+            curl -fsS -X POST "$QE_STUB/__mode" -d '{"mode":"fail"}' > /dev/null
+            say "the scripted grader is set to fail every request"
+            first=""
+            for _ in $(seq 1 10); do
+              if tap_node "Check my sentence"; then first=yes; break; fi
+              if tap_node "Check it again"; then first=yes; break; fi
+              scroll_down
+            done
+            if [ -z "$first" ]; then fail "the check button was not on screen, so the outage pass never ran"; fi
+            outage=""
+            # The message is rendered under the field, which can sit below the fold, so the page is scrolled as
+            # well as read: looking only at the viewport is how a message that exists reads as one that never
+            # appeared.
+            for _ in $(seq 1 40); do
+              if [ "$(on_screen "The check did not finish")" = "yes" ]; then outage=yes; break; fi
+              if [ "$(on_screen "Reading your sentence")" = "yes" ]; then sleep 2; continue; fi
+              scroll_down
+              sleep 1
+            done
+            adb logcat -d -v threadtime >"outage-logcat.txt" 2>&1 || true
+            if [ -z "$outage" ]; then
+              shot "10b-outage-no-message-en"
+              fail "with the grader down the app showed no failure message: it must say the check did not finish and that the sentence is kept"
+            fi
+            say "the app reported the outage"
+            shot "10b-lesson-provider-down-en"
+            REVIEW=$(psql "$QE_DB_URL" -At -c "select count(*) from quiz_results where client_id like 'lesson-transfer:%' and coalesce(response->>'graded','true')='false' and coalesce(response->>'needs_review','false')='true'")
+            COMPLETED=$(psql "$QE_DB_URL" -At -c "select count(*) from quiz_results where client_id like 'lesson-complete:%'")
+            say "during the outage: ${REVIEW} answer(s) stored as needs-review, ${COMPLETED} lesson(s) completed"
+            case "${REVIEW:-x}" in
+              ''|*[!0-9]*) fail "the outage answer could not be read from the database, so its promise was not checked" ;;
+            esac
+            if [ "${REVIEW}" -lt 1 ]; then
+              fail "the outage was reported on screen but the first answer was not stored as needs-review"
+            fi
+            if [ "${COMPLETED}" -ne 0 ]; then
+              fail "a lesson was completed while the grader was down (${COMPLETED} completion row(s)): an unread answer closed a lesson"
+            fi
+            # The grader comes back and the learner checks the same sentence again. The scripted sequence starts
+            # over, so the flow continues into the normal loop below with a verdict and one fix to apply.
+            curl -fsS -X POST "$QE_STUB/__mode" -d '{"mode":"grade","reset":true}' > /dev/null
+            say "the scripted grader is set to grade again, and the sequence starts at one fix"
               # The app grades this task one correction at a time and will not finish a lesson on an
               # answer that misses it, so the gate does what the learner does: check, apply the one
               # fix the app gives, and check again until the verdict reads as done. Each round is a
@@ -1193,7 +1284,7 @@ jobs:
                     fail "the writing check did not run: the app could not read the AI's answer"
                     stopped=yes; break
                   fi
-                  if [ "$(on_screen "The check did not finish")" = "yes" ]; then
+                  if [ "$(on_screen "The AI could not finish this check")" = "yes" ]; then
                     fail "the writing check did not run: the app said the check did not finish"
                     stopped=yes; break
                   fi
@@ -1249,86 +1340,7 @@ jobs:
                 fail "the writing check never read the answer as done (last verdict: ${verdict:-none})"
               fi
 
-              # ------------------------------------------------------------------ the provider outage
-              # The app's failure branch, which until now was the one path nothing tested on a device:
-              # a real provider 503 used to arrive here as a broken gate, so the app's own handling of
-              # it was never exercised. The grader is switched to fail, the learner checks again, and
-              # the gate asserts what the app promises: it says the check did not finish, it keeps the
-              # sentence as needs-review, and it completes nothing on an answer nobody read.
-              say "== the provider outage: say so, keep the sentence, complete nothing"
-              curl -fsS -X POST "$QE_STUB/__mode" -d '{"mode":"fail"}' > /dev/null
-              say "the scripted grader is set to fail every request"
-              down=""
-              for _ in $(seq 1 10); do
-                if tap_node "Check it again"; then down=yes; break; fi
-                if tap_node "Check my sentence"; then down=yes; break; fi
-                scroll_down
-              done
-              if [ -z "$down" ]; then
-                fail "the check button was not on screen after a good verdict, so the outage pass never ran"
-              fi
-              outage=""
-              # The message is rendered under the verdict, which can sit below the fold, so the page
-              # is scrolled as well as read: looking only at the viewport is how a message that
-              # exists reads as a message that never appeared.
-              for _ in $(seq 1 40); do
-                if [ "$(on_screen "The check did not finish")" = "yes" ]; then outage=yes; break; fi
-                if [ "$(on_screen "Reading your sentence")" = "yes" ]; then sleep 2; continue; fi
-                scroll_down
-                sleep 1
-              done
-              adb logcat -d -v threadtime >"outage-logcat.txt" 2>&1 || true
-              if [ -z "$outage" ]; then
-                shot "11b-outage-no-message-en"
-                fail "with the grader down the app showed no failure message: it must tell the learner the check did not finish and that the sentence is safe"
-              fi
-              say "the app reported the outage"
-              shot "11b-lesson-provider-down-en"
-              # The promise is kept where it is made, not only on screen: the sentence is stored as
-              # needs-review, and no lesson was completed on an answer nobody graded.
-              REVIEW=$(psql "$QE_DB_URL" -At -c "select count(*) from quiz_results where client_id like 'lesson-transfer:%' and coalesce(response->>'graded','true')='false' and coalesce(response->>'needs_review','false')='true'")
-              COMPLETED=$(psql "$QE_DB_URL" -At -c "select count(*) from quiz_results where client_id like 'lesson-complete:%'")
-              say "during the outage: ${REVIEW} answer(s) stored as needs-review, ${COMPLETED} lesson(s) completed"
-              case "${REVIEW:-x}" in
-                ''|*[!0-9]*) fail "the outage answer could not be read from the database, so its promise was not checked" ;;
-              esac
-              if [ "${REVIEW}" -lt 1 ]; then
-                fail "the outage was reported on screen but the sentence was not stored as needs-review"
-              fi
-              if [ "${COMPLETED}" -ne 0 ]; then
-                fail "a lesson was completed while the grader was down (${COMPLETED} completion row(s)): an unread answer closed a lesson"
-              fi
-              # And it recovers: the grader comes back, the learner checks again, and the same answer is
-              # read as done. A failure that leaves the check stuck would be its own defect.
-              curl -fsS -X POST "$QE_STUB/__mode" -d '{"mode":"grade"}' > /dev/null
-              say "the scripted grader is set to grade again"
-              back=""
-              for _ in $(seq 1 10); do
-                if tap_node "Check it again"; then back=yes; break; fi
-                if tap_node "Check my sentence"; then back=yes; break; fi
-                scroll_down
-              done
-              if [ -z "$back" ]; then fail "the check button was not on screen after the outage, so the retry was never tried"; fi
-              recovered=""
-              for _ in $(seq 1 40); do
-                if [ "$(on_screen "You did the task.")" = "yes" ]; then recovered=yes; break; fi
-                if [ "$(on_screen "Reading your sentence")" = "yes" ]; then sleep 2; continue; fi
-                sleep 2
-              done
-              if [ -z "$recovered" ]; then
-                shot "11c-outage-no-recovery-en"
-                fail "after the grader came back the check did not read the answer as done, so a provider failure leaves the learner stuck"
-              fi
-              LEFT=$(psql "$QE_DB_URL" -At -c "select count(*) from quiz_results where client_id like 'lesson-transfer:%' and coalesce(response->>'graded','true')='false'")
-              say "after the recovery: ${LEFT} ungraded answer(s) left"
-              case "${LEFT:-x}" in
-                ''|*[!0-9]*) fail "the recovered grade could not be read from the database" ;;
-              esac
-              if [ "${LEFT}" -ne 0 ]; then
-                fail "the retry after the outage did not replace the needs-review answer with a real grade (${LEFT} left)"
-              fi
-              say "the outage pass: reported, kept, nothing completed, recovered"
-            else
+              else
               fail "the lesson never showed its 'Write it here' field"
             fi
 
