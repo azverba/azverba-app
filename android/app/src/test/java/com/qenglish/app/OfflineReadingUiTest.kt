@@ -59,7 +59,10 @@ class OfflineReadingUiTest {
             // depending on cache vs network, so look in the unmerged tree for whichever is shown
             // and assert the state that matters: present and not enabled. The writing-gate line,
             // when the lesson carries a task, is asserted the same way.
-            val finishCopies=listOf("اتصل وافتح الدرس من جديد لتأكيد الإكمال","حفظ إكمال الدرس")
+            // The finish control now offers to save the lesson on this phone, because that is what
+            // it does offline: the slice that made a signed-out learner able to finish also changed
+            // this copy from "connect and reopen" to "finish - saved on this phone".
+            val finishCopies=listOf("اقفل — هيتحفظ على الموبايل","حفظ إكمال الدرس")
             val shown=finishCopies.firstOrNull{copy->compose.onAllNodesWithText(copy,useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()}
             org.junit.Assert.assertTrue("the lesson shows no finish button at all",shown!=null)
             compose.onNode(hasAnyDescendant(hasText(shown!!)) and isNotEnabled(),useUnmergedTree=true).performScrollTo().assertExists()

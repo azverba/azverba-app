@@ -147,7 +147,8 @@ class FirstFiveMinutesTest {
 
         // 6. Back on Today the same figure is there: the number he saw when he finished is the
         //    number he sees when he opens the app again.
-        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        // Back through the app's own navigation, the way he would: the Today item in the bar.
+        compose.onNodeWithContentDescription("today").performClick()
         compose.waitUntil(20_000) {
             idle()
             compose.onAllNodesWithTag("one-thing-count").fetchSemanticsNodes().isNotEmpty()
@@ -275,6 +276,16 @@ class FirstFiveMinutesTest {
         try {
             val repo = Repository(context)
             repo.networkAvailable = { false }
+            // The device keystore does not come back under the runner and the app's sign-in saves the
+            // session through it, so the same plain stand-in the sign-in tests use keeps the app's
+            // own login path intact.
+            Repository::class.java.getDeclaredField("cipher").apply { isAccessible = true }.set(
+                repo,
+                object : SessionCipher() {
+                    override fun encrypt(text: String): String = text
+                    override fun decrypt(text: String): String = text
+                },
+            )
             WelcomePrefs.finish(context)
             val model = AppModel(repo)
             val deadline = System.currentTimeMillis() + 15_000

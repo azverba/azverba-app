@@ -623,7 +623,13 @@ fun Lesson(m: AppModel, s: AppState, id: String) {
     // out there is no account to ask, so the sentence he wrote is kept on this phone and the lesson
     // can still be finished - a finish button that cannot be reached is the dead end this slice
     // exists to remove. Signed in, the check is exactly what it was.
-    val canFinishWithoutTheCheck = !s.signedIn && transferText.isNotBlank()
+    // The state the network path actually uses, and only that one: cacheGet asks the server when the
+    // repository is signed in, so the finish button decides from the same flag. If the screen's copy
+    // of the flag ever disagrees, the cautious side wins - it says "saved on this phone" while the
+    // save went to the account, which understates. Claiming the account when there is none would be
+    // the one lie this screen exists to avoid.
+    val signedInNow = m.repo.signedIn
+    val canFinishWithoutTheCheck = !signedInNow && transferText.isNotBlank()
     val transferDone =
         task.isEmpty() || feedback?.optString("verdict") == "meets" || needsReview ||
             l.optBoolean("completed") || canFinishWithoutTheCheck
@@ -635,7 +641,7 @@ fun Lesson(m: AppModel, s: AppState, id: String) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-    if (!s.signedIn && task.isNotEmpty() && !l.optBoolean("completed"))
+    if (!signedInNow && task.isNotEmpty() && !l.optBoolean("completed"))
         Text(
             tr(
                 s,
@@ -651,7 +657,7 @@ fun Lesson(m: AppModel, s: AppState, id: String) {
         else if (savedOnThisPhone) tr(s, "✓ Saved on this phone — syncs when you sign in", "✓ اتحفظ على الموبايل — هيتزامن لما تدخل")
         else if (l.optBoolean("completed")) tr(s, "✓ Completion saved", "✓ تم حفظ إكمال الدرس")
         else if (needsReview) tr(s, "Finish as needs-review", "اقفل كمحتاج مراجعة")
-        else if (!s.signedIn) tr(s, "Finish — saved on this phone", "اقفل — هيتحفظ على الموبايل")
+        else if (!signedInNow) tr(s, "Finish — saved on this phone", "اقفل — هيتحفظ على الموبايل")
         else if (offline) tr(s, "Finish — saved on this phone", "اقفل — هيتحفظ على الموبايل")
         else tr(s, "Complete lesson", "حفظ إكمال الدرس"),
         !s.busy && !l.optBoolean("completed") && transferDone,
@@ -661,7 +667,7 @@ fun Lesson(m: AppModel, s: AppState, id: String) {
             // saved on the phone and queued. The screen says which one happened - a button that
             // looks like it worked and did nothing is the failure this replaces.
             var onTheServer = false
-            if (s.signedIn && !offline) {
+            if (signedInNow && !offline) {
                 onTheServer = runCatching {
                     m.repo.sync()
                     m.repo.post("lessons/$id/complete")
