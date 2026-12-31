@@ -826,6 +826,30 @@ jobs:
 
           # tap_node <substring> [yes|no|any] - taps the centre of the first matching node. Compose merges
           # a control's semantics into a parent, so a clickable node is preferred when there is one.
+
+          # The text inside the writing field, read from the dump rather than from the screen at large.
+          # "Your sentence is still in the box" is a claim about the field's state, so the gate reads the
+          # field: a promise nothing reads is a promise nobody keeps.
+          field_text() {
+            local xml
+            xml=$(dump)
+            python3 - "$xml" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          try:
+              root = ET.parse(sys.argv[1]).getroot()
+          except Exception:
+              print("")
+              raise SystemExit
+          for n in root.iter("node"):
+              if (n.get("editable") or "") == "true" or "EditText" in (n.get("class") or ""):
+                  text = (n.get("text") or "").strip()
+                  if text:
+                      print(text)
+                      raise SystemExit
+          print("")
+          PY
+          }
           tap_node() {
             local pat="$1" click="${2:-any}" xml coords
             xml=$(dump)
@@ -1206,6 +1230,21 @@ jobs:
               shot "10b-outage-no-message-en"
               fail "with the grader down the app showed no failure message: it must say the AI could not finish the check and that the sentence is still in the box"
             fi
+            # The copy is two sentences and each is a separate claim. The first says what happened;
+            # the second says the sentence is still in the box. Asserting only the first left the
+            # sentence that carries the promise unread, so an app that dropped it would stay green.
+            if [ "$(on_screen "Your sentence is still in the box")" != "yes" ]; then
+              shot "10b-outage-no-promise-en"
+              fail "the app reported the outage but not the second half of its copy: it must say the sentence is still in the box"
+            fi
+            # And the claim is about the app's state, so the state is read too: the field must still
+            # hold the sentence he wrote.
+            KEPT=$(field_text)
+            say "the field still holds: $(printf '%s' "$KEPT" | cut -c1-100)"
+            case "$KEPT" in
+              *"Could you confirm the expected delivery"*) say "the sentence is still in the field, as the copy promises" ;;
+              *) fail "the copy says the sentence is still in the box, but the field no longer holds it" ;;
+            esac
             say "the app reported the outage"
             shot "10b-lesson-provider-down-en"
             REVIEW=$(psql "$QE_DB_URL" -At -c "select count(*) from quiz_results where client_id like 'lesson-transfer:%' and coalesce(response->>'graded','true')='false' and coalesce(response->>'needs_review','false')='true'")
@@ -1285,7 +1324,7 @@ jobs:
                     stopped=yes; break
                   fi
                   if [ "$(on_screen "The AI could not finish this check")" = "yes" ]; then
-                    fail "the writing check did not run: the app said the check did not finish"
+                    fail "the writing check did not run: the app said the AI could not finish the check"
                     stopped=yes; break
                   fi
                   if [ "$(on_screen "You are offline")" = "yes" ]; then
