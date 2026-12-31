@@ -841,13 +841,19 @@ jobs:
           except Exception:
               print("")
               raise SystemExit
+          found = None
           for n in root.iter("node"):
               if (n.get("editable") or "") == "true" or "EditText" in (n.get("class") or ""):
-                  text = (n.get("text") or "").strip()
-                  if text:
-                      print(text)
-                      raise SystemExit
-          print("")
+                  found = (n.get("text") or "").strip()
+                  break
+          if found is None:
+              # No editable node in the dump at all: a parse failure, or a screen in some other
+              # state. That is a fact about the harness, and it must not read as an empty field.
+              print("FIELD_NOT_FOUND")
+          elif not found:
+              print("FIELD_EMPTY")
+          else:
+              print(found)
           PY
           }
           tap_node() {
@@ -1238,12 +1244,22 @@ jobs:
               fail "the app reported the outage but not the second half of its copy: it must say the sentence is still in the box"
             fi
             # And the claim is about the app's state, so the state is read too: the field must still
-            # hold the sentence he wrote.
+            # hold the sentence he wrote. The search above scrolled the page looking for the message,
+            # which can leave the field above the fold, so the page is scrolled back to the top first:
+            # reading a field that the search scrolled away would fail this pass for the harness's
+            # reason and blame the app in the one place built to show the app is honest.
+            for _ in $(seq 1 12); do scroll_up; done
             KEPT=$(field_text)
-            say "the field still holds: $(printf '%s' "$KEPT" | cut -c1-100)"
+            say "field read: $(printf '%s' "$KEPT" | cut -c1-110)"
             case "$KEPT" in
-              *"Could you confirm the expected delivery"*) say "the sentence is still in the field, as the copy promises" ;;
-              *) fail "the copy says the sentence is still in the box, but the field no longer holds it" ;;
+              FIELD_NOT_FOUND)
+                fail "the gate could not find the writing field on screen at all, so the promise could not be read; that is the harness, not the app" ;;
+              FIELD_EMPTY)
+                fail "the writing field is on screen and empty: the copy says the sentence is still in the box and it is not" ;;
+              *"Could you confirm the expected delivery"*)
+                say "the sentence is still in the field, as the copy promises" ;;
+              *)
+                fail "the field holds something other than the sentence he wrote: $(printf '%s' "$KEPT" | cut -c1-80)" ;;
             esac
             say "the app reported the outage"
             shot "10b-lesson-provider-down-en"
