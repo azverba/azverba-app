@@ -132,12 +132,28 @@ class TodayOfflineCopyTest {
     private fun offlineSentences(): Int =
         compose.onAllNodesWithText("You are offline", substring = true).fetchSemanticsNodes().size
 
+    private fun failureSentences(): Int =
+        compose.onAllNodesWithText("could not be updated just now", substring = true)
+            .fetchSemanticsNodes().size
+
     @Test fun whileTheServerWakesTodayDoesNotCallTheLearnerOffline() {
         // The server refuses for the first seconds of this open, well past the four seconds the
         // old screen waited before printing the sentence, then answers inside the budget.
         mode = "waking"
         wakeAt = System.currentTimeMillis() + 5_500
+        repo.networkAvailable = { true }
         showToday()
+        // Drive the compose clock past the old screen's four-second timer while the refresh is
+        // still waking in real time. On the old code this is exactly when the offline sentence
+        // appeared, so this assertion fails there and passes only with no timer.
+        compose.mainClock.autoAdvance = false
+        compose.mainClock.advanceTimeBy(5_000)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        assertEquals(
+            "no offline sentence after the old four-second timer, while still waking",
+            0, offlineSentences(),
+        )
         val deadline = System.currentTimeMillis() + 20_000
         var sawWakingNote = false
         while (System.currentTimeMillis() < deadline) {
@@ -158,11 +174,29 @@ class TodayOfflineCopyTest {
         assertEquals("and none after the fresh copy lands either", 0, offlineSentences())
     }
 
-    @Test fun whenTheRefreshReallyFailsTheOfflineSentenceAppears() {
-        // The budget is spent with no answer at all: this is the failure the sentence is for.
+    @Test fun whenTheRefreshReallyFailsOnlineTheFailureSentenceAppearsNotOffline() {
+        // The budget is spent with no answer while the device is online: the server failed,
+        // the learner is not offline, and the sentence must say so.
         repo.coldStartBudgetMs = 900L
         repo.coldStartAttemptMs = 300L
         repo.coldStartPause = { delay(50) }
+        repo.networkAvailable = { true }
+        mode = "down"
+        showToday()
+        compose.waitUntil(15_000) {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            failureSentences() == 1
+        }
+        assertEquals(1, failureSentences())
+        assertEquals(0, offlineSentences())
+    }
+
+    @Test fun whenTheRefreshReallyFailsOfflineTheOfflineSentenceAppears() {
+        // Same spent budget, but the device itself has no network: now "offline" is the truth.
+        repo.coldStartBudgetMs = 900L
+        repo.coldStartAttemptMs = 300L
+        repo.coldStartPause = { delay(50) }
+        repo.networkAvailable = { false }
         mode = "down"
         showToday()
         compose.waitUntil(15_000) {
@@ -170,5 +204,6 @@ class TodayOfflineCopyTest {
             offlineSentences() == 1
         }
         assertEquals(1, offlineSentences())
+        assertEquals(0, failureSentences())
     }
 }

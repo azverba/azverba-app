@@ -54,6 +54,10 @@ fun WorkHome(m:AppModel,s:AppState,go:(String,String)->Unit){
  var historyFailed by remember {mutableStateOf(false)}
  var recFailed by remember {mutableStateOf(false)}
  var planFailed by remember {mutableStateOf(false)}
+ // A failed refresh is not the learner being offline: the server can refuse or never wake while
+ // his connection works. Like Learn, the sentence below asks the device's own network state
+ // before it says "offline"; online with a failed refresh gets the failure wording instead.
+ var online by remember {mutableStateOf(true)}
  var planLoading by remember {mutableStateOf(true)}
  var historyLoading by remember {mutableStateOf(true)}
  var recLoading by remember {mutableStateOf(true)}
@@ -63,22 +67,23 @@ fun WorkHome(m:AppModel,s:AppState,go:(String,String)->Unit){
  var evidence by rememberSaveable {mutableStateOf(false)}
  var refresh by remember {mutableIntStateOf(0)}
  LaunchedEffect(refresh,s.signedIn){
+  online=m.repo.networkAvailable()
   // The course ships inside the app, so it is read before anything about the account: a learner who
   // is not signed in, or has no connection, still has one lesson waiting and never meets an empty card.
   m.read {catalog=try{org.json.JSONArray(m.repo.bundled("lessons")?:"[]")}catch(_:Exception){null}}
   // The count is read for everyone, not only for a resolved session: the device's saved copy is
   // enough to show him the number he already earned, and a learner who opens the app offline must
   // still see what he did this week.
-  m.read {historyFailed=false;try{val result=m.repo.cacheGetWaking("analytics",{m.note(it)},{fresh->analytics=JSONObject(fresh);historyFailed=false},{historyFailed=true});analytics=JSONObject(result.first)}catch(_:Exception){}finally{historyLoading=false}}
+  m.read {historyFailed=false;try{val result=m.repo.cacheGetWaking("analytics",{m.note(it)},{fresh->analytics=JSONObject(fresh);historyFailed=false},{online=m.repo.networkAvailable();historyFailed=true});analytics=JSONObject(result.first)}catch(_:Exception){}finally{historyLoading=false}}
   if(!s.signedIn){planLoading=false;recLoading=false;return@LaunchedEffect}
   m.read {mistakes=MistakeBook.load(m.repo)}
-  m.read {planFailed=false;try{val r=m.repo.cacheGetWaking("today",{m.note(it)},{fresh->plan=JSONObject(fresh);planFailed=false;noPlan=false},{planFailed=true});plan=JSONObject(r.first);noPlan=false}catch(e:ApiFailure){if(e.code==404){noPlan=true;plan=null}else throw e}finally{planLoading=false}}
-  m.read {recFailed=false;try{val result=m.repo.cacheGetWaking("recommendations",{m.note(it)},{fresh->rec=JSONObject(fresh);recFailed=false},{recFailed=true});rec=JSONObject(result.first)}finally{recLoading=false}}
+  m.read {planFailed=false;try{val r=m.repo.cacheGetWaking("today",{m.note(it)},{fresh->plan=JSONObject(fresh);planFailed=false;noPlan=false},{online=m.repo.networkAvailable();planFailed=true});plan=JSONObject(r.first);noPlan=false}catch(e:ApiFailure){if(e.code==404){noPlan=true;plan=null}else throw e}finally{planLoading=false}}
+  m.read {recFailed=false;try{val result=m.repo.cacheGetWaking("recommendations",{m.note(it)},{fresh->rec=JSONObject(fresh);recFailed=false},{online=m.repo.networkAvailable();recFailed=true});rec=JSONObject(result.first)}finally{recLoading=false}}
  }
  // No timer here. The old screen waited four seconds and then called a refresh that was still
  // waking the server "offline", on a connection that was working; the sentence now waits for a
  // refresh that really failed, however long the waking takes.
- if(planFailed||historyFailed||recFailed) Text(tr(s,"You are offline, so these figures are from your last update.","انت مش متصل، فالأرقام دي من آخر تحديث."),color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.bodySmall)
+ if(planFailed||historyFailed||recFailed) Text(if(online)tr(s,"These figures could not be updated just now, so they are from your last update. Tap Refresh to try again.","الأرقام دي ما اتحدثتش دلوقتي، فهي من آخر تحديث. دوس تحديث وتحاول تاني.")else tr(s,"You are offline, so these figures are from your last update.","انت مش متصل، فالأرقام دي من آخر تحديث."),color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.bodySmall)
  if(noPlan)Panel {Text(tr(s,"Find your starting point","اعرف نقطة بدايتك"),fontWeight=FontWeight.SemiBold);Text(tr(s,"Complete or resume your diagnostic to build your daily plan.","ابدأ أو كمل التقييم عشان تظهر خطتك اليومية."));Action(tr(s,"Start or resume assessment","ابدأ أو كمل التقييم"),!s.busy){go("assessment","")}}
  val planUnavailable=!planLoading&&plan==null&&!noPlan
  val decision=TodayBrief.decide(plan,analytics,noPlan,planUnavailable,signedOut=!s.signedIn)
