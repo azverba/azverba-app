@@ -2,7 +2,7 @@
 import json, re
 from datetime import datetime, timedelta, timezone
 from .base import (AIBudgetReached, AIError, AINotConfigured, AIProviderRefused, AIResult,
-                   AIUnreadable)
+                   AIUnreadable, AITruncated)
 from .pricing import prices_for
 from .providers import OpenAICompatProvider, AnthropicProvider, MockProvider
 from .chain import FallbackProvider
@@ -229,13 +229,16 @@ def parse_json(text: str) -> dict:
         raise AIError("AI returned invalid JSON")
 
 
-def _child_objects(text: str) -> list[str]:
-    """Every object written directly inside the reply's outer object, complete or not.
+def _child_objects(text: str) -> tuple[list[str], int | None]:
+    """Every object written directly inside the reply's outer object, and where an unfinished one starts.
 
     A reply cut off at the output limit never closes its outer object, so json.loads sees nothing
-    at all. The objects inside it that did arrive are still whole, and they are the answers.
+    at all. The objects inside it that did arrive are still whole, and they are the answers. The
+    second value is the start of a child object the reply stopped in the middle of, so the caller can
+    try to salvage the part of it that did arrive.
     """
-    out, depth, start, in_str, esc = [], 0, None, False, False
+    out, depth, start, unfinished = [], 0, None, None
+    in_str, esc = False, False
     for i, ch in enumerate(text):
         if in_str:
             if esc:
@@ -257,14 +260,77 @@ def _child_objects(text: str) -> list[str]:
                 start = None
             if depth:
                 depth -= 1
-    return out
+    if start is not None:
+        unfinished = start
+    return out, unfinished
+
+
+def _closed_object(chunk: str) -> dict | None:
+    """A cut-off object closed at its last whole member, or None when nothing in it is whole.
+
+    The reply stops mid-sentence, so the object it was writing is not valid JSON and json.loads
+    refuses all of it. Everything up to the last comma, closing brace or closing bracket is still
+    the model's own writing; closing the brackets it left open turns that into an object. The cut is
+    walked backwards so the most complete version wins, and a cut inside a string is skipped: half a
+    word is not a correction.
+    """
+    ends = []
+    in_str = esc = False
+    for i, ch in enumerate(chunk):
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch in ",}]":
+            ends.append(i)
+    for i in reversed(ends):
+        head = chunk[:i].rstrip().rstrip(",").rstrip()
+        if not head:
+            continue
+        stack, in_str, esc = [], False, False
+        for ch in head:
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+                continue
+            if ch == '"':
+                in_str = True
+            elif ch == "{":
+                stack.append("}")
+            elif ch == "[":
+                stack.append("]")
+            elif ch in "}]":
+                if stack:
+                    stack.pop()
+        if in_str:
+            continue
+        try:
+            obj = json.loads(head + "".join(reversed(stack)))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict):
+            return obj
+    return None
 
 
 def parse_json_lenient(text: str) -> dict:
     """Whatever could be read from the reply: the objects that arrived whole, and the summary.
 
     Used where half an answer is worth more than none, such as a graded interview: the objects
-    that arrived whole are kept and the caller marks the rest as not graded.
+    that arrived whole are kept and the caller marks the rest as not graded. The answer the reply
+    was cut off in the middle of is kept too, but only when it carries a finished correction or a
+    note: a row holding nothing but its qid says nothing about that answer, and grading it as
+    "no errors" would be a mark the model never gave.
     """
     t = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
     try:
@@ -273,14 +339,20 @@ def parse_json_lenient(text: str) -> dict:
             return data
     except json.JSONDecodeError:
         pass
+    chunks, unfinished = _child_objects(t)
     rows = []
-    for chunk in _child_objects(t):
+    for chunk in chunks:
         try:
             row = json.loads(chunk)
         except json.JSONDecodeError:
             continue
         if isinstance(row, dict) and row.get("qid"):
             rows.append(row)
+    if unfinished is not None:
+        tail = _closed_object(t[unfinished:])
+        if (isinstance(tail, dict) and tail.get("qid")
+                and (tail.get("fixes") or str(tail.get("note") or "").strip())):
+            rows.append(tail)
     summary = ""
     m = re.search(r'"summary"\s*:\s*"((?:[^"\\]|\\.)*)"', t, re.S)
     if m:
@@ -360,13 +432,19 @@ def _remaining_chain(prov, exclude: set):
 
 
 def run_json(conn, uid: str, feature: str, system: str, user: str, max_tokens: int = 2000,
-             parser=None, usable=None) -> tuple[dict, AIResult]:
+             parser=None, usable=None, ceiling: int | None = None) -> tuple[dict, AIResult]:
     """Budget check -> provider call -> usage row -> parsed JSON. Raises AIError subclasses on failure.
 
     `parser` reads the reply; the interview passes the lenient one, because half a grade is worth
     more than none. `usable` decides whether what came back counts as an answer: when it says no,
     the call is recorded as failed with the tokens and cost it did use, so it is visible and still
     metered against the money cap, but it does not use up the learner's own request allowance.
+
+    `ceiling` is the largest allowance the caller is willing to spend on this call. A reply the
+    provider cut off at `max_tokens` gets exactly one more try at the ceiling, because asking the
+    same question again with the same allowance is the one retry that cannot work: the model is
+    stopped at the same place every time. A caller that passes no ceiling gets no escalation, and a
+    cut reply it cannot read is reported as cut.
     """
     s = get_settings()
     check_budget(conn, uid)
@@ -380,6 +458,31 @@ def run_json(conn, uid: str, feature: str, system: str, user: str, max_tokens: i
     last_text = ""
     tried: set = set()
     started = time.monotonic()
+    # The allowance this call sends, and the one escalation a cut reply earns. Both live here rather
+    # than in the loop so the retry, the repair and the record all name the same number.
+    budget = max_tokens
+    escalated = False
+
+    def _escalate() -> bool:
+        """One bigger allowance after a reply was cut off, or False when there is none left."""
+        nonlocal budget, escalated
+        if escalated or not ceiling or budget >= ceiling:
+            return False
+        budget, escalated = ceiling, True
+        return True
+
+    def _cut(where: str, record: bool = True) -> AITruncated:
+        """Record the cut reply as a failed call, and the error the caller raises for it.
+
+        `record` is False where the caller has already written the row for this attempt with the
+        tokens and cost it used: one attempt is one row, or the request caps count it twice.
+        """
+        if record:
+            _row(conn, uid, feature, getattr(prov, "name", "?"), _model_of(prov, s), ok=False,
+                 error=f"truncated: the reply was cut off at the {budget}-token output limit {where}")
+        return AITruncated(
+            f"The AI's reply was cut off at the {budget}-token output limit {where}, so there was "
+            "nothing to read.", code="truncated")
     # Every provider that fails an attempt is written to the usage table as it fails, not only the
     # one that ends the call: a chain that burns three allowances must be visible to the money and
     # request caps, which is where the learner's own allowance and the project's are counted.
@@ -401,8 +504,14 @@ def run_json(conn, uid: str, feature: str, system: str, user: str, max_tokens: i
                 f"The AI call ran past its {s.ai_call_timeout_seconds}s ceiling with no answer.",
                 code="timeout", retryable=False)
         try:
-            res = prov.complete(system, user, json_mode=attempt < 3, max_tokens=max_tokens)
+            res = prov.complete(system, user, json_mode=attempt < 3, max_tokens=budget)
         except AIError as e:
+            if getattr(e, "truncated", False):
+                # An empty reply from a model that spent the whole allowance thinking is the same
+                # failure as a reply cut mid-object, and it is answered the same way: one longer try.
+                if _escalate():
+                    continue
+                raise _cut("before it wrote anything") from e
             if attempt < 3 and _provider_could_not_make_json(e):
                 continue
             _row(conn, uid, feature, prov.name, _model_of(prov, s), ok=False, error=str(e)[:500])
@@ -415,6 +524,13 @@ def run_json(conn, uid: str, feature: str, system: str, user: str, max_tokens: i
         try:
             data = (parser or parse_json)(res.text)
         except AIError as e:
+            if res.truncated:
+                # Nothing readable came out of a reply the provider cut off. Another try at the same
+                # allowance would stop in the same place, and a repair would spend a whole request
+                # re-reading a fragment: one longer try, then the truth that it was cut.
+                if _escalate():
+                    continue
+                raise _cut("before anything in it could be read") from e
             if attempt < 3:
                 continue
             # The repair goes to the providers that have not already failed this call, never back
@@ -427,7 +543,7 @@ def run_json(conn, uid: str, feature: str, system: str, user: str, max_tokens: i
             repair_chain = (_remaining_chain(prov, tried) if isinstance(prov, FallbackProvider)
                             else prov)
             repaired = (None if repair_chain is None else
-                        _repair_attempt(repair_chain, system, user, last_text, max_tokens,
+                        _repair_attempt(repair_chain, system, user, last_text, budget,
                                         parser or parse_json))
             if repaired is not None:
                 data, res = repaired
@@ -450,6 +566,10 @@ def run_json(conn, uid: str, feature: str, system: str, user: str, max_tokens: i
                  error="the reply had nothing usable in it", input_tokens=res.input_tokens,
                  output_tokens=res.output_tokens, cost=estimate_cost(res),
                  latency_ms=res.latency_ms, estimated=res.estimated)
+            if res.truncated:
+                if _escalate():
+                    continue
+                raise _cut("before it carried an answer", record=False)
             # Nothing usable in the answer is a malformed answer too: the next provider may still
             # have one, and a made-up score is the one thing that must never reach the learner.
             tried.add(getattr(res, "provider", ""))
@@ -457,9 +577,13 @@ def run_json(conn, uid: str, feature: str, system: str, user: str, max_tokens: i
             if nxt is not None:
                 prov, attempt = nxt, 0
                 continue
-            raise AIError("AI returned nothing usable")
+            raise AIError("AI returned nothing usable", code="unreadable")
         break
     _row(conn, uid, feature, res.provider, res.model, input_tokens=res.input_tokens,
          output_tokens=res.output_tokens, cost=estimate_cost(res), latency_ms=res.latency_ms,
-         estimated=res.estimated)
+         estimated=res.estimated,
+         # A grade read out of a cut reply is still a grade, and the row says so: the answers the
+         # model did not reach come back marked not graded, and this is where that shows in the log.
+         error=(f"truncated at {budget} tokens: the reply was cut, and what it carried was kept"
+                if res.truncated else None))
     return data, res

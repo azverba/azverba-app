@@ -48,8 +48,18 @@ def _retryable(status: int) -> bool:
     return status in RETRYABLE_STATUS or status >= 500
 
 
-def _reply_text(d) -> str:
-    """The reply text from an OpenAI-shaped body, or a retryable error.
+def _finish_reason(first: dict, key: str = "finish_reason") -> str:
+    """Why the provider stopped writing: `length` means the reply was cut off at the output limit.
+
+    It is the only honest evidence that a reply is short because of the budget and not because the
+    model had nothing more to say, and it is what tells a cut reply apart from a garbled one.
+    """
+    reason = first.get(key) if isinstance(first, dict) else None
+    return reason if isinstance(reason, str) else ""
+
+
+def _reply_text(d) -> tuple[str, str]:
+    """The reply text and why it stopped, from an OpenAI-shaped body, or a retryable error.
 
     Every shape is checked before it is used: a body that is not an object, a `choices` that is not
     a list, a first choice that is not an object, a message that is not an object and content that
@@ -64,17 +74,21 @@ def _reply_text(d) -> str:
     first = choices[0]
     if not isinstance(first, dict):
         raise AIError("AI reply had no message", retryable=True)
+    stopped = _finish_reason(first)
+    cut = stopped == "length"
     message = first.get("message")
     if not isinstance(message, dict):
         raise AIError("AI reply had no message", retryable=True)
     content = message.get("content")
     if content is None:
-        raise AIError("AI reply was empty", retryable=True)
+        raise AIError("AI reply was empty", code="unreadable", retryable=True, truncated=cut)
     if not isinstance(content, str):
         raise AIError("AI reply content was not text", retryable=True)
     if not content.strip():
-        raise AIError("AI reply was empty", retryable=True)
-    return content
+        # An empty reply is the provider sending nothing to read, not the provider refusing: a
+        # reasoning model that spends its whole allowance thinking ends exactly here.
+        raise AIError("AI reply was empty", code="unreadable", retryable=True, truncated=cut)
+    return content, stopped
 
 
 class OpenAICompatProvider:
@@ -126,9 +140,10 @@ class OpenAICompatProvider:
         except ValueError as e:
             # A body that is not JSON at all is a malformed reply, not the learner's problem.
             raise AIError(f"AI reply was not JSON: {e}", retryable=True) from e
-        text = _reply_text(d)
+        text, stopped = _reply_text(d)
         tin, tout, est = metered(d.get("usage") or {}, system + "\n" + user, text)
-        return AIResult(text, tin, tout, self.name, self.model, int((time.time() - t0) * 1000), est)
+        return AIResult(text, tin, tout, self.name, self.model, int((time.time() - t0) * 1000), est,
+                        truncated=stopped == "length")
 
 class AnthropicProvider:
     name = "anthropic"
@@ -161,14 +176,20 @@ class AnthropicProvider:
         text = "".join(b.get("text", "") for b in blocks
                        if isinstance(b, dict) and isinstance(b.get("text"), str))
         if not text.strip():
-            raise AIError("AI reply was empty", retryable=True)
+            raise AIError("AI reply was empty", code="unreadable", retryable=True,
+                          truncated=d.get("stop_reason") == "max_tokens")
         tin, tout, est = metered(d.get("usage") or {}, sys + "\n" + user, text)
-        return AIResult(text, tin, tout, self.name, self.s.ai_model, int((time.time() - t0) * 1000), est)
+        return AIResult(text, tin, tout, self.name, self.s.ai_model, int((time.time() - t0) * 1000),
+                        est, truncated=d.get("stop_reason") == "max_tokens")
 
 class MockProvider:
     """TEST ONLY. get_provider() refuses to build this unless APP_ENV=test."""
     name = "mock"
-    def __init__(self, responder):
+    def __init__(self, responder, truncated=False):
         self.responder = responder
+        # Set when the reply under test is meant to be one the provider cut off at its limit.
+        self.truncated = truncated
     def complete(self, system, user, *, json_mode=True, max_tokens=2000, temperature=0.2) -> AIResult:
-        return AIResult(self.responder(system, user), 10, 10, "mock", "mock", 1)
+        reply = self.responder(system, user)
+        cut = self.truncated(system, user) if callable(self.truncated) else self.truncated
+        return AIResult(reply, 10, 10, "mock", "mock", 1, truncated=bool(cut))

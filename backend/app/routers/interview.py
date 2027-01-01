@@ -31,6 +31,14 @@ MIN_ANSWER_CHARS = 300
 # A reply carries at most three fixes and a note per answer. Sizing the output to the session is
 # what keeps a twenty-answer interview from being cut off halfway through.
 MAX_OUTPUT_TOKENS = 4096
+# The grading model thinks before it writes, and its thinking is billed and counted against the same
+# output allowance as the object it then writes. A budget sized only for the object left a
+# one-answer grade with 530 tokens for both, so the model was still thinking when the allowance ran
+# out: the reply arrived cut, nothing in it could be read, and the learner was told the AI's answer
+# could not be read. This headroom is the thinking. It costs nothing unless the model uses it: the
+# provider bills the tokens it generates, not the allowance it was given.
+REASONING_HEADROOM = 1200
+PER_TURN_TOKENS = 180
 
 
 class TurnIn(BaseModel):
@@ -65,8 +73,8 @@ def fit_prompt(turns: list[TurnIn]) -> tuple[list[dict], bool]:
 
 
 def max_tokens_for(turns: int) -> int:
-    """The reply budget for a session of this many answers: enough for every one of them."""
-    return min(MAX_OUTPUT_TOKENS, 350 + 180 * max(1, turns))
+    """The reply budget for a session of this many answers: the model's thinking, then the answers."""
+    return min(MAX_OUTPUT_TOKENS, REASONING_HEADROOM + PER_TURN_TOKENS * max(1, turns))
 
 
 def validate(data: dict, turns: list[TurnIn], role: str = "") -> dict:
@@ -112,6 +120,8 @@ _FAILURE_COPY = {
     "provider": "The AI service refused this request. Your answers are safe; try again in a minute.",
     "unreadable": "The AI's answer could not be read, even after retrying. Your answers are safe; "
                   "try again in a minute.",
+    "truncated": "The AI's answer was cut off before it finished, even after a second, longer try. "
+                 "Your answers are safe; try again in a minute.",
     "not_configured": "The AI is not set up on this server. Everything measured on the phone still "
                       "counts.",
 }
@@ -147,6 +157,8 @@ def grade(req: GradeIn, uid: str = Depends(current_user)):
                 c, uid, "interview_grade", prompts.INTERVIEW_SYSTEM,
                 prompts.interview_user(req.role, rows),
                 max_tokens=max_tokens_for(len(rows)),
+                # A cut reply earns one try at the full allowance before the learner hears about it.
+                ceiling=MAX_OUTPUT_TOKENS,
                 parser=ai.parse_json_lenient,
                 usable=lambda d: any(str(r.get("qid") or "") in wanted
                                      for r in d.get("turns") or [] if isinstance(r, dict)),

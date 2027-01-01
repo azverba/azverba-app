@@ -12,6 +12,10 @@ class AIResult:
     # True when the provider did not report usage and the tokens were counted from the text.
     # The usage row keeps the flag so an estimate is never mistaken for a measured number.
     estimated: bool = False
+    # True when the provider stopped at the output limit: the reply is cut off, not finished.
+    # It is the one failure another try with the same budget can never fix, so it is carried out
+    # of the provider rather than guessed from the text.
+    truncated: bool = False
 
 class AIError(Exception):
     """A call that did not produce an answer.
@@ -29,13 +33,17 @@ class AIError(Exception):
     retryable: bool = False
 
     def __init__(self, message: str = "", *, code: str | None = None,
-                 retry_after_seconds: int | None = None, retryable: bool | None = None):
+                 retry_after_seconds: int | None = None, retryable: bool | None = None,
+                 truncated: bool = False):
         super().__init__(message)
         if code:
             self.code = code
         if retryable is not None:
             self.retryable = retryable
         self.retry_after_seconds = retry_after_seconds
+        # The reply was cut off at the output limit. A caller that can afford a bigger allowance
+        # retries with one; a caller that cannot must say the reply was cut, not that it was junk.
+        self.truncated = truncated
 
 class AINotConfigured(AIError):
     code = "not_configured"
@@ -54,6 +62,15 @@ class AIProviderRefused(AIError):
 class AIUnreadable(AIError):
     """The provider answered, but nothing in the replies could be read as an answer."""
     code = "unreadable"
+
+class AITruncated(AIUnreadable):
+    """The provider answered, but the reply was cut off at the output limit before it could be read.
+
+    Not the provider's refusal and not a garbled answer: the model was still writing when the
+    allowance ran out. The app needs the two apart, because a refusal is the service's problem and
+    a cut reply is the size of the budget we sent, and only one of them is worth a second, longer try.
+    """
+    code = "truncated"
 
 class Provider(Protocol):
     name: str
