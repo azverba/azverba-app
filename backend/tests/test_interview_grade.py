@@ -8,6 +8,8 @@ learner.
 """
 import json
 
+import pytest
+
 from .conftest import db
 from app.ai import service as ai
 from app.ai.base import AIError
@@ -326,3 +328,149 @@ def test_a_reply_that_stays_unreadable_after_the_repair_is_named_plainly(client,
     with db() as c:
         rows = c.execute("select ok from ai_usage where user_id=%s", (uid,)).fetchall()
     assert [row["ok"] for row in rows] == [False], "one failed grade is recorded once, as failed"
+
+
+# --- The reply that is cut off, and the difference between cut and unreadable ---------------------
+#
+# The failure of 1 January: a one-answer grade, a reasoning model whose thinking is billed against
+# the same 530-token output allowance as the object it then writes. The allowance ran out while the
+# model was still thinking, so the reply arrived cut. It was retried three times at the same 530
+# tokens, repaired once at the same 530 tokens, and the learner was told the AI's answer could not
+# be read. What these pin is the budget that lets a reasoning model finish, the parser that keeps
+# the corrections a cut reply did finish writing, the one longer try a cut reply earns, and the
+# reason the learner is given when even that is not enough.
+
+
+class Cutting:
+    """A provider whose replies are cut off at its own output limit, the way a reasoning model's are."""
+
+    name = "cutting"
+
+    def __init__(self, replies):
+        self.replies = list(replies)
+        self.budgets = []
+
+    def complete(self, system, user, *, json_mode=True, max_tokens=2000, temperature=0.2):
+        from app.ai.base import AIResult
+        self.budgets.append(max_tokens)
+        text, truncated = self.replies[min(len(self.budgets), len(self.replies)) - 1]
+        return AIResult(text, 10, 10, "cutting", "cutting", 1, truncated=truncated)
+
+
+def one_turn_reply():
+    return json.dumps({
+        "turns": [{"qid": "iqc-1",
+                   "fixes": [{"original": "I checked lot 1", "corrected": "I inspected lot 1",
+                              "why": "inspection is the word in the record"}],
+                   "note": "clear"}],
+        "summary": "Good.",
+    })
+
+
+def test_a_one_answer_grade_has_room_for_the_model_to_think():
+    """530 tokens was thinking plus writing for one answer: the model never got to write."""
+    budget = interview_router.max_tokens_for(1)
+    assert budget >= 1200, f"a one-answer grade needs the reasoning headroom, got {budget}"
+    assert budget == interview_router.REASONING_HEADROOM + interview_router.PER_TURN_TOKENS
+    assert interview_router.max_tokens_for(20) == interview_router.MAX_OUTPUT_TOKENS, \
+        "a twenty-answer session still stops at the hard ceiling"
+
+
+def test_a_cut_reply_still_grades_the_answer_it_finished_writing(client, user):
+    """The row was never closed, but the correction inside it was: that answer is graded."""
+    uid, h = user
+    full = one_turn_reply()
+    cut = full[:full.index('"note"')]
+    ai.set_test_provider(MockProvider(lambda s, u: cut, truncated=True))
+    r = client.post("/interview/grade", json={"role": "iqc", "turns": session(1)}, headers=h)
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["answers_graded"] == 1
+    assert body["turns"][0]["graded"] is True
+    assert body["turns"][0]["fixes"][0]["corrected"] == "I inspected lot 1"
+    assert body["turns"][0]["note"] == "", "the note was still being written, so it is not read"
+
+
+def test_the_lenient_parser_never_grades_an_answer_the_cut_reply_said_nothing_about():
+    """Half a correction is not a correction: a row that is only its qid is not a verdict."""
+    from app.ai.service import parse_json_lenient
+    with pytest.raises(AIError):
+        parse_json_lenient('{"turns": [{"qid": "iqc-1", "fixes": [{"original": "I che')
+    with pytest.raises(AIError):
+        parse_json_lenient('{"turns": [{"qid": "iqc-1"')
+    kept = parse_json_lenient('{"turns": [{"qid": "iqc-1", "fixes": [{"original": "a", "corrected": "b",'
+                              ' "why": "w"}], "note": "cl')
+    assert [row["qid"] for row in kept["turns"]] == ["iqc-1"]
+    assert kept["turns"][0]["fixes"][0]["corrected"] == "b"
+    assert "note" not in kept["turns"][0], "a half-written note is dropped, not guessed"
+
+
+def test_a_cut_reply_that_carries_nothing_is_named_truncated_not_unreadable(client, user):
+    """The model was stopped, not garbled: the app is told which, and it is asked once more, longer."""
+    uid, h = user
+    provider = Cutting([('{"turns": [{"qid": "iqc-1", "fixes": [{"original": "I che', True)] * 2)
+    ai.set_test_provider(provider)
+    r = client.post("/interview/grade", json={"role": "iqc", "turns": session(1)}, headers=h)
+    assert r.status_code == 503, r.text
+    body = r.json()
+    assert body["code"] == "truncated", body
+    assert "cut off" in body["detail"].lower(), body["detail"]
+    assert provider.budgets == [interview_router.max_tokens_for(1), interview_router.MAX_OUTPUT_TOKENS], \
+        f"one longer try, never the same allowance twice, got {provider.budgets}"
+
+
+def test_a_cut_reply_is_asked_once_more_with_the_full_allowance(client, user):
+    """The escalation is the fix: the same question, one bigger allowance, and a grade."""
+    uid, h = user
+    provider = Cutting([('{"turns": [{"qid": "iqc-1", "fixes": [{"original": "I che', True),
+                        (one_turn_reply(), False)])
+    ai.set_test_provider(provider)
+    r = client.post("/interview/grade", json={"role": "iqc", "turns": session(1)}, headers=h)
+    assert r.status_code == 200, r.text
+    assert r.json()["answers_graded"] == 1
+    assert provider.budgets == [interview_router.max_tokens_for(1), interview_router.MAX_OUTPUT_TOKENS], \
+        f"one longer try, got {provider.budgets}"
+
+
+def test_an_empty_reply_from_a_model_that_spent_its_allowance_thinking_is_truncation(client, user):
+    """The 17:49 failure: content was empty, the code was the generic ai_failed, and nobody could
+    tell a cut reply from a broken one. An empty reply that was cut is asked again, longer."""
+    uid, h = user
+    calls = {"n": 0}
+
+    def empty_then_answer(system, prompt):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise AIError("AI reply was empty", code="unreadable", retryable=True, truncated=True)
+        return one_turn_reply()
+
+    mock(empty_then_answer)
+    r = client.post("/interview/grade", json={"role": "iqc", "turns": session(1)}, headers=h)
+    assert r.status_code == 200, r.text
+    assert r.json()["answers_graded"] == 1
+    assert calls["n"] == 2, "one longer try after the empty reply, not a third identical one"
+
+
+def test_an_empty_reply_that_was_not_cut_is_named_unreadable(client, user):
+    """A provider that answers 200 with nothing and was not stopped: nothing to read, and no reason
+    to spend a second, bigger allowance on it."""
+    uid, h = user
+
+    def empty(system, prompt):
+        raise AIError("AI reply was empty", code="unreadable", retryable=True)
+
+    mock(empty)
+    r = client.post("/interview/grade", json={"role": "iqc", "turns": session(1)}, headers=h)
+    assert r.status_code == 503, r.text
+    assert r.json()["code"] == "unreadable", r.json()
+
+
+def test_a_reply_that_is_cut_and_also_unreadable_keeps_the_two_reasons_apart(client, user):
+    """Prose that was cut off is still prose: the parser has nothing to salvage and the reason is
+    the cut, not a bad answer from the model."""
+    uid, h = user
+    provider = Cutting([("Here is my feedback on your answers: the first one is cle", True)] * 2)
+    ai.set_test_provider(provider)
+    r = client.post("/interview/grade", json={"role": "iqc", "turns": session(1)}, headers=h)
+    assert r.status_code == 503
+    assert r.json()["code"] == "truncated", r.json()
