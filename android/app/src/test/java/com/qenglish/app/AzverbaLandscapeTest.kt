@@ -53,6 +53,21 @@ class AzverbaLandscapeTest(private val screen:String,private val ar:Boolean){
         server.start()
     }
     @After fun stop(){server.shutdown()}
+    /**
+     * Waits for the text the next line asserts on, rather than for the busy flag to drop.
+     *
+     * The flag is a proxy in both directions: it is false before a click's work has started and it
+     * flips false when the data lands, which is a frame or two before the panel that draws it is
+     * composed. Waiting on the node itself is waiting on the thing being asserted.
+     */
+    private fun awaitText(text:String,millis:Long=10_000){
+        val deadline=System.currentTimeMillis()+millis
+        while(System.currentTimeMillis()<deadline){
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            if(compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty())return
+            Thread.sleep(20)
+        }
+    }
     @Test fun screenRendersWithoutLiveAccounts(){
         val context=ApplicationProvider.getApplicationContext<android.content.Context>()
         val repo=Repository(context)
@@ -127,10 +142,11 @@ class AzverbaLandscapeTest(private val screen:String,private val ar:Boolean){
         expected.forEach{Assert.assertTrue("Independent panel load was dropped: $it; $calls",calls.contains(it))}
         if(screen=="assessment") {
             compose.onNodeWithText(if(ar)"ابدأ / كمّل التقييم" else "Start / resume diagnostic").performScrollTo().performClick()
-            compose.waitUntil(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();!model.state.value.busy}
-            compose.waitForIdle();screenshot("-question")
             val aid=fixtures.getJSONObject("post").getJSONObject("/assessments").getJSONObject("body").getString("id")
             val prompt=fixtures.getJSONObject("get").getJSONObject("/assessments/$aid/next").getJSONObject("body").getJSONObject("item").getJSONObject("prompt")
+            // Same proxy as the writing branch: wait for the question the next line asserts on.
+            awaitText(prompt.getString("stem"))
+            compose.waitForIdle();screenshot("-question")
             compose.onNodeWithText(prompt.getString("stem")).assertExists()
             compose.onNodeWithText("○ "+prompt.getJSONArray("options").getJSONObject(0).getString("text")).performScrollTo().performClick()
             compose.onNodeWithText(if(ar)"احفظ الإجابة وكمّل" else "Save answer & continue").assertIsEnabled()
@@ -144,6 +160,9 @@ class AzverbaLandscapeTest(private val screen:String,private val ar:Boolean){
             compose.onNodeWithText(if(ar)"افتح تدريب التقرير" else "Open report practice").performScrollTo().performClick()
             compose.onNodeWithText(if(ar)"مثال خيالي" else "Use fictional example").performScrollTo().performClick()
             compose.onNodeWithText(if(ar)"استخرج على الجهاز" else "Find language locally").performScrollTo().performClick()
+            // Indexing without waiting is the same proxy: the panel is composed a frame after the
+            // click that opens it. Wait for the control this line takes.
+            compose.waitUntil(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();compose.onAllNodes(isToggleable()).fetchSemanticsNodes().isNotEmpty()}
             compose.onAllNodes(isToggleable())[0].performScrollTo();screenshot("-local-report")
             compose.onNodeWithText(if(ar)"مسح النص والنتيجة" else "Clear report and results").performScrollTo().performClick()
         }
@@ -152,7 +171,10 @@ class AzverbaLandscapeTest(private val screen:String,private val ar:Boolean){
             compose.onAllNodesWithText(template.getString("title"))[0].performScrollTo().performClick();screenshot("-template")
             val h=fixtures.getJSONObject("get").getJSONObject("/writing/submissions").getJSONArray("body").getJSONObject(0)
             compose.onNodeWithText(h.getString("doc_type").human()+" · "+h.getString("created_at").take(10)).performScrollTo().performClick()
-            compose.waitUntil(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();!model.state.value.busy}
+            // The panel below is drawn from the submission the click fetched. The busy flag drops
+            // when the fetch returns, before that panel is composed, and it was false before the
+            // click's work even started: wait for the panel the next line asserts on.
+            awaitText(if(ar) "النص المصحح" else "Corrected text")
             compose.onNodeWithText(if(ar) "النص المصحح" else "Corrected text").performScrollTo();screenshot("-feedback")
         }
         if(screen=="welcome0"){
