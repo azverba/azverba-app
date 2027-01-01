@@ -68,42 +68,62 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
     var offline by remember { mutableStateOf(false) }
     var online by remember { mutableStateOf(true) }
     var seeded by remember { mutableStateOf(false) }
+    // A load is not a verdict until it finishes. The notice below used to read the previous
+    // load's result while the next one was still running, so signing in on this screen kept
+    // "your progress could not be loaded" up over a load that was succeeding - and a load
+    // started before the sign-in could finish after the signed-in one and write its bundled
+    // copy and its failure back over the account's answer. Each load now carries a generation:
+    // only the newest may write the screen, and the failure sentence waits for it to finish.
+    var loading by remember { mutableStateOf(false) }
+    var loadGeneration by remember { mutableIntStateOf(0) }
     fun load() {
+        val generation = ++loadGeneration
+        loading = true
         m.read {
-            online = m.repo.networkAvailable()
-            val r = m.repo.cacheGet("lessons")
-            items = JSONArray(r.first)
-            offline = r.second
-            val pathResult = m.repo.cacheGet("learning-paths")
-            paths = JSONObject(pathResult.first)
-            offline = offline || pathResult.second
-            // Recommendations are an account feature; the lessons themselves are not. Wake them
-            // when Learn is the first screen opened, so the next step is here on a cold start into
-            // Learn instead of only after Today has already fetched them.
-            runCatching {
-                val recResult =
-                    m.repo.cacheGetWaking(
-                        "recommendations",
-                        { m.note(it) },
-                        { fresh -> rec = runCatching { JSONObject(fresh) }.getOrNull() },
-                    )
-                if (rec == null) rec = JSONObject(recResult.first)
-                // cacheGetWaking's second value says "this is the saved copy and a refresh is
-                // running", not "this failed": with a saved recommendation it is true on the
-                // healthy path, every time the screen is opened or refreshed. Folding it into
-                // `offline` recorded a progress failure for a refresh that was working, and the
-                // learner got "your progress could not be loaded" over a library that had loaded.
-                // A recommendation that really cannot be fetched still shows up the honest way:
-                // the lessons and learning-path reads report their own failures below, and the
-                // device's network state decides the offline wording.
-            }
-            if (!seeded) {
-                seeded = true
-                val band = bandOf(rec?.a("lessons")?.objects()?.firstOrNull()?.s("cefr") ?: "")
-                if (band.isNotEmpty()) {
-                    path = band
-                    pathPicked = true
+            try {
+                val nowOnline = m.repo.networkAvailable()
+                val r = m.repo.cacheGet("lessons")
+                if (generation != loadGeneration) return@read
+                online = nowOnline
+                items = JSONArray(r.first)
+                offline = r.second
+                val pathResult = m.repo.cacheGet("learning-paths")
+                if (generation != loadGeneration) return@read
+                paths = JSONObject(pathResult.first)
+                offline = offline || pathResult.second
+                // Recommendations are an account feature; the lessons themselves are not. Wake them
+                // when Learn is the first screen opened, so the next step is here on a cold start into
+                // Learn instead of only after Today has already fetched them.
+                runCatching {
+                    val recResult =
+                        m.repo.cacheGetWaking(
+                            "recommendations",
+                            { m.note(it) },
+                            { fresh ->
+                                if (generation == loadGeneration)
+                                    rec = runCatching { JSONObject(fresh) }.getOrNull()
+                            },
+                        )
+                    if (generation == loadGeneration && rec == null) rec = JSONObject(recResult.first)
+                    // cacheGetWaking's second value says "this is the saved copy and a refresh is
+                    // running", not "this failed": with a saved recommendation it is true on the
+                    // healthy path, every time the screen is opened or refreshed. Folding it into
+                    // `offline` recorded a progress failure for a refresh that was working, and the
+                    // learner got "your progress could not be loaded" over a library that had loaded.
+                    // A recommendation that really cannot be fetched still shows up the honest way:
+                    // the lessons and learning-path reads report their own failures below, and the
+                    // device's network state decides the offline wording.
                 }
+                if (generation == loadGeneration && !seeded) {
+                    seeded = true
+                    val band = bandOf(rec?.a("lessons")?.objects()?.firstOrNull()?.s("cefr") ?: "")
+                    if (band.isNotEmpty()) {
+                        path = band
+                        pathPicked = true
+                    }
+                }
+            } finally {
+                if (generation == loadGeneration) loading = false
             }
         }
     }
@@ -180,7 +200,7 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
     }
     // One sentence for the whole screen: offline, or online with a server that did not answer.
     val bandsUnknown = paths?.a("paths")?.objects()?.any { it.optBoolean("progress_unavailable") } == true
-    if (offline || bandsUnknown) Empty(progressNotice(s, online))
+    if (!loading && (offline || bandsUnknown)) Empty(progressNotice(s, online))
     TextButton(onClick = { load() }, enabled = !s.busy) { Text("Refresh") }
     Text(tr(s, "Browse the library", "تصفّح المكتبة"), style = MaterialTheme.typography.titleMedium)
     // pathPicked travels with the path: until the learner chooses, no chip is selected, including
