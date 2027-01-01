@@ -42,6 +42,10 @@ class FailureAnalysisUiTest {
  @Test fun originalWritingThenModelRevisionAndTransferKeepFirstSnapshot(){
   show();compose.onNodeWithText("Compare the writing model after your first snapshot").performScrollTo().assertIsNotEnabled()
   compose.onNodeWithText("Open transcript / accessible text path").performScrollTo().performClick()
+  // The label flips on the next recomposition, not on the click. Asserting it on the same line worked
+  // on an idle machine and failed once in a chunked run (line 45), where 112 other classes have just
+  // been through the same runner. Wait for the node, then assert it exactly as before.
+  compose.waitUntil(10_000){compose.onAllNodesWithText("Hide transcript").fetchSemanticsNodes().isNotEmpty()}
   compose.onNodeWithText("Hide transcript").assertExists();shot("failure-transcript-en")
   val case=pack.getJSONObject("worked_case")
   case.a("questions").objects().forEach{q->compose.onNodeWithTag("failure-choice:${q.s("id")}:${q.s("correct_option")}").performScrollTo().performClick()}
@@ -49,6 +53,8 @@ class FailureAnalysisUiTest {
   compose.onNodeWithTag("failure-draft").performScrollTo().performTextInput(case.s("model"))
   compose.onNodeWithText("Keep the first local snapshot").performScrollTo().performClick()
   compose.onNodeWithText("Compare the writing model after your first snapshot").performScrollTo().performClick()
+  // The panel appears on the next recomposition, not on the click.
+  compose.waitUntil(10_000){compose.onAllNodesWithText("One possible response, not a writing grade").fetchSemanticsNodes().isNotEmpty()}
   compose.onNodeWithText("One possible response, not a writing grade").performScrollTo().assertExists();shot("failure-model-en")
   compose.onNodeWithTag("failure-draft").performScrollTo().performTextReplacement(case.s("model").replace("initially checked","first examined"))
   compose.onNodeWithTag("failure-reflection").performScrollTo().performTextInput("I preserved the distinct units and retest scope.")
@@ -73,7 +79,10 @@ class FailureAnalysisUiTest {
  }
  @Test @Config(qualifiers="w320dp-h844dp-xhdpi") fun arabicRecordTranscriptAndScopedResetCancel(){
   show(ar=true);compose.onNodeWithText("01 / اقرأ السجل المبدئي").performScrollTo().assertExists();shot("failure-record-ar")
-  compose.onNodeWithText("افتح النص / مسار بديل للصوت").performScrollTo().performClick();compose.onNodeWithText("اخفي النص").assertExists();shot("failure-transcript-ar")
+  compose.onNodeWithText("افتح النص / مسار بديل للصوت").performScrollTo().performClick()
+  // Same toggle as the English test above, same next-frame assertion. Wait for the label, then assert.
+  compose.waitUntil(10_000){compose.onAllNodesWithText("اخفي النص").fetchSemanticsNodes().isNotEmpty()}
+  compose.onNodeWithText("اخفي النص").assertExists();shot("failure-transcript-ar")
   compose.onNodeWithText("امسح الحالة دي فقط").performScrollTo().performClick();compose.onNodeWithText("إلغاء").performScrollTo().performClick()
   Assert.assertTrue(JSONObject(runBlocking{repo.draft(storage)}).a("cases").getJSONObject(0).getBoolean("transcript"))
  }

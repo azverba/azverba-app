@@ -58,7 +58,10 @@ class WorkSessionUiTest {
   compose.onNodeWithTag("path-reflection").performScrollTo().performTextInput("I corrected the scope and next action.")
   compose.onNodeWithText("Keep revised snapshot").performScrollTo().performClick()
   compose.waitUntil(10000){runBlocking{runCatching{JSONObject(repo.draft(storage)).a("steps").getJSONObject(0).a("snapshots").length()==2}.getOrDefault(false)}}
-  compose.onNodeWithText("See your session record").performScrollTo().performClick();compose.onNodeWithText("What you actually kept").assertExists();shot("session-record-en")
+  compose.onNodeWithText("See your session record").performScrollTo().performClick()
+  // The record appears on the next recomposition, not on the click: wait for it, then assert as before.
+  compose.waitUntil(10_000){compose.onAllNodesWithText("What you actually kept").fetchSemanticsNodes().isNotEmpty()}
+  compose.onNodeWithText("What you actually kept").assertExists();shot("session-record-en")
   compose.onAllNodesWithText(c.s("model"),substring=false).assertCountEquals(1)
   compose.onNodeWithText("Save online").assertDoesNotExist();compose.onNodeWithText("Finish this session").performScrollTo().assertIsEnabled()
   Assert.assertEquals(c.s("model"),JSONObject(runBlocking{repo.draft(storage)}).a("steps").getJSONObject(0).a("snapshots").getJSONObject(0).s("text"))
