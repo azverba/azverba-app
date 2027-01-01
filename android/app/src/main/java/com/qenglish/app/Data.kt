@@ -445,16 +445,47 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
      */
     suspend fun bundled(path: String): String? = withContext(Dispatchers.IO) { packagedCourse.read(path) }
 
-    suspend fun cacheGet(path: String): Pair<String, Boolean> {
+    /**
+     * Why a read came back with a body, so a screen can tell an answer from a fallback.
+     *
+     * A read that returns the copy on this phone, or the copy inside the app, is not one
+     * situation, and a single boolean made it look like one. Three of them shared that boolean:
+     * signed out before the session is restored, a signed-in fetch that failed, and a signed-in
+     * fetch that fell back to the packaged course. Only the failures are worth telling a learner
+     * about; the first is the ordinary state of a screen drawn before the account is known. Folding
+     * it in printed "your progress could not be loaded" over a library that had not failed,
+     * whenever the account's answer was slower than the first frame.
+     */
+    enum class ReadSource {
+        /** The account answered. */
+        SERVER,
+        /** Signed in, the fetch was attempted and failed; this phone's saved copy is shown. */
+        SAVED_COPY,
+        /** Signed in, the fetch was attempted and failed; the copy inside the app is shown. */
+        BUNDLED_COPY,
+        /** No session yet: nothing was asked, so nothing failed. */
+        SIGNED_OUT;
+
+        /** True only when a fetch was attempted while signed in and it did not come back. */
+        val failed: Boolean
+            get() = this == SAVED_COPY || this == BUNDLED_COPY
+    }
+
+    /**
+     * A read's body and where it came from. [cacheGet] keeps the older shape for the screens that
+     * only need "is this the fresh copy"; a screen that reports a failure has to ask this instead,
+     * because "not fresh" is not the same as "failed".
+     */
+    suspend fun cacheRead(path: String): Pair<String, ReadSource> {
         if (!signedIn) {
-            dao.cached(owner, path)?.let { return it.body to true }
-            if (!sessionRefused) withContext(Dispatchers.IO) { packagedCourse.read(path) }?.let { return it to true }
+            dao.cached(owner, path)?.let { return it.body to ReadSource.SIGNED_OUT }
+            if (!sessionRefused) withContext(Dispatchers.IO) { packagedCourse.read(path) }?.let { return it to ReadSource.SIGNED_OUT }
             throw SignedOut()
         }
         try {
             val s = get(path)
             dao.save(Cached(owner, path, s))
-            return s to false
+            return s to ReadSource.SERVER
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             if (e is ApiFailure && e.code in 400..499) throw e
@@ -462,11 +493,17 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
             // with what is on this phone, instead of quietly pretending to be signed in.
             if (e is SessionExpired) throw e
             val old = dao.cached(owner, path)
-            if(old!=null) return old.body to true
+            if(old!=null) return old.body to ReadSource.SAVED_COPY
             val bundled=withContext(Dispatchers.IO) {packagedCourse.read(path)}
-            if(bundled!=null) return bundled to true
+            if(bundled!=null) return bundled to ReadSource.BUNDLED_COPY
             throw e
         }
+    }
+
+    /** The body, and whether it is not the fresh copy. Prefer [cacheRead] when the reason matters. */
+    suspend fun cacheGet(path: String): Pair<String, Boolean> {
+        val (body, source) = cacheRead(path)
+        return body to (source != ReadSource.SERVER)
     }
 
     /**

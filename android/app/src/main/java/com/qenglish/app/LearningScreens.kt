@@ -27,25 +27,37 @@ fun displayReason(raw: String): String =
         .trim()
 
 /**
- * One sentence for the whole screen when the app is showing the copy built into it.
+ * One sentence for the whole screen when the app is showing a copy it could not fetch.
  *
  * Being online with a server that did not answer is not the learner being offline: the old text
  * said "offline" for both, and said it again on every band and every lesson card. The wording is
  * chosen from the device's own network state, and the screen prints it once.
+ *
+ * The sentence is about the lessons, so only a failed lessons read may name their copy, and it names
+ * the copy that is on screen: a copy saved on this phone is not the copy built into the app. When the
+ * learning paths are what failed, the lessons below may be fresh from the account, so the sentence
+ * says only that the progress could not be loaded and nothing about the copy.
  */
-private fun progressNotice(s: AppState, online: Boolean): String =
-    if (online)
-        tr(
-            s,
-            "Your progress could not be loaded just now. The lessons below are the copy built into the app; tap Refresh to try again.",
-            "تقدمك مش اتحمّل دلوقتي. الدروس اللي تحت دي النسخة المرفقة مع التطبيق؛ دوس تحديث وتحاول تاني.",
-        )
-    else
-        tr(
-            s,
-            "You are offline. The lessons below are the copy built into the app; your progress loads when you are back online.",
-            "انت مش متصل بالنت. الدروس اللي تحت دي النسخة المرفقة مع التطبيق، وتقدمك هيتحمّل لما ترجع تتصل.",
-        )
+private fun progressNotice(s: AppState, online: Boolean, lessons: Repository.ReadSource): String {
+    val copy =
+        when (lessons) {
+            Repository.ReadSource.SAVED_COPY ->
+                tr(s, " The lessons below are the copy saved on this phone;", " الدروس اللي تحت دي النسخة المحفوظة على الموبايل؛")
+            Repository.ReadSource.BUNDLED_COPY ->
+                tr(s, " The lessons below are the copy built into the app;", " الدروس اللي تحت دي النسخة المرفقة مع التطبيق؛")
+            else -> ""
+        }
+    return when {
+        copy.isEmpty() && online ->
+            tr(s, "Your progress could not be loaded just now. Tap Refresh to try again.", "تقدمك مش اتحمّل دلوقتي. دوس تحديث وتحاول تاني.")
+        copy.isEmpty() ->
+            tr(s, "You are offline. Your progress loads when you are back online.", "انت مش متصل بالنت. تقدمك هيتحمّل لما ترجع تتصل.")
+        online ->
+            tr(s, "Your progress could not be loaded just now.$copy tap Refresh to try again.", "تقدمك مش اتحمّل دلوقتي.$copy دوس تحديث وتحاول تاني.")
+        else ->
+            tr(s, "You are offline.$copy your progress loads when you are back online.", "انت مش متصل بالنت.$copy تقدمك هيتحمّل لما ترجع تتصل.")
+    }
+}
 
 private fun bandOf(cefr: String): String =
     when (cefr) {
@@ -65,18 +77,29 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
     var pathPicked by rememberSaveable { mutableStateOf(false) }
     var paths by remember { mutableStateOf<JSONObject?>(null) }
     var rec by remember { mutableStateOf<JSONObject?>(null) }
-    var offline by remember { mutableStateOf(false) }
+    var lessonsCopy by remember { mutableStateOf(Repository.ReadSource.SERVER) }
+    var pathsFailed by remember { mutableStateOf(false) }
     var online by remember { mutableStateOf(true) }
     var seeded by remember { mutableStateOf(false) }
     fun load() {
         m.read {
             online = m.repo.networkAvailable()
-            val r = m.repo.cacheGet("lessons")
-            items = JSONArray(r.first)
-            offline = r.second
-            val pathResult = m.repo.cacheGet("learning-paths")
-            paths = JSONObject(pathResult.first)
-            offline = offline || pathResult.second
+            val (lessonBody, lessonSource) = m.repo.cacheRead("lessons")
+            items = JSONArray(lessonBody)
+            val (pathsBody, pathsSource) = m.repo.cacheRead("learning-paths")
+            paths = JSONObject(pathsBody)
+            // Only a read that was actually attempted and failed while signed in is a failure worth
+            // telling the learner about. Before the session is restored the screen draws the copy
+            // inside the app and nothing was asked, so there is nothing to report: that frame used
+            // to set a flag and print "your progress could not be loaded" over a library that had
+            // not failed, whenever the account's answer was slower than the screen.
+            //
+            // The two failures stay apart. The notice names a copy only when the lessons are the
+            // fallback, so it keeps the lessons' own source; a failed learning-path read can leave
+            // lessons that came fresh from the account, and then the sentence must not describe
+            // them as a copy at all.
+            lessonsCopy = lessonSource
+            pathsFailed = pathsSource.failed
             // Recommendations are an account feature; the lessons themselves are not. Wake them
             // when Learn is the first screen opened, so the next step is here on a cold start into
             // Learn instead of only after Today has already fetched them.
@@ -178,9 +201,11 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
     if (showVocabulary) OutlinedButton(onClick = { go("vocab", "") }, enabled = !s.busy, modifier = Modifier.fillMaxWidth().heightIn(min=48.dp)) {
         Text(tr(s, "Vocabulary & spaced review", "المفردات والمراجعة المتباعدة"))
     }
-    // One sentence for the whole screen: offline, or online with a server that did not answer.
-    val bandsUnknown = paths?.a("paths")?.objects()?.any { it.optBoolean("progress_unavailable") } == true
-    if (offline || bandsUnknown) Empty(progressNotice(s, online))
+    // One sentence for the whole screen, and only when a fetch really failed: offline, or online
+    // with a server that did not answer. The copy inside the app on its own is not a failure - a
+    // signed-out learner browsing the library sees it, and so does the first frame of a signed-in
+    // one before the account answers.
+    if (lessonsCopy.failed || pathsFailed) Empty(progressNotice(s, online, lessonsCopy))
     TextButton(onClick = { load() }, enabled = !s.busy) { Text("Refresh") }
     Text(tr(s, "Browse the library", "تصفّح المكتبة"), style = MaterialTheme.typography.titleMedium)
     // pathPicked travels with the path: until the learner chooses, no chip is selected, including
