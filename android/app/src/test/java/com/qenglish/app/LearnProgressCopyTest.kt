@@ -387,6 +387,44 @@ class LearnProgressCopyTest {
         assertEquals(0, count("copy built into the app"))
     }
 
+    /**
+     * The lessons came from the account and the learning paths did not. The screen may say the
+     * progress could not be loaded, but it may not describe the lessons below as a copy: those are
+     * the account's own answer, and the sentence is about the lessons.
+     */
+    @Test
+    fun aFailedPathReadDoesNotDescribeTheLessons() {
+        val fixtures = JSONObject(javaClass.getResource("/fixtures042.json")!!.readText())
+        server.dispatcher =
+            object : Dispatcher() {
+                override fun dispatch(r: RecordedRequest): MockResponse {
+                    val path = r.requestUrl!!.encodedPath
+                    val body = fixtures.getJSONObject("get").optJSONObject(path)?.opt("body")
+                    return if (path == "/lessons" && body != null) {
+                        MockResponse()
+                            .setResponseCode(200)
+                            .setHeader("Content-Type", "application/json")
+                            .setBody(body.toString())
+                    } else {
+                        MockResponse()
+                            .setResponseCode(503)
+                            .setHeader("Content-Type", "application/json")
+                            .setBody("{\"detail\":\"synthetic outage\"}")
+                    }
+                }
+            }
+        showLearn(deviceHasNetwork = true, direct = true)
+        waitForText("could not be loaded just now")
+        assertEquals(1, count("could not be loaded just now"))
+        assertEquals(
+            "the lessons are the account's answer, so the sentence must not call them a copy",
+            0,
+            count("The lessons below"),
+        )
+        assertEquals(0, count("copy built into the app"))
+        assertEquals(0, count("copy saved on this phone"))
+    }
+
     @Test
     fun genuinelyOfflineSaysOfflineOnce() {
         showLearn(deviceHasNetwork = false)
