@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 os.environ.setdefault("GITHUB_REPOSITORY", "azverba/azverba-app")
 os.environ.setdefault("GITHUB_SHA", "0" * 40)
 os.environ.setdefault("GITHUB_RUN_ID", "999999")
+os.environ.setdefault("GITHUB_TOKEN", "test-placeholder")
 
 import production_gate as gate  # noqa: E402
 
