@@ -303,7 +303,11 @@ fun Interview(m: AppModel, s: AppState) {
                                     aiState = if (fix == null) "failed" else "ok"
                                     // What the free AI just corrected is also what he keeps getting
                                     // wrong: store it on the phone so it can come back as a drill.
-                                    if (fix != null) MistakeBook.capture(m.repo, raw, body)
+                                    // Its own catch: saving the drill is a side effect of the
+                                    // correction, and a storage failure here used to throw away a
+                                    // correction that had already come back, leaving the screen on
+                                    // "unavailable" over an answer the AI had answered.
+                                    if (fix != null) runCatching { MistakeBook.capture(m.repo, raw, body) }
                                 } catch (e: Exception) {
                                     // The on-phone check above already stands; never a red screen for this.
                                     aiFix = null
