@@ -21,9 +21,12 @@ not as separate workflow steps: a step can be softened with "|| true" or deleted
 this process cannot be edited from a workflow line.
 
 The floor that leaves, stated rather than implied: the single step that runs this file could still
-be neutered, or this file itself edited to skip its checks. No script can prevent that, because the
-thing that would have to be trusted is the same workflow being checked. The last line of defence is
-review of every workflow change plus branch protection on main.
+be neutered, or this file itself edited to skip its checks. A third way out, and the reason the
+attempt check is not total: a run can be deleted by someone with admin, which removes it from the
+listing this gate reads, so deleting a red run and dispatching a fresh one leaves attempt 1 with a
+green conclusion. No script can prevent any of that, because the thing that would have to be trusted
+is the same workflow being checked. The last line of defence is review of every workflow change plus
+branch protection on main.
 
 What this gate is measuring, and what it deliberately is not:
 
