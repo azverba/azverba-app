@@ -9,6 +9,10 @@ treats a skipped, neutral or cancelled check as passing, so Render is not the ga
     is success (a workflow that never ran is a failure, not a pass);
   * every per-workflow gate job must be present on the commit and successful (a gate check that
     disappears is a failure, not a pass);
+  * every workflow run for this commit must be on its first attempt (run_attempt 1): a result
+    reached only after a re-run is not a first-attempt pass, and a rerun does not turn an earlier
+    failure green, so a commit whose runs needed a rerun does not deploy. The remedy is a new
+    commit with fresh first-attempt runs, never re-running a red job until it turns green;
   * every check run on the commit must be success, except the named entries in ALLOWED_SKIPS,
     which may be skipped or neutral only when their workflow run finished green.
 
@@ -17,9 +21,12 @@ not as separate workflow steps: a step can be softened with "|| true" or deleted
 this process cannot be edited from a workflow line.
 
 The floor that leaves, stated rather than implied: the single step that runs this file could still
-be neutered, or this file itself edited to skip its checks. No script can prevent that, because the
-thing that would have to be trusted is the same workflow being checked. The last line of defence is
-review of every workflow change plus branch protection on main.
+be neutered, or this file itself edited to skip its checks. A third way out, and the reason the
+attempt check is not total: a run can be deleted by someone with admin, which removes it from the
+listing this gate reads, so deleting a red run and dispatching a fresh one leaves attempt 1 with a
+green conclusion. No script can prevent any of that, because the thing that would have to be trusted
+is the same workflow being checked. The last line of defence is review of every workflow change plus
+branch protection on main.
 
 What this gate is measuring, and what it deliberately is not:
 
@@ -145,6 +152,40 @@ def other_runs(runs: list, expected_ids: set) -> list:
             if str(run.get("id")) != RUN_ID and run.get("id") not in expected_ids]
 
 
+def rerun_problems(runs: list, own_run_id: str | None = None) -> list[str]:
+    """Fail any run for this commit that is not on its first attempt.
+
+    GitHub increments a workflow run's run_attempt when jobs in it are re-run, and the check
+    list then shows only the latest check under each name, so a job that failed first and passed
+    on the rerun reads exactly like a job that passed first time. The attempt number is the one
+    place that history survives, so it is judged here: every run for this commit except this
+    gate's own must report attempt 1, including a run a later fresh run superseded, because a
+    rerun anywhere on the commit is the history being refused. This gate's own run is excluded
+    because it judges the others and does not rely on itself; re-running it re-judges the same
+    evidence and cannot launder a rerun elsewhere, which still fails here. A missing or unusable
+    attempt fails closed rather than being assumed to be a first attempt.
+    """
+    own = RUN_ID if own_run_id is None else own_run_id
+    problems: list[str] = []
+    for run in runs:
+        if own and str(run.get("id")) == str(own):
+            continue
+        name = run.get("name") or "unnamed workflow"
+        attempt = run.get("run_attempt")
+        if isinstance(attempt, bool) or not isinstance(attempt, int) or attempt < 1:
+            problems.append(
+                f"workflow {name} does not report a usable run_attempt ({attempt!r}); "
+                "the gate fails closed rather than assume a first attempt"
+            )
+        elif attempt > 1:
+            problems.append(
+                f"workflow {name} is on attempt {attempt}, not its first, so its result is not "
+                "a first-attempt pass and a rerun does not turn an earlier failure green; "
+                "this commit does not deploy, a new commit with fresh runs is the remedy"
+            )
+    return problems
+
+
 def checks_for_commit() -> list:
     checks = get_pages(f"/repos/{REPO}/commits/{SHA}/check-runs?filter=all", "check_runs")
     mine = f"/actions/runs/{RUN_ID}" if RUN_ID else None
@@ -203,11 +244,14 @@ def main() -> int:
         print(f"waiting on: {', '.join(waiting)}")
         time.sleep(POLL_SECONDS)
 
-    problems: list[str] = []
+    problems: list[str] = rerun_problems(all_runs)
 
     for name in EXPECTED_WORKFLOWS:
         run = by_name[name]
-        print(f"workflow {name}: {run.get('status')}/{run.get('conclusion')} ({run.get('html_url')})")
+        print(
+            f"workflow {name}: {run.get('status')}/{run.get('conclusion')} "
+            f"attempt {run.get('run_attempt')} ({run.get('html_url')})"
+        )
         if run.get("conclusion") != "success":
             problems.append(f"workflow {name} concluded {run.get('conclusion')}")
 
