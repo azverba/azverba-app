@@ -53,6 +53,8 @@ class FailureAnalysisUiTest {
   compose.onNodeWithTag("failure-draft").performScrollTo().performTextInput(case.s("model"))
   compose.onNodeWithText("Keep the first local snapshot").performScrollTo().performClick()
   compose.onNodeWithText("Compare the writing model after your first snapshot").performScrollTo().performClick()
+  // The panel appears on the next recomposition, not on the click.
+  compose.waitUntil(10_000){compose.onAllNodesWithText("One possible response, not a writing grade").fetchSemanticsNodes().isNotEmpty()}
   compose.onNodeWithText("One possible response, not a writing grade").performScrollTo().assertExists();shot("failure-model-en")
   compose.onNodeWithTag("failure-draft").performScrollTo().performTextReplacement(case.s("model").replace("initially checked","first examined"))
   compose.onNodeWithTag("failure-reflection").performScrollTo().performTextInput("I preserved the distinct units and retest scope.")
@@ -77,7 +79,10 @@ class FailureAnalysisUiTest {
  }
  @Test @Config(qualifiers="w320dp-h844dp-xhdpi") fun arabicRecordTranscriptAndScopedResetCancel(){
   show(ar=true);compose.onNodeWithText("01 / اقرأ السجل المبدئي").performScrollTo().assertExists();shot("failure-record-ar")
-  compose.onNodeWithText("افتح النص / مسار بديل للصوت").performScrollTo().performClick();compose.onNodeWithText("اخفي النص").assertExists();shot("failure-transcript-ar")
+  compose.onNodeWithText("افتح النص / مسار بديل للصوت").performScrollTo().performClick()
+  // Same toggle as the English test above, same next-frame assertion. Wait for the label, then assert.
+  compose.waitUntil(10_000){compose.onAllNodesWithText("اخفي النص").fetchSemanticsNodes().isNotEmpty()}
+  compose.onNodeWithText("اخفي النص").assertExists();shot("failure-transcript-ar")
   compose.onNodeWithText("امسح الحالة دي فقط").performScrollTo().performClick();compose.onNodeWithText("إلغاء").performScrollTo().performClick()
   Assert.assertTrue(JSONObject(runBlocking{repo.draft(storage)}).a("cases").getJSONObject(0).getBoolean("transcript"))
  }
