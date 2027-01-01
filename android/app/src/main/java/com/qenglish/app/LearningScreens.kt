@@ -71,12 +71,16 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
     fun load() {
         m.read {
             online = m.repo.networkAvailable()
-            val r = m.repo.cacheGet("lessons")
-            items = JSONArray(r.first)
-            offline = r.second
-            val pathResult = m.repo.cacheGet("learning-paths")
-            paths = JSONObject(pathResult.first)
-            offline = offline || pathResult.second
+            val (lessonBody, lessonSource) = m.repo.cacheRead("lessons")
+            items = JSONArray(lessonBody)
+            val (pathsBody, pathsSource) = m.repo.cacheRead("learning-paths")
+            paths = JSONObject(pathsBody)
+            // Only a read that was actually attempted and failed while signed in is a failure worth
+            // telling the learner about. Before the session is restored the screen draws the copy
+            // inside the app and nothing was asked, so there is nothing to report: that frame used
+            // to set this flag and print "your progress could not be loaded" over a library that
+            // had not failed, whenever the account's answer was slower than the screen.
+            offline = lessonSource.failed || pathsSource.failed
             // Recommendations are an account feature; the lessons themselves are not. Wake them
             // when Learn is the first screen opened, so the next step is here on a cold start into
             // Learn instead of only after Today has already fetched them.
@@ -178,9 +182,11 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
     if (showVocabulary) OutlinedButton(onClick = { go("vocab", "") }, enabled = !s.busy, modifier = Modifier.fillMaxWidth().heightIn(min=48.dp)) {
         Text(tr(s, "Vocabulary & spaced review", "المفردات والمراجعة المتباعدة"))
     }
-    // One sentence for the whole screen: offline, or online with a server that did not answer.
-    val bandsUnknown = paths?.a("paths")?.objects()?.any { it.optBoolean("progress_unavailable") } == true
-    if (offline || bandsUnknown) Empty(progressNotice(s, online))
+    // One sentence for the whole screen, and only when a fetch really failed: offline, or online
+    // with a server that did not answer. The copy inside the app on its own is not a failure - a
+    // signed-out learner browsing the library sees it, and so does the first frame of a signed-in
+    // one before the account answers.
+    if (offline) Empty(progressNotice(s, online))
     TextButton(onClick = { load() }, enabled = !s.busy) { Text("Refresh") }
     Text(tr(s, "Browse the library", "تصفّح المكتبة"), style = MaterialTheme.typography.titleMedium)
     // pathPicked travels with the path: until the learner chooses, no chip is selected, including
