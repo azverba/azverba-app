@@ -74,7 +74,12 @@ fun WorkHome(m:AppModel,s:AppState,go:(String,String)->Unit){
   // The count is read for everyone, not only for a resolved session: the device's saved copy is
   // enough to show him the number he already earned, and a learner who opens the app offline must
   // still see what he did this week.
-  m.read {historyFailed=false;try{val result=m.repo.cacheGetWaking("analytics",{m.note(it)},{fresh->analytics=JSONObject(fresh);historyFailed=false},{online=m.repo.networkAvailable();historyFailed=true});analytics=JSONObject(result.first)}catch(_:Exception){}finally{historyLoading=false}}
+  m.read {historyFailed=false;try{val result=m.repo.cacheGetWaking("analytics",{m.note(it)},{fresh->analytics=JSONObject(fresh);historyFailed=false},{online=m.repo.networkAvailable();historyFailed=true});analytics=JSONObject(result.first)}catch(e:Exception){
+   // Nothing was saved to paint, so the read above only gets here once the cold-start budget is
+   // spent without an answer: a fetch that really failed, not a slow first open. Signed out, or a
+   // session that ended, is not a figure failure - the screen has its own answer for both.
+   if(e !is SignedOut&&e !is SessionExpired){online=m.repo.networkAvailable();historyFailed=true}
+  }finally{historyLoading=false}}
   if(!s.signedIn){planLoading=false;recLoading=false;return@LaunchedEffect}
   m.read {mistakes=MistakeBook.load(m.repo)}
   m.read {planFailed=false;try{val r=m.repo.cacheGetWaking("today",{m.note(it)},{fresh->plan=JSONObject(fresh);planFailed=false;noPlan=false},{online=m.repo.networkAvailable();planFailed=true});plan=JSONObject(r.first);noPlan=false}catch(e:ApiFailure){if(e.code==404){noPlan=true;plan=null}else throw e}finally{planLoading=false}}
@@ -83,7 +88,21 @@ fun WorkHome(m:AppModel,s:AppState,go:(String,String)->Unit){
  // No timer here. The old screen waited four seconds and then called a refresh that was still
  // waking the server "offline", on a connection that was working; the sentence now waits for a
  // refresh that really failed, however long the waking takes.
- if(planFailed||historyFailed||recFailed) Text(if(online)tr(s,"These figures could not be updated just now, so they are from your last update. Tap Refresh to try again.","الأرقام دي ما اتحدثتش دلوقتي، فهي من آخر تحديث. دوس تحديث وتحاول تاني.")else tr(s,"You are offline, so these figures are from your last update.","انت مش متصل، فالأرقام دي من آخر تحديث."),color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.bodySmall)
+ // Two different truths, so two sentences. With figures from an earlier open on screen he is
+ // reading those, and the sentence can point at them. With nothing on screen - the first open on
+ // a phone that has never had an answer - there is no last update to point at, and saying there
+ // was one would be the same kind of untrue copy this screen just stopped printing. Both wait for
+ // a fetch that really failed: with nothing saved the read only returns once the budget is spent,
+ // so a slow first open says "loading" until then and never "could not be loaded".
+ val figuresOnScreen=analytics!=null
+ if(planFailed||historyFailed||recFailed) Text(
+  when{
+   !figuresOnScreen&&online->tr(s,"Your progress could not be loaded just now. Tap Refresh to try again.","تقدمك مش اتحمّل دلوقتي. دوس تحديث وتحاول تاني.")
+   !figuresOnScreen->tr(s,"You are offline. Your progress loads when you are back online.","انت مش متصل بالنت، وتقدمك هيتحمّل لما ترجع تتصل.")
+   online->tr(s,"These figures could not be updated just now, so they are from your last update. Tap Refresh to try again.","الأرقام دي ما اتحدثتش دلوقتي، فهي من آخر تحديث. دوس تحديث وتحاول تاني.")
+   else->tr(s,"You are offline, so these figures are from your last update.","انت مش متصل، فالأرقام دي من آخر تحديث.")
+  },
+  color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.bodySmall)
  if(noPlan)Panel {Text(tr(s,"Find your starting point","اعرف نقطة بدايتك"),fontWeight=FontWeight.SemiBold);Text(tr(s,"Complete or resume your diagnostic to build your daily plan.","ابدأ أو كمل التقييم عشان تظهر خطتك اليومية."));Action(tr(s,"Start or resume assessment","ابدأ أو كمل التقييم"),!s.busy){go("assessment","")}}
  val planUnavailable=!planLoading&&plan==null&&!noPlan
  val decision=TodayBrief.decide(plan,analytics,noPlan,planUnavailable,signedOut=!s.signedIn)
