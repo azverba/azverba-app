@@ -7,10 +7,14 @@ import android.graphics.Canvas
 import androidx.compose.ui.test.*
 import androidx.test.core.app.ApplicationProvider
 import java.io.File
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.*
 import org.json.JSONObject
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -38,6 +42,24 @@ class TodayShotTest {
     }
 
     @After fun tearDown() { if (::server.isInitialized) server.shutdown() }
+
+    /**
+     * Waits for the app to send this request, then returns it.
+     *
+     * This blocks on the server's own queue with a deadline instead of spinning the main looper in
+     * a loop: the answer to the request is delivered from MockWebServer on another thread and
+     * resumed on the main looper, and a hot loop on the test thread starves that delivery on a
+     * loaded runner. Requests the screen sent earlier are drained and ignored.
+     */
+    private fun awaitRequest(path: String, millis: Long = 20_000): RecordedRequest? {
+        val deadline = System.currentTimeMillis() + millis
+        while (true) {
+            val left = deadline - System.currentTimeMillis()
+            if (left <= 0) return null
+            val r = server.takeRequest(left, TimeUnit.MILLISECONDS) ?: return null
+            if (r.requestUrl?.encodedPath == path) return r
+        }
+    }
 
     private fun mount(ar: Boolean) {
         context.getSharedPreferences("qenglish-welcome", Context.MODE_PRIVATE).edit().clear().commit()
@@ -122,11 +144,39 @@ class TodayShotTest {
         compose.onNodeWithTag("field-iqc-sample").performTextInput("I use sampling plan, ISO 2859-1. The lot size set the sample, critical and major have separate AQLs, and the lot stays on hold until the result is recorded in the NCR.")
         compose.waitForIdle()
         compose.onNodeWithText("Check").performScrollTo().performClick()
+        // Let the click's coroutine start and hand its call to the HTTP client before the test
+        // thread parks on the server's queue below: from that point the call is on OkHttp's own
+        // thread and the main looper is no longer needed to send it.
+        compose.waitForIdle()
+        // The correction is a request, so the test waits for the request itself. If Check never
+        // asks the server this fails here and says so, instead of surfacing twenty seconds later
+        // as "the node never appeared".
+        val posted = awaitRequest("/writing/evaluate")
+        assertNotNull("Check must ask the server for the correction", posted)
+        assertTrue(
+            "the correction is asked for the answer that was typed",
+            posted!!.body.readUtf8().contains("interview_answer"),
+        )
+        // The answer comes back on the main looper, which the compose rule pumps; waiting on the
+        // node needs no manual idle loop.
         compose.waitUntil(20_000) {
-            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-            compose.onAllNodesWithTag("ai-fix").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithTag("ai-fix").fetchSemanticsNodes().isNotEmpty() ||
+                compose.onAllNodesWithTag("ai-failed").fetchSemanticsNodes().isNotEmpty()
         }
+        // A timeout used to be the only way this test could report a screen that said the
+        // correction was unavailable; now that is its own failure with its own message.
+        assertEquals(
+            "the correction must be shown, not reported unavailable",
+            0,
+            compose.onAllNodesWithTag("ai-failed").fetchSemanticsNodes().size,
+        )
         compose.onNodeWithTag("ai-fix").assertExists()
+        compose.onAllNodesWithText("What to fix in the English", substring = true).assertCountEquals(1)
+        assertTrue(
+            "the corrected sentence the mock returned must be on screen",
+            compose.onAllNodesWithText("The lot size sets the sample", substring = true)
+                .fetchSemanticsNodes().isNotEmpty(),
+        )
         compose.onNodeWithTag("page-scroll").performTouchInput { swipeUp() }
         compose.waitForIdle()
         shot("interview-ai")
