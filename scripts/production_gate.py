@@ -20,6 +20,21 @@ Before it looks at GitHub at all, it runs the wiring check and the softener guar
 not as separate workflow steps: a step can be softened with "|| true" or deleted, and a call inside
 this process cannot be edited from a workflow line.
 
+What this gate does when it passes, and what it does not:
+
+  * it starts the deploy. When every assertion above has passed, it calls the Render deploy hook
+    named by RENDER_DEPLOY_HOOK_URL and prints the status the hook answered. It is the only thing
+    that acts on the verdict, it sits after every assertion, and no failure can reach it. The URL
+    is a repository secret because Render's hook carries its own token in its path; it is never
+    printed and never put in an error message. A missing hook fails the gate: a gate that prints
+    PASSED and deploys nothing is the same lie as one that passes a red commit;
+  * it does not deploy a commit main has moved past. Before calling the hook it reads main's head
+    and skips, saying so, when the head is not the commit it judged: two merges in quick
+    succession would otherwise deploy backwards;
+  * it does not verify the deploy. A request to build is not a build: if Render's build fails, this
+    gate is still green and production is stale. Confirming that production serves the new commit
+    is a separate check on purpose, so that Render's uptime never becomes part of the required set.
+
 The floor that leaves, stated rather than implied: the single step that runs this file could still
 be neutered, or this file itself edited to skip its checks. A third way out, and the reason the
 attempt check is not total: a run can be deleted by someone with admin, which removes it from the
@@ -86,6 +101,12 @@ MISSING_GRACE_SECONDS = int(os.environ.get("MISSING_GRACE_SECONDS", "300"))
 # leaves room for a slow queue day. It still fails safe: a timeout never deploys.
 MAX_WAIT_SECONDS = int(os.environ.get("MAX_WAIT_SECONDS", "5400"))
 
+# The deploy hook is the only thing that starts a deploy, and it is a repository secret because
+# Render's hook URL carries its own token in its path. It is never printed, never put in an
+# exception message, and never written down in this file or anywhere else in the repo.
+DEPLOY_HOOK_ENV = "RENDER_DEPLOY_HOOK_URL"
+DEPLOY_HOOK_TIMEOUT_SECONDS = int(os.environ.get("DEPLOY_HOOK_TIMEOUT_SECONDS", "30"))
+
 
 def fail(message: str) -> None:
     print(f"::error::{message}")
@@ -124,6 +145,48 @@ def get_pages(path: str, key: str, max_pages: int = 5) -> list:
         if len(batch) < 100:
             break
     return items
+
+
+def main_head_sha() -> str:
+    """The commit main points at right now. A read failure fails the gate, as every read does."""
+    return get(f"/repos/{REPO}/git/ref/heads/main")["object"]["sha"]
+
+
+def trigger_deploy() -> None:
+    """Ask Render to deploy this commit. Reached only after every assertion in main() has passed.
+
+    Three things this deliberately does not do: it does not run on a failed gate (it is
+    unreachable there), it does not deploy a commit that main has already moved past, and it
+    does not treat a missing hook as a pass. A gate that prints PASSED and deploys nothing is
+    the same lie as a gate that passes a red commit.
+    """
+    hook = os.environ.get(DEPLOY_HOOK_ENV, "").strip()
+    if not hook:
+        fail(
+            "the commit is green but no deploy hook is configured: "
+            + DEPLOY_HOOK_ENV
+            + " is not set, so nothing would have deployed. A gate that passes and deploys nothing"
+            " is not a gate."
+        )
+    head = main_head_sha()
+    if head != SHA:
+        print(f"deploy skipped: main is at {head}, not {SHA}; a newer commit owns this deploy")
+        return
+    request = urllib.request.Request(hook, data=b"", method="POST")
+    try:
+        with urllib.request.urlopen(request, timeout=DEPLOY_HOOK_TIMEOUT_SECONDS) as response:
+            code = response.status
+    except urllib.error.HTTPError as error:
+        # Only the status and the reason phrase: the URL in the exception carries the token.
+        fail(f"the deploy hook returned {error.code} ({error.reason}); production was not started")
+    except Exception as error:  # noqa: BLE001 - any failure to ask must fail the gate
+        # The exception type only. Some exception messages quote the request URL.
+        fail(
+            "the deploy hook could not be reached ("
+            + type(error).__name__
+            + "); production was not started"
+        )
+    print(f"deploy requested: the hook answered {code}")
 
 
 def runs_for_commit() -> list:
@@ -290,6 +353,10 @@ def main() -> int:
         for problem in problems:
             print(f"  - {problem}")
         return 1
+
+    # Everything above judged the commit. This is the only line that acts on the verdict, and it
+    # is unreachable when any problem was found: the branch above returns 1 first.
+    trigger_deploy()
 
     print(f"PRODUCTION GATE: PASSED - {len(checks)} checks green on {SHA}")
     return 0
