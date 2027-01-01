@@ -42,6 +42,10 @@ class FailureAnalysisUiTest {
  @Test fun originalWritingThenModelRevisionAndTransferKeepFirstSnapshot(){
   show();compose.onNodeWithText("Compare the writing model after your first snapshot").performScrollTo().assertIsNotEnabled()
   compose.onNodeWithText("Open transcript / accessible text path").performScrollTo().performClick()
+  // The label flips on the next recomposition, not on the click. Asserting it on the same line worked
+  // on an idle machine and failed once in a chunked run (line 45), where 112 other classes have just
+  // been through the same runner. Wait for the node, then assert it exactly as before.
+  compose.waitUntil(10_000){compose.onAllNodesWithText("Hide transcript").fetchSemanticsNodes().isNotEmpty()}
   compose.onNodeWithText("Hide transcript").assertExists();shot("failure-transcript-en")
   val case=pack.getJSONObject("worked_case")
   case.a("questions").objects().forEach{q->compose.onNodeWithTag("failure-choice:${q.s("id")}:${q.s("correct_option")}").performScrollTo().performClick()}
