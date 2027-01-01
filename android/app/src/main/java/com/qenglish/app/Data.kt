@@ -544,7 +544,22 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
         }.getOrDefault(true)
 
     private val refreshScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val refreshing = HashMap<String, Job>()
+
+    /**
+     * One refresh in flight per path, and everyone who asked for it while it runs.
+     *
+     * A learner can tap Refresh while the app is already fetching that path. Dropping that call -
+     * returning without attaching it to anything - made the tap look ignored, and a screen that
+     * had just reset its flags for the new ask never heard how the work it asked for ended. Joining
+     * the running job gives the second caller the same outcome, with no second request for the
+     * same path.
+     */
+    private class RefreshRun {
+        var job: Job? = null
+        val fresh = mutableListOf<(String) -> Unit>()
+        val failed = mutableListOf<() -> Unit>()
+    }
+    private val refreshing = HashMap<String, RefreshRun>()
     private val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
 
     /** Screen state belongs on the main thread; the retry loop runs on a worker. */
@@ -611,22 +626,43 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
         onFailed: () -> Unit = {},
     ) {
         synchronized(refreshing) {
-            if (refreshing[path]?.isActive == true) return
-            refreshing[path] =
+            val running = refreshing[path]
+            if (running?.job?.isActive == true) {
+                // This path is already being fetched: join that work instead of starting a second
+                // request for it, and hear its outcome like the caller that started it.
+                running.fresh.add(onFresh)
+                running.failed.add(onFailed)
+                return
+            }
+            val run = RefreshRun()
+            refreshing[path] = run
+            run.job =
                 refreshScope.launch {
                     try {
                         val body = fetchWithinBudget(path) { note -> onMain { onWake(note) } }
-                        onMain { onFresh(body) }
+                        val joined = synchronized(refreshing) { run.fresh.toList() }
+                        onMain {
+                            onFresh(body)
+                            joined.forEach { it(body) }
+                        }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
                         // The saved copy stays on screen. Until this moment the refresh was still
                         // running, which is not a failure and must not be described as one.
                         if (e !is SessionExpired && !(e is ApiFailure && e.code in 400..499)) {
-                            onMain { onFailed() }
+                            val joined = synchronized(refreshing) { run.failed.toList() }
+                            onMain {
+                                onFailed()
+                                joined.forEach { it() }
+                            }
                         }
                     } finally {
-                        synchronized(refreshing) { refreshing.remove(path) }
+                        // Only this run's entry: a newer run for the same path may have replaced it
+                        // while this one was finishing, and removing that would lose its callers.
+                        synchronized(refreshing) {
+                            if (refreshing[path] === run) refreshing.remove(path)
+                        }
                     }
                 }
         }
