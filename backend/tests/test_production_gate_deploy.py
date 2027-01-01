@@ -92,11 +92,23 @@ def test_a_commit_main_has_moved_past_is_not_deployed(monkeypatch, capsys, hook)
     monkeypatch.setenv(gate.DEPLOY_HOOK_ENV, hook.url)
     newer = "2" * 40
     monkeypatch.setattr(gate, "main_head_sha", lambda: newer)
-    gate.trigger_deploy()
+    assert gate.trigger_deploy() == f"deploy skipped, main is now {newer}"
     assert hook.hits == []
     out = capsys.readouterr().out
     assert "deploy skipped" in out
     assert newer in out and gate.SHA in out
+
+
+def test_a_skipped_deploy_is_named_on_the_passed_line(monkeypatch, capsys, hook):
+    # PASSED on its own would read as "deployed" on a commit that deployed nothing, so the last
+    # line of a skipped run has to carry the skip. The exit code stays 0: the checks did pass.
+    monkeypatch.setenv(gate.DEPLOY_HOOK_ENV, hook.url)
+    newer = "2" * 40
+    monkeypatch.setattr(gate, "main_head_sha", lambda: newer)
+    assert _run_main(monkeypatch, _checks()) == 0
+    assert hook.hits == []
+    out = capsys.readouterr().out
+    assert f"PRODUCTION GATE: PASSED (deploy skipped, main is now {newer})" in out
 
 
 def test_a_refused_hook_fails_the_gate_without_leaking_the_url(monkeypatch, capsys, hook):

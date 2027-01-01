@@ -31,9 +31,15 @@ What this gate does when it passes, and what it does not:
   * it does not deploy a commit main has moved past. Before calling the hook it reads main's head
     and skips, saying so, when the head is not the commit it judged: two merges in quick
     succession would otherwise deploy backwards;
-  * it does not verify the deploy. A request to build is not a build: if Render's build fails, this
-    gate is still green and production is stale. Confirming that production serves the new commit
-    is a separate check on purpose, so that Render's uptime never becomes part of the required set.
+  * it does not verify the deploy, and it cannot name the commit the deploy will build. A Render
+    deploy hook builds whatever main's head is when the build starts: the request carries no sha.
+    Reading the head just before the call narrows that to the gap between the read and Render
+    fetching the commit, which is small and not zero, and a queued build makes it wider. So the
+    gate requests a deploy of main, and in the ordinary case that is the commit it judged; it is
+    not a promise about which commit a queued build picks up. A request to build is not a build
+    either: if Render's build fails, this gate is still green and production is stale. Confirming
+    that production serves the commit stays a separate check on purpose, so that Render's uptime
+    never becomes part of the required set.
 
 The floor that leaves, stated rather than implied: the single step that runs this file could still
 be neutered, or this file itself edited to skip its checks. A third way out, and the reason the
@@ -152,8 +158,12 @@ def main_head_sha() -> str:
     return get(f"/repos/{REPO}/git/ref/heads/main")["object"]["sha"]
 
 
-def trigger_deploy() -> None:
-    """Ask Render to deploy this commit. Reached only after every assertion in main() has passed.
+def trigger_deploy() -> str:
+    """Ask Render to deploy main. Reached only after every assertion in main() has passed.
+
+    Returns a short note when the deploy was skipped, and an empty string when it was requested,
+    so the caller's final line can say which of the two happened: PASSED alone must not be read as
+    "deployed".
 
     Three things this deliberately does not do: it does not run on a failed gate (it is
     unreachable there), it does not deploy a commit that main has already moved past, and it
@@ -170,8 +180,9 @@ def trigger_deploy() -> None:
         )
     head = main_head_sha()
     if head != SHA:
-        print(f"deploy skipped: main is at {head}, not {SHA}; a newer commit owns this deploy")
-        return
+        note = f"deploy skipped, main is now {head}"
+        print(f"{note}: this gate judged {SHA}, and a newer commit owns the deploy")
+        return note
     request = urllib.request.Request(hook, data=b"", method="POST")
     try:
         with urllib.request.urlopen(request, timeout=DEPLOY_HOOK_TIMEOUT_SECONDS) as response:
@@ -187,6 +198,7 @@ def trigger_deploy() -> None:
             + "); production was not started"
         )
     print(f"deploy requested: the hook answered {code}")
+    return ""
 
 
 def runs_for_commit() -> list:
@@ -356,9 +368,12 @@ def main() -> int:
 
     # Everything above judged the commit. This is the only line that acts on the verdict, and it
     # is unreachable when any problem was found: the branch above returns 1 first.
-    trigger_deploy()
+    deploy_note = trigger_deploy()
 
-    print(f"PRODUCTION GATE: PASSED - {len(checks)} checks green on {SHA}")
+    # The verdict line carries the deploy outcome, because PASSED on its own would read as
+    # "deployed" on a commit that deployed nothing. The exit code stays 0: the checks did pass.
+    suffix = f" ({deploy_note})" if deploy_note else ""
+    print(f"PRODUCTION GATE: PASSED{suffix} - {len(checks)} checks green on {SHA}")
     return 0
 
 
