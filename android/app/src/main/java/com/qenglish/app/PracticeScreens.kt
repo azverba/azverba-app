@@ -230,6 +230,10 @@ fun Writing(m: AppModel, s: AppState) {
         history.objects().take(20).forEach { h ->
             TextButton(
                 onClick = {
+                    // The panel below belongs to one exact submission. Drop the previous one before
+                    // the fetch, so a slow or failed read can never leave another submission's
+                    // correction on screen under this click.
+                    result = null
                     m.launch { result = JSONObject(m.repo.get("writing/submissions/${h.s("id")}")) }
                 },
                 enabled = !s.busy,
