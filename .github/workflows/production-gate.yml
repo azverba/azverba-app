@@ -44,6 +44,9 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_RUN_ID: ${{ github.run_id }}
+          # The gate starts the deploy when every check is green. The script fails closed without
+          # this, which is what happened on d02394cb: the script asked and nothing supplied it.
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
           set -euo pipefail
           python3 scripts/production_gate.py
