@@ -105,9 +105,17 @@ and hold no app data (no uploaded files are used by this project).
 
 ## Required secrets
 
-- `SUPABASE_DB_URL` — the session-pooler connection string
-  (`postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require`).
-  The direct `db.<project-ref>.supabase.co` host is IPv6-only and does not work
-  from GitHub's runners, which is why the pooler is used.
+- `SUPABASE_DB_PASSWORD` — the database password on its own, not a connection
+  string. The workflow builds the session-pooler URI itself
+  (`postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require`),
+  strips surrounding whitespace from the value, and percent-encodes the password
+  with `urllib.parse.quote`, so `@ : / # ? % & +` and spaces are safe and nobody
+  encodes anything by hand. Host, port, user and database name are plain values
+  in the workflow's `env:` block. The direct `db.<project-ref>.supabase.co` host
+  is IPv6-only and does not work from GitHub's runners, which is why the pooler
+  is used.
+- `SUPABASE_DB_URL` — temporary fallback, used unchanged only when
+  `SUPABASE_DB_PASSWORD` is not set. Remove it once a run on
+  `SUPABASE_DB_PASSWORD` is green.
 - `BACKUP_ENCRYPTION_KEY` — the dump passphrase. Without it the workflow refuses
   to run rather than write an unencrypted backup.

@@ -22,7 +22,18 @@ name: Database backup
 #            backup, so a red verify job means the backup is not trustworthy.
 #
 # Secrets:
-#   SUPABASE_DB_URL          - session-pooler connection string
+#   SUPABASE_DB_PASSWORD     - the database password on its own, not a
+#                              connection string. The URI is built in the steps
+#                              below with urllib.parse.quote, so URL-reserved
+#                              characters in the password cannot break it and
+#                              nobody has to percent-encode anything by hand.
+#                              Host, port, user and database are plain values in
+#                              env:.
+#   SUPABASE_DB_URL          - TEMPORARY FALLBACK. Used unchanged only when
+#                              SUPABASE_DB_PASSWORD is not set, so a bad paste
+#                              cannot leave us with no backup path at all.
+#                              Remove it, and the fallback branches, once a run
+#                              on SUPABASE_DB_PASSWORD is green.
 #   BACKUP_ENCRYPTION_KEY    - passphrase that encrypts every dump. Lose it and
 #                              every backup on the branch is unreadable; it is
 #                              also stored in the owner's vault.
@@ -43,6 +54,12 @@ env:
   PG_MAJOR: "17"
   BACKUP_BRANCH: db-backups
   KEEP_DUMPS: "14"
+  # The non-secret parts of the connection string. Only the password is a
+  # secret; keeping the parts apart is what makes the encoding automatic.
+  SUPABASE_DB_HOST: aws-0-eu-central-1.pooler.supabase.com
+  SUPABASE_DB_PORT: "5432"
+  SUPABASE_DB_USER: postgres.xduwtuqoavzthltcodmw
+  SUPABASE_DB_NAME: postgres
 
 jobs:
   dump:
@@ -66,12 +83,29 @@ jobs:
       - name: Dump, encrypt, checksum, manifest
         id: backup
         env:
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
         run: |
           set -euo pipefail
-          if [ -z "${SUPABASE_DB_URL:-}" ]; then
-            echo "::error::Repository secret SUPABASE_DB_URL is not set. No backup was taken."
+          if [ -n "${SUPABASE_DB_PASSWORD:-}" ]; then
+            # Preferred path: the password alone is the secret and the URI is
+            # built here.
+
+            # Strip surrounding whitespace on purpose: a trailing newline
+            # carried in from a paste is the most likely way a correct password
+            # still fails. quote() escapes everything outside A-Za-z0-9-_.~, so a
+            # password containing @ : / # ? % & + or a space cannot produce a
+            # malformed URI. The password stays in the environment: never on a
+            # command line, never printed.
+            ENC_PASSWORD="$(python3 -c 'import os,urllib.parse;print(urllib.parse.quote(os.environ["SUPABASE_DB_PASSWORD"].strip(), safe=""))')"
+            SUPABASE_DB_URL="postgresql://${SUPABASE_DB_USER}:${ENC_PASSWORD}@${SUPABASE_DB_HOST}:${SUPABASE_DB_PORT}/${SUPABASE_DB_NAME}?sslmode=require"
+            export SUPABASE_DB_URL
+          elif [ -n "${SUPABASE_DB_URL:-}" ]; then
+            echo "::warning::SUPABASE_DB_PASSWORD is not set; falling back to SUPABASE_DB_URL unchanged. This fallback is temporary."
+            export SUPABASE_DB_URL
+          else
+            echo "::error::Neither SUPABASE_DB_PASSWORD nor SUPABASE_DB_URL is set. No backup was taken."
             exit 1
           fi
           if [ -z "${BACKUP_ENCRYPTION_KEY:-}" ]; then
@@ -326,9 +360,17 @@ jobs:
 
       - name: Compare row counts and RLS policies
         env:
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
           set -euo pipefail
+          # The same URI the dump job used, built the same way. The fallback to
+          # SUPABASE_DB_URL below is removed together with the dump job's.
+          if [ -n "${SUPABASE_DB_PASSWORD:-}" ]; then
+            ENC_PASSWORD="$(python3 -c 'import os,urllib.parse;print(urllib.parse.quote(os.environ["SUPABASE_DB_PASSWORD"].strip(), safe=""))')"
+            SUPABASE_DB_URL="postgresql://${SUPABASE_DB_USER}:${ENC_PASSWORD}@${SUPABASE_DB_HOST}:${SUPABASE_DB_PORT}/${SUPABASE_DB_NAME}?sslmode=require"
+            export SUPABASE_DB_URL
+          fi
           counts() {
             local url="$1" q
             q=$(psql "$url" -Atc "select string_agg(format('select %L::text as t, count(*)::bigint as n from %I.%I', table_schema||'.'||table_name, table_schema, table_name), ' union all ') from information_schema.tables where table_schema in ('public','auth') and table_type='BASE TABLE'")
