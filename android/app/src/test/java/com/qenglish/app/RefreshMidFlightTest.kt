@@ -32,7 +32,7 @@ import retrofit2.Retrofit
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class RefreshMidFlightTest {
-    private lateinit var server: MockWebServer
+    private val server = MockWebServer()
     private lateinit var repo: Repository
     private var now = 0L
 
