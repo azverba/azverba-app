@@ -343,6 +343,50 @@ class LearnProgressCopyTest {
         )
     }
 
+    /**
+     * A refresh that fails while this phone already holds a saved copy. The screen still says the
+     * progress could not be loaded, and it names the copy the learner is looking at: the saved one,
+     * not the one built into the app. The sentence said "the copy built into the app" for both
+     * fallbacks, which described a state the screen was not in.
+     */
+    @Test
+    fun aFailedRefreshNamesTheCopyThatIsOnScreen() {
+        val fixtures = JSONObject(javaClass.getResource("/fixtures042.json")!!.readText())
+        var failing = false
+        server.dispatcher =
+            object : Dispatcher() {
+                override fun dispatch(r: RecordedRequest): MockResponse {
+                    val path = r.requestUrl!!.encodedPath
+                    val body = fixtures.getJSONObject("get").optJSONObject(path)?.opt("body")
+                    return if (body != null && !failing) {
+                        MockResponse()
+                            .setResponseCode(200)
+                            .setHeader("Content-Type", "application/json")
+                            .setBody(body.toString())
+                    } else {
+                        MockResponse()
+                            .setResponseCode(503)
+                            .setHeader("Content-Type", "application/json")
+                            .setBody("{\"detail\":\"synthetic outage\"}")
+                    }
+                }
+            }
+        showLearn(deviceHasNetwork = true, direct = true)
+        // The account answered, so nothing is reported and the answer is saved on this phone.
+        waitForText("Your next step")
+        assertEquals(0, count("could not be loaded just now"))
+        failing = true
+        compose.onNodeWithText("Refresh").performScrollTo().performClick()
+        waitForText("could not be loaded just now")
+        assertEquals(
+            "a failed refresh reports once",
+            1,
+            count("could not be loaded just now"),
+        )
+        assertEquals(1, count("copy saved on this phone"))
+        assertEquals(0, count("copy built into the app"))
+    }
+
     @Test
     fun genuinelyOfflineSaysOfflineOnce() {
         showLearn(deviceHasNetwork = false)
