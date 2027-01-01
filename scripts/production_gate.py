@@ -59,12 +59,38 @@ What this gate is measuring, and what it deliberately is not:
     checks (.github/workflows/ai-e2e.yml), which are scheduled and on demand, are loud when red, and
     are not in EXPECTED_WORKFLOWS. A red live check is stop-the-line for a human, not a retry: it is
     the only thing that proves the real model still answers our prompt with a payload we accept, so
-    re-running it until it goes green would throw away the one signal it carries;
+    re-running it until it goes green would throw away the one signal it carries. Whether a red one
+    blocks this gate depends on what the commit touched, and that rule is stated in full below; the
+    rule does not change the instruction not to re-run it;
   * one external dependency remains inside the required set and is named rather than hidden: the
     emulator gate signs in against the live Supabase project and the backend verifies the token
     against that project's JWKS. Removing it is a separate change with its own review;
   * the residual, stated plainly: a scripted grader proves our handling of a shape we chose. It will
     not notice the real model drifting away from that shape. Only the live check does.
+
+The live AI check: advisory unless the commit touches the backend.
+
+This is a deliberate narrowing of the gate to the one external dependency, and it is written down
+here rather than left to be inferred from the code:
+
+  * the check named "AI gate (free checks + interview grade)" grades one real provider call. It
+    tests the build production is serving at that moment, not the commit it is attached to: the
+    workflow says so in its own annotation, and the gate reads that build's name in the log. So a
+    red one is a statement about production and the provider, not about the commit being judged;
+  * when the commit changed nothing under backend/, a red live AI check is reported here as a loud
+    warning - a ::warning:: annotation and a plain line - and does not fail this gate. Nothing in an
+    Android-only or workflow-only commit can change what the provider answers, and the provider's
+    allowance is shared with the app itself, so failing such a commit on this check would stop a
+    deploy for a reason the commit cannot fix and its author cannot see;
+  * when the commit did change anything under backend/, which includes the AI modules, the live AI
+    check stays required exactly as before: a red one fails this gate and nothing deploys;
+  * "changed anything under backend/" is read from the commit's own changed files against its
+    parent, through the GitHub API, never guessed. When that list cannot be read, when the commit
+    has no parent to compare against, or when the list comes back at the API's 300-file cap, the
+    gate cannot tell, so the live AI check stays required. An unreadable answer never turns a red
+    into a green;
+  * every other check keeps exactly the behaviour it had. A red one still fails this gate on a
+    commit that touched nothing under backend/. The advisory rule names one check and no other.
 
 If the API cannot be read, the gate fails. It never passes on an error.
 """
@@ -100,6 +126,15 @@ EXPECTED_GATES = ["gate (CI)", "gate (Android)", "gate (emulator)", "gate (accep
 # ai-e2e skips its gate job on a push by design; that job is the single case. Everything else on
 # the commit, including a third-party check that reports neutral, must be success.
 ALLOWED_SKIPS = {"AI gate (free checks + interview grade)"}
+
+# The live AI check: the one required check that grades an external dependency, and the only check
+# whose failure can be advisory. It is advisory when the commit changed nothing under BACKEND_PREFIX
+# and required when it did; see the module docstring for the rule and its reasons.
+AI_LIVE_CHECK = "AI gate (free checks + interview grade)"
+BACKEND_PREFIX = "backend/"
+# GitHub's commit endpoint returns at most 300 changed files. At the cap the list may be cut short,
+# and a cut-short list could hide a backend file, so it is treated as unreadable rather than trusted.
+CHANGED_FILES_CAP = 300
 
 POLL_SECONDS = int(os.environ.get("POLL_SECONDS", "30"))
 MISSING_GRACE_SECONDS = int(os.environ.get("MISSING_GRACE_SECONDS", "300"))
@@ -156,6 +191,69 @@ def get_pages(path: str, key: str, max_pages: int = 5) -> list:
 def main_head_sha() -> str:
     """The commit main points at right now. A read failure fails the gate, as every read does."""
     return get(f"/repos/{REPO}/git/ref/heads/main")["object"]["sha"]
+
+
+def read_or_none(path: str):
+    """A GitHub read that answers None instead of failing the gate.
+
+    Only the changed-file read uses it. Every other read here fails the gate when it fails, because
+    an unread answer must never be read as a pass. This one is different on purpose: its unreadable
+    answer does not decide the gate by itself, it only decides whether the live AI check is advisory
+    or required, and the caller treats None as "required" - the same verdict a red check produced.
+    Failing the whole gate here instead would let a transient API error on an unrelated question
+    stop a commit, which is the opposite of what this rule is for.
+    """
+    request = urllib.request.Request(
+        API + path,
+        headers={
+            "Authorization": f"Bearer {TOKEN}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "production-gate",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            payload = json.load(response)
+    except Exception:  # noqa: BLE001 - any read failure is answered as "cannot tell"
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def backend_touched() -> bool | None:
+    """Did this commit change anything under backend/? None when that cannot be told.
+
+    The answer comes from the commit's own changed files against its parent, read from the GitHub
+    commit endpoint: for a merge commit that is the diff against main's previous head, which is
+    exactly what the merge brought into main. Nothing here is guessed from a commit message, a
+    branch name or a workflow name.
+
+    None is the fail-closed answer, and the caller treats it as "the live AI check is required".
+    It comes back for a failed read, a payload without a usable file list, a commit with no parent
+    to compare against (a root commit tells us nothing about what it touched), and a list at the
+    API's 300-file cap, where the list may be cut short and a cut-short list could hide a backend
+    file.
+    """
+    payload = read_or_none(f"/repos/{REPO}/commits/{SHA}")
+    if payload is None:
+        return None
+    parents = payload.get("parents")
+    files = payload.get("files")
+    if not isinstance(parents, list) or not parents:
+        return None
+    if not isinstance(files, list):
+        return None
+    if len(files) >= CHANGED_FILES_CAP:
+        return None
+    for entry in files:
+        if not isinstance(entry, dict):
+            return None
+        filename = entry.get("filename")
+        if not isinstance(filename, str):
+            return None
+        if filename.startswith(BACKEND_PREFIX):
+            return True
+    return False
 
 
 def trigger_deploy() -> str:
@@ -320,6 +418,7 @@ def main() -> int:
         time.sleep(POLL_SECONDS)
 
     problems: list[str] = rerun_problems(all_runs)
+    advisories: list[str] = []
 
     for name in EXPECTED_WORKFLOWS:
         run = by_name[name]
@@ -356,6 +455,36 @@ def main() -> int:
         if name in ALLOWED_SKIPS and conclusion in ("skipped", "neutral") and run and run.get("conclusion") == "success":
             print(f"check {name}: {conclusion}, allowed by ALLOWED_SKIPS because {run.get('name')} finished green")
             continue
+        if name == AI_LIVE_CHECK and isinstance(conclusion, str):
+            # The live AI check grades the build production is serving and one external dependency,
+            # so on a commit that touches nothing under backend/ its red is reported and not
+            # enforced. A conclusion the gate cannot read - a missing one, a check that never
+            # completed - never reaches this branch and stays a problem below.
+            touched = backend_touched()
+            if touched is False:
+                print(
+                    f"::warning::check {name} concluded {conclusion}, but this commit changes "
+                    f"nothing under {BACKEND_PREFIX}, so the live AI check is advisory here and "
+                    "does not fail this gate. It graded the build production is serving, not this "
+                    "commit, and it spends an allowance shared with the app. Every other check "
+                    "keeps its normal behaviour."
+                )
+                print(
+                    f"check {name}: {conclusion}, advisory because this commit changes nothing "
+                    f"under {BACKEND_PREFIX}"
+                )
+                advisories.append(name)
+                continue
+            if touched is None:
+                print(
+                    f"check {name}: {conclusion}; this commit's changed files could not be read, "
+                    "so the live AI check stays required rather than assumed harmless"
+                )
+            else:
+                print(
+                    f"check {name}: {conclusion}; this commit changes something under "
+                    f"{BACKEND_PREFIX}, so the live AI check is required"
+                )
         problems.append(f"check {name} concluded {conclusion}")
 
     if problems:
@@ -372,8 +501,16 @@ def main() -> int:
 
     # The verdict line carries the deploy outcome, because PASSED on its own would read as
     # "deployed" on a commit that deployed nothing. The exit code stays 0: the checks did pass.
+    # An advisory check is named here rather than counted as green: it did not pass, and a line
+    # that called it green would be the overstatement this whole rule is careful to avoid.
     suffix = f" ({deploy_note})" if deploy_note else ""
-    print(f"PRODUCTION GATE: PASSED{suffix} - {len(checks)} checks green on {SHA}")
+    if advisories:
+        print(
+            f"PRODUCTION GATE: PASSED{suffix} - {len(checks) - len(advisories)} checks green, "
+            f"{len(advisories)} advisory ({', '.join(advisories)}) on {SHA}"
+        )
+    else:
+        print(f"PRODUCTION GATE: PASSED{suffix} - {len(checks)} checks green on {SHA}")
     return 0
 
 
