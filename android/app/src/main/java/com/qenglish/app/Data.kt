@@ -598,8 +598,18 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
         throw failure ?: java.io.IOException("No connection")
     }
 
-    /** Keeps trying behind the painted saved copy and hands the fresh copy over when it lands. */
-    private fun refreshInBackground(path: String, onWake: (String) -> Unit, onFresh: (String) -> Unit) {
+    /**
+     * Keeps trying behind the painted saved copy and hands the fresh copy over when it lands.
+     * [onFailed] is told only when the trying is over and it really failed: the same split
+     * [ReadSource.failed] makes for a plain read. A 4xx answer and an ended session are answers,
+     * not a connection that never came back, so neither is reported as a failure here.
+     */
+    private fun refreshInBackground(
+        path: String,
+        onWake: (String) -> Unit,
+        onFresh: (String) -> Unit,
+        onFailed: () -> Unit = {},
+    ) {
         synchronized(refreshing) {
             if (refreshing[path]?.isActive == true) return
             refreshing[path] =
@@ -609,8 +619,12 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
                         onMain { onFresh(body) }
                     } catch (e: CancellationException) {
                         throw e
-                    } catch (_: Exception) {
-                        // The saved copy stays on screen; the screen says so on its own.
+                    } catch (e: Exception) {
+                        // The saved copy stays on screen. Until this moment the refresh was still
+                        // running, which is not a failure and must not be described as one.
+                        if (e !is SessionExpired && !(e is ApiFailure && e.code in 400..499)) {
+                            onMain { onFailed() }
+                        }
                     } finally {
                         synchronized(refreshing) { refreshing.remove(path) }
                     }
@@ -628,6 +642,20 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
         path: String,
         onWake: (String) -> Unit,
         onFresh: (String) -> Unit = {},
+    ): Pair<String, Boolean> = cacheGetWaking(path, onWake, onFresh) {}
+
+    /**
+     * As above, for a screen that reports a failure. The second value says only "this is the
+     * saved copy and a refresh is running"; it is true on the healthy path of every open while
+     * the server wakes, so it cannot carry the offline sentence. [onFailed] is the failure
+     * signal: it fires once, after the cold-start budget is spent without an answer, and never
+     * while the refresh is still trying. Signed out nothing is attempted, so it never fires.
+     */
+    suspend fun cacheGetWaking(
+        path: String,
+        onWake: (String) -> Unit,
+        onFresh: (String) -> Unit,
+        onFailed: () -> Unit,
     ): Pair<String, Boolean> {
         // Signed out there is nothing to wake: waiting on a call that cannot succeed would leave
         // the first-run screen saying "reading" for the whole cold-start budget.
@@ -638,7 +666,7 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
         }
         val saved = savedCopy(path)
         if (saved != null) {
-            refreshInBackground(path, onWake, onFresh)
+            refreshInBackground(path, onWake, onFresh, onFailed)
             return saved to true
         }
         return fetchWithinBudget(path, onWake) to false

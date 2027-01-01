@@ -47,10 +47,17 @@ fun WorkHome(m:AppModel,s:AppState,go:(String,String)->Unit){
  var catalog by remember {mutableStateOf<org.json.JSONArray?>(null)}
  var mistakes by remember {mutableStateOf<List<Mistake>>(emptyList())}
  var noPlan by remember {mutableStateOf(false)}
- var historyFromSaved by remember {mutableStateOf(false)}
- var recFromSaved by remember {mutableStateOf(false)}
- var planFromSaved by remember {mutableStateOf(false)}
- var savedNotice by remember {mutableStateOf(false)}
+ // A refresh still running behind the saved copy is not a failure: cacheGetWaking's second value
+ // is true on every healthy open while the server wakes, so these are set only by its onFailed,
+ // after the cold-start budget is spent without an answer. The offline sentence below stands on
+ // them alone, never on "the saved copy is painted and the refresh has not landed yet".
+ var historyFailed by remember {mutableStateOf(false)}
+ var recFailed by remember {mutableStateOf(false)}
+ var planFailed by remember {mutableStateOf(false)}
+ // A failed refresh is not the learner being offline: the server can refuse or never wake while
+ // his connection works. Like Learn, the sentence below asks the device's own network state
+ // before it says "offline"; online with a failed refresh gets the failure wording instead.
+ var online by remember {mutableStateOf(true)}
  var planLoading by remember {mutableStateOf(true)}
  var historyLoading by remember {mutableStateOf(true)}
  var recLoading by remember {mutableStateOf(true)}
@@ -60,24 +67,23 @@ fun WorkHome(m:AppModel,s:AppState,go:(String,String)->Unit){
  var evidence by rememberSaveable {mutableStateOf(false)}
  var refresh by remember {mutableIntStateOf(0)}
  LaunchedEffect(refresh,s.signedIn){
+  online=m.repo.networkAvailable()
   // The course ships inside the app, so it is read before anything about the account: a learner who
   // is not signed in, or has no connection, still has one lesson waiting and never meets an empty card.
   m.read {catalog=try{org.json.JSONArray(m.repo.bundled("lessons")?:"[]")}catch(_:Exception){null}}
   // The count is read for everyone, not only for a resolved session: the device's saved copy is
   // enough to show him the number he already earned, and a learner who opens the app offline must
   // still see what he did this week.
-  m.read {try{val result=m.repo.cacheGetWaking("analytics",{m.note(it)},{fresh->analytics=JSONObject(fresh);historyFromSaved=false});analytics=JSONObject(result.first);historyFromSaved=result.second}catch(_:Exception){}finally{historyLoading=false}}
+  m.read {historyFailed=false;try{val result=m.repo.cacheGetWaking("analytics",{m.note(it)},{fresh->analytics=JSONObject(fresh);historyFailed=false},{online=m.repo.networkAvailable();historyFailed=true});analytics=JSONObject(result.first)}catch(_:Exception){}finally{historyLoading=false}}
   if(!s.signedIn){planLoading=false;recLoading=false;return@LaunchedEffect}
   m.read {mistakes=MistakeBook.load(m.repo)}
-  m.read {try{val r=m.repo.cacheGetWaking("today",{m.note(it)},{fresh->plan=JSONObject(fresh);planFromSaved=false;noPlan=false});plan=JSONObject(r.first);planFromSaved=r.second;noPlan=false}catch(e:ApiFailure){if(e.code==404){noPlan=true;plan=null}else throw e}finally{planLoading=false}}
-  m.read {try{val result=m.repo.cacheGetWaking("recommendations",{m.note(it)},{fresh->rec=JSONObject(fresh);recFromSaved=false});rec=JSONObject(result.first);recFromSaved=result.second}finally{recLoading=false}}
+  m.read {planFailed=false;try{val r=m.repo.cacheGetWaking("today",{m.note(it)},{fresh->plan=JSONObject(fresh);planFailed=false;noPlan=false},{online=m.repo.networkAvailable();planFailed=true});plan=JSONObject(r.first);noPlan=false}catch(e:ApiFailure){if(e.code==404){noPlan=true;plan=null}else throw e}finally{planLoading=false}}
+  m.read {recFailed=false;try{val result=m.repo.cacheGetWaking("recommendations",{m.note(it)},{fresh->rec=JSONObject(fresh);recFailed=false},{online=m.repo.networkAvailable();recFailed=true});rec=JSONObject(result.first)}finally{recLoading=false}}
  }
- // The saved copy is painted first on every open, so only say so once the background
- // retry has had time to land; a normal open must not flash a warning.
- LaunchedEffect(planFromSaved,historyFromSaved,recFromSaved){
-  if(planFromSaved||historyFromSaved||recFromSaved){kotlinx.coroutines.delay(4000);if(planFromSaved||historyFromSaved||recFromSaved)savedNotice=true}else savedNotice=false
- }
- if(savedNotice) Text(tr(s,"You are offline, so these figures are from your last update.","انت مش متصل، فالأرقام دي من آخر تحديث."),color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.bodySmall)
+ // No timer here. The old screen waited four seconds and then called a refresh that was still
+ // waking the server "offline", on a connection that was working; the sentence now waits for a
+ // refresh that really failed, however long the waking takes.
+ if(planFailed||historyFailed||recFailed) Text(if(online)tr(s,"These figures could not be updated just now, so they are from your last update. Tap Refresh to try again.","الأرقام دي ما اتحدثتش دلوقتي، فهي من آخر تحديث. دوس تحديث وتحاول تاني.")else tr(s,"You are offline, so these figures are from your last update.","انت مش متصل، فالأرقام دي من آخر تحديث."),color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.bodySmall)
  if(noPlan)Panel {Text(tr(s,"Find your starting point","اعرف نقطة بدايتك"),fontWeight=FontWeight.SemiBold);Text(tr(s,"Complete or resume your diagnostic to build your daily plan.","ابدأ أو كمل التقييم عشان تظهر خطتك اليومية."));Action(tr(s,"Start or resume assessment","ابدأ أو كمل التقييم"),!s.busy){go("assessment","")}}
  val planUnavailable=!planLoading&&plan==null&&!noPlan
  val decision=TodayBrief.decide(plan,analytics,noPlan,planUnavailable,signedOut=!s.signedIn)
@@ -187,7 +193,7 @@ fun WorkHome(m:AppModel,s:AppState,go:(String,String)->Unit){
  TextButton(onClick={refresh++},enabled=!s.busy){Text(tr(s,"Refresh plan and progress","تحديث الخطة والتقدم"))}
  TextButton(onClick={evidence=!evidence}){Text(tr(s,"All progress, evidence and recommendations","كل تقدمك والأدلة والتوصيات"))}
  if(evidence){
-  analytics?.let{InsightsSummary(it,s,historyFromSaved)}
+  analytics?.let{InsightsSummary(it,s,historyFailed)}
   rec?.a("lessons")?.objects()?.drop(1)?.forEach { lesson -> Panel{Ltr{Text(lesson.s("title"),fontWeight=FontWeight.SemiBold);Text(displayReason(lesson.s("reason")))};TextButton(onClick={go("lesson",lesson.s("id"))}){Text(tr(s,"Open lesson","افتح الدرس"))}} }
  }
  }
