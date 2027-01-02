@@ -37,6 +37,8 @@ os.environ.setdefault("GITHUB_TOKEN", "test-placeholder")
 import production_gate as gate  # noqa: E402
 
 ANCESTOR = "3b38218" + "0" * 33
+# Captured before any test stubs it, for the case that has to exercise the real ordering logic.
+REAL_FAILING_CHECK_CLASSIFICATION = gate.failing_check_classification
 OLDER = "b175cfb" + "0" * 33
 
 # The real failure of 2 January 2027, cut to the lines that matter.
@@ -145,7 +147,11 @@ def _drive(monkeypatch, hook, ancestors, red, changed, log):
     monkeypatch.setattr(gate, "recent_ancestors", lambda: ancestors)
     monkeypatch.setattr(gate, "red_required_runs", lambda sha: red.get(sha, []))
     monkeypatch.setattr(gate, "content_changed", lambda base, head: changed.get(base, True))
-    monkeypatch.setattr(gate, "failing_check_name_and_log", lambda run: ("Android unit tests (chunk 0 of 4)", log))
+    def classify(_run):
+        kind, detail = gate.classify_failure(log)
+        return "Android unit tests (chunk 0 of 4)", kind, detail
+
+    monkeypatch.setattr(gate, "failing_check_classification", classify)
 
 
 # --------------------------------------------------------------------------------------------
@@ -270,6 +276,104 @@ def test_the_log_redirect_is_followed_and_the_token_stays_behind(monkeypatch):
             thread.join(timeout=5)
     assert log == REAL_TEST_FAILURE
     assert seen["authorization"] is None
+
+
+def _jobs(*specs):
+    """A run's job list: (id, name, conclusion) triples, in the order GitHub lists them."""
+    return [
+        {"id": job_id, "name": name, "conclusion": conclusion, "status": "completed"}
+        for job_id, name, conclusion in specs
+    ]
+
+
+def test_a_summary_job_before_the_real_one_does_not_hide_an_infrastructure_red(monkeypatch):
+    # The shape that made the first version close the hatch: the run's own gate job fails first and
+    # its log carries no signature, while the job that broke - with the signature - comes later.
+    jobs = _jobs(
+        (1, "gate (acceptance)", "failure"),
+        (2, "Backend suite", "success"),
+        (3, "Android unit tests (chunk 0 of 4)", "failure"),
+    )
+    logs = {1: "##[error]check gate (acceptance) concluded failure", 3: HILT_PLUGIN_LOG}
+    monkeypatch.setattr(gate, "get_pages", lambda path, key, max_pages=5: jobs)
+    monkeypatch.setattr(gate, "fetch_text_or_none", lambda path: logs.get(int(path.rstrip("/logs").rsplit("/", 1)[1])))
+    check, kind, detail = gate.failing_check_classification({"id": 9})
+    assert kind == "infrastructure", (kind, detail)
+    assert check == "Android unit tests (chunk 0 of 4)"
+    assert "UnknownPluginException" in detail
+
+
+def test_a_summary_job_before_the_real_one_still_refuses_a_real_test_failure(monkeypatch):
+    jobs = _jobs(
+        (1, "gate (acceptance)", "failure"),
+        (2, "Android unit tests (chunk 0 of 4)", "failure"),
+    )
+    logs = {1: "##[error]check gate (acceptance) concluded failure", 2: REAL_TEST_FAILURE}
+    monkeypatch.setattr(gate, "get_pages", lambda path, key, max_pages=5: jobs)
+    monkeypatch.setattr(gate, "fetch_text_or_none", lambda path: logs.get(int(path.rstrip("/logs").rsplit("/", 1)[1])))
+    check, kind, detail = gate.failing_check_classification({"id": 9})
+    assert kind == "test"
+    assert check == "Android unit tests (chunk 0 of 4)"
+    assert "successfulProgressLoadOpensALessonWithoutTheFailureNotice" in detail
+
+
+def test_a_mixed_run_refuses_on_the_test_wherever_the_infrastructure_failure_sits(monkeypatch, capsys, hook):
+    # Precedence is across the run, not per job. The dependency failure comes first in the listing
+    # and a real assertion after it: if the first job that classifies decided, this run would read
+    # as infrastructure and content that failed a real test would be let through on a repeat.
+    jobs = _jobs(
+        (1, "Android unit tests (chunk 1 of 4)", "failure"),
+        (2, "gate (acceptance)", "failure"),
+        (3, "Android unit tests (chunk 0 of 4)", "failure"),
+    )
+    logs = {
+        1: DEPENDENCY_LOG,
+        2: "##[error]check gate (acceptance) concluded failure",
+        3: REAL_TEST_FAILURE,
+    }
+    monkeypatch.setattr(gate, "get_pages", lambda path, key, max_pages=5: jobs)
+    monkeypatch.setattr(gate, "fetch_text_or_none", lambda path: logs.get(int(path.rstrip("/logs").rsplit("/", 1)[1])))
+    check, kind, detail = gate.failing_check_classification({"id": 9})
+    assert kind == "test", (kind, detail)
+    assert check == "Android unit tests (chunk 0 of 4)"
+    assert "successfulProgressLoadOpensALessonWithoutTheFailureNotice" in detail
+
+    # And the run it feeds: the repeat is refused, the test is named, and the hook is never called.
+    _drive(monkeypatch, hook, [{"sha": ANCESTOR}], {ANCESTOR: [_red_run()]}, {ANCESTOR: False}, "")
+    monkeypatch.setattr(gate, "get_pages", lambda path, key, max_pages=5: jobs)
+    monkeypatch.setattr(gate, "fetch_text_or_none", lambda path: logs.get(int(path.rstrip("/logs").rsplit("/", 1)[1])))
+    monkeypatch.setattr(gate, "failing_check_classification", REAL_FAILING_CHECK_CLASSIFICATION)
+    assert gate.main() == 1
+    out = capsys.readouterr().out
+    assert "PRODUCTION GATE: FAILED" in out
+    assert "successfulProgressLoadOpensALessonWithoutTheFailureNotice" in out
+    assert hook.hits == []
+
+
+def test_a_run_where_no_failing_job_carries_a_signature_still_fails_closed(monkeypatch):
+    jobs = _jobs((1, "gate (acceptance)", "failure"), (2, "gate (Android)", "failure"))
+    monkeypatch.setattr(gate, "get_pages", lambda path, key, max_pages=5: jobs)
+    monkeypatch.setattr(gate, "fetch_text_or_none", lambda path: "##[error]check gate concluded failure")
+    check, kind, detail = gate.failing_check_classification({"id": 9})
+    assert kind == "unknown"
+    assert check == "gate (acceptance)"
+    assert detail
+
+
+def test_a_repeat_whose_summary_job_comes_first_still_passes_with_the_caveat(monkeypatch, capsys, hook):
+    # End to end through main(): the first failing job is the summary, the signature sits in the
+    # job behind it, and the repeat is legitimate, so the commit deploys with the caveat named.
+    jobs = _jobs((1, "gate (acceptance)", "failure"), (2, "Android unit tests (chunk 0 of 4)", "failure"))
+    logs = {1: "##[error]check gate (acceptance) concluded failure", 2: HILT_PLUGIN_LOG}
+    _drive(monkeypatch, hook, [{"sha": ANCESTOR}], {ANCESTOR: [_red_run()]}, {ANCESTOR: False}, "")
+    monkeypatch.setattr(gate, "get_pages", lambda path, key, max_pages=5: jobs)
+    monkeypatch.setattr(gate, "fetch_text_or_none", lambda path: logs.get(int(path.rstrip("/logs").rsplit("/", 1)[1])))
+    # Undo the helper's stub so the real ordering logic runs.
+    monkeypatch.setattr(gate, "failing_check_classification", REAL_FAILING_CHECK_CLASSIFICATION)
+    assert gate.main() == 0
+    out = capsys.readouterr().out
+    assert "infrastructure - a Gradle plugin could not be resolved" in out
+    assert len(hook.hits) == 1
 
 
 # --------------------------------------------------------------------------------------------
