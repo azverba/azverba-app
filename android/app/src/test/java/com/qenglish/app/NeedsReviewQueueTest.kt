@@ -24,6 +24,7 @@ class NeedsReviewQueueTest {
             .put("id", id)
             .put("title", "Lesson $id")
             .put("completion_state", state)
+            .put("completed", state == "completed")
             .put("progress_unavailable", unavailable)
             .put("path", path)
             .put("module_final", moduleFinal)
