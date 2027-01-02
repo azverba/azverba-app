@@ -298,9 +298,7 @@ fun TodayDecisionCard(d:TodayDecision,s:AppState,loading:Boolean,go:(String,Stri
    Text(tr(s,"TODAY'S DECISION","قرار النهاردة"),fontSize=11.sp,fontWeight=FontWeight.Bold,letterSpacing=1.2.sp)
    Text(tr(s,"Reading today's plan…","بقرا خطة النهاردة…"),style=MaterialTheme.typography.titleMedium)
   }else{
-   val sentence=if(!s.signedIn)tr(s,
-     "Today's decision: no account needed, so open the section your next shift needs and everything you do stays on this phone.",
-     "قرار النهاردة: مفيش حساب مطلوب، افتح القسم اللي شغلك محتاجه وكل حاجة بتعملها بتفضل على الموبايل.")else d.sentence
+   val sentence=if(s.arabic&&d.sentenceAr.isNotEmpty())d.sentenceAr else d.sentence
    // The sentence is the one line of English the learner is here to read, so the card speaks the
    // sentence's language: an English sentence gets an English heading, English figures and an
    // English button, and an Arabic sentence gets an Arabic card. Half-translated chrome around the

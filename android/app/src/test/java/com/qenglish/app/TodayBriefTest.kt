@@ -35,6 +35,7 @@ class TodayBriefTest {
         val many = TodayBrief.decide(null, null, planMissing = false, planUnavailable = false, signedOut = true, localFinished = 3)
         assertTrue(many.sentence, many.sentence.contains("finished 3 lessons"))
         assertTrue(many.sentence, many.sentence.contains("save them"))
+        assertTrue(one.sentenceAr, one.sentenceAr.contains("سجل دخول عشان تحفظه أو كمل كضيف"))
     }
 
     @Test fun withoutAPlanTheDecisionIsTheAssessment() {

@@ -91,6 +91,7 @@ data class TodayDecision(
     val totalActivities: Int = 0,
     val plannedMinutes: Int = 0,
     val dueCards: Int = 0,
+    val sentenceAr: String = "",
 )
 
 /**
@@ -113,11 +114,16 @@ object TodayBrief {
                 else
                     "Today's decision: you finished $localFinished lessons on this phone, so sign in to save them or keep going as a guest.",
                 "learn", 0, 0, 0, 0,
+                sentenceAr = if (localFinished == 1)
+                    "قرار النهاردة: خلصت درس واحد على الموبايل ده، سجل دخول عشان تحفظه أو كمل كضيف."
+                else
+                    "قرار النهاردة: خلصت $localFinished دروس على الموبايل ده، سجل دخول عشان تحفظهم أو كمل كضيف.",
             )
         if (signedOut)
             return TodayDecision(
                 "Today's decision: no account needed, so open the section your next shift needs and everything you do stays on this phone.",
                 "learn", 0, 0, 0, 0,
+                sentenceAr = "قرار النهاردة: مفيش حساب مطلوب، افتح القسم اللي شغلك محتاجه وكل حاجة بتعملها بتفضل على الموبايل.",
             )
         val activities = plan?.a("activities")?.objects() ?: emptyList()
         val due =
