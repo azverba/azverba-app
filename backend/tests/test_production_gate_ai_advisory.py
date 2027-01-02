@@ -313,6 +313,28 @@ E       assert 0 == 1
         (DEAD_KEY_401 + PROVIDER_503, "fail"),
         # An assertion this list does not know is fail, never unverified.
         ("FAILED test_x.py::test_y\nE AssertionError: something new broke", "fail"),
+        # The mixed log in one job: run_live.sh runs the whole suite together, so an outage
+        # beside an assertion the named list does not know is fail, whatever shape that
+        # assertion takes and whichever comes first. Only the outage lines are removed before
+        # the generic check, so the pure outages above stay unverified.
+        (PROVIDER_503 + "E AssertionError: the writing check was not graded\n", "fail"),
+        ("E AssertionError: the writing check was not graded\n" + PROVIDER_503, "fail"),
+        (PROVIDER_503 + "E assert 0 == 1\n", "fail"),
+        (QUOTA_429 + "E AssertionError: something new broke\n", "fail"),
+        (
+            "requests.exceptions.ReadTimeout: Read timed out.\n"
+            "E AssertionError: something new broke\n",
+            "fail",
+        ),
+        (PROVIDER_503 + "E KeyError: 'verdict'\n", "fail"),
+        (
+            PROVIDER_503
+            + "FAILED backend/tests/e2e/test_production_ai.py::test_other"
+            " - AssertionError: something new broke\n",
+            "fail",
+        ),
+        # A pure outage assertion in its other printed shape stays unverified.
+        ("E AssertionError: 429 Too Many Requests\nE assert 429 == 200\n", "unverified"),
         ("the job was cancelled by the runner", "unknown"),
         ("", "unknown"),
         (None, "unknown"),
@@ -349,6 +371,14 @@ def test_a_fail_anywhere_in_the_ai_run_wins_over_an_outage(monkeypatch):
     # answer must not read as an outage, whichever order GitHub lists them in.
     assert _ai_jobs(monkeypatch, {1: PROVIDER_503, 2: WRONG_CONTENT_200})[1] == "fail"
     assert _ai_jobs(monkeypatch, {1: WRONG_CONTENT_200, 2: PROVIDER_503})[1] == "fail"
+
+
+def test_a_mixed_log_in_one_ai_job_is_fail_not_an_outage(monkeypatch):
+    # The hole this closes, at run level: one job whose log carries both the provider outage
+    # and an unnamed failed assertion must not read as unverified beside a quota job either.
+    mixed = PROVIDER_503 + "E AssertionError: the writing check was not graded\n"
+    assert _ai_jobs(monkeypatch, {1: mixed})[1] == "fail"
+    assert _ai_jobs(monkeypatch, {1: mixed, 2: QUOTA_429})[1] == "fail"
 
 
 def test_an_unknown_anywhere_in_the_ai_run_blocks_the_outage_reading(monkeypatch):

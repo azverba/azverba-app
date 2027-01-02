@@ -742,6 +742,47 @@ AI_UNVERIFIED_MARKERS = (
 )
 
 
+# A failed assertion that the outage shapes do not explain, in the shapes pytest prints it: an
+# AssertionError line, the evaluated "E assert ..." line under it, another exception on an
+# "E ..." line, or assertion detail carried on the summary line itself. The bare summary
+# "FAILED path::test" line is not one of these on its own - the outage test itself leaves one -
+# so it is the detail lines that decide, never the summary.
+AI_ASSERTION_FAILURE = re.compile(
+    r"AssertionError|\bE\s+assert\b"
+    r"|\bE\s+(?:[A-Za-z_][\w]*\.)*[A-Z][\w]*(?:Error|Exception)\b"
+    r"|\bFAILED\s+\S+.*-\s+assert\b"
+)
+AI_OUTAGE_ASSERTION = re.compile(r"AssertionError:\s*(?:429|5\d\d)\b")
+
+
+def _ai_log_without_outage_lines(log: str) -> str:
+    """The log with only the known provider-outage lines removed.
+
+    run_live.sh runs the whole live suite in one job, so one log can carry a provider outage
+    beside a failed assertion from another check. Reading the outage first and returning
+    unverified would soften that assertion, named or not, so the generic assertion check has
+    to run on what is left after the outage lines are taken out - and only those lines, so a
+    legitimate outage is not flipped into a fail by its own AssertionError.
+
+    An AssertionError line is removed only when the outage itself is its message
+    ("AssertionError: 503 ...") or it carries an outage status shape ("returned 503:"); a
+    marker word inside an assertion message does not explain that assertion away. The pytest
+    summary line is removed only when it carries no assertion detail of its own.
+    """
+    kept = []
+    for line in log.splitlines():
+        if AI_OUTAGE_ASSERTION.search(line) or AI_UNVERIFIED_STATUS.search(line):
+            continue
+        if "AssertionError" not in line and any(
+            marker in line for marker in AI_UNVERIFIED_MARKERS
+        ):
+            continue
+        if re.search(r"\bFAILED\s+\S+", line) and not AI_ASSERTION_FAILURE.search(line):
+            continue
+        kept.append(line)
+    return "\n".join(kept)
+
+
 def classify_ai_failure(log: str | None) -> tuple[str, str]:
     """Read a red live-AI job's log: "fail", "unverified", or "unknown", with the shape named.
 
@@ -750,7 +791,9 @@ def classify_ai_failure(log: str | None) -> tuple[str, str]:
     both lost the provider and produced a wrong answer has produced a wrong answer. Only a log
     whose every recognisable shape is the provider not answering is unverified. A log with an
     assertion this list does not know is fail - it reached a verdict about something and the
-    verdict was no - and a log with no signature at all, or no log, is unknown. Both block.
+    verdict was no - even when the same log also carries a provider outage: the outage lines
+    are removed first and any assertion left behind, in whatever shape, decides fail before
+    unverified is read. A log with no signature at all, or no log, is unknown. Both block.
     """
     if not log:
         return "unknown", "the log of the failing AI job could not be read"
@@ -761,6 +804,9 @@ def classify_ai_failure(log: str | None) -> tuple[str, str]:
     for marker in AI_FAIL_CONTENT:
         if marker in log:
             return "fail", f"the live check asserted: {marker}"
+    residual = _ai_log_without_outage_lines(log)
+    if AI_ASSERTION_FAILURE.search(residual) or test_failure_signature(residual):
+        return "fail", "the live check failed an assertion this gate does not read as an outage"
     match = AI_UNVERIFIED_STATUS.search(log)
     if match:
         code = next(group for group in match.groups() if group)
@@ -768,8 +814,6 @@ def classify_ai_failure(log: str | None) -> tuple[str, str]:
     for marker in AI_UNVERIFIED_MARKERS:
         if marker in log:
             return "unverified", f"the provider did not answer ({marker})"
-    if test_failure_signature(log) or "AssertionError" in log:
-        return "fail", "the live check failed an assertion this gate does not read as an outage"
     return "unknown", "no AI failure signature this gate recognises"
 
 
