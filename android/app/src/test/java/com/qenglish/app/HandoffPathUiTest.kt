@@ -34,9 +34,13 @@ class HandoffPathUiTest {
   // otherwise the screen reads another owner's records and saves a fresh state over nothing.
   runBlocking{val deadline=System.currentTimeMillis()+10_000
    while(!m.state.value.ready&&System.currentTimeMillis()<deadline){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();Thread.sleep(20)}}
+  Assert.assertTrue("session restore did not finish",m.state.value.ready)
   Repository::class.java.getDeclaredField("owner").apply{isAccessible=true}.set(repo,owner)
   if(raw.isNotBlank())runBlocking{repo.draft(storage,raw)}
   compose.setContent{QEnglishTheme(arabic=ar,dark=false){Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp)){InspectionPath(m,AppState(ready=true,arabic=ar),path=2)}}}
+  // Do not hand the test a screen whose local record is still loading: the draft stays
+  // disabled until that readiness lands, and typing into it then is the race this waits out.
+  compose.waitUntil(10_000){runCatching{compose.onNodeWithTag("path-draft").apply{if(owner.isNotBlank())assertIsEnabled() else assertExists()};true}.getOrDefault(false)}
  }
  // The app's saves run on Room's IO executor and post their result back to the main looper. A
  // wait that blocks the main thread in runBlocking without pumping that looper lets a background

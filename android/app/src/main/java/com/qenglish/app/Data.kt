@@ -758,6 +758,99 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
 
     suspend fun queued() = dao.pending(owner).size
 
+    /**
+     * Finishing on the phone, with no account and no server.
+     *
+     * The lesson is marked complete in the copy stored on this phone, with the moment it was
+     * finished, and the completion is queued under a fixed id so finishing twice cannot queue two
+     * sends. The queue drains on sign-in. The server's `lessons/{id}/complete` sets a state rather
+     * than adding a row, so a send repeated after the app was killed mid-queue cannot count twice
+     * either.
+     */
+    suspend fun completeLessonLocally(id: String): JSONObject = withContext(Dispatchers.IO) {
+        val path = "lessons/$id"
+        val current = dao.cached(owner, path)?.body ?: packagedCourse.read(path) ?: "{}"
+        val j = runCatching { JSONObject(current) }.getOrDefault(JSONObject())
+        j.put("completed", true)
+        j.put("completion_state", "complete")
+        j.put("completed_local_at", System.currentTimeMillis())
+        dao.save(Cached(owner, path, j.toString()))
+        dao.enqueue(Pending("complete:$id", owner, "$path/complete", "{}"))
+        j
+    }
+
+    /**
+     * What he finished on this phone, in the shape the screens already read: a streak and one entry
+     * per day, the same two figures the server sends.
+     *
+     * Every completion made on this phone stays in here, drained or not. The screens merge these
+     * days with the account's days as a set of dates, so a day that is in both is still one day -
+     * and a day the server has not caught up with yet cannot disappear from the count in the
+     * meantime. Removing drained days here is what would make the number drop to zero for a moment
+     * after signing in, which reads as his work vanishing.
+     */
+    suspend fun localProgress(): JSONObject = withContext(Dispatchers.IO) {
+        // Signed in, a lesson the account already records as completed is the account's to count.
+        // The queued completion is timestamped when the queue drains, not when he finished, so a
+        // lesson finished at 23:00 and sent the next morning is two different dates on the two
+        // sides; keeping the phone's copy of a lesson the account already has would count that one
+        // lesson on two days. It is dropped only once the account's own figures show activity, so
+        // the count cannot dip while the account's answer is still the empty one.
+        val accountCounts =
+            signedIn && runCatching {
+                JSONObject(dao.cached(owner, "analytics")?.body ?: "{}").a("activity").objects()
+                    .any { it.optInt("actions") > 0 }
+            }.getOrDefault(false)
+        val confirmed =
+            if (accountCounts) runCatching {
+                JSONArray(dao.cached(owner, "lessons")?.body ?: "[]").objects()
+                    .filter { it.optBoolean("completed") }
+                    .map { it.s("id") }
+                    .toSet()
+            }.getOrDefault(emptySet()) else emptySet()
+        val days = HashMap<String, Int>()
+        for (row in dao.all(owner)) {
+            if (!row.path.startsWith("lessons/")) continue
+            if (row.path.removePrefix("lessons/") in confirmed) continue
+            val j = runCatching { JSONObject(row.body) }.getOrNull() ?: continue
+            if (!j.optBoolean("completed")) continue
+            val at = j.optLong("completed_local_at", 0L)
+            if (at <= 0L) continue
+            val day =
+                java.time.Instant.ofEpochMilli(at)
+                    .atZone(java.time.ZoneId.systemDefault())
+                    .toLocalDate()
+                    .toString()
+            days[day] = (days[day] ?: 0) + 1
+        }
+        val activity = org.json.JSONArray()
+        days.toSortedMap().forEach { (day, n) ->
+            activity.put(JSONObject().put("date", day).put("actions", n))
+        }
+        JSONObject().put("streak", localStreak(days.keys)).put("activity", activity)
+    }
+
+    /**
+     * Test seam: write a cache row directly, so a test can describe what is on the phone without a
+     * server. The same seam style as [networkAvailable] and [coldStartClock].
+     */
+    internal suspend fun saveCachedForTest(path: String, body: String) {
+        dao.save(Cached(owner, path, body))
+    }
+
+    /** Consecutive days ending today (or yesterday, so a morning open still shows yesterday's run). */
+    private fun localStreak(days: Set<String>): Int {
+        if (days.isEmpty()) return 0
+        var day = java.time.LocalDate.now()
+        if (!days.contains(day.toString())) day = day.minusDays(1)
+        var n = 0
+        while (days.contains(day.toString())) {
+            n++
+            day = day.minusDays(1)
+        }
+        return n
+    }
+
     suspend fun audio(path: String, file: java.io.File): JSONObject =
         JSONObject(
             decode(
@@ -790,9 +883,28 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
 suspend fun drainQueue(dao: LocalDao, owner: String, send: suspend (Pending) -> Unit): Int {
     var sent = 0
     for (p in dao.pending(owner)) {
-        send(p)
-        dao.remove(p.id)
-        sent++
+        try {
+            send(p)
+            dao.remove(p.id)
+            sent++
+        } catch (e: ApiFailure) {
+            val completion = p.path.startsWith("lessons/") && p.path.endsWith("/complete")
+            // A refusal that will not change by trying again (4xx, other than a dead session) leaves
+            // the queue so it cannot spin forever. It does not leave his count: the completion stays
+            // in the lesson's copy on this phone, still counted, because he did the work. A network
+            // failure or a 5xx is not a refusal - it stays queued and is sent again later.
+            if (!completion || e.code !in 400..499 || e.code == 401 || e.code == 403) throw e
+            val lessonPath = p.path.removeSuffix("/complete")
+            val current = dao.cached(owner, lessonPath)?.body
+            if (current != null) {
+                val j = runCatching { JSONObject(current) }.getOrNull()
+                if (j != null) {
+                    j.put("completion_refused", e.code)
+                    dao.save(Cached(owner, lessonPath, j.toString()))
+                }
+            }
+            dao.remove(p.id)
+        }
     }
     return sent
 }
