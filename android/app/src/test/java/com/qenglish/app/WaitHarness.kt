@@ -76,27 +76,21 @@ fun awaitCondition(timeoutMillis: Long, description: String = "", condition: () 
  * This replaces `compose.waitUntil(timeout) { shadowOf(...).idle(); ... }`:
  * the condition is the same one the test asserts on next, and the looper
  * pump it used to carry inline is the harness's job now.
- *
- * Both queues are drained on every round, in that order. `waitUntil` idled
- * Compose on each iteration, and that idle is what runs recomposition and
- * `LaunchedEffect`; pumping only the main looper leaves a condition that
- * needs the composition to move waiting on a queue nobody is draining, so
- * it never holds and the wait times out naming nothing real. The second
- * pump runs whatever the settled composition posted back to Main before
- * the condition is read.
  */
 fun ComposeTestRule.awaitCondition(timeoutMillis: Long, condition: () -> Boolean) {
     val deadline = System.currentTimeMillis() + timeoutMillis
     while (true) {
+        // Both queues, every round, before the condition is read: the looper
+        // pump alone never lets Compose recompose or run a LaunchedEffect, so
+        // a condition on the semantics tree would be read against a frame
+        // that was never given the chance to change. waitForIdle is what
+        // lets that frame land; the second pump drains anything the landed
+        // frame posted back to Android Main.
         pumpMainLooper()
         waitForIdle()
         pumpMainLooper()
         if (condition()) return
         if (System.currentTimeMillis() >= deadline) {
-            pumpMainLooper()
-            waitForIdle()
-            pumpMainLooper()
-            if (condition()) return
             throw AssertionError("the awaited condition did not hold within ${timeoutMillis}ms")
         }
         Thread.sleep(POLL_MS)
