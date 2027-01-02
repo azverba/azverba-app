@@ -67,6 +67,21 @@ private fun bandOf(cefr: String): String =
         else -> ""
     }
 
+/**
+ * The retry queue: lessons the account closed as needs-review, in library order.
+ *
+ * A lesson whose progress could not be read is left out rather than guessed at, and a row with no
+ * id cannot be opened, so it cannot be offered as a retry either.
+ */
+object NeedsReviewQueue {
+    fun from(items: JSONArray): List<JSONObject> =
+        items.objects().filter {
+            it.s("completion_state") == "needs_review" &&
+                !it.optBoolean("progress_unavailable") &&
+                it.s("id").isNotEmpty()
+        }
+}
+
 @Composable
 fun Today(m:AppModel,s:AppState,go:(String,String)->Unit){WorkHome(m,s,go)}
 
@@ -198,6 +213,48 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
             tr(s, "No incomplete lessons right now.", "مفيش دروس لسه مفتوحة دلوقتي."),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    val needsReview = NeedsReviewQueue.from(items)
+    if (needsReview.isNotEmpty())
+        Panel {
+            Text(
+                tr(s, "Needs review — retry these", "محتاج مراجعة — عيد دول"),
+                fontWeight = FontWeight.Bold,
+                fontSize = 18.sp,
+            )
+            Text(
+                tr(
+                    s,
+                    "These lessons closed as needs-review, not mastery. Open one and try it again.",
+                    "الدروس دي اتقفلت «محتاج مراجعة»، مش إتقان. افتح واحد وحاول فيه تاني.",
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            needsReview.forEach { l ->
+                val title = if (s.arabic) l.s("title_ar").ifEmpty { l.s("title") } else l.s("title")
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        if (s.arabic && l.s("title_ar").isNotEmpty())
+                            Text(title, style = MaterialTheme.typography.titleMedium)
+                        else Ltr { Text(title, style = MaterialTheme.typography.titleMedium) }
+                        Text(
+                            "${l.s("cefr")} · ${l.optInt("minutes")} " + tr(s, "min", "دقيقة"),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                    OutlinedButton(
+                        onClick = { go("lesson", l.s("id")) },
+                        enabled = !s.busy,
+                        modifier = Modifier.heightIn(min = 44.dp),
+                    ) { Text(tr(s, "Retry", "عيد المحاولة")) }
+                }
+            }
+        }
     if (showVocabulary) OutlinedButton(onClick = { go("vocab", "") }, enabled = !s.busy, modifier = Modifier.fillMaxWidth().heightIn(min=48.dp)) {
         Text(tr(s, "Vocabulary & spaced review", "المفردات والمراجعة المتباعدة"))
     }
