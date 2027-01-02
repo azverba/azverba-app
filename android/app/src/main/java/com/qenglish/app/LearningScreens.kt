@@ -265,6 +265,9 @@ fun Lesson(m: AppModel, s: AppState, id: String) {
     // The count he came for. Loaded once the lesson is finished, so the finish screen lands on a
     // number instead of only "saved"; Today draws the same line from the same figure.
     var analytics by remember { mutableStateOf<JSONObject?>(null) }
+    // What was finished on this phone. Signed out this is the count; signed in it carries only what
+    // the queue has not sent yet, so the figure cannot count the same lesson twice.
+    var localProgress by remember { mutableStateOf<JSONObject?>(null) }
     LaunchedEffect(id) {
         // The copy that ships inside the app is drawn first, so the lesson is on screen at once. The
         // server copy then replaces it and brings his progress with it. Waiting for the network first
@@ -298,6 +301,9 @@ fun Lesson(m: AppModel, s: AppState, id: String) {
             )
         else LoadingPanel(s)
         return
+    }
+    LaunchedEffect(id) {
+        m.read { localProgress = runCatching { m.repo.localProgress() }.getOrNull() }
     }
     LaunchedEffect(id, l.optBoolean("completed")) {
         if (!l.optBoolean("completed") || analytics != null) return@LaunchedEffect
@@ -645,35 +651,76 @@ fun Lesson(m: AppModel, s: AppState, id: String) {
                 // him the answer to copy, and it is counted neither wrong nor right.
             }
         }
-    val transferDone = task.isEmpty() || feedback?.optString("verdict") == "meets" || needsReview || l.optBoolean("completed")
+    // The writing check is an account call: it asks the server's AI to read the sentence. Signed
+    // out there is no account to ask, so the sentence he wrote is kept on this phone and the lesson
+    // can still be finished - a finish button that cannot be reached is the dead end this slice
+    // exists to remove. Signed in, the check is exactly what it was.
+    // The state the network path actually uses, and only that one: cacheGet asks the server when the
+    // repository is signed in, so the finish button decides from the same flag. If the screen's copy
+    // of the flag ever disagrees, the cautious side wins - it says "saved on this phone" while the
+    // save went to the account, which understates. Claiming the account when there is none would be
+    // the one lie this screen exists to avoid.
+    val signedInNow = m.repo.signedIn
+    val canFinishWithoutTheCheck = !signedInNow && transferText.isNotBlank()
+    val transferDone =
+        task.isEmpty() || feedback?.optString("verdict") == "meets" || needsReview ||
+            l.optBoolean("completed") || canFinishWithoutTheCheck
     val closedNeedsReview = needsReview || l.s("completion_state") == "needs_review"
+    val savedOnThisPhone = l.optBoolean("completed") && l.optLong("completed_local_at", 0L) > 0L
     if (task.isNotEmpty() && !transferDone)
         Text(
             tr(s, "Write the task above and have it read to finish the lesson.", "اكتب المطلوب فوق وخليه يتـراجع عشان تخلص الدرس."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    if (!signedInNow && task.isNotEmpty() && !l.optBoolean("completed"))
+        Text(
+            tr(
+                s,
+                "The writing check needs an account. Your sentence is kept on this phone, and the check runs when you sign in.",
+                "مراجعة الكتابة محتاجة حساب. جملتك محفوظة على الموبايل، والمراجعة بتشتغل لما تدخل.",
+            ),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.qeTag("transfer-account-note"),
+        )
     Action(
         if (l.optBoolean("completed") && closedNeedsReview) tr(s, "Needs review — not mastery", "محتاج مراجعة — مش إتقان")
+        else if (savedOnThisPhone) tr(s, "✓ Saved on this phone — syncs when you sign in", "✓ اتحفظ على الموبايل — هيتزامن لما تدخل")
         else if (l.optBoolean("completed")) tr(s, "✓ Completion saved", "✓ تم حفظ إكمال الدرس")
-        else if(offline) tr(s,"Connect and reopen to confirm completion","اتصل وافتح الدرس من جديد لتأكيد الإكمال")
         else if (needsReview) tr(s, "Finish as needs-review", "اقفل كمحتاج مراجعة")
+        else if (!signedInNow) tr(s, "Finish — saved on this phone", "اقفل — هيتحفظ على الموبايل")
+        else if (offline) tr(s, "Finish — saved on this phone", "اقفل — هيتحفظ على الموبايل")
         else tr(s, "Complete lesson", "حفظ إكمال الدرس"),
-        !s.busy && !offline && !l.optBoolean("completed") && transferDone,
+        !s.busy && !l.optBoolean("completed") && transferDone,
     ) {
         m.launch {
-            m.repo.sync()
-            m.repo.post("lessons/$id/complete")
-            lesson = JSONObject(m.repo.cacheGet("lessons/$id").first)
-            // The count is the point of finishing, so it is fetched right here rather than left to
-            // the next visit to Today: the streak the completion just moved is the one he should see.
+            // Saved to the account when the account is there and the server answers; otherwise
+            // saved on the phone and queued. The screen says which one happened - a button that
+            // looks like it worked and did nothing is the failure this replaces.
+            var onTheServer = false
+            if (signedInNow && !offline) {
+                onTheServer = runCatching {
+                    m.repo.sync()
+                    m.repo.post("lessons/$id/complete")
+                }.isSuccess
+            }
+            if (onTheServer) {
+                lesson = runCatching { JSONObject(m.repo.cacheGet("lessons/$id").first) }.getOrNull() ?: lesson
+                m.note("Completion saved to your shared account. Assessed CEFR is unchanged.")
+            } else {
+                lesson = runCatching { m.repo.completeLessonLocally(id) }.getOrNull() ?: lesson
+                m.note(tr(s, "Saved on this phone. It syncs to your account when you sign in.", "اتحفظ على الموبايل. هيتزامن مع حسابك لما تدخل."))
+            }
+            // The count is the point of finishing, so it is read right here rather than left to the
+            // next visit to Today: the day the completion just moved is the one he should see.
             analytics = try {
                 JSONObject(m.repo.cacheGetWaking("analytics", { m.note(it) }, { fresh -> analytics = JSONObject(fresh) }).first)
             } catch (e: Exception) { analytics }
-            m.note("Completion saved to your shared account. Assessed CEFR is unchanged.")
+            localProgress = runCatching { m.repo.localProgress() }.getOrNull()
         }
     }
-    if (l.optBoolean("completed")) TodayCountLine(s, analytics, "lesson-count")
+    if (l.optBoolean("completed")) TodayCountLine(s, analytics, "lesson-count", localProgress)
 }
 
 @Composable
