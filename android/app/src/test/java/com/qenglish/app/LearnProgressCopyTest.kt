@@ -134,11 +134,7 @@ class LearnProgressCopyTest {
         // The model's restore signs out first and then reads the device's saved session. A
         // sign-in written before it lands is wiped by it, and the screen then correctly draws
         // nothing for a learner it cannot see.
-        val deadline = System.currentTimeMillis() + 15_000
-        while (System.currentTimeMillis() < deadline && !model.state.value.ready) {
-            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-            Thread.sleep(20)
-        }
+        awaitCondition(15_000, "the model finishing its restore") { model.state.value.ready }
         // Signed out here means signed out in the repo too, not only in the state the screen reads.
         // A repo that is already signed in makes the first frame behave like a signed-in learner,
         // and then "signing in" has nothing left to ask the server for.
@@ -163,7 +159,7 @@ class LearnProgressCopyTest {
     }
 
     private fun waitForText(text: String) {
-        compose.waitUntil(30_000) {
+        compose.awaitCondition(30_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
         }
@@ -258,16 +254,16 @@ class LearnProgressCopyTest {
             paths.none { it == "/lessons" || it == "/recommendations" },
         )
         compose.runOnUiThread { model.login("synthetic@example.test", "not-a-real-password") }
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             model.state.value.signedIn
         }
         // The reload, on the same screen: the account's lessons are asked for and the answer is drawn.
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             paths.contains("/lessons")
         }
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             paths.contains("/recommendations")
         }
@@ -323,15 +319,11 @@ class LearnProgressCopyTest {
         // recommendation is drawn and the refresh runs behind it.
         val before = calls.count { it == "/recommendations" }
         compose.onNodeWithText("Refresh").performScrollTo().performClick()
-        compose.waitUntil(30_000) {
+        compose.awaitCondition(30_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             calls.count { it == "/recommendations" } > before
         }
-        val settle = System.currentTimeMillis() + 20_000
-        while (System.currentTimeMillis() < settle && model.state.value.busy) {
-            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-            Thread.sleep(20)
-        }
+        awaitCondition(20_000, "the refresh finishing") { !model.state.value.busy }
         compose.waitForIdle()
         assertEquals(
             "a saved recommendation drawn during a refresh is not a progress failure",

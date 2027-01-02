@@ -20,7 +20,7 @@ class NativeStartupTest {
  @get:Rule val compose=androidx.compose.ui.test.junit4.createAndroidComposeRule<MainActivity>()
  @Test fun freshRealApplicationOpensIntoTheAppWithoutAnAccount() {
   throughLaunchHold(compose)
-  compose.waitUntil(30000) {
+  compose.awaitCondition(30000) {
    org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(200,java.util.concurrent.TimeUnit.MILLISECONDS)
    compose.onAllNodesWithText("Skip tour").fetchSemanticsNodes().isNotEmpty() ||
     compose.onAllNodesWithTag("today-decision").fetchSemanticsNodes().isNotEmpty()

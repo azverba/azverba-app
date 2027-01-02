@@ -60,27 +60,27 @@ class ReferenceUiTest {
         WelcomePrefs.finish(context)
         val m = AppModel(r)
         compose.setContent { QEnglish(m) }
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             m.state.value.ready && !m.state.value.busy
         }
         throughLaunchHold(compose)
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("today-decision").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(10) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     private fun openReference() {
         openMoreForToday(compose)
         compose.onNodeWithText("Reference").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("ref-search").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(6) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     @Test fun theSheetsOpenAndTheAqlTableReadsAtAGlance() {

@@ -40,16 +40,16 @@ class CloudCopyUiTest {
             compose.waitForIdle();assertEquals(0,server.requestCount)
             // The panel enables its buttons only after the local draft read has returned. Waiting for that
             // state (not just a frame) keeps the read from resuming while a dialog is being composed.
-            compose.waitUntil(20_000) {runCatching {compose.onNodeWithText("Save this copy online").assertIsEnabled()}.isSuccess}
+            compose.awaitCondition(20_000) {runCatching {compose.onNodeWithText("Save this copy online").assertIsEnabled()}.isSuccess}
             server.enqueue(MockResponse().setResponseCode(409).setBody("{\"detail\":\"Cloud version changed.\"}"))
             compose.onNodeWithText("Save this copy online").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
-            compose.waitUntil(20_000) {compose.onAllNodesWithText("A newer cloud copy exists. Your local copy is unchanged. Inspect and compare before choosing.").fetchSemanticsNodes().size==1}
+            compose.awaitCondition(20_000) {compose.onAllNodesWithText("A newer cloud copy exists. Your local copy is unchanged. Inspect and compare before choosing.").fetchSemanticsNodes().size==1}
             compose.onNodeWithText("A newer cloud copy exists. Your local copy is unchanged. Inspect and compare before choosing.").performScrollTo().assertExists()
             assertEquals("Local fictional draft",local.value.s("text"))
             val cloud=obj("key" to "writing-draft","version" to 2,"updated_at" to "2026-11-22T10:00:00Z","payload" to obj("text" to "Other device fictional draft","doc_type" to "ncr"))
             server.enqueue(MockResponse().setBody(cloud.toString()))
             compose.onNodeWithText("Inspect cloud copy").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
-            compose.waitUntil(20_000) {compose.onAllNodesWithText("Preview only. Your local copy is unchanged.").fetchSemanticsNodes().size==1}
+            compose.awaitCondition(20_000) {compose.onAllNodesWithText("Preview only. Your local copy is unchanged.").fetchSemanticsNodes().size==1}
             compose.onNodeWithText("Preview only. Your local copy is unchanged.").performScrollTo().assertExists()
             assertEquals("Local fictional draft",local.value.s("text"))
             val decor=compose.activity.window.decorView
@@ -58,14 +58,14 @@ class CloudCopyUiTest {
             compose.runOnIdle {decor.draw(android.graphics.Canvas(bitmap))}
             file.outputStream().use {bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it)}
             compose.onNodeWithText("Use cloud copy, keep local backup").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick);compose.waitForIdle()
-            compose.waitUntil(20_000) {compose.onAllNodesWithText("Cloud copy opened. Your previous local copy is retained as a backup.").fetchSemanticsNodes().size==1}
+            compose.awaitCondition(20_000) {compose.onAllNodesWithText("Cloud copy opened. Your previous local copy is retained as a backup.").fetchSemanticsNodes().size==1}
             assertEquals("Other device fictional draft",local.value.s("text"))
             compose.onNodeWithText("Restore local backup").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             compose.onNodeWithText("Restore",useUnmergedTree=true).performClick();compose.waitForIdle()
             assertEquals("Local fictional draft",local.value.s("text"))
             compose.onNodeWithText("Forget local backup").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             compose.onNodeWithText("Forget backup",useUnmergedTree=true).performClick();compose.waitForIdle()
-            compose.waitUntil(20_000) {compose.onAllNodesWithText("Local backup forgotten. Current text is unchanged.").fetchSemanticsNodes().size==1}
+            compose.awaitCondition(20_000) {compose.onAllNodesWithText("Local backup forgotten. Current text is unchanged.").fetchSemanticsNodes().size==1}
             compose.onNodeWithText("Restore local backup").assertDoesNotExist()
             assertEquals("Local fictional draft",local.value.s("text"))
             assertEquals(2,server.requestCount)

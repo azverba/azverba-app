@@ -29,7 +29,7 @@ class HomePortraitTest(private val ar:Boolean){
         context.getSharedPreferences("qenglish-welcome",Context.MODE_PRIVATE).edit().clear().commit()
         return Repository(context).also{runBlocking{it.saveSetting("language",if(ar)"ar" else "en")}}
     }
-    private fun ready(m:AppModel){compose.waitUntil(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();m.state.value.ready&&!m.state.value.busy};throughLaunchHold(compose);repeat(8){Thread.sleep(40);compose.waitForIdle()}}
+    private fun ready(m:AppModel){compose.awaitCondition(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();m.state.value.ready&&!m.state.value.busy};throughLaunchHold(compose);compose.settle()}
     private fun shot(name:String){
         val dialog=org.robolectric.shadows.ShadowDialog.getLatestDialog()
         val v=if(dialog?.isShowing==true)dialog.window!!.decorView else compose.activity.window.decorView

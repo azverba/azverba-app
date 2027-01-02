@@ -68,11 +68,7 @@ class TodayOneThingTest(private val ar: Boolean) {
     }
 
     private fun settle(m: AppModel) {
-        val deadline = System.currentTimeMillis() + 15_000
-        while (System.currentTimeMillis() < deadline && !m.state.value.ready) {
-            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-            Thread.sleep(20)
-        }
+        awaitCondition(15_000, "the model finishing its restore") { m.state.value.ready }
     }
 
     private fun openToday(m: AppModel, r: Repository) {
@@ -96,7 +92,7 @@ class TodayOneThingTest(private val ar: Boolean) {
             }
         }
         compose.waitForIdle()
-        repeat(10) { Thread.sleep(40); compose.waitForIdle() }
+        compose.settle()
     }
 
     @Test
@@ -130,7 +126,7 @@ class TodayOneThingTest(private val ar: Boolean) {
             openToday(m, r)
 
             // What is waiting: one thing, named, with the reason he would care about.
-            compose.waitUntil(10_000) {
+            compose.awaitCondition(10_000) {
                 org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
                 compose.onAllNodesWithTag("one-thing-title").fetchSemanticsNodes().isNotEmpty()
             }
@@ -140,7 +136,7 @@ class TodayOneThingTest(private val ar: Boolean) {
             compose.onNodeWithTag("one-thing-start").assertExists().assertIsDisplayed()
             // The count is on the opening screen, not two taps away.
             try {
-                compose.waitUntil(10_000) {
+                compose.awaitCondition(10_000) {
                     org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
                     compose.onAllNodesWithTag("one-thing-count").fetchSemanticsNodes().isNotEmpty()
                 }
@@ -180,8 +176,8 @@ class TodayOneThingTest(private val ar: Boolean) {
             }
         }
         compose.waitForIdle()
-        repeat(10) { Thread.sleep(40); compose.waitForIdle() }
-        compose.waitUntil(10_000) {
+        compose.settle()
+        compose.awaitCondition(10_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("one-thing-title").fetchSemanticsNodes().isNotEmpty()
         }

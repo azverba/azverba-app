@@ -116,7 +116,7 @@ class SessionRestoreTest {
         // Resolved as signed in: the account copy appears and the waiting line goes.
         state = state.copy(ready = true)
         compose.waitForIdle()
-        compose.waitUntil(30_000) {
+        compose.awaitCondition(30_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("session-restoring").fetchSemanticsNodes().isEmpty()
         }
@@ -139,11 +139,11 @@ class SessionRestoreTest {
 
         state = state.copy(ready = true)
         compose.waitForIdle()
-        compose.waitUntil(30_000) {
+        compose.awaitCondition(30_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("session-restoring").fetchSemanticsNodes().isEmpty()
         }
-        compose.waitUntil(30_000) {
+        compose.awaitCondition(30_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithText("Your learning library", substring = true).fetchSemanticsNodes().isNotEmpty()
         }

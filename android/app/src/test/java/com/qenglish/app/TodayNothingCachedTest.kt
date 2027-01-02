@@ -102,7 +102,7 @@ class TodayNothingCachedTest {
                 .put("expires_local", System.currentTimeMillis() + 3_600_000),
         )
         model = AppModel(repo)
-        compose.waitUntil(5_000) {
+        compose.awaitCondition(5_000) {
             idle()
             model.state.value.ready
         }
@@ -134,7 +134,7 @@ class TodayNothingCachedTest {
                 }
             }
         }
-        compose.waitUntil(15_000) {
+        compose.awaitCondition(15_000) {
             idle()
             compose.onAllNodesWithTag("one-thing-start").fetchSemanticsNodes().isNotEmpty()
         }
@@ -148,7 +148,7 @@ class TodayNothingCachedTest {
         showToday()
         // Nothing was ever saved, the budget is spent and the server never answers: the figures
         // area has to say so. Before this fix it said nothing at all, so this wait is what fails.
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             idle()
             count("could not be loaded just now") == 1
         }
@@ -166,7 +166,7 @@ class TodayNothingCachedTest {
         bootAt = 20_000
         showToday()
         // The count line only exists once the account's own analytics are on screen.
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             idle()
             compose.onAllNodesWithTag("one-thing-count").fetchSemanticsNodes().isNotEmpty()
         }

@@ -139,14 +139,13 @@ class SpokenInterviewTest {
     private fun tick(times: Int = 10, stepMs: Long = 300) {
         repeat(times) {
             tickClock.now += stepMs
-            Thread.sleep(40)
-            compose.waitForIdle()
+            compose.observeFor(40)
         }
         compose.waitForIdle()
     }
 
     private fun waitFor(tag: String, timeout: Long = 20_000) {
-        compose.waitUntil(timeout) {
+        compose.awaitCondition(timeout) {
             idle()
             compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
         }
@@ -193,11 +192,11 @@ class SpokenInterviewTest {
                 }
             }
         }
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             idle()
             m.state.value.ready && !m.state.value.busy
         }
-        repeat(10) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     /** The section is mounted directly, so the roles are the first thing on screen. */
@@ -207,10 +206,10 @@ class SpokenInterviewTest {
 
     /** The interviewer asks, he answers in three goes with a stop in the middle, then stops talking. */
     private fun answerOnce(voice: FakeVoice, ears: FakeEars) {
-        compose.waitUntil(10_000) { voice.pending != null }
+        compose.awaitCondition(10_000) { voice.pending != null }
         voice.finishSpeaking()
         compose.waitForIdle()
-        compose.waitUntil(10_000) { ears.listening }
+        compose.awaitCondition(10_000) { ears.listening }
         // The recogniser reports partials every few hundred milliseconds, the way a real phone does;
         // one longer gap in the middle is a real stop on his side.
         val words = answer.split(" ")
@@ -239,7 +238,7 @@ class SpokenInterviewTest {
 
         compose.onNodeWithTag("spoken-start-iqc").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(10_000) { voice.pending != null }
+        compose.awaitCondition(10_000) { voice.pending != null }
         assertTrue(voice.spoken.first().contains("first ten minutes"))
         waitFor("spoken-question")
         shot("spoken-asking")
@@ -265,7 +264,7 @@ class SpokenInterviewTest {
         compose.onNodeWithTag("spoken-end").performScrollTo().performClick()
         compose.waitForIdle()
         waitFor("spoken-score")
-        repeat(6) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
         shot("spoken-report")
         assertTrue(text("spoken-score").contains("out of 100"))
         assertTrue(text("spoken-wpm").contains(Regex("[0-9]")))
@@ -298,10 +297,10 @@ class SpokenInterviewTest {
         openSpokenSection()
         compose.onNodeWithTag("spoken-start-iqc").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(10_000) { voice.pending != null }
+        compose.awaitCondition(10_000) { voice.pending != null }
         voice.finishSpeaking()
         compose.waitForIdle()
-        compose.waitUntil(10_000) { ears.listening }
+        compose.awaitCondition(10_000) { ears.listening }
 
         // Speaking is the primary thing on the screen, in words, before anything is heard.
         val speak = text("spoken-speak")
@@ -330,10 +329,10 @@ class SpokenInterviewTest {
         compose.waitForIdle()
 
         // One thin answer: no numbers, short, "we".
-        compose.waitUntil(10_000) { voice.pending != null }
+        compose.awaitCondition(10_000) { voice.pending != null }
         voice.finishSpeaking()
         compose.waitForIdle()
-        compose.waitUntil(10_000) { ears.listening }
+        compose.awaitCondition(10_000) { ears.listening }
         tickClock.now += 3_000
         ears.say("We checked the lot and told the supplier about it")
         tickClock.now += 2_000
@@ -345,7 +344,7 @@ class SpokenInterviewTest {
         compose.onNodeWithTag("spoken-end").performScrollTo().performClick()
         compose.waitForIdle()
         waitFor("spoken-score")
-        repeat(6) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
         shot("spoken-weakness-report")
 
         compose.onNodeWithTag("spoken-weakness-0").performScrollTo().assertExists()
@@ -358,7 +357,7 @@ class SpokenInterviewTest {
 
         compose.onNodeWithTag("spoken-plan-tick-1").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(10_000) {
+        compose.awaitCondition(10_000) {
             idle()
             PlanStore.parse(runBlocking { repo.draft(PlanStore.PATH) })?.days?.first()?.done == true
         }
@@ -374,10 +373,10 @@ class SpokenInterviewTest {
         compose.waitForIdle()
 
         // First attempt: slow, with filler sounds and a long stop.
-        compose.waitUntil(10_000) { voice.pending != null }
+        compose.awaitCondition(10_000) { voice.pending != null }
         voice.finishSpeaking()
         compose.waitForIdle()
-        compose.waitUntil(10_000) { ears.listening }
+        compose.awaitCondition(10_000) { ears.listening }
         tickClock.now += 4_000
         ears.say("Um, in lot LN-2412 we found three covers with a scratch")
         tickClock.now += 1_600
@@ -391,10 +390,10 @@ class SpokenInterviewTest {
         // He says it again: faster, no fillers.
         compose.onNodeWithTag("spoken-again").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(10_000) { voice.pending != null }
+        compose.awaitCondition(10_000) { voice.pending != null }
         voice.finishSpeaking()
         compose.waitForIdle()
-        compose.waitUntil(10_000) { ears.listening }
+        compose.awaitCondition(10_000) { ears.listening }
         tickClock.now += 6_000
         ears.say("In lot LN-2412 we found 3 covers with a 12 mm scratch against the 5 mm limit")
         tickClock.now += 8_000
@@ -407,7 +406,7 @@ class SpokenInterviewTest {
         compose.onNodeWithTag("spoken-end").performScrollTo().performClick()
         compose.waitForIdle()
         waitFor("spoken-score")
-        repeat(6) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
         shot("spoken-replay-report")
         assertTrue(text("spoken-attempt-0-0").contains("Attempt 1"))
         assertTrue(text("spoken-attempt-0-1").contains("Attempt 2"))
@@ -428,10 +427,10 @@ class SpokenInterviewTest {
         shot("spoken-ar-roles")
         compose.onNodeWithTag("spoken-start-iqc").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(10_000) { voice.pending != null }
+        compose.awaitCondition(10_000) { voice.pending != null }
         voice.finishSpeaking()
         compose.waitForIdle()
-        compose.waitUntil(10_000) { ears.listening }
+        compose.awaitCondition(10_000) { ears.listening }
         tickClock.now += 8_000
         ears.say("في lot LN-2412 لقينا 3 covers فيها scratch")
         tickClock.now += 1_500
@@ -445,7 +444,7 @@ class SpokenInterviewTest {
         compose.onNodeWithTag("spoken-end").performScrollTo().performClick()
         compose.waitForIdle()
         waitFor("spoken-score")
-        repeat(6) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
         shot("spoken-ar-report")
         assertTrue(text("spoken-score").contains("من 100"))
     }

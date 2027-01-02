@@ -67,11 +67,7 @@ class TodayFinishCountTest(private val ar: Boolean) {
         compose.onNodeWithTag(tag).fetchSemanticsNode().config[SemanticsProperties.Text].joinToString("") { it.text }
 
     private fun settle(m: AppModel) {
-        val deadline = System.currentTimeMillis() + 15_000
-        while (System.currentTimeMillis() < deadline && !m.state.value.ready) {
-            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-            Thread.sleep(20)
-        }
+        awaitCondition(15_000, "the model finishing its restore") { m.state.value.ready }
     }
 
     @Test
@@ -127,10 +123,10 @@ class TodayFinishCountTest(private val ar: Boolean) {
                 }
             }
             compose.waitForIdle()
-            repeat(10) { Thread.sleep(40); compose.waitForIdle() }
+            compose.settle()
 
             try {
-                compose.waitUntil(10_000) {
+                compose.awaitCondition(10_000) {
                     org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
                     compose.onAllNodesWithTag("one-thing-count").fetchSemanticsNodes().isNotEmpty()
                 }
@@ -146,7 +142,7 @@ class TodayFinishCountTest(private val ar: Boolean) {
             shot(if (ar) "today-count-ar" else "today-count-en")
 
             compose.onNodeWithTag("one-thing-start").performScrollTo().performClick()
-            compose.waitUntil(20_000) {
+            compose.awaitCondition(20_000) {
                 org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
                 compose.onAllNodesWithTag("lesson-count").fetchSemanticsNodes().isNotEmpty()
             }

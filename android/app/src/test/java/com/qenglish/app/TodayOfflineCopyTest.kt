@@ -93,7 +93,7 @@ class TodayOfflineCopyTest {
         set("session", JSONObject().put("access_token", "synthetic-not-a-live-token")
             .put("expires_local", System.currentTimeMillis() + 3_600_000))
         model = AppModel(repo)
-        compose.waitUntil(5_000) {
+        compose.awaitCondition(5_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             model.state.value.ready
         }
@@ -123,7 +123,7 @@ class TodayOfflineCopyTest {
                 }
             }
         }
-        compose.waitUntil(15_000) {
+        compose.awaitCondition(15_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("one-thing-start").fetchSemanticsNodes().isNotEmpty()
         }
@@ -154,19 +154,16 @@ class TodayOfflineCopyTest {
             "no offline sentence after the old four-second timer, while still waking",
             0, offlineSentences(),
         )
-        val deadline = System.currentTimeMillis() + 20_000
         var sawWakingNote = false
-        while (System.currentTimeMillis() < deadline) {
-            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        conditionWithin(20_000) {
             assertEquals(
                 "no offline sentence while the refresh is still waking the server",
                 0, offlineSentences(),
             )
             if (model.state.value.note.isNotEmpty()) sawWakingNote = true
             // The fresh copy landed and cleared the waking note: the refresh is over.
-            if (sawWakingNote && model.state.value.note.isEmpty() &&
-                System.currentTimeMillis() > wakeAt) break
-            Thread.sleep(200)
+            sawWakingNote && model.state.value.note.isEmpty() &&
+                System.currentTimeMillis() > wakeAt
         }
         assertTrue("the waking note must have shown, so the refresh really ran", sawWakingNote)
         assertTrue("the server must have woken inside the budget", System.currentTimeMillis() > wakeAt)
@@ -183,7 +180,7 @@ class TodayOfflineCopyTest {
         repo.networkAvailable = { true }
         mode = "down"
         showToday()
-        compose.waitUntil(15_000) {
+        compose.awaitCondition(15_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             failureSentences() == 1
         }
@@ -199,7 +196,7 @@ class TodayOfflineCopyTest {
         repo.networkAvailable = { false }
         mode = "down"
         showToday()
-        compose.waitUntil(15_000) {
+        compose.awaitCondition(15_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             offlineSentences() == 1
         }

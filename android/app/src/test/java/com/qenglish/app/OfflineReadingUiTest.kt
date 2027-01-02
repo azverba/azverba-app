@@ -34,13 +34,10 @@ class OfflineReadingUiTest {
             set("session",obj("access_token" to "not-a-live-token","expires_local" to (System.currentTimeMillis()+3600000)))
             val bundle=JSONObject(context.assets.open("offline_course05.json").bufferedReader().use {it.readText()})
             val selected=bundle.a("catalog").objects().first {it.s("cefr")=="A2"};val model=AppModel(repo)
-            val settleDeadline=System.currentTimeMillis()+15_000
-            while(System.currentTimeMillis()<settleDeadline&&!model.state.value.ready){
-                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();Thread.sleep(20)
-            }
+            awaitCondition(15_000, "the model finishing its restore") { model.state.value.ready }
             compose.setContent {QEnglishTheme(arabic=true,dark=false) {Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp)) {Lesson(model,AppState(ready=true,arabic=true),selected.s("id"))}}}
             try {
-                compose.waitUntil(15000) {org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();compose.onAllNodesWithText("تقدمك غير متاح بدون نت.").fetchSemanticsNodes().size==1}
+                compose.awaitCondition(15000) {org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();compose.onAllNodesWithText("تقدمك غير متاح بدون نت.").fetchSemanticsNodes().size==1}
             } catch (e: Throwable) {
                 throw AssertionError(
                     "AWAIT-FAIL wanted=progress-unavailable-line signedIn=" + repo.signedIn +

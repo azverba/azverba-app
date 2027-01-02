@@ -83,11 +83,7 @@ class FirstFiveMinutesTest {
         repo.networkAvailable = { false }
         WelcomePrefs.finish(context)
         val model = AppModel(repo)
-        val deadline = System.currentTimeMillis() + 15_000
-        while (System.currentTimeMillis() < deadline && !model.state.value.ready) {
-            idle()
-            Thread.sleep(20)
-        }
+        awaitCondition(15_000, "the model finishing its restore") { model.state.value.ready }
         compose.setContent {
             val base by model.state.collectAsState()
             val s = base.copy(arabic = false, signedIn = false)
@@ -98,10 +94,10 @@ class FirstFiveMinutesTest {
             }
         }
         compose.waitForIdle()
-        repeat(10) { Thread.sleep(40); compose.waitForIdle() }
+        compose.settle()
 
         // 1. The cold open: one thing, named, with one way to start it.
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             idle()
             compose.onAllNodesWithTag("one-thing-title").fetchSemanticsNodes().isNotEmpty()
         }
@@ -112,7 +108,7 @@ class FirstFiveMinutesTest {
 
         // 2. Start it.
         compose.onNodeWithTag("one-thing-start").performClick()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             idle()
             compose.onAllNodesWithTag("transfer-field").fetchSemanticsNodes().isNotEmpty()
         }
@@ -123,7 +119,7 @@ class FirstFiveMinutesTest {
         compose.onNodeWithTag("transfer-field").performTextInput(
             "The lot is on hold and the batch is in the hold area. Could you confirm the expected delivery date?",
         )
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             idle()
             compose.onAllNodesWithTag("transfer-account-note").fetchSemanticsNodes().isNotEmpty()
         }
@@ -131,13 +127,13 @@ class FirstFiveMinutesTest {
 
         // 4. Finish it, on this phone.
         compose.onNodeWithText("Finish — saved on this phone").performScrollTo().performClick()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             idle()
             compose.onAllNodesWithText("✓ Saved on this phone — syncs when you sign in", substring = true)
                 .fetchSemanticsNodes().isNotEmpty()
         }
         // 5. See it counted: the same line Today draws, showing the day he just finished.
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             idle()
             compose.onAllNodesWithTag("lesson-count").fetchSemanticsNodes().isNotEmpty()
         }
@@ -151,7 +147,7 @@ class FirstFiveMinutesTest {
         // The nav item merges its icon's description into the item's own semantics, so the icon is
         // only findable in the unmerged tree.
         compose.onNodeWithContentDescription("today", useUnmergedTree = true).performClick()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             idle()
             compose.onAllNodesWithTag("one-thing-count").fetchSemanticsNodes().isNotEmpty()
         }
@@ -159,7 +155,7 @@ class FirstFiveMinutesTest {
         assertTrue("Today must show the completion he just made: '$todayCount'", todayCount.contains("1 this week"))
         // 7. The decision card: having finished as a guest, he is asked to save it by signing
         //    in or to keep going as a guest. Continuing dismisses the card and loses nothing.
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             idle()
             compose.onAllNodesWithTag("guest-decision-sign-in").fetchSemanticsNodes().isNotEmpty()
         }
@@ -303,11 +299,7 @@ class FirstFiveMinutesTest {
             )
             WelcomePrefs.finish(context)
             val model = AppModel(repo)
-            val deadline = System.currentTimeMillis() + 15_000
-            while (System.currentTimeMillis() < deadline && !model.state.value.ready) {
-                idle()
-                Thread.sleep(20)
-            }
+            awaitCondition(15_000, "the model finishing its restore") { model.state.value.ready }
             // One completion earned on this phone, in the state a learner leaves it in.
             runBlocking { repo.completeLessonLocally("synthetic-first5-lesson") }
             compose.setContent {
@@ -320,7 +312,7 @@ class FirstFiveMinutesTest {
                 }
             }
             compose.waitForIdle()
-            compose.waitUntil(20_000) {
+            compose.awaitCondition(20_000) {
                 idle()
                 compose.onAllNodesWithTag("one-thing-count").fetchSemanticsNodes().isNotEmpty()
             }
@@ -334,16 +326,13 @@ class FirstFiveMinutesTest {
             Repository::class.java.getDeclaredField("auth").apply { isAccessible = true }.set(repo, wire)
             repo.networkAvailable = { true }
             compose.runOnUiThread { model.login("synthetic@example.test", "not-a-real-password") }
-            compose.waitUntil(20_000) {
+            compose.awaitCondition(20_000) {
                 idle()
                 model.state.value.signedIn
             }
             // Watch the figure across the transition: it must exist and must not read zero.
             val seen = mutableListOf<String>()
-            repeat(30) {
-                Thread.sleep(40)
-                compose.waitForIdle()
-                idle()
+            compose.observeFor(1_200) {
                 if (compose.onAllNodesWithTag("one-thing-count").fetchSemanticsNodes().isNotEmpty())
                     seen.add(textOf("one-thing-count"))
             }

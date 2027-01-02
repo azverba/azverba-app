@@ -17,5 +17,5 @@ fun openMoreForToday(compose: ComposeTestRule) {
     if (compose.onAllNodesWithTag("more-for-today").fetchSemanticsNodes().isEmpty()) return
     compose.onNodeWithTag("more-for-today").performScrollTo().performClick()
     compose.waitForIdle()
-    repeat(4) { Thread.sleep(40); compose.waitForIdle() }
+    compose.settle()
 }

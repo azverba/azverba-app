@@ -66,27 +66,27 @@ class NewSectionsUiTest {
         WelcomePrefs.finish(context)
         val m = AppModel(r)
         compose.setContent { QEnglish(m) }
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             m.state.value.ready && !m.state.value.busy
         }
         throughLaunchHold(compose)
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("today-decision").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(10) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     private fun openSection(title: String, readyTag: String) {
         openMoreForToday(compose)
         compose.onNodeWithText(title).performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag(readyTag).fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(6) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     @Test fun theSamplingLadderConfirmsARightPlan() {
@@ -95,7 +95,7 @@ class NewSectionsUiTest {
         shot("decide-list")
         compose.onNodeWithTag("decide-open-mbc-1000").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("decide-part").fetchSemanticsNodes().isNotEmpty()
         }
@@ -105,7 +105,7 @@ class NewSectionsUiTest {
         compose.onNodeWithTag("decide-reject").performScrollTo().performClick()
         compose.onNodeWithTag("decide-check").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("decide-verdict").fetchSemanticsNodes().isNotEmpty()
         }
@@ -122,7 +122,7 @@ class NewSectionsUiTest {
         openSection("Decide", "decide-progress")
         compose.onNodeWithTag("decide-open-pcba-600").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("decide-part").fetchSemanticsNodes().isNotEmpty()
         }
@@ -132,7 +132,7 @@ class NewSectionsUiTest {
         compose.onNodeWithTag("decide-accept").performScrollTo().performClick()
         compose.onNodeWithTag("decide-check").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("decide-verdict").fetchSemanticsNodes().isNotEmpty()
         }
@@ -149,7 +149,7 @@ class NewSectionsUiTest {
         shot("supplier-list")
         compose.onNodeWithTag("supplier-open-alnour-03").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("supplier-title").fetchSemanticsNodes().isNotEmpty()
         }
@@ -163,7 +163,7 @@ class NewSectionsUiTest {
         shot("supplier-month-filled")
         compose.onNodeWithTag("supplier-check").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("supplier-verdict").fetchSemanticsNodes().isNotEmpty()
         }
@@ -181,7 +181,7 @@ class NewSectionsUiTest {
         shot("decide-list-ar")
         compose.onNodeWithTag("decide-open-frame-250").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("decide-part").fetchSemanticsNodes().isNotEmpty()
         }
@@ -194,7 +194,7 @@ class NewSectionsUiTest {
         shot("supplier-list-ar")
         compose.onNodeWithTag("supplier-open-delta-05").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("supplier-title").fetchSemanticsNodes().isNotEmpty()
         }

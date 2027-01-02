@@ -52,7 +52,7 @@ class WritingStrandUiTest {
         // holds, let the restore finish, then write it again, or the screen opens for a learner it
         // cannot see and asks the server for nothing at all.
         set("signedIn",true)
-        compose.waitUntil(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();model.state.value.ready}
+        compose.awaitCondition(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();model.state.value.ready}
         set("owner","local-strand-ui")
         set("session",JSONObject().put("access_token","local-synthetic-only").put("expires_local",System.currentTimeMillis()+3600000))
         set("signedIn",true)
@@ -62,7 +62,7 @@ class WritingStrandUiTest {
         // A request count is not what the learner sees: the screen is ready when the strand it offers
         // is on it. The old wait counted wire calls, so it timed out whenever the screen opened
         // before the account was resolved, which is what was happening.
-        compose.waitUntil(15_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        compose.awaitCondition(15_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
             val headings = listOf("Linked B1/B2 writing strand: four modules","مسار كتابة B1/B2: أربع وحدات مترابطة")
             headings.any { compose.onAllNodesWithText(it).fetchSemanticsNodes().isNotEmpty() }}
     }
@@ -90,7 +90,7 @@ class WritingStrandUiTest {
         compose.onAllNodesWithText(catalog.a("units").getJSONObject(1).s("title")).filter(hasClickAction()).onFirst().performScrollTo().performClick()
         val response=JSONObject(javaClass.getResource("/practice06_saved.json")!!.readText())
         val saved=response.a("attempts").getJSONObject(0)
-        compose.waitUntil(5000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();compose.onAllNodesWithText("revised / "+saved.s("created_at")).fetchSemanticsNodes().isNotEmpty()}
+        compose.awaitCondition(5000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();compose.onAllNodesWithText("revised / "+saved.s("created_at")).fetchSemanticsNodes().isNotEmpty()}
         compose.onNodeWithText("revised / "+saved.s("created_at")).performScrollTo().performClick()
         compose.onNodeWithText("Saved first draft").performScrollTo().assertExists()
         compose.onNodeWithText(saved.o("first_draft").s("text")).performScrollTo().assertExists()

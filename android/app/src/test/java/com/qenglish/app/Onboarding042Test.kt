@@ -29,7 +29,7 @@ class Onboarding042Test(private val ar:Boolean){
         context.getSharedPreferences("qenglish-welcome",Context.MODE_PRIVATE).edit().clear().commit()
         return Repository(context).also{runBlocking{it.saveSetting("language",if(ar)"ar" else "en")}}
     }
-    private fun ready(m:AppModel){compose.waitUntil(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();m.state.value.ready&&!m.state.value.busy};throughLaunchHold(compose);repeat(8){Thread.sleep(40);compose.waitForIdle()}}
+    private fun ready(m:AppModel){compose.awaitCondition(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();m.state.value.ready&&!m.state.value.busy};throughLaunchHold(compose);compose.settle()}
     private fun shot(name:String){
         val dialog=org.robolectric.shadows.ShadowDialog.getLatestDialog()
         val v=if(dialog?.isShowing==true)dialog.window!!.decorView else compose.activity.window.decorView
@@ -42,10 +42,10 @@ class Onboarding042Test(private val ar:Boolean){
         compose.onNodeWithText(if(ar)"إنجليزي ينفعك في شغلك." else "English you can put to work.").assertExists()
         compose.onNodeWithText(if(ar)"تخطي المقدمة" else "Skip tour").performClick()
         Assert.assertTrue(WelcomePrefs.seen(context));// There is no login gate: skipping the tour lands in the app itself.
-        compose.waitUntil(5_000){compose.onAllNodesWithTag("home-portrait").fetchSemanticsNodes().isNotEmpty()};shot("skipped")
+        compose.awaitCondition(5_000){compose.onAllNodesWithTag("home-portrait").fetchSemanticsNodes().isNotEmpty()};shot("skipped")
         compose.runOnIdle{generation.intValue++};compose.waitForIdle()
         compose.onNodeWithText(if(ar)"تخطي المقدمة" else "Skip tour").assertDoesNotExist()
-        compose.waitUntil(5_000){compose.onAllNodesWithTag("home-portrait").fetchSemanticsNodes().isNotEmpty()}
+        compose.awaitCondition(5_000){compose.onAllNodesWithTag("home-portrait").fetchSemanticsNodes().isNotEmpty()}
     }
     @Test fun completeBackAndSignOutKeepDeviceIntroductionSeen(){
         val r=repo();val m=AppModel(r);compose.setContent{QEnglish(m)};ready(m)
@@ -76,7 +76,7 @@ class Onboarding042Test(private val ar:Boolean){
             Assert.assertTrue(context.getSharedPreferences("qenglish-welcome",Context.MODE_PRIVATE).getBoolean("welcome_v1",false))
             compose.runOnIdle{generation.intValue++};compose.waitForIdle()
             compose.onNodeWithText(if(ar)"تخطي المقدمة" else "Skip tour").assertDoesNotExist()
-            compose.waitUntil(5_000){compose.onAllNodesWithContentDescription(if(ar)"حسابك والإعدادات" else "Account and settings").fetchSemanticsNodes().isNotEmpty()}
+            compose.awaitCondition(5_000){compose.onAllNodesWithContentDescription(if(ar)"حسابك والإعدادات" else "Account and settings").fetchSemanticsNodes().isNotEmpty()}
             compose.onNodeWithContentDescription(if(ar)"حسابك والإعدادات" else "Account and settings").performClick();ready(m)
             compose.onNodeWithText(if(ar)"شوف المقدمة تاني" else "Replay welcome tour").performScrollTo().performClick()
             compose.onNodeWithText(if(ar)"إنجليزي ينفعك في شغلك." else "English you can put to work.").assertExists();shot("settings-replay")

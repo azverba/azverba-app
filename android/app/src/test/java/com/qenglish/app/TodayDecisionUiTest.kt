@@ -57,12 +57,12 @@ class TodayDecisionUiTest(private val ar: Boolean) {
     }
 
     private fun ready(m: AppModel) {
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             m.state.value.ready && !m.state.value.busy
         }
         throughLaunchHold(compose)
-        repeat(12) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     private fun shot(name: String) {
@@ -158,11 +158,11 @@ class TodayDecisionUiTest(private val ar: Boolean) {
         compose.onNodeWithText(if (ar) "المزيد النهارده" else "More for today").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithText(if (ar) "تحديث الخطة والتقدم" else "Refresh plan and progress").performScrollTo().performClick()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("today-decision").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(20) { Thread.sleep(100); compose.waitForIdle() }
+        compose.settle()
         compose.onNodeWithTag("today-decision").assertExists()
         compose.onNodeWithTag("page-scroll").performTouchInput { swipeDown() }
         compose.waitForIdle()
