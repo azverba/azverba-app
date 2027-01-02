@@ -317,6 +317,39 @@ def test_a_summary_job_before_the_real_one_still_refuses_a_real_test_failure(mon
     assert "successfulProgressLoadOpensALessonWithoutTheFailureNotice" in detail
 
 
+def test_a_mixed_run_refuses_on_the_test_wherever_the_infrastructure_failure_sits(monkeypatch, capsys, hook):
+    # Precedence is across the run, not per job. The dependency failure comes first in the listing
+    # and a real assertion after it: if the first job that classifies decided, this run would read
+    # as infrastructure and content that failed a real test would be let through on a repeat.
+    jobs = _jobs(
+        (1, "Android unit tests (chunk 1 of 4)", "failure"),
+        (2, "gate (acceptance)", "failure"),
+        (3, "Android unit tests (chunk 0 of 4)", "failure"),
+    )
+    logs = {
+        1: DEPENDENCY_LOG,
+        2: "##[error]check gate (acceptance) concluded failure",
+        3: REAL_TEST_FAILURE,
+    }
+    monkeypatch.setattr(gate, "get_pages", lambda path, key, max_pages=5: jobs)
+    monkeypatch.setattr(gate, "fetch_text_or_none", lambda path: logs.get(int(path.rstrip("/logs").rsplit("/", 1)[1])))
+    check, kind, detail = gate.failing_check_classification({"id": 9})
+    assert kind == "test", (kind, detail)
+    assert check == "Android unit tests (chunk 0 of 4)"
+    assert "successfulProgressLoadOpensALessonWithoutTheFailureNotice" in detail
+
+    # And the run it feeds: the repeat is refused, the test is named, and the hook is never called.
+    _drive(monkeypatch, hook, [{"sha": ANCESTOR}], {ANCESTOR: [_red_run()]}, {ANCESTOR: False}, "")
+    monkeypatch.setattr(gate, "get_pages", lambda path, key, max_pages=5: jobs)
+    monkeypatch.setattr(gate, "fetch_text_or_none", lambda path: logs.get(int(path.rstrip("/logs").rsplit("/", 1)[1])))
+    monkeypatch.setattr(gate, "failing_check_classification", REAL_FAILING_CHECK_CLASSIFICATION)
+    assert gate.main() == 1
+    out = capsys.readouterr().out
+    assert "PRODUCTION GATE: FAILED" in out
+    assert "successfulProgressLoadOpensALessonWithoutTheFailureNotice" in out
+    assert hook.hits == []
+
+
 def test_a_run_where_no_failing_job_carries_a_signature_still_fails_closed(monkeypatch):
     jobs = _jobs((1, "gate (acceptance)", "failure"), (2, "gate (Android)", "failure"))
     monkeypatch.setattr(gate, "get_pages", lambda path, key, max_pages=5: jobs)
