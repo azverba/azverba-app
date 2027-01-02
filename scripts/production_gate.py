@@ -104,8 +104,10 @@ judged only the commit in front of it. The rule that closes that hole:
     is over the files the required workflows read, so a README-only commit, or a revert-and-reapply,
     cannot walk past a red ancestor by changing something no workflow opens;
   * when an ancestor's content is identical and that ancestor has a red required run, the failure
-    is classified by its log signature. The shapes where the run never reached a verdict about our
-    code - a Gradle plugin or dependency that could not be resolved, a runner image or shutdown
+    is classified by its log signature. Every failing job in that run is read in order until one
+    carries a signature: the run's own gate job fails because another job broke and says nothing
+    itself, so the first failing job is not necessarily the one that knows. The shapes where the
+    run never reached a verdict about our code - a Gradle plugin or dependency that could not be resolved, a runner image or shutdown
     problem, a rate limit - make a repeat commit legitimate, and the gate says so by name in the
     verdict line itself: PASSED - N checks green on <sha> (tree identical to <ancestor>, which
     failed <check>: infrastructure - <shape>);
@@ -619,14 +621,35 @@ def classify_failure(log: str | None) -> tuple[str, str]:
     return "unknown", "no failure signature this gate recognises"
 
 
-def failing_check_name_and_log(run: dict) -> tuple[str, str | None]:
-    """The failing check's name inside a red workflow run, and that job's log."""
+def failing_check_classification(run: dict) -> tuple[str, str, str]:
+    """The failing check inside a red workflow run that carries a readable signature.
+
+    A red run usually has more than one failing job. The workflow's own gate job ("gate
+    (acceptance)", "gate (Android)") fails because the job that broke failed, and it comes first in
+    the listing: its log says the workflow failed, never why. Reading only the first failing job
+    answered "unknown" and refused a repeat that was legitimate - safe, but closed exactly when
+    someone needed the hatch. So every failing job is read in order and the first one that
+    classifies as infrastructure or test decides, by name.
+
+    When no failing job classifies, the answer is the first failing job with its unknown
+    classification, which the caller still treats as fail-closed. A run with no failing job at all
+    answers the same way.
+    """
     jobs = get_pages(f"/repos/{REPO}/actions/runs/{run.get('id')}/jobs", "jobs", max_pages=1)
+    unknown: tuple[str, str, str] | None = None
     for job in jobs:
-        if job.get("conclusion") in ("failure", "timed_out", "cancelled"):
-            log = fetch_text_or_none(f"/repos/{REPO}/actions/jobs/{job.get('id')}/logs")
-            return str(job.get("name") or "unnamed job"), log
-    return "no job reported a failure", None
+        if job.get("conclusion") not in ("failure", "timed_out", "cancelled"):
+            continue
+        name = str(job.get("name") or "unnamed job")
+        log = fetch_text_or_none(f"/repos/{REPO}/actions/jobs/{job.get('id')}/logs")
+        kind, detail = classify_failure(log)
+        if kind != "unknown":
+            return name, kind, detail
+        if unknown is None:
+            unknown = (name, kind, detail)
+    if unknown is not None:
+        return unknown
+    return "no job reported a failure", "unknown", "no failing job in the run could be read"
 
 
 def repeat_of_a_red_ancestor() -> tuple[str, str]:
@@ -656,8 +679,7 @@ def repeat_of_a_red_ancestor() -> tuple[str, str]:
             )
         run = red[0]
         workflow = run.get("name") or "unnamed workflow"
-        check, log = failing_check_name_and_log(run)
-        kind, detail = classify_failure(log)
+        check, kind, detail = failing_check_classification(run)
         if kind == "infrastructure":
             print(
                 f"content identical to {short}: {check} in {workflow} failed there with"
