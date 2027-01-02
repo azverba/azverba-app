@@ -107,10 +107,11 @@ class TodayDecisionUiTest(private val ar: Boolean) {
             assertTrue(text, text.startsWith("قرار النهاردة"))
             assertEquals(text, 1, text.split("\u002e ").size)
         }
-        // This is Today as a learner first meets it: no account, so the decision line is the
-        // no-account one and the next-section card (it needs a plan, an account feature) is not
-        // shown. That card is asserted on the signed-in Today in StructureUiTest.
-        compose.onNodeWithText(if (ar) "القسم اللي بعده" else "Next section").assertDoesNotExist()
+        // This is Today as a learner first meets it: no account and nothing finished yet, so the
+        // decision line is the no-account one, it points at Learn, and the save-or-keep-going
+        // decision card is not shown before he has done anything to save.
+        compose.onNodeWithText(if (ar) "القسم اللي بعده" else "Next section").assertExists()
+        compose.onAllNodesWithTag("guest-decision-sign-in").assertCountEquals(0)
         // The eight sections are the app's navigation, but they are not the opening screen: the
         // first five minutes belong to one thing. They are one tap away, in plan order.
         assertTrue(
