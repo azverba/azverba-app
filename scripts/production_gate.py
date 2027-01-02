@@ -92,6 +92,31 @@ here rather than left to be inferred from the code:
   * every other check keeps exactly the behaviour it had. A red one still fails this gate on a
     commit that touched nothing under backend/. The advisory rule names one check and no other.
 
+A green on content that already went red is not a fresh green.
+
+On 2 January 2027 a merge commit's gate went red on a real test failure (a
+ConcurrentModificationException in an Android unit test). Any later commit carrying the same content
+would have earned its own first-attempt runs and printed the same PASSED line, because this gate
+judged only the commit in front of it. The rule that closes that hole:
+
+  * before printing PASSED, the gate compares the commit's content with the commits reachable from
+    it, nearest first, up to TREE_MATCH_DEPTH (20) of them. Content, not commit ids: the comparison
+    is over the files the required workflows read, so a README-only commit, or a revert-and-reapply,
+    cannot walk past a red ancestor by changing something no workflow opens;
+  * when an ancestor's content is identical and that ancestor has a red required run, the failure
+    is classified by its log signature. The shapes where the run never reached a verdict about our
+    code - a Gradle plugin or dependency that could not be resolved, a runner image or shutdown
+    problem, a rate limit - make a repeat commit legitimate, and the gate says so by name in the
+    verdict line itself: PASSED - N checks green on <sha> (tree identical to <ancestor>, which
+    failed <check>: infrastructure - <shape>);
+  * a real test or acceptance assertion failure is the opposite: identical content that failed is
+    not made good by a later run, so the gate refuses it, names the assertion it is repeating, and
+    never calls the deploy hook. A signature this gate does not recognise fails closed the same
+    way, so the signature list cannot become the next softener;
+  * with no tree-identical red ancestor the output is byte-identical to what it printed before this
+    rule existed, and the extra reads are skipped when the commit is already red for its own
+    reasons.
+
 If the API cannot be read, the gate fails. It never passes on an error.
 """
 
@@ -136,6 +161,22 @@ BACKEND_PREFIX = "backend/"
 # and a cut-short list could hide a backend file, so it is treated as unreadable rather than trusted.
 CHANGED_FILES_CAP = 300
 
+# The tree-identical ancestor rule: how far back the gate looks. A commit whose content repeats an
+# ancestor that went red is not a fresh green, so before the verdict line is printed the gate walks
+# back over the commits reachable from the one it is judging - nearest first - and compares content,
+# not commit ids. The bound is stated here and in the PR that added the rule rather than left to
+# chance: TREE_MATCH_DEPTH commits, which at this repo's pace is about a day of merges.
+TREE_MATCH_DEPTH = 20
+# The compare endpoint returns at most 300 files for one comparison. At the cap the list may be cut
+# short, and a cut-short list could hide a changed source file, so it is read as "cannot tell".
+TREE_MATCH_MAX_FILES = 300
+# Paths no required workflow reads. A change confined to these is not a change of content: the four
+# workflows build android/, backend/, scripts/, ci/ and .github/, and none of them opens a markdown
+# file or the qa/ screenshot tree. Everything not named here counts as content, so a new source
+# directory is inside the comparison by default and cannot be used to walk past it.
+NON_BUILD_PATHS = ("docs/", "qa/")
+NON_BUILD_SUFFIXES = (".md",)
+
 POLL_SECONDS = int(os.environ.get("POLL_SECONDS", "30"))
 MISSING_GRACE_SECONDS = int(os.environ.get("MISSING_GRACE_SECONDS", "300"))
 # Acceptance alone took about 22 minutes and the slowest workflow can run for an hour, so the cap
@@ -155,7 +196,8 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 
-def get(path: str) -> dict:
+def get_json(path: str):
+    """The JSON a GitHub read answers, of whatever shape. Any read failure fails the gate."""
     request = urllib.request.Request(
         API + path,
         headers={
@@ -174,6 +216,14 @@ def get(path: str) -> dict:
     except Exception as error:  # noqa: BLE001 - any read failure must fail the gate
         fail(f"GitHub API {path} could not be read: {error}")
     raise AssertionError("unreachable")
+
+
+def get(path: str) -> dict:
+    """A GitHub read that must answer an object. Every reader below this one expects one."""
+    payload = get_json(path)
+    if not isinstance(payload, dict):
+        fail(f"GitHub API {path} answered {type(payload).__name__}, not an object")
+    return payload
 
 
 def get_pages(path: str, key: str, max_pages: int = 5) -> list:
@@ -373,6 +423,269 @@ def checks_for_commit() -> list:
     return list(latest.values())
 
 
+def is_build_path(path: str) -> bool:
+    """Does a required workflow read this path?
+
+    Documentation and the screenshot tree are named as read by nobody; every other path counts as
+    content, so a directory added tomorrow is inside the comparison without anyone remembering to
+    add it here.
+    """
+    if path.startswith(NON_BUILD_PATHS):
+        return False
+    return not path.endswith(NON_BUILD_SUFFIXES)
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Do not follow redirects automatically, so the caller can drop the token on the way out.
+
+    A job log answers with a redirect to a storage host and a signed URL. urllib would carry our
+    Authorization header to that host, which answers 401 when it arrives, and which has no business
+    receiving the token in the first place.
+    """
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: D401, ANN001
+        return None
+
+
+def fetch_text_or_none(path: str) -> str | None:
+    """A GitHub read that answers text, or None. Used only for a red run's log.
+
+    A log that cannot be read is not a pass: the caller classifies None as unknown, and an unknown
+    signature fails closed.
+    """
+    request = urllib.request.Request(
+        API + path,
+        headers={
+            "Authorization": f"Bearer {TOKEN}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "production-gate",
+        },
+    )
+    opener = urllib.request.build_opener(NoRedirect())
+    location = ""
+    try:
+        with opener.open(request, timeout=60) as response:
+            return response.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as error:
+        location = error.headers.get("Location") or ""
+        if error.code not in (301, 302, 303, 307, 308) or not location:
+            return None
+    except Exception:  # noqa: BLE001 - any read failure is answered as "cannot tell"
+        return None
+    # The signed URL is never printed and never given our token: it carries its own credential.
+    try:
+        with urllib.request.urlopen(urllib.request.Request(location), timeout=60) as response:
+            return response.read().decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001 - a log we cannot fetch is "cannot tell", not a pass
+        return None
+
+
+def recent_ancestors(depth: int = TREE_MATCH_DEPTH) -> list[dict]:
+    """Commits reachable from the judged commit, nearest first, without the commit itself.
+
+    The bound is TREE_MATCH_DEPTH, stated in the constant rather than left to whatever the API
+    happens to return, and it is the same bound the PR body states.
+    """
+    commits = get_json(f"/repos/{REPO}/commits?sha={SHA}&per_page=100")
+    if not isinstance(commits, list):
+        fail(f"GitHub API commits for {SHA} answered {type(commits).__name__}, not a list")
+    ancestors = [
+        commit for commit in commits
+        if isinstance(commit, dict) and isinstance(commit.get("sha"), str) and commit["sha"] != SHA
+    ]
+    return ancestors[:depth]
+
+
+def red_required_runs(sha: str) -> list[dict]:
+    """Finished required-workflow runs on a commit that are not green.
+
+    A run still in progress is not a red: the rule is about a failure that has already happened.
+    A cancelled or timed-out required run counts as red, because it is not a pass either.
+    """
+    runs = get_pages(f"/repos/{REPO}/actions/runs?head_sha={sha}", "workflow_runs", max_pages=1)
+    red: list[dict] = []
+    for run in runs:
+        if run.get("head_sha") != sha:
+            continue
+        if run.get("name") not in EXPECTED_WORKFLOWS:
+            continue
+        if run.get("status") != "completed":
+            continue
+        if run.get("conclusion") == "success":
+            continue
+        red.append(run)
+    return red
+
+
+def content_changed(base: str, head: str) -> bool | None:
+    """Did anything a required workflow reads change between two commits?
+
+    False means the two commits carry the same content for every purpose the gate measures, which
+    is what the repeat rule keys on. True means they differ. None means the comparison could not be
+    read or was cut short, and the caller fails closed rather than read it as "identical".
+    """
+    payload = read_or_none(f"/repos/{REPO}/compare/{base}...{head}")
+    if payload is None:
+        return None
+    files = payload.get("files")
+    if files is None:
+        return False if payload.get("status") == "identical" else None
+    if not isinstance(files, list):
+        return None
+    if len(files) >= TREE_MATCH_MAX_FILES:
+        return None
+    for entry in files:
+        filename = entry.get("filename") if isinstance(entry, dict) else None
+        if not isinstance(filename, str):
+            return None
+        if is_build_path(filename):
+            return True
+    return False
+
+
+# The shapes of a red run that never reached a verdict about our code: the build could not get as
+# far as running anything. Each entry is a marker in the log and the name the gate prints for it.
+INFRASTRUCTURE_SIGNATURES = (
+    ("UnknownPluginException", "a Gradle plugin could not be resolved (UnknownPluginException)"),
+    (
+        "Could not resolve all files for configuration",
+        "Gradle could not resolve a dependency (Could not resolve all files for configuration)",
+    ),
+    ("Could not resolve dependencies", "Gradle could not resolve a dependency"),
+    ("Could not resolve com.", "Gradle could not resolve a dependency (Could not resolve com.)"),
+    ("Could not download", "a Gradle download failed (Could not download)"),
+    ("API rate limit exceeded", "the GitHub API rate limit (API rate limit exceeded)"),
+    ("rate limit exceeded", "a rate limit (rate limit exceeded)"),
+    ("The runner has received a shutdown signal", "the runner was shut down mid-job"),
+    ("The self-hosted runner lost communication", "the runner lost communication"),
+    ("No space left on device", "the runner ran out of disk (No space left on device)"),
+)
+
+# A test that failed, in the shapes this repo produces: Gradle's "Class > method FAILED" with its
+# exception line under it, pytest's "FAILED path::test", and a bare assertion error.
+# The line may carry a prefix: a downloaded job log puts an ISO timestamp on every line, and a
+# pattern anchored at the start of the line missed the real failure of 2 January 2027 entirely.
+GRADLE_FAILED_TEST = re.compile(r"([\w$.]+) > ([\w$.]+) FAILED\s*$", re.M)
+GRADLE_TEST_SUMMARY = re.compile(r"(\d+) tests? completed, (\d+) failed")
+PYTEST_FAILED_TEST = re.compile(r"^FAILED (\S+)", re.M)
+EXCEPTION_NAME = re.compile(r"((?:[A-Za-z_][\w$]*\.)*[A-Z][\w$]*(?:Exception|Error))")
+ASSERTION_ERROR = re.compile(r"AssertionError:? ?([^\n]*)")
+
+
+def test_failure_signature(text: str) -> str:
+    """The failing test, named, when the log shows one. Empty when it does not."""
+    match = GRADLE_FAILED_TEST.search(text)
+    if match:
+        following = text[match.end():match.end() + 600]
+        exception = EXCEPTION_NAME.search(following)
+        name = f"{match.group(1)} > {match.group(2)}"
+        return f"the test {name} failed" + (f" ({exception.group(1)})" if exception else "")
+    match = GRADLE_TEST_SUMMARY.search(text)
+    if match:
+        return f"{match.group(2)} of {match.group(1)} tests failed"
+    match = PYTEST_FAILED_TEST.search(text)
+    if match:
+        return f"the test {match.group(1)} failed"
+    match = ASSERTION_ERROR.search(text)
+    if match:
+        detail = match.group(1).strip()
+        return "an assertion failed" + (f" ({detail[:200]})" if detail else "")
+    if "There were failing tests" in text:
+        return "the run reported failing tests"
+    return ""
+
+
+def classify_failure(log: str | None) -> tuple[str, str]:
+    """Read a red run's log for the shape of its failure.
+
+    "test" - the run reached our code and something in it failed. A repeat of identical content is
+             not a pass, so the gate refuses it and names the test.
+    "infrastructure" - the run never got to a verdict about our code: a plugin or dependency that
+             could not be resolved, a runner problem, a rate limit. A repeat commit is legitimate
+             and the gate says so by name.
+    "unknown" - no signature this gate knows, or no log at all. Fails closed, exactly like a red.
+
+    A log carrying both shapes is "test": the refusal direction is the safe one.
+    """
+    if not log:
+        return "unknown", "the log of the failing job could not be read"
+    test = test_failure_signature(log)
+    if test:
+        return "test", test
+    for marker, name in INFRASTRUCTURE_SIGNATURES:
+        if marker in log:
+            return "infrastructure", name
+    return "unknown", "no failure signature this gate recognises"
+
+
+def failing_check_name_and_log(run: dict) -> tuple[str, str | None]:
+    """The failing check's name inside a red workflow run, and that job's log."""
+    jobs = get_pages(f"/repos/{REPO}/actions/runs/{run.get('id')}/jobs", "jobs", max_pages=1)
+    for job in jobs:
+        if job.get("conclusion") in ("failure", "timed_out", "cancelled"):
+            log = fetch_text_or_none(f"/repos/{REPO}/actions/jobs/{job.get('id')}/logs")
+            return str(job.get("name") or "unnamed job"), log
+    return "no job reported a failure", None
+
+
+def repeat_of_a_red_ancestor() -> tuple[str, str]:
+    """Is this commit's content a repeat of an ancestor that went red?
+
+    Returns (caveat, refusal). Both empty when no ancestor within TREE_MATCH_DEPTH has the same
+    content as this commit and a red required run, which is the ordinary case and prints nothing.
+
+    A caveat is a legitimate repeat: the ancestor's red was infrastructure, and the verdict line
+    names it so the PASSED cannot be read as a fresh green. A refusal fails the gate before the
+    deploy hook: the ancestor's red was a real test failure, or a shape the gate cannot classify.
+    """
+    for ancestor in recent_ancestors():
+        sha = ancestor["sha"]
+        red = red_required_runs(sha)
+        if not red:
+            continue
+        changed = content_changed(sha, SHA)
+        if changed is True:
+            continue
+        short = sha[:8]
+        if changed is None:
+            return "", (
+                f"this commit could not be compared with {short}, which has a red required run, so"
+                " the gate cannot tell whether its content is a repeat; an unreadable answer does"
+                " not turn a red into a green, so it fails closed"
+            )
+        run = red[0]
+        workflow = run.get("name") or "unnamed workflow"
+        check, log = failing_check_name_and_log(run)
+        kind, detail = classify_failure(log)
+        if kind == "infrastructure":
+            print(
+                f"content identical to {short}: {check} in {workflow} failed there with"
+                f" infrastructure ({detail}), so a repeat commit is legitimate and the verdict"
+                " line says so by name"
+            )
+            return (
+                f"tree identical to {short}, which failed {check} in {workflow}:"
+                f" infrastructure - {detail}",
+                "",
+            )
+        repeated = (
+            f"the content of this commit is identical to {short}, for every file the required"
+            f" workflows read, and {check} in {workflow} failed there"
+        )
+        if kind == "test":
+            return "", (
+                f"{repeated}: {detail}. A green on identical content is not a pass, so this gate"
+                " refuses it and does not call the deploy hook; the failure has to be fixed in a"
+                " commit that changes the content"
+            )
+        return "", (
+            f"{repeated}, and the gate cannot classify that failure ({detail}); it fails closed"
+            " rather than treat an unknown red as repeatable"
+        )
+    return "", ""
+
+
 def run_local_checks() -> None:
     problems = workflow_gate_wiring.collect() + production_guard.collect()
     if problems:
@@ -487,6 +800,16 @@ def main() -> int:
                 )
         problems.append(f"check {name} concluded {conclusion}")
 
+    caveat = ""
+    if not problems:
+        # Nothing the commit did wrong so far. Before this is called a fresh green, check whether
+        # its content repeats an ancestor that went red: the runs just earned prove nothing new
+        # about content that already failed. Skipped when the commit is already red for its own
+        # reasons, where the extra reads would change nothing.
+        caveat, refusal = repeat_of_a_red_ancestor()
+        if refusal:
+            problems.append(refusal)
+
     if problems:
         for problem in problems:
             print(f"::error::{problem}")
@@ -504,13 +827,17 @@ def main() -> int:
     # An advisory check is named here rather than counted as green: it did not pass, and a line
     # that called it green would be the overstatement this whole rule is careful to avoid.
     suffix = f" ({deploy_note})" if deploy_note else ""
+    # The repeat caveat rides inside the verdict line, because that is the sentence people copy:
+    # a PASSED that says nothing about the identical red ancestor would be the fresh green this
+    # rule exists to prevent. With no such ancestor the line is exactly what it always was.
+    repeat = f" ({caveat})" if caveat else ""
     if advisories:
         print(
             f"PRODUCTION GATE: PASSED{suffix} - {len(checks) - len(advisories)} checks green, "
-            f"{len(advisories)} advisory ({', '.join(advisories)}) on {SHA}"
+            f"{len(advisories)} advisory ({', '.join(advisories)}) on {SHA}{repeat}"
         )
     else:
-        print(f"PRODUCTION GATE: PASSED{suffix} - {len(checks)} checks green on {SHA}")
+        print(f"PRODUCTION GATE: PASSED{suffix} - {len(checks)} checks green on {SHA}{repeat}")
     return 0
 
 
