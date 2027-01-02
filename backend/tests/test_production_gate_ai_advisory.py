@@ -107,6 +107,9 @@ def _run_main(monkeypatch, checks, touched):
     monkeypatch.setattr(gate, "runs_for_commit", _green_runs)
     monkeypatch.setattr(gate, "checks_for_commit", lambda: checks)
     monkeypatch.setattr(gate, "backend_touched", lambda: touched)
+    # The repeat rule walks GitHub history of its own; it has its own file and its own cases, so
+    # these cases keep their subject and stay off the network.
+    monkeypatch.setattr(gate, "repeat_of_a_red_ancestor", lambda: ("", ""))
     return gate.main()
 
 
