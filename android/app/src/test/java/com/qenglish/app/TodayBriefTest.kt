@@ -21,6 +21,22 @@ class TodayBriefTest {
 
     private fun sentenceCount(s: String) = s.split(". ").size
 
+    @Test fun aGuestWithNoLocalWorkIsSentToLearn() {
+        val d = TodayBrief.decide(null, null, planMissing = false, planUnavailable = false, signedOut = true)
+        assertEquals("learn", d.sectionKey)
+        assertTrue(d.sentence, d.sentence.contains("no account needed"))
+    }
+
+    @Test fun aGuestWhoFinishedIsAskedToSaveOrKeepGoing() {
+        val one = TodayBrief.decide(null, null, planMissing = false, planUnavailable = false, signedOut = true, localFinished = 1)
+        assertEquals("learn", one.sectionKey)
+        assertTrue(one.sentence, one.sentence.contains("finished 1 lesson"))
+        assertTrue(one.sentence, one.sentence.contains("sign in to save it or keep going as a guest"))
+        val many = TodayBrief.decide(null, null, planMissing = false, planUnavailable = false, signedOut = true, localFinished = 3)
+        assertTrue(many.sentence, many.sentence.contains("finished 3 lessons"))
+        assertTrue(many.sentence, many.sentence.contains("save them"))
+    }
+
     @Test fun withoutAPlanTheDecisionIsTheAssessment() {
         val d = TodayBrief.decide(null, null, planMissing = true, planUnavailable = false)
         assertEquals("progress", d.sectionKey)

@@ -104,11 +104,20 @@ object TodayBrief {
         planMissing: Boolean,
         planUnavailable: Boolean,
         signedOut: Boolean = false,
+        localFinished: Int = 0,
     ): TodayDecision {
+        if (signedOut && localFinished > 0)
+            return TodayDecision(
+                if (localFinished == 1)
+                    "Today's decision: you finished 1 lesson on this phone, so sign in to save it or keep going as a guest."
+                else
+                    "Today's decision: you finished $localFinished lessons on this phone, so sign in to save them or keep going as a guest.",
+                "learn", 0, 0, 0, 0,
+            )
         if (signedOut)
             return TodayDecision(
                 "Today's decision: no account needed, so open the section your next shift needs and everything you do stays on this phone.",
-                "practice", 0, 0, 0, 0,
+                "learn", 0, 0, 0, 0,
             )
         val activities = plan?.a("activities")?.objects() ?: emptyList()
         val due =
