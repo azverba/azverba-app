@@ -829,7 +829,13 @@ fun Lesson(m: AppModel, s: AppState, id: String) {
                 lesson = runCatching { JSONObject(m.repo.cacheGet("lessons/$id").first) }.getOrNull() ?: lesson
                 m.note("Completion saved to your shared account. Assessed CEFR is unchanged.")
             } else {
-                lesson = runCatching { m.repo.completeLessonLocally(id) }.getOrNull() ?: lesson
+                lesson =
+                    runCatching {
+                        m.repo.completeLessonLocally(
+                            id,
+                            if (closedNeedsReview) "needs_review" else "complete",
+                        )
+                    }.getOrNull() ?: lesson
                 m.note(tr(s, "Saved on this phone. It syncs to your account when you sign in.", "اتحفظ على الموبايل. هيتزامن مع حسابك لما تدخل."))
             }
             // The count is the point of finishing, so it is read right here rather than left to the
