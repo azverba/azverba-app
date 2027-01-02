@@ -77,16 +77,16 @@ class MockInterviewUiTest {
         WelcomePrefs.finish(context)
         val m = AppModel(r)
         compose.setContent { QEnglish(m) }
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             m.state.value.ready && !m.state.value.busy
         }
         throughLaunchHold(compose)
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("today-decision").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(10) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     private fun openMock(ar: Boolean = false) {
@@ -94,17 +94,17 @@ class MockInterviewUiTest {
         compose.onNodeWithText(if (ar) "تدرّب" else "Practice").performClick()
         compose.waitForIdle()
         val label = if (ar) "مقابلة تجريبية" else "Mock interview"
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithText(label).performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("mock-role-iqc").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(6) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     @Test fun aSessionRunsSixQuestionsWithAFollowUpAndEndsInAReport() {
@@ -114,7 +114,7 @@ class MockInterviewUiTest {
         shot("mock-roles")
         compose.onNodeWithTag("mock-role-iqc").performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("mock-answer").fetchSemanticsNodes().isNotEmpty()
         }
@@ -134,11 +134,11 @@ class MockInterviewUiTest {
                 shot("mock-follow-up")
             }
         }
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("mock-score").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(6) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
         shot("mock-report")
         assertTrue(text("mock-score").contains("out of 100"))
         compose.onNodeWithTag("mock-three").performScrollTo().assertExists()
@@ -147,7 +147,7 @@ class MockInterviewUiTest {
         // The report is the only place that calls the AI, and it answers 503 here.
         compose.onNodeWithTag("mock-ai").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("mock-ai-failed").fetchSemanticsNodes().isNotEmpty()
         }
@@ -166,11 +166,11 @@ class MockInterviewUiTest {
         shot("mock-ar-roles")
         compose.onNodeWithTag("mock-role-iqc").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("mock-answer").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(6) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
         shot("mock-ar-session")
     }
 }

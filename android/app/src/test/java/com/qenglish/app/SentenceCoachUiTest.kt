@@ -30,10 +30,7 @@ class SentenceCoachUiTest {
   val model=AppModel(repo)
   // The model's own restore signs out first and then looks for a saved session; signing in
   // before it lands is signing in to something that will be wiped. Let it finish first.
-  val deadline=System.currentTimeMillis()+15_000
-  while(System.currentTimeMillis()<deadline&&!model.state.value.ready){
-   org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();Thread.sleep(20)
-  }
+  awaitCondition(15_000, "the model finishing its restore") { model.state.value.ready }
   Repository::class.java.getDeclaredField("owner").apply {isAccessible=true}.set(repo,owner)
   val module=JSONObject(javaClass.getResource("/sentence_coach07.json")!!.readText()).a("modules").getJSONObject(0)
   compose.setContent {QEnglishTheme(arabic=ar,dark=false) {Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp)) {
@@ -43,7 +40,7 @@ class SentenceCoachUiTest {
   // disabled button does nothing. The tests wait for the button instead of racing it.
   if (!locked && owner.isNotBlank())
    try {
-    compose.waitUntil(40_000) {
+    compose.awaitCondition(40_000) {
      runCatching {
       compose.onNodeWithText(if (ar) "افتح ورشة الجملة" else "Open sentence workshop").assertIsEnabled()
      }.isSuccess
@@ -56,7 +53,7 @@ class SentenceCoachUiTest {
  }
  private fun awaitCompareDisabled(where:String) {
   try {
-   compose.waitUntil(10_000) {
+   compose.awaitCondition(10_000) {
     runCatching {
      compose.onNodeWithText("Compare my repair with an example").performScrollTo().assertIsNotEnabled()
     }.isSuccess
@@ -84,10 +81,7 @@ class SentenceCoachUiTest {
   // copy by. Setting the owner before that lands means the screen opens with no owner, never reads
   // the saved workshop, and leaves the button disabled for good. That is a test racing the restore,
   // not a layout that fails at 320dp.
-  val deadline=System.currentTimeMillis()+15_000
-  while(System.currentTimeMillis()<deadline&&!model.state.value.ready){
-   org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();Thread.sleep(20)
-  }
+  awaitCondition(15_000, "the model finishing its restore") { model.state.value.ready }
   Repository::class.java.getDeclaredField("owner").apply {isAccessible=true}.set(repo,"local-coach-A")
   val module=JSONObject(javaClass.getResource("/sentence_coach07.json")!!.readText()).a("modules").getJSONObject(0)
   compose.setContent { QEnglishTheme(arabic=false,dark=false) { Surface(Modifier.fillMaxSize()) { Column(Modifier.fillMaxSize()) {
@@ -95,7 +89,7 @@ class SentenceCoachUiTest {
     SentenceCoach(model,AppState(ready=true,signedIn=true),module,false) {exposed++}
    }
   } } } }
-  compose.waitUntil(40_000){ runCatching { compose.onNodeWithText("Open sentence workshop").assertIsEnabled() }.isSuccess }
+  compose.awaitCondition(40_000){ runCatching { compose.onNodeWithText("Open sentence workshop").assertIsEnabled() }.isSuccess }
   compose.onNodeWithText("Open sentence workshop").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
   println("SEMANTICS-SHELL-320>>> " + compose.onRoot().printToString(6))
   shot("shell-320-after-open")

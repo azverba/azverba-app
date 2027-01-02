@@ -117,7 +117,7 @@ class TodayOneActionTest {
         set("session", JSONObject().put("access_token", "synthetic-not-a-live-token")
             .put("expires_local", System.currentTimeMillis() + 3_600_000))
         val model = AppModel(repo)
-        compose.waitUntil(5_000) {
+        compose.awaitCondition(5_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             model.state.value.ready
         }
@@ -161,7 +161,7 @@ class TodayOneActionTest {
         language.value = ar
         if (contentSet) {
             compose.waitForIdle()
-            compose.waitUntil(15_000) {
+            compose.awaitCondition(15_000) {
                 org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
                 compose.onAllNodesWithTag("one-thing-start").fetchSemanticsNodes().isNotEmpty() &&
                     (scenario != "normal" ||
@@ -186,7 +186,7 @@ class TodayOneActionTest {
         compose.waitForIdle()
         // Wait for the screen to settle rather than sleeping: the one thing is the last thing to
         // arrive, and its presence is what every assertion below stands on.
-        compose.waitUntil(15_000) {
+        compose.awaitCondition(15_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("one-thing-start").fetchSemanticsNodes().isNotEmpty() &&
                 (scenario != "normal" ||

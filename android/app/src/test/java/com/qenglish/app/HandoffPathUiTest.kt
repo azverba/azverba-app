@@ -32,15 +32,14 @@ class HandoffPathUiTest {
   // Opening the model restores the session on its own coroutine, which resets the owner to this
   // device's local profile id. The owner and the seeded record are set only after that has landed;
   // otherwise the screen reads another owner's records and saves a fresh state over nothing.
-  runBlocking{val deadline=System.currentTimeMillis()+10_000
-   while(!m.state.value.ready&&System.currentTimeMillis()<deadline){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();Thread.sleep(20)}}
+  awaitCondition(10_000, "the model finishing its restore") { m.state.value.ready }
   Assert.assertTrue("session restore did not finish",m.state.value.ready)
   Repository::class.java.getDeclaredField("owner").apply{isAccessible=true}.set(repo,owner)
   if(raw.isNotBlank())runBlocking{repo.draft(storage,raw)}
   compose.setContent{QEnglishTheme(arabic=ar,dark=false){Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp)){InspectionPath(m,AppState(ready=true,arabic=ar),path=2)}}}
   // Do not hand the test a screen whose local record is still loading: the draft stays
   // disabled until that readiness lands, and typing into it then is the race this waits out.
-  compose.waitUntil(10_000){runCatching{compose.onNodeWithTag("path-draft").apply{if(owner.isNotBlank())assertIsEnabled() else assertExists()};true}.getOrDefault(false)}
+  compose.awaitCondition(10_000){runCatching{compose.onNodeWithTag("path-draft").apply{if(owner.isNotBlank())assertIsEnabled() else assertExists()};true}.getOrDefault(false)}
  }
  // The app's saves run on Room's IO executor and post their result back to the main looper. A
  // wait that blocks the main thread in runBlocking without pumping that looper lets a background
@@ -58,15 +57,15 @@ class HandoffPathUiTest {
   compose.onNodeWithText("Check supplied choices").performScrollTo().performClick()
   compose.onNodeWithTag("path-draft").performScrollTo().performTextReplacement(c.s("model"))
   compose.onNodeWithTag("path-draft").assertTextContains(c.s("model"))
-  compose.waitUntil(10000){saved{w->w.a("steps").getJSONObject(0).s("text").isNotBlank()}}
+  compose.awaitCondition(10000){saved{w->w.a("steps").getJSONObject(0).s("text").isNotBlank()}}
   compose.onNodeWithText("Keep first snapshot").performScrollTo().assertIsEnabled().performClick()
-  compose.waitUntil(10000){saved{w->w.a("steps").getJSONObject(0).a("snapshots").length()==1}}
+  compose.awaitCondition(10000){saved{w->w.a("steps").getJSONObject(0).a("snapshots").length()==1}}
   compose.onNodeWithText("Compare model after first snapshot").performScrollTo().assertIsEnabled().performClick();compose.onNodeWithText("One possible response, not a grade").performScrollTo().assertExists();shot("path-model-en")
   compose.onNodeWithTag("path-choice:q1:0").performScrollTo().performClick();compose.onNodeWithText("Check supplied choices").performScrollTo().performClick()
   compose.onNodeWithTag("path-draft").performScrollTo().performTextReplacement(c.s("model")+" Updated.")
   compose.onNodeWithTag("path-reflection").performScrollTo().performTextInput("I corrected the sample scope and decision status.")
   compose.onNodeWithText("Keep revised snapshot").performScrollTo().performClick()
-  compose.waitUntil(10000){saved{w->w.a("steps").getJSONObject(0).a("snapshots").length()==2}}
+  compose.awaitCondition(10000){saved{w->w.a("steps").getJSONObject(0).a("snapshots").length()==2}}
   val w=JSONObject(runBlocking{repo.draft(storage)}).a("steps").getJSONObject(0);Assert.assertEquals("1",w.getJSONObject("firstChoices").s("q1"));Assert.assertFalse(w.a("snapshots").getJSONObject(0).getJSONObject("help").getBoolean("model"));Assert.assertTrue(w.a("snapshots").getJSONObject(1).getJSONObject("help").getBoolean("model"))
   compose.onNodeWithText("Continue to the next work step").performScrollTo().performClick();Assert.assertEquals("",compose.onNodeWithTag("path-draft").performScrollTo().fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
  }
@@ -75,7 +74,7 @@ class HandoffPathUiTest {
   compose.onNodeWithText("المفردات",substring=false).performScrollTo().performClick()
   compose.onNodeWithText("اعرض المعنى والمثال").performScrollTo().performClick();shot("path-word-ar-320")
   compose.onNodeWithText("افتكرت",substring=false).performScrollTo().performClick()
-  compose.waitUntil(10000){saved{w->w.getJSONObject("cards").has("0:0")}}
+  compose.awaitCondition(10000){saved{w->w.getJSONObject("cards").has("0:0")}}
   compose.onNodeWithText("امسح الخطوة دي فقط").performScrollTo().performClick();compose.onNodeWithText("إلغاء").performScrollTo().performClick();Assert.assertTrue(JSONObject(runBlocking{repo.draft(storage)}).getJSONObject("cards").has("0:0"))
  }
  @Test fun invalidRecordIsNotOverwritten(){show(raw="invalid preserved original");compose.onNodeWithTag("path-draft").performScrollTo().performTextInput("Temporary text");compose.waitForIdle();Assert.assertEquals("invalid preserved original",runBlocking{repo.draft(storage)});compose.onNodeWithText("Replace unreadable local copy").performScrollTo().performClick();compose.onNodeWithText("Cancel").performScrollTo().performClick();Assert.assertEquals("invalid preserved original",runBlocking{repo.draft(storage)})}

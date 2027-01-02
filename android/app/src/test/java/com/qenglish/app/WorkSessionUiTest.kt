@@ -33,16 +33,11 @@ class WorkSessionUiTest {
   // Opening the model restores the session on its own coroutine, which resets the owner to this
   // device's local profile id. The owner is set only after that has landed, otherwise the draft is
   // written under an owner the screen never reads and the record comes back empty.
-  runBlocking {
-   val deadline=System.currentTimeMillis()+10_000
-   while(!m.state.value.ready&&System.currentTimeMillis()<deadline){
-    org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();Thread.sleep(20)
-   }
-  }
+  awaitCondition(10_000, "the model finishing its restore") { m.state.value.ready }
   Repository::class.java.getDeclaredField("owner").apply{isAccessible=true}.set(repo,"synthetic-session-${UUID.randomUUID()}")
   if(raw.isNotBlank())runBlocking{val d=WorkPaths.all[path];val p=JSONObject(javaClass.getResource("/"+d.asset)!!.readText());repo.draft("${d.storagePrefix}:${p.s("version")}",raw)}
   compose.setContent{QEnglishTheme(arabic=ar,dark=false){Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)){WorkSession(m,AppState(ready=true,arabic=ar,signedIn=true),{})}}}
-  compose.waitUntil(15000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();compose.onAllNodesWithText(if(ar)"اقرأ السجل المبدئي" else "Read the starting record").fetchSemanticsNodes().isNotEmpty()||compose.onAllNodesWithTag("path-draft").fetchSemanticsNodes().isNotEmpty()||compose.onAllNodesWithText("Finish").fetchSemanticsNodes().isNotEmpty()}
+  compose.awaitCondition(15000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();compose.onAllNodesWithText(if(ar)"اقرأ السجل المبدئي" else "Read the starting record").fetchSemanticsNodes().isNotEmpty()||compose.onAllNodesWithTag("path-draft").fetchSemanticsNodes().isNotEmpty()||compose.onAllNodesWithText("Finish").fetchSemanticsNodes().isNotEmpty()}
  }
  private fun shot(name:String){val f=File("build/session15/$name.png");f.parentFile!!.mkdirs();val v=compose.activity.window.decorView;val b=android.graphics.Bitmap.createBitmap(v.width,v.height,android.graphics.Bitmap.Config.ARGB_8888);compose.runOnIdle{v.draw(android.graphics.Canvas(b))};f.outputStream().use{b.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it)}}
  @Test fun connectedSequenceKeepsActualWritingAndNoCloudControls(){
@@ -53,11 +48,11 @@ class WorkSessionUiTest {
   compose.onNodeWithText("Check supplied choices").performScrollTo().performClick();compose.onNodeWithText("Continue to your writing").performScrollTo().performClick()
   compose.onNodeWithText("Compare model after first snapshot").performScrollTo().assertIsNotEnabled()
   compose.onNodeWithTag("path-draft").performScrollTo().performTextReplacement(c.s("model"));compose.onNodeWithText("Keep first snapshot").performScrollTo().performClick()
-  compose.waitUntil(10000){runBlocking{runCatching{JSONObject(repo.draft(storage)).a("steps").getJSONObject(0).a("snapshots").length()==1}.getOrDefault(false)}}
+  compose.awaitCondition(10000){runBlocking{runCatching{JSONObject(repo.draft(storage)).a("steps").getJSONObject(0).a("snapshots").length()==1}.getOrDefault(false)}}
   compose.onNodeWithTag("path-draft").performScrollTo().performTextReplacement(c.s("model")+" Updated.")
   compose.onNodeWithTag("path-reflection").performScrollTo().performTextInput("I corrected the scope and next action.")
   compose.onNodeWithText("Keep revised snapshot").performScrollTo().performClick()
-  compose.waitUntil(10000){runBlocking{runCatching{JSONObject(repo.draft(storage)).a("steps").getJSONObject(0).a("snapshots").length()==2}.getOrDefault(false)}}
+  compose.awaitCondition(10000){runBlocking{runCatching{JSONObject(repo.draft(storage)).a("steps").getJSONObject(0).a("snapshots").length()==2}.getOrDefault(false)}}
   compose.onNodeWithText("See your session record").performScrollTo().performClick();compose.onNodeWithText("What you actually kept").assertExists();shot("session-record-en")
   compose.onAllNodesWithText(c.s("model"),substring=false).assertCountEquals(1)
   compose.onNodeWithText("Save online").assertDoesNotExist();compose.onNodeWithText("Finish this session").performScrollTo().assertIsEnabled()

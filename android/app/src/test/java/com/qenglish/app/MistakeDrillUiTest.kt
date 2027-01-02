@@ -98,7 +98,7 @@ class MistakeDrillUiTest {
         WelcomePrefs.finish(context)
         val m = AppModel(r)
         compose.setContent { QEnglish(m) }
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             m.state.value.ready && !m.state.value.busy
         }
@@ -111,22 +111,22 @@ class MistakeDrillUiTest {
         AppModel::class.java.getDeclaredField("mutable").apply { isAccessible = true }
             .get(m).let { (it as kotlinx.coroutines.flow.MutableStateFlow<AppState>).value = it.value.copy(signedIn = true) }
         throughLaunchHold(compose)
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("today-decision").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(10) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     private fun openDrill() {
         openMoreForToday(compose)
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("mistakes-line").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag("mistakes-open").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("drill-progress").fetchSemanticsNodes().isNotEmpty()
         }
@@ -134,7 +134,7 @@ class MistakeDrillUiTest {
 
     @Test fun theTodayCardNamesHisOwnMistakes() {
         mount(false)
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("mistakes-line").fetchSemanticsNodes().isNotEmpty()
         }
@@ -189,7 +189,7 @@ class MistakeDrillUiTest {
             // Fifteen seconds, not five: the write is a coroutine plus a Room round trip, and a
             // loaded CI box has taken longer than five to land it. The bound is there to fail the
             // test eventually, not to time the runner.
-            compose.waitUntil(15_000) {
+            compose.awaitCondition(15_000) {
                 stored = runBlocking { MistakeBook.load(repo) }
                 stored.any { it.original == "I use sampling plan" && it.times == 4 }
             }

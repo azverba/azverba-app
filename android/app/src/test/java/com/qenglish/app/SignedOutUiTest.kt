@@ -68,16 +68,16 @@ class SignedOutUiTest {
         WelcomePrefs.finish(context)
         val m = AppModel(r)
         compose.setContent { QEnglish(m) }
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             m.state.value.ready && !m.state.value.busy
         }
         throughLaunchHold(compose)
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("today-decision").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(10) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     @Test fun theAppOpensWithNoAccountAndPracticeWorks() {
@@ -93,13 +93,13 @@ class SignedOutUiTest {
         compose.waitForIdle()
         compose.onNodeWithText("Mock interview").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("mock-role-iqc").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag("mock-role-iqc").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("mock-answer").fetchSemanticsNodes().isNotEmpty()
         }
@@ -112,7 +112,7 @@ class SignedOutUiTest {
         // The only sign-in entry is inside Settings, and it does not block anything.
         compose.onNodeWithContentDescription("Account and settings").performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("settings-sign-in").fetchSemanticsNodes().isNotEmpty()
         }
@@ -127,7 +127,7 @@ class SignedOutUiTest {
         compose.waitForIdle()
         compose.onNodeWithContentDescription("حسابك والإعدادات").performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("settings-sign-in").fetchSemanticsNodes().isNotEmpty()
         }

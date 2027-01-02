@@ -98,11 +98,7 @@ class LessonWritingUiTest {
         set("wire", wire)
         set("auth", wire)
         val m = AppModel(repo)
-        val deadline = System.currentTimeMillis() + 15_000
-        while (System.currentTimeMillis() < deadline && !m.state.value.ready) {
-            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-            Thread.sleep(20)
-        }
+        awaitCondition(15_000, "the model finishing its restore") { m.state.value.ready }
         assertTrue("the model never finished restoring", m.state.value.ready)
         // restore() ran on the model's own coroutine and left the learner signed out under the
         // local profile, overwriting any owner/session set before it. The writing gate is a
@@ -135,7 +131,7 @@ class LessonWritingUiTest {
                 }
             }
         }
-        compose.waitUntil(15_000) {
+        compose.awaitCondition(15_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("transfer-field").fetchSemanticsNodes().isNotEmpty() &&
                 compose.onAllNodesWithText("Complete lesson").fetchSemanticsNodes().isNotEmpty()
@@ -169,7 +165,7 @@ class LessonWritingUiTest {
             compose.onNodeWithTag("transfer-submit").assertIsEnabled()
             compose.onNodeWithTag("transfer-submit").performScrollTo().performClick()
 
-            compose.waitUntil(15_000) {
+            compose.awaitCondition(15_000) {
                 org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
                 compose.onAllNodesWithTag("transfer-verdict").fetchSemanticsNodes().isNotEmpty()
             }
@@ -211,7 +207,7 @@ class LessonWritingUiTest {
             compose.waitForIdle()
             compose.onNodeWithTag("transfer-submit").assertIsEnabled()
             compose.onNodeWithTag("transfer-submit").performScrollTo().performClick()
-            compose.waitUntil(15_000) {
+            compose.awaitCondition(15_000) {
                 org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
                 compose.onAllNodesWithText("You did the task", substring = true)
                     .fetchSemanticsNodes().isNotEmpty()
@@ -231,7 +227,7 @@ class LessonWritingUiTest {
             compose.waitForIdle()
             compose.onNodeWithTag("transfer-submit").assertIsEnabled()
             compose.onNodeWithTag("transfer-submit").performScrollTo().performClick()
-            compose.waitUntil(15_000) {
+            compose.awaitCondition(15_000) {
                 org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
                 compose.onAllNodesWithTag("transfer-model-show").fetchSemanticsNodes().isNotEmpty()
             }
@@ -250,7 +246,7 @@ class LessonWritingUiTest {
             compose.waitForIdle()
             compose.onNodeWithTag("transfer-model-confirm").assertIsEnabled()
             compose.onNodeWithTag("transfer-model-confirm").performScrollTo().performClick()
-            compose.waitUntil(15_000) {
+            compose.awaitCondition(15_000) {
                 org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
                 compose.onAllNodesWithTag("transfer-needs-review").fetchSemanticsNodes().isNotEmpty()
             }
@@ -283,14 +279,14 @@ class LessonWritingUiTest {
                 m.repo.draft("lesson-transfer:$id", "Draft saved before leaving.")
             }
             show(m, id)
-            compose.waitUntil(15_000) {
+            compose.awaitCondition(15_000) {
                 org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
                 compose.onAllNodesWithText("Draft saved before leaving.", substring = true)
                     .fetchSemanticsNodes().isNotEmpty()
             }
             compose.onNodeWithTag("transfer-submit").assertIsEnabled()
             compose.onNodeWithTag("transfer-submit").performScrollTo().performClick()
-            compose.waitUntil(15_000) {
+            compose.awaitCondition(15_000) {
                 org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
                 compose.onAllNodesWithTag("transfer-needs-review").fetchSemanticsNodes().isNotEmpty()
             }

@@ -51,11 +51,7 @@ class LessonNeverBlankTest {
         set("owner", "synthetic-never-blank")
         set("session", obj("access_token" to "not-a-live-token", "expires_local" to (System.currentTimeMillis() + 3_600_000)))
         val m = AppModel(repo)
-        val deadline = System.currentTimeMillis() + 15_000
-        while (System.currentTimeMillis() < deadline && !m.state.value.ready) {
-            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-            Thread.sleep(20)
-        }
+        awaitCondition(15_000, "the model finishing its restore") { m.state.value.ready }
         return m
     }
 
@@ -76,7 +72,7 @@ class LessonNeverBlankTest {
         // draw, and the screen still has to say something rather than leave the learner on a blank
         // page wondering whether the tap worked.
         show(m, "00000000-0000-4000-8000-000000000000")
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithText("This lesson could not be opened. Check the connection and try again.")
                 .fetchSemanticsNodes().isNotEmpty()
@@ -91,7 +87,7 @@ class LessonNeverBlankTest {
         val lesson = bundle.a("catalog").objects().first()
         show(m, lesson.s("id"))
         // The copy that ships inside the app is enough: no server, and the lesson is on the screen.
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithText(lesson.s("title")).fetchSemanticsNodes().isNotEmpty()
         }

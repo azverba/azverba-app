@@ -52,7 +52,7 @@ class LaunchHoldTest {
         // zero, so the clock is released here and the app is waited for. What this asserts is the
         // order: the launch frame is up first, then the app enters once, with no second hold.
         compose.mainClock.autoAdvance = true
-        compose.waitUntil(30_000) {
+        compose.awaitCondition(30_000) {
             idleMain()
             enteredApp()
         }
@@ -63,12 +63,12 @@ class LaunchHoldTest {
     @Test
     fun rotationContinuesButNeverReplaysTheHold() {
         // Auto-advancing clock: the 2s of frames elapse while we wait for the app to enter.
-        compose.waitUntil(30_000) {
+        compose.awaitCondition(30_000) {
             idleMain()
             enteredApp()
         }
         compose.activityRule.scenario.recreate()
-        compose.waitUntil(30_000) {
+        compose.awaitCondition(30_000) {
             idleMain()
             enteredApp()
         }

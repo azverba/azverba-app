@@ -67,16 +67,16 @@ class MyWordsUiTest {
         WelcomePrefs.finish(context)
         val m = AppModel(r)
         compose.setContent { QEnglish(m) }
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             m.state.value.ready && !m.state.value.busy
         }
         throughLaunchHold(compose)
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("today-decision").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(10) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     private fun openPractice(ar: Boolean = false) {
@@ -84,17 +84,17 @@ class MyWordsUiTest {
         compose.onNodeWithText(if (ar) "تدرّب" else "Practice").performClick()
         compose.waitForIdle()
         val label = if (ar) "كلماتي من شغلي" else "My own words"
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithText(label).performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("mywords-privacy").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(6) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     @Test fun thePrivacyLineIsOnTheScreenAndThePhoneReadsHisLine() {
@@ -108,7 +108,7 @@ class MyWordsUiTest {
         compose.waitForIdle()
         compose.onNodeWithTag("mywords-check").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("mywords-phone").fetchSemanticsNodes().isNotEmpty()
         }

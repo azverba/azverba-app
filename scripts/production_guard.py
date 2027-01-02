@@ -12,7 +12,15 @@ This is a guard, not a proof. It catches the ways a check is weakened today:
     pytest.ini, setup.cfg or tox.ini,
   * gradle ignoreFailures; a gradle test task narrowed with --tests, unless it is the one reviewed
     narrowing named in ALLOWED_GRADLE_NARROWING; and a gradle test task skipped with -x,
-  * @Ignore or @Disabled in Android test sources.
+  * @Ignore or @Disabled in Android test sources,
+  * a fixed Thread.sleep in Android test sources outside WaitHarness.kt, the one waiting
+    harness: a test waits for the condition it asserts on, it does not guess a duration,
+  * a Handler built in app sources without the main looper, and an imperative dialog
+    (AlertDialog.Builder, Dialog, TimePickerDialog, DatePickerDialog, ProgressDialog) built
+    in app sources outside the reviewed list below: both belong on the main dispatcher, and a
+    source scan cannot see which dispatcher a new call site runs on, so a new one is a finding
+    for review rather than a silent pass. Compose AlertDialog is a composable and is not
+    flagged; it can only be composed on the main thread.
 
 Known gaps, deliberately not closed here:
 
@@ -87,6 +95,22 @@ ALLOWED_GRADLE_NARROWING = {("testReleaseUnitTest", "com.qenglish.app.ApiBaseVar
 # calls, which selects work rather than hiding it, and it is not on the production path.
 E2E_MARKER_SCRIPT = "backend/tests/e2e/run_live.sh"
 
+# The one file allowed to sleep: the waiting harness polls a condition there, once, instead of
+# every test guessing its own duration. Anywhere else a fixed sleep is a finding.
+WAIT_HARNESS = "android/app/src/test/java/com/qenglish/app/WaitHarness.kt"
+FIXED_SLEEP = "Thread." + "sleep"
+
+# Imperative dialog constructions reviewed as running on the main thread: the reminder time
+# picker is built inside a Compose onClick, which runs on main. A new construction anywhere
+# else is flagged until it is reviewed and named here with its reason.
+REVIEWED_DIALOGS = {
+    ("android/app/src/main/java/com/qenglish/app/Reminders.kt", "TimePickerDialog"),
+}
+HANDLER_CONSTRUCTION = re.compile(r"\bHandler\s*\(")
+DIALOG_CONSTRUCTION = re.compile(
+    r"\b(AlertDialog\.Builder|TimePickerDialog|DatePickerDialog|ProgressDialog|Dialog)\s*\("
+)
+
 
 def read(path: pathlib.Path) -> list[str]:
     try:
@@ -136,6 +160,48 @@ def scan_addopts(path: pathlib.Path, findings: list[str]) -> None:
             findings.append(f"{path}:{number}: addopts excludes tests")
 
 
+def scan_android_sources(findings: list[str]) -> None:
+    """The harness and main-dispatcher rules over the Android sources."""
+    for pattern in ("**/src/test/**/*.kt", "**/src/androidTest/**/*.kt"):
+        for path in sorted((ROOT / "android").glob(pattern)):
+            if path.as_posix().endswith(WAIT_HARNESS):
+                continue
+            for number, line in enumerate(read(path), start=1):
+                if line.strip().startswith("//"):
+                    continue
+                if FIXED_SLEEP in line:
+                    findings.append(
+                        f"{path}:{number}: a fixed sleep outside the waiting harness; "
+                        "wait for the condition instead (WaitHarness.kt)"
+                    )
+    for path in sorted((ROOT / "android").glob("**/src/main/**/*.kt")):
+        lines = read(path)
+        # Dialog( is the Compose composable when the file imports it from Compose, and the
+        # imperative android.app.Dialog otherwise. Only the imperative one can be built off
+        # the main thread, so only it is flagged.
+        compose_dialog = any(
+            "androidx.compose.ui.window.Dialog" in line for line in lines
+        )
+        for number, line in enumerate(lines, start=1):
+            if line.strip().startswith("//"):
+                continue
+            if HANDLER_CONSTRUCTION.search(line) and "getMainLooper" not in line:
+                findings.append(
+                    f"{path}:{number}: a Handler built without the main looper; "
+                    "main-thread work belongs on the main dispatcher"
+                )
+            for match in DIALOG_CONSTRUCTION.finditer(line):
+                if match.group(1) == "Dialog" and compose_dialog:
+                    continue
+                if not any(path.as_posix().endswith(reviewed) and match.group(1) == kind
+                           for reviewed, kind in REVIEWED_DIALOGS):
+                    findings.append(
+                        f"{path}:{number}: an imperative {match.group(1)} built outside the "
+                        "reviewed list; a dialog belongs on the main dispatcher, so a new "
+                        "construction is reviewed and named in production_guard.py first"
+                    )
+
+
 def collect() -> list[str]:
     """Return every finding in the tree, for callers that run this in process."""
     findings: list[str] = []
@@ -173,6 +239,8 @@ def collect() -> list[str]:
                 stripped = line.strip()
                 if stripped.startswith("@Ignore") or stripped.startswith("@Disabled"):
                     findings.append(f"{path}:{number}: a test is disabled")
+
+    scan_android_sources(findings)
 
     return findings
 

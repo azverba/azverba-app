@@ -137,11 +137,7 @@ class StructureUiTest {
      * refuse to draw account content for a learner they cannot see.
      */
     private fun settle() {
-        val deadline = System.currentTimeMillis() + 15_000
-        while (System.currentTimeMillis() < deadline && !model.state.value.ready) {
-            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-            Thread.sleep(20)
-        }
+        awaitCondition(15_000, "the model finishing its restore") { model.state.value.ready }
     }
 
     private fun show(route: String, ar: Boolean = false) {
@@ -173,19 +169,16 @@ class StructureUiTest {
     }
 
     private fun idle() {
-        compose.waitUntil(60_000) {
+        compose.awaitCondition(60_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             !model.state.value.busy
         }
-        repeat(10) {
-            Thread.sleep(40)
-            compose.waitForIdle()
-        }
+        compose.settle()
     }
 
     private fun awaitText(text: String) {
         try {
-            compose.waitUntil(60_000) {
+            compose.awaitCondition(60_000) {
                 org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
                 compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
             }
@@ -277,7 +270,7 @@ class StructureUiTest {
             .onNodeWithText("Your report / email")
             .performTextReplacement("hello ncjvkhvkvbk")
         compose.onNodeWithText("Review my writing").performClick()
-        compose.waitUntil(60_000) {
+        compose.awaitCondition(60_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose
                 .onAllNodesWithText("No scores for such a short text")
@@ -310,7 +303,7 @@ class StructureUiTest {
                 "We found 12 scratch in lot 7782 during inspection today."
             )
         compose.onNodeWithText("Review my writing").performClick()
-        compose.waitUntil(60_000) {
+        compose.awaitCondition(60_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose
                 .onAllNodesWithText("AI review indicators")
@@ -336,7 +329,7 @@ class StructureUiTest {
         val submitted = "We found 12 scratch in lot 7782 during inspection today."
         compose.onNodeWithText("Your report / email").performTextReplacement(submitted)
         compose.onNodeWithText("Review my writing").performClick()
-        compose.waitUntil(60_000) {
+        compose.awaitCondition(60_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithText("Corrected text").fetchSemanticsNodes().isNotEmpty()
         }

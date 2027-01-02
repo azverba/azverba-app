@@ -129,24 +129,13 @@ class SessionExpiryTest {
     @Test
     fun theAppSaysItOnceInsteadOfRepeatingTheServerSentence() {
         expiredSession()
-        val deadline = System.currentTimeMillis() + 15_000
-        while (System.currentTimeMillis() < deadline && !model.state.value.ready) {
-            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-            Thread.sleep(20)
-        }
+        awaitCondition(15_000, "the model finishing its restore") { model.state.value.ready }
         expiredSession()
         cacheRow("synthetic-revoked", "/me/profile", "{\"display_name\":\"kept\"}")
 
         model.launch { repo.get("/me/profile") }
-        val done = System.currentTimeMillis() + 15_000
-        while (System.currentTimeMillis() < done && model.state.value.busy) {
-            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-            Thread.sleep(20)
-        }
-        repeat(20) {
-            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-            Thread.sleep(10)
-        }
+        awaitCondition(15_000, "the refresh finishing") { !model.state.value.busy }
+        observeFor(200)
 
         val state = model.state.value
         assertEquals("no raw server sentence on screen", "", state.error)

@@ -32,8 +32,7 @@ class FailureAnalysisUiTest {
   // Opening the model restores the session on its own coroutine, which resets the owner to this
   // device's local profile id. The owner and the seeded record are set only after that has landed;
   // otherwise the screen reads another owner's records and saves a fresh state over nothing.
-  runBlocking{val deadline=System.currentTimeMillis()+10_000
-   while(!model.state.value.ready&&System.currentTimeMillis()<deadline){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();Thread.sleep(20)}}
+  awaitCondition(10_000, "the model finishing its restore") { model.state.value.ready }
   Repository::class.java.getDeclaredField("owner").apply{isAccessible=true}.set(repo,owner)
   if(raw.isNotBlank())runBlocking{repo.draft(storage,raw)}
   compose.setContent{QEnglishTheme(arabic=ar,dark=false){Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp)){FailureAnalysis(model,AppState(ready=true,arabic=ar))}}}
@@ -57,12 +56,10 @@ class FailureAnalysisUiTest {
   // has to let the composition and the main looper run between reads. Waiting on a fixed deadline
   // without idling them reported a Compose timeout instead of the state it actually found.
   var snapshotCount=-1
-  val savedDeadline=System.currentTimeMillis()+30_000
-  while(System.currentTimeMillis()<savedDeadline){
-   org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();compose.waitForIdle()
+  conditionWithin(30_000){
+   compose.waitForIdle()
    snapshotCount=runCatching{JSONObject(runBlocking{repo.draft(storage)}).a("cases").getJSONObject(0).a("snapshots").length()}.getOrDefault(-1)
-   if(snapshotCount==2)break
-   Thread.sleep(20)
+   snapshotCount==2
   }
   Assert.assertEquals("the revised local snapshot was never saved: expected 2 snapshots in $storage, found $snapshotCount",2L,snapshotCount.toLong())
   val saved=JSONObject(runBlocking{repo.draft(storage)}).a("cases").getJSONObject(0).a("snapshots")

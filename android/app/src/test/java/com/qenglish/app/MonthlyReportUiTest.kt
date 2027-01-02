@@ -67,46 +67,46 @@ class MonthlyReportUiTest {
         WelcomePrefs.finish(context)
         val m = AppModel(r)
         compose.setContent { QEnglish(m) }
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             m.state.value.ready && !m.state.value.busy
         }
         throughLaunchHold(compose)
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("today-decision").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(10) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     private fun openReport() {
         openMoreForToday(compose)
         compose.onNodeWithText("Report").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("month-progress").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(6) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     private fun openMonth(id: String) {
         openMoreForToday(compose)
         compose.onNodeWithTag("month-open-$id").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("month-title").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(6) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     private fun waitVerdict() {
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("month-verdict").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(4) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     @Test fun theSectionOpensFromTodayAndListsTheMonths() {

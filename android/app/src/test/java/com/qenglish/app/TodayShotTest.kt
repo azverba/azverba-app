@@ -86,7 +86,7 @@ class TodayShotTest {
         WelcomePrefs.finish(context)
         val m = AppModel(r)
         compose.setContent { QEnglish(m) }
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             m.state.value.ready && !m.state.value.busy
         }
@@ -98,11 +98,11 @@ class TodayShotTest {
         AppModel::class.java.getDeclaredField("mutable").apply { isAccessible = true }
             .get(m).let { (it as kotlinx.coroutines.flow.MutableStateFlow<AppState>).value = it.value.copy(signedIn = true) }
         throughLaunchHold(compose)
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("today-decision").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(10) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
     }
 
     @Test fun todayEnglish() {
@@ -159,7 +159,7 @@ class TodayShotTest {
         )
         // The answer comes back on the main looper, which the compose rule pumps; waiting on the
         // node needs no manual idle loop.
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             compose.onAllNodesWithTag("ai-fix").fetchSemanticsNodes().isNotEmpty() ||
                 compose.onAllNodesWithTag("ai-failed").fetchSemanticsNodes().isNotEmpty()
         }

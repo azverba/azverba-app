@@ -62,7 +62,7 @@ class ProductVisual042Test(private val screen:String,private val ar:Boolean){
         set("wire",wire);set("auth",wire);set("owner","synthetic-visual-learner")
         set("session",JSONObject().put("access_token","synthetic-not-a-live-token").put("expires_local",System.currentTimeMillis()+3_600_000))
         val model=AppModel(repo)
-        compose.waitUntil(5000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();model.state.value.ready}
+        compose.awaitCondition(5000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();model.state.value.ready}
         // Opening the model restores the session on its own coroutine and leaves the learner signed
         // out; sign in on the repo the model already holds, so the screens fetch the panels this
         // test expects instead of correctly doing nothing for a signed-out learner.
@@ -72,7 +72,7 @@ class ProductVisual042Test(private val screen:String,private val ar:Boolean){
         // The restore coroutine can land after the line above and put the learner back to signed
         // out; let it finish, then write the sign-in again, so the screen does not open for a
         // learner it cannot see and fetch nothing at all.
-        repeat(10){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();Thread.sleep(30)}
+        observeFor(300)
         set("signedIn",true)
         compose.setContent {
             val base by model.state.collectAsState()
@@ -93,7 +93,7 @@ class ProductVisual042Test(private val screen:String,private val ar:Boolean){
         compose.waitForIdle()
         // Drain Android Main as well as Compose's clock. Room/Retrofit callbacks
         // otherwise stay queued in Robolectric even after local IO has finished.
-        try { compose.waitUntil(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();!model.state.value.busy} }
+        try { compose.awaitCondition(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();!model.state.value.busy} }
         catch(e:Exception) {
             println("VISUAL_TIMEOUT screen=$screen ar=$ar state=${model.state.value} calls=$calls")
             Thread.getAllStackTraces().filter { (t,_) -> listOf("OkHttp","arch_disk","DefaultDispatcher","main","SDK","robolectric").any {t.name.contains(it,true)} }.forEach{(t,stack)->println("THREAD ${t.name}: "+stack.take(18).joinToString(" | "))}
@@ -101,7 +101,7 @@ class ProductVisual042Test(private val screen:String,private val ar:Boolean){
             throw e
         }
         // Room and independent child loads finish outside Compose's idling clock.
-        repeat(10){Thread.sleep(40);compose.waitForIdle()}
+        compose.settle()
         screenshot()
         // A 503 from the free server is the "waking up" case, not an error: the app shows its
         // waking banner and keeps the screen usable. Asserting an error state here asserted a
@@ -144,7 +144,7 @@ class ProductVisual042Test(private val screen:String,private val ar:Boolean){
         expected.forEach{Assert.assertTrue("Independent panel load was dropped: $it; $calls",calls.contains(it))}
         if(screen=="assessment") {
             compose.onNodeWithText(if(ar)"ابدأ / كمّل التقييم" else "Start / resume diagnostic").performScrollTo().performClick()
-            compose.waitUntil(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();!model.state.value.busy}
+            compose.awaitCondition(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();!model.state.value.busy}
             compose.waitForIdle();screenshot("-question")
             val aid=fixtures.getJSONObject("post").getJSONObject("/assessments").getJSONObject("body").getString("id")
             val prompt=fixtures.getJSONObject("get").getJSONObject("/assessments/$aid/next").getJSONObject("body").getJSONObject("item").getJSONObject("prompt")
@@ -169,7 +169,7 @@ class ProductVisual042Test(private val screen:String,private val ar:Boolean){
             compose.onAllNodesWithText(template.getString("title"))[0].performScrollTo().performClick();screenshot("-template")
             val h=fixtures.getJSONObject("get").getJSONObject("/writing/submissions").getJSONArray("body").getJSONObject(0)
             compose.onNodeWithText(h.getString("doc_type").human()+" · "+h.getString("created_at").take(10)).performScrollTo().performClick()
-            compose.waitUntil(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();!model.state.value.busy}
+            compose.awaitCondition(10_000){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();!model.state.value.busy}
             compose.onNodeWithText(if(ar) "النص المصحح" else "Corrected text").performScrollTo();screenshot("-feedback")
         }
         if(screen=="welcome0"){

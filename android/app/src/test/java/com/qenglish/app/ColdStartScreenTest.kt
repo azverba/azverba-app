@@ -97,13 +97,7 @@ class ColdStartScreenTest {
         // to settle first and only then are the owner, the session and the flag put in place -
         // before the screen composes, not after, or the screen reads the local owner's empty cache
         // and honestly says the decision is on hold.
-        runBlocking {
-            val deadline = System.currentTimeMillis() + 10_000
-            while (!m.state.value.ready && System.currentTimeMillis() < deadline) {
-                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-                Thread.sleep(20)
-            }
-        }
+        awaitCondition(10_000, "the model finishing its restore") { m.state.value.ready }
         set("owner", "synthetic-cold-start-learner")
         set("session", JSONObject().put("access_token", "synthetic-not-a-live-token").put("expires_local", System.currentTimeMillis() + 3_600_000))
         set("signedIn", true)
@@ -117,16 +111,16 @@ class ColdStartScreenTest {
                 }
             }
         }
-        compose.waitUntil(40_000) {
+        compose.awaitCondition(40_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             m.state.value.ready && !m.state.value.busy
         }
         // The owner was already restored to the learner above, before the screen composed.
-        compose.waitUntil(40_000) {
+        compose.awaitCondition(40_000) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag("today-decision").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(10) { Thread.sleep(60); compose.waitForIdle() }
+        compose.settle()
 
         assertTrue("the red banner must stay away: ${m.state.value.error}", m.state.value.error.isEmpty())
         val decision = compose.onNodeWithTag("today-decision")

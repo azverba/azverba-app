@@ -120,7 +120,7 @@ class OfflineWakeFallbackTest {
             val landed = awaitFresh(fresh)
             assertTrue("the fresh copy must replace the saved one", landed.contains("Fresh plan"))
             assertTrue("the retry must survive the whole boot, reached ${now}ms", now >= 30_000)
-            repeat(5) { pump(); Thread.sleep(10) }
+            observeFor(50)
             assertEquals("the waking note is cleared when the fresh copy lands", "", notes.last())
             println("DEBUG cold boot now=${now}ms requests=${server.requestCount} notes=$notes")
         } finally {
@@ -148,7 +148,7 @@ class OfflineWakeFallbackTest {
 
             withTimeout(5_000) { while (now < 40_000) { pump(); delay(5) } }
             delay(200)
-            repeat(5) { pump(); Thread.sleep(10) }
+            observeFor(50)
             assertFalse("nothing may replace the saved copy", fresh.isCompleted)
             assertTrue("the loop must stop at the budget, reached ${now}ms", now >= 40_000)
             assertEquals("the waking note is cleared when the app gives up", "", notes.last())
@@ -198,7 +198,7 @@ class OfflineWakeFallbackTest {
                 assertTrue("$path must paint its saved copy", painted.second)
                 assertTrue("$path painted the saved copy", painted.first.contains("Saved $path"))
                 assertTrue("$path must refresh behind the screen", awaitFresh(fresh).contains("Fresh $path"))
-                repeat(3) { pump(); Thread.sleep(10) }
+                observeFor(30)
             }
         } finally {
             server.shutdown()

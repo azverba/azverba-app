@@ -108,32 +108,29 @@ class SignInScreenTest {
         val m = AppModel(r)
         model = m
         compose.setContent { QEnglish(m) }
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             idle()
             m.state.value.ready && !m.state.value.busy
         }
         throughLaunchHold(compose)
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             idle()
             compose.onAllNodesWithTag("today-decision").fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(10) {
-            Thread.sleep(60)
-            compose.waitForIdle()
-        }
+        compose.settle()
     }
 
     private fun openSignIn() {
         openMoreForToday(compose)
         compose.onNodeWithContentDescription("Account and settings").performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             idle()
             compose.onAllNodesWithTag("settings-sign-in").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag("settings-sign-in").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.waitUntil(20_000) {
+        compose.awaitCondition(20_000) {
             idle()
             compose.onAllNodesWithTag("login-portrait").fetchSemanticsNodes().isNotEmpty()
         }
@@ -171,7 +168,7 @@ class SignInScreenTest {
         model.login("learner@example.com", "a-password")
         compose.waitForIdle()
         try {
-            compose.waitUntil(20_000) {
+            compose.awaitCondition(20_000) {
                 idle()
                 repo.signedIn
             }
@@ -183,7 +180,7 @@ class SignInScreenTest {
             )
         }
         try {
-            compose.waitUntil(20_000) {
+            compose.awaitCondition(20_000) {
                 idle()
                 compose.onAllNodesWithTag("settings-sign-out").fetchSemanticsNodes().isNotEmpty()
             }

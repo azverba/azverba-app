@@ -48,16 +48,7 @@ class RefreshMidFlightTest {
 
     private fun idle() = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
 
-    private fun await(millis: Long, cond: () -> Boolean): Boolean {
-        val deadline = System.currentTimeMillis() + millis
-        while (System.currentTimeMillis() < deadline) {
-            idle()
-            if (cond()) return true
-            Thread.sleep(20)
-        }
-        idle()
-        return cond()
-    }
+    private fun await(millis: Long, cond: () -> Boolean): Boolean = conditionWithin(millis, cond)
 
     @Before fun start() {
         server.dispatcher =
@@ -149,10 +140,7 @@ class RefreshMidFlightTest {
         var failed = false
         var fresh: String? = null
         runBlocking { repo.cacheGetWaking("today", {}, { fresh = it }, { failed = true }) }
-        repeat(20) {
-            idle()
-            Thread.sleep(10)
-        }
+        observeFor(200)
         assertFalse("a signed-out tap must not report a failure", failed)
         assertNull(fresh)
         assertEquals("and must ask nobody", 0, paths.count { it == "/today" })

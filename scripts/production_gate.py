@@ -121,12 +121,53 @@ judged only the commit in front of it. The rule that closes that hole:
     reasons.
 
 If the API cannot be read, the gate fails. It never passes on an error.
+
+The test quarantine: a named flake may be advisory, never invisible.
+
+Four Android tests failed in one night on commits unrelated to them, each costing a full commit
+cycle, all from one family: fixed-time waits and races in shared lists. The harness half of the
+fix removes the fixed waits. This half is the pressure valve for the next flake, bounded so it
+cannot become a place failures go to be forgotten. The list is scripts/test-quarantine.json and
+every rule below is enforced here, in the gate, not remembered by whoever edits the file:
+
+  * at most QUARANTINE_CAP (5) entries. A sixth entry fails this gate whatever else is green.
+    Widening the cap is a new written proposal and a new vote, not an edit to a constant;
+  * every entry names the exact test ("Class > method"), an owner, the date it entered, an
+    expiry date at most QUARANTINE_MAX_DAYS after entry, and green_sha: a commit whose required
+    workflows all finished green on their first attempt. An entry missing any of these, with a
+    duplicate test, or with a field this gate does not know, fails closed;
+  * entry only after a green run on the same tree. When a commit changes the quarantine file,
+    each entry's green_sha must carry the same content as that commit, apart from the quarantine
+    file itself and the paths no workflow reads. So a test that has only ever failed cannot be
+    quarantined: it must first pass on the very content being judged, which is what makes it a
+    flake rather than a bug being hidden. Renewing an entry changes the file, so renewal needs
+    a fresh same-tree green and, by the team's rule, a new commit with two votes;
+  * expiry is fail closed. An expired entry fails this gate even when its test passes, so the
+    list cannot rot into decoration: it is renewed in a new commit or removed;
+  * a failure inside the list is visible in every run. The entries are printed on every gate
+    run, and when a quarantined test actually fails, the gate prints a ::warning:: line naming
+    the test, its owner and its expiry, and the verdict line counts it as advisory, never green;
+  * only an Android unit-test failure can be advisory, and only when every failing job in the
+    Android and acceptance workflows failed on quarantined tests and nothing else: every failed
+    test in the log is named and listed, the log's own failed count matches the names read, and
+    no infrastructure signature is present. A first failure blocks exactly as before, because a
+    test cannot enter the list until it has passed on the same tree; an unlisted failure, an
+    unreadable log, a cancelled or timed-out run, and every other check keep their old behaviour;
+  * nothing here re-runs anything. The rerun rule above is unchanged, and no assertion is
+    weakened: the quarantined test still runs, still fails loudly, and still blocks the moment
+    its entry expires.
+
+The residual, stated plainly: an entry can hide a real bug in that one test until its expiry.
+The cap, the owner, the same-tree green and the expiry are what bound that, which is why all
+four are enforced here rather than left to review alone.
 """
 
 from __future__ import annotations
 
+import datetime
 import json
 import os
+import pathlib
 import re
 import sys
 import time
@@ -163,6 +204,20 @@ BACKEND_PREFIX = "backend/"
 # GitHub's commit endpoint returns at most 300 changed files. At the cap the list may be cut short,
 # and a cut-short list could hide a backend file, so it is treated as unreadable rather than trusted.
 CHANGED_FILES_CAP = 300
+
+# The test quarantine (see the module docstring for the rules and their reasons). The list lives
+# beside this file so the gate reads the copy in the commit it is judging, never a path that
+# depends on where the process was started.
+QUARANTINE_PATH = pathlib.Path(__file__).resolve().parent / "test-quarantine.json"
+QUARANTINE_REPO_PATH = "scripts/test-quarantine.json"
+QUARANTINE_CAP = 5
+QUARANTINE_MAX_DAYS = 30
+# The workflows whose Android unit-test failures a quarantine entry can make advisory. The
+# acceptance workflow runs the same suite in its android-unit chunks, so excusing only the
+# Android workflow would leave the same flake red there. CI (backend/web) and the emulator gate
+# are not unit tests and are never excused.
+QUARANTINE_WORKFLOWS = {"Android", "acceptance"}
+QUARANTINE_FIELDS = {"test", "owner", "entered", "expires", "green_sha"}
 
 # The tree-identical ancestor rule: how far back the gate looks. A commit whose content repeats an
 # ancestor that went red is not a fresh green, so before the verdict line is printed the gate walks
@@ -273,19 +328,17 @@ def read_or_none(path: str):
     return payload if isinstance(payload, dict) else None
 
 
-def backend_touched() -> bool | None:
-    """Did this commit change anything under backend/? None when that cannot be told.
+def changed_files() -> list[str] | None:
+    """The files this commit changed against its parent, or None when that cannot be told.
 
-    The answer comes from the commit's own changed files against its parent, read from the GitHub
-    commit endpoint: for a merge commit that is the diff against main's previous head, which is
-    exactly what the merge brought into main. Nothing here is guessed from a commit message, a
-    branch name or a workflow name.
+    The answer comes from the GitHub commit endpoint: for a merge commit that is the diff against
+    main's previous head, which is exactly what the merge brought into main. Nothing here is
+    guessed from a commit message, a branch name or a workflow name.
 
-    None is the fail-closed answer, and the caller treats it as "the live AI check is required".
-    It comes back for a failed read, a payload without a usable file list, a commit with no parent
-    to compare against (a root commit tells us nothing about what it touched), and a list at the
-    API's 300-file cap, where the list may be cut short and a cut-short list could hide a backend
-    file.
+    None is the fail-closed answer. It comes back for a failed read, a payload without a usable
+    file list, a commit with no parent to compare against (a root commit tells us nothing about
+    what it touched), and a list at the API's 300-file cap, where the list may be cut short and a
+    cut-short list could hide the file that matters.
     """
     payload = read_or_none(f"/repos/{REPO}/commits/{SHA}")
     if payload is None:
@@ -298,15 +351,27 @@ def backend_touched() -> bool | None:
         return None
     if len(files) >= CHANGED_FILES_CAP:
         return None
+    names: list[str] = []
     for entry in files:
         if not isinstance(entry, dict):
             return None
         filename = entry.get("filename")
         if not isinstance(filename, str):
             return None
-        if filename.startswith(BACKEND_PREFIX):
-            return True
-    return False
+        names.append(filename)
+    return names
+
+
+def backend_touched() -> bool | None:
+    """Did this commit change anything under backend/? None when that cannot be told.
+
+    The caller treats None as "the live AI check is required": an unreadable answer never turns
+    a red into a green. The reading itself is changed_files(), shared with the quarantine rule.
+    """
+    files = changed_files()
+    if files is None:
+        return None
+    return any(name.startswith(BACKEND_PREFIX) for name in files)
 
 
 def trigger_deploy() -> str:
@@ -521,7 +586,7 @@ def red_required_runs(sha: str) -> list[dict]:
     return red
 
 
-def content_changed(base: str, head: str) -> bool | None:
+def content_changed(base: str, head: str, ignore_paths: frozenset = frozenset()) -> bool | None:
     """Did anything a required workflow reads change between two commits?
 
     False means the two commits carry the same content for every purpose the gate measures, which
@@ -542,6 +607,8 @@ def content_changed(base: str, head: str) -> bool | None:
         filename = entry.get("filename") if isinstance(entry, dict) else None
         if not isinstance(filename, str):
             return None
+        if filename in ignore_paths:
+            continue
         if is_build_path(filename):
             return True
     return False
@@ -569,7 +636,7 @@ INFRASTRUCTURE_SIGNATURES = (
 # exception line under it, pytest's "FAILED path::test", and a bare assertion error.
 # The line may carry a prefix: a downloaded job log puts an ISO timestamp on every line, and a
 # pattern anchored at the start of the line missed the real failure of 2 January 2027 entirely.
-GRADLE_FAILED_TEST = re.compile(r"([\w$.]+) > ([\w$.]+) FAILED\s*$", re.M)
+GRADLE_FAILED_TEST = re.compile(r"([\w$.]+) > (.+?) FAILED\s*$", re.M)
 GRADLE_TEST_SUMMARY = re.compile(r"(\d+) tests? completed, (\d+) failed")
 PYTEST_FAILED_TEST = re.compile(r"^FAILED (\S+)", re.M)
 EXCEPTION_NAME = re.compile(r"((?:[A-Za-z_][\w$]*\.)*[A-Z][\w$]*(?:Exception|Error))")
@@ -715,6 +782,195 @@ def repeat_of_a_red_ancestor() -> tuple[str, str]:
     return "", ""
 
 
+def load_quarantine(today: datetime.date | None = None) -> tuple[list[dict], list[str]]:
+    """The quarantine entries and every reason the list itself is not admissible.
+
+    Validation is total and fail closed: an unreadable file, a list over the cap, an entry
+    without an owner or an expiry, an expiry further out than QUARANTINE_MAX_DAYS, an entry
+    already expired, a duplicate test, or a field this gate does not know are all problems, and
+    a problem here fails the gate before anything is excused. The green_sha evidence is checked
+    separately in verify_quarantine_entries(), which needs the API.
+    """
+    today = today or datetime.date.today()
+    try:
+        payload = json.loads(QUARANTINE_PATH.read_text())
+    except Exception as error:  # noqa: BLE001 - an unreadable list is not an empty list
+        return [], [f"the quarantine list {QUARANTINE_REPO_PATH} could not be read ({error}); "
+                    "the gate fails closed rather than assume it is empty"]
+    if not isinstance(payload, dict) or set(payload) != {"entries"}:
+        return [], [f"the quarantine list {QUARANTINE_REPO_PATH} must be an object with exactly "
+                    "an 'entries' list"]
+    raw = payload["entries"]
+    if not isinstance(raw, list):
+        return [], [f"the quarantine list {QUARANTINE_REPO_PATH} entries is not a list"]
+    problems: list[str] = []
+    if len(raw) > QUARANTINE_CAP:
+        problems.append(
+            f"the quarantine list holds {len(raw)} entries, over the cap of {QUARANTINE_CAP}; "
+            "widening the cap takes a new written proposal and a new vote, not a longer list"
+        )
+    entries: list[dict] = []
+    seen: set[str] = set()
+    for index, entry in enumerate(raw):
+        where = f"quarantine entry {index + 1}"
+        if not isinstance(entry, dict) or set(entry) != QUARANTINE_FIELDS:
+            problems.append(f"{where} must carry exactly the fields {sorted(QUARANTINE_FIELDS)}")
+            continue
+        test, owner = entry["test"], entry["owner"]
+        if not isinstance(test, str) or not re.fullmatch(r"[\w$.]+ > .+", test):
+            problems.append(f"{where} does not name a test as 'Class > method' ({test!r})")
+            continue
+        where = f"quarantine entry for {test}"
+        if test in seen:
+            problems.append(f"{where} is listed twice")
+            continue
+        seen.add(test)
+        if not isinstance(owner, str) or not owner.strip():
+            problems.append(f"{where} has no owner; an entry nobody owns is a failure nobody fixes")
+            continue
+        try:
+            entered = datetime.date.fromisoformat(entry["entered"])
+            expires = datetime.date.fromisoformat(entry["expires"])
+        except (TypeError, ValueError):
+            problems.append(f"{where} has an unreadable entered/expires date "
+                            f"({entry['entered']!r} / {entry['expires']!r})")
+            continue
+        if entered > today:
+            problems.append(f"{where} entered on {entered}, which is in the future")
+            continue
+        if expires < entered or (expires - entered).days > QUARANTINE_MAX_DAYS:
+            problems.append(
+                f"{where} expires on {expires}, more than {QUARANTINE_MAX_DAYS} days after it "
+                f"entered on {entered}; a far-off expiry is decoration, not a bound"
+            )
+            continue
+        if expires < today:
+            problems.append(
+                f"{where} expired on {expires} (owner {owner}); expiry is fail closed, so this "
+                "gate blocks until the entry is renewed in a new commit with two votes or removed"
+            )
+            continue
+        green_sha = entry["green_sha"]
+        if not isinstance(green_sha, str) or not re.fullmatch(r"[0-9a-f]{40}", green_sha):
+            problems.append(f"{where} does not name a full green_sha commit ({green_sha!r})")
+            continue
+        entries.append({**entry, "entered_date": entered, "expires_date": expires})
+    return entries, problems
+
+
+def verify_quarantine_entries(entries: list[dict]) -> list[str]:
+    """Check each entry's green evidence: a green run, and on entry the same tree.
+
+    Every entry's green_sha must be a commit whose required workflows all finished green on
+    their first attempt. When this commit changes the quarantine file - an entry arriving or
+    being renewed - the green_sha must also carry the same content as this commit apart from
+    the quarantine file itself: entry only after a green run on the same tree, which is what
+    separates a flake from a bug being hidden. An unreadable answer fails closed.
+    """
+    if not entries:
+        return []
+    changed = changed_files()
+    if changed is None:
+        return ["this commit's changed files could not be read, so the gate cannot tell whether "
+                "a quarantine entry is newly admitted; it fails closed"]
+    admitting = QUARANTINE_REPO_PATH in changed
+    problems: list[str] = []
+    for entry in entries:
+        green_sha = entry["green_sha"]
+        runs = get_pages(f"/repos/{REPO}/actions/runs?head_sha={green_sha}",
+                         "workflow_runs", max_pages=1)
+        latest = latest_run_by_name([r for r in runs if r.get("head_sha") == green_sha])
+        for name in EXPECTED_WORKFLOWS:
+            run = latest.get(name)
+            if run is None or run.get("status") != "completed" \
+                    or run.get("conclusion") != "success" or run.get("run_attempt") != 1:
+                problems.append(
+                    f"quarantine entry for {entry['test']} names green_sha {green_sha[:8]}, but "
+                    f"workflow {name} there is not a completed first-attempt success; entry "
+                    "needs a green run, not a claim of one"
+                )
+                break
+        else:
+            if admitting:
+                same = content_changed(green_sha, SHA,
+                                       ignore_paths=frozenset({QUARANTINE_REPO_PATH}))
+                if same is not False:
+                    problems.append(
+                        f"quarantine entry for {entry['test']} is admitted by this commit, but "
+                        f"its green_sha {green_sha[:8]} does not carry the same content as this "
+                        "commit; entry is only after a green run on the same tree"
+                    )
+    return problems
+
+
+def failed_tests_in_log(log: str | None) -> list[str] | None:
+    """Every failed test a job log names, or None when the log cannot account for its failure.
+
+    None is the fail-closed answer: an unreadable log, a log whose own failed count exceeds the
+    names that could be read from it, a failure reported without names, or an infrastructure
+    signature alongside the tests. A quarantine excuse needs the whole failure named, so a
+    partial reading excuses nothing.
+    """
+    if not log:
+        return None
+    if any(marker in log for marker, _ in INFRASTRUCTURE_SIGNATURES):
+        return None
+    names = [f"{cls} > {method}" for cls, method in GRADLE_FAILED_TEST.findall(log)]
+    summaries = GRADLE_TEST_SUMMARY.findall(log)
+    if summaries and sum(int(failed) for _, failed in summaries) > len(names):
+        return None
+    if not names:
+        return None
+    return names
+
+
+def quarantine_match(entry: dict, failed_name: str) -> bool:
+    """Does this entry cover that failed test?
+
+    Exact, or the entry names the method and the log carries its parameterised form
+    ("method[today-false]"), so one entry covers the parameterisations of one test and no
+    other test in the class.
+    """
+    return failed_name == entry["test"] or failed_name.startswith(entry["test"] + "[")
+
+
+def quarantine_excuse(run: dict, entries: list[dict]) -> list[dict] | None:
+    """The entries covering a red workflow run, or None when it stays red.
+
+    Only the Android and acceptance workflows, only a plain failure conclusion, and only when
+    every failing job besides the workflow's own gate job failed on named tests that are all
+    in the list. Anything else - another workflow, a cancellation, a job whose log names no
+    test or an unlisted one - returns None and the run blocks exactly as before.
+    """
+    if not entries or run.get("name") not in QUARANTINE_WORKFLOWS:
+        return None
+    if run.get("conclusion") != "failure" or run.get("id") is None:
+        return None
+    jobs = get_pages(f"/repos/{REPO}/actions/runs/{run.get('id')}/jobs", "jobs", max_pages=1)
+    matched: dict[str, dict] = {}
+    failing = 0
+    for job in jobs:
+        if job.get("conclusion") not in ("failure", "timed_out", "cancelled"):
+            continue
+        if job.get("name") in EXPECTED_GATES:
+            continue  # the gate job fails because another job did; it names nothing itself
+        failing += 1
+        if job.get("conclusion") != "failure":
+            return None
+        log = fetch_text_or_none(f"/repos/{REPO}/actions/jobs/{job.get('id')}/logs")
+        names = failed_tests_in_log(log)
+        if not names:
+            return None
+        for name in names:
+            entry = next((e for e in entries if quarantine_match(e, name)), None)
+            if entry is None:
+                return None
+            matched[entry["test"]] = entry
+    if not failing or not matched:
+        return None
+    return list(matched.values())
+
+
 def run_local_checks() -> None:
     problems = workflow_gate_wiring.collect() + production_guard.collect()
     if problems:
@@ -728,6 +984,23 @@ def main() -> int:
     started = time.time()
     print(f"production gate: commit {SHA} in {REPO}")
     run_local_checks()
+
+    # The quarantine list is judged before anything is excused by it, and its entries are
+    # printed on every run: a quarantined failure is advisory, never invisible. An inadmissible
+    # list - over the cap, ownerless, expired, without its green evidence - fails here, before
+    # the wait, so a broken list cannot ride a green commit into production.
+    quarantine, quarantine_problems = load_quarantine()
+    print(f"quarantine: {len(quarantine)} of {QUARANTINE_CAP} entries")
+    for entry in quarantine:
+        print(
+            f"::warning::quarantine entry: {entry['test']} (owner {entry['owner']}, "
+            f"entered {entry['entered']}, expires {entry['expires']})"
+        )
+    quarantine_problems += verify_quarantine_entries(quarantine)
+    if quarantine_problems:
+        for problem in quarantine_problems:
+            print(f"::error::{problem}")
+        fail("the test quarantine list is not admissible; nothing is excused by it")
 
     while True:
         all_runs = runs_for_commit()
@@ -761,6 +1034,8 @@ def main() -> int:
 
     problems: list[str] = rerun_problems(all_runs)
     advisories: list[str] = []
+    advisory_checks = 0
+    excused_runs: dict[int, list[dict]] = {}
 
     for name in EXPECTED_WORKFLOWS:
         run = by_name[name]
@@ -769,16 +1044,37 @@ def main() -> int:
             f"attempt {run.get('run_attempt')} ({run.get('html_url')})"
         )
         if run.get("conclusion") != "success":
-            problems.append(f"workflow {name} concluded {run.get('conclusion')}")
+            excuse = quarantine_excuse(run, quarantine)
+            if excuse:
+                # Every failing job in this run failed only on listed tests. The failure stays
+                # loud - a warning naming each test and its expiry, and an advisory verdict -
+                # but it does not block. Anything the excuse could not account for returned
+                # None above and blocks exactly as before.
+                excused_runs[run.get("id")] = excuse
+                for entry in excuse:
+                    label = f"quarantined {entry['test']} (expires {entry['expires']})"
+                    print(
+                        f"::warning::workflow {name} failed only on {label}, owner "
+                        f"{entry['owner']}; advisory until {entry['expires']}, then fail closed"
+                    )
+                    if label not in advisories:
+                        advisories.append(label)
+            else:
+                problems.append(f"workflow {name} concluded {run.get('conclusion')}")
 
     checks = checks_for_commit()
     by_check_name = {check.get("name"): check for check in checks}
-    for name in EXPECTED_GATES:
+    for workflow_name, name in zip(EXPECTED_WORKFLOWS, EXPECTED_GATES):
         check = by_check_name.get(name)
         if check is None:
             problems.append(f"gate check {name} is missing from this commit")
         elif check.get("status") != "completed" or check.get("conclusion") != "success":
-            problems.append(f"gate check {name} is {check.get('status')}/{check.get('conclusion')}")
+            if by_name[workflow_name].get("id") in excused_runs:
+                print(f"gate check {name}: {check.get('conclusion')}, advisory because "
+                      f"workflow {workflow_name} failed only on quarantined tests")
+            else:
+                problems.append(
+                    f"gate check {name} is {check.get('status')}/{check.get('conclusion')}")
 
     runs_by_id = {run.get("id"): run for run in all_runs}
     for check in sorted(checks, key=lambda c: c.get("name") or ""):
@@ -794,6 +1090,11 @@ def main() -> int:
         if match:
             run_id = int(match.group(1))
         run = runs_by_id.get(run_id)
+        if run_id in excused_runs and conclusion == "failure":
+            print(f"check {name}: failure, advisory because workflow {run.get('name')} "
+                  "failed only on quarantined tests")
+            advisory_checks += 1
+            continue
         if name in ALLOWED_SKIPS and conclusion in ("skipped", "neutral") and run and run.get("conclusion") == "success":
             print(f"check {name}: {conclusion}, allowed by ALLOWED_SKIPS because {run.get('name')} finished green")
             continue
@@ -816,6 +1117,7 @@ def main() -> int:
                     f"under {BACKEND_PREFIX}"
                 )
                 advisories.append(name)
+                advisory_checks += 1
                 continue
             if touched is None:
                 print(
@@ -862,8 +1164,8 @@ def main() -> int:
     repeat = f" ({caveat})" if caveat else ""
     if advisories:
         print(
-            f"PRODUCTION GATE: PASSED{suffix} - {len(checks) - len(advisories)} checks green, "
-            f"{len(advisories)} advisory ({', '.join(advisories)}) on {SHA}{repeat}"
+            f"PRODUCTION GATE: PASSED{suffix} - {len(checks) - advisory_checks} checks green, "
+            f"{advisory_checks} advisory ({', '.join(advisories)}) on {SHA}{repeat}"
         )
     else:
         print(f"PRODUCTION GATE: PASSED{suffix} - {len(checks)} checks green on {SHA}{repeat}")
