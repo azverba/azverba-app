@@ -763,21 +763,25 @@ constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val conte
      *
      * The lesson is marked complete in the copy stored on this phone, with the moment it was
      * finished, and the completion is queued under a fixed id so finishing twice cannot queue two
-     * sends. The queue drains on sign-in. The server's `lessons/{id}/complete` sets a state rather
+     * sends. The completion state is stored exactly as the caller passes it: a lesson closed as
+     * needs-review stays needs-review on this phone, never rewritten as a plain completion, so
+     * the retry queue and the library keep telling the truth about it. The queue drains on
+     * sign-in. The server's `lessons/{id}/complete` sets a state rather
      * than adding a row, so a send repeated after the app was killed mid-queue cannot count twice
      * either.
      */
-    suspend fun completeLessonLocally(id: String): JSONObject = withContext(Dispatchers.IO) {
-        val path = "lessons/$id"
-        val current = dao.cached(owner, path)?.body ?: packagedCourse.read(path) ?: "{}"
-        val j = runCatching { JSONObject(current) }.getOrDefault(JSONObject())
-        j.put("completed", true)
-        j.put("completion_state", "complete")
-        j.put("completed_local_at", System.currentTimeMillis())
-        dao.save(Cached(owner, path, j.toString()))
-        dao.enqueue(Pending("complete:$id", owner, "$path/complete", "{}"))
-        j
-    }
+    suspend fun completeLessonLocally(id: String, completionState: String = "complete"): JSONObject =
+        withContext(Dispatchers.IO) {
+            val path = "lessons/$id"
+            val current = dao.cached(owner, path)?.body ?: packagedCourse.read(path) ?: "{}"
+            val j = runCatching { JSONObject(current) }.getOrDefault(JSONObject())
+            j.put("completed", true)
+            j.put("completion_state", completionState)
+            j.put("completed_local_at", System.currentTimeMillis())
+            dao.save(Cached(owner, path, j.toString()))
+            dao.enqueue(Pending("complete:$id", owner, "$path/complete", "{}"))
+            j
+        }
 
     /**
      * What he finished on this phone, in the shape the screens already read: a streak and one entry
