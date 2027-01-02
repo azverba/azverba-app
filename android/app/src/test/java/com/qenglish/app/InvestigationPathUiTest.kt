@@ -34,9 +34,13 @@ class InvestigationPathUiTest {
   // otherwise the screen reads another owner's records and saves a fresh state over nothing.
   runBlocking{val deadline=System.currentTimeMillis()+10_000
    while(!m.state.value.ready&&System.currentTimeMillis()<deadline){org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();Thread.sleep(20)}}
+  Assert.assertTrue("session restore did not finish",m.state.value.ready)
   Repository::class.java.getDeclaredField("owner").apply{isAccessible=true}.set(repo,owner)
   if(raw.isNotBlank())runBlocking{repo.draft(storage,raw)}
   compose.setContent{QEnglishTheme(arabic=ar,dark=false){Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp)){InspectionPath(m,AppState(ready=true,arabic=ar),path=1)}}}
+  // Do not hand the test a screen whose local record is still loading: the draft stays
+  // disabled until that readiness lands, and typing into it then is the race this waits out.
+  compose.waitUntil(10_000){runCatching{compose.onNodeWithTag("path-draft").apply{if(owner.isNotBlank())assertIsEnabled() else assertExists()};true}.getOrDefault(false)}
  }
  private fun shot(name:String){val f=File("build/screenshots10/$name.png");f.parentFile!!.mkdirs();val decor=compose.activity.window.decorView;val b=android.graphics.Bitmap.createBitmap(decor.width,decor.height,android.graphics.Bitmap.Config.ARGB_8888);compose.runOnIdle{decor.draw(android.graphics.Canvas(b))};f.outputStream().use{b.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it)}}
  @Test fun firstChoiceDraftModelRevisionAndNextSkill(){
