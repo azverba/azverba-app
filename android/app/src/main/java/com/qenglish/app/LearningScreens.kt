@@ -74,12 +74,88 @@ private fun bandOf(cefr: String): String =
  * id cannot be opened, so it cannot be offered as a retry either.
  */
 object NeedsReviewQueue {
-    fun from(items: JSONArray): List<JSONObject> =
-        items.objects().filter {
+    fun from(items: JSONArray): List<JSONObject> = from(items.objects())
+
+    fun from(items: List<JSONObject>): List<JSONObject> =
+        items.filter {
             it.s("completion_state") == "needs_review" &&
                 !it.optBoolean("progress_unavailable") &&
                 it.s("id").isNotEmpty()
         }
+}
+
+/**
+ * The lessons the screen is showing under the chosen study band. The retry panel and the module
+ * list both read this one list, so a path filter cannot leave the panel offering lessons from a
+ * band the learner filtered out. Before a band is chosen nothing is filtered out.
+ */
+fun visibleLessons(items: JSONArray, pathPicked: Boolean, path: String): List<JSONObject> =
+    if (!pathPicked || path.isEmpty()) items.objects()
+    else items.objects().filter { it.s("path") == path }
+
+/**
+ * The one level line every lesson row prints. A module-final review has no CEFR level or minutes
+ * of its own, so it says so in both places instead of printing an empty level and zero minutes in
+ * the retry panel while the module list says MODULE REVIEW.
+ */
+fun lessonLevelLine(arabic: Boolean, lesson: JSONObject): String =
+    if (lesson.optBoolean("module_final")) {
+        if (arabic) "مراجعة الوحدة" else "MODULE REVIEW"
+    } else {
+        "${lesson.s("cefr")} · ${lesson.optInt("minutes")} " + if (arabic) "دقيقة" else "min"
+    }
+
+/**
+ * The retry offer lives in the needs-review panel only. A module row for such a lesson neither
+ * marks the state nor offers to open it, so the same lesson is never offered twice on one screen.
+ */
+fun moduleRowOffersOpen(lesson: JSONObject): Boolean =
+    lesson.s("completion_state") != "needs_review"
+
+/** The needs-review panel: the single place a retry is offered. */
+@Composable
+fun NeedsReviewPanel(s: AppState, queue: List<JSONObject>, go: (String, String) -> Unit) {
+    if (queue.isEmpty()) return
+    Panel {
+        Text(
+            tr(s, "Needs review — retry these", "محتاج مراجعة — عيد دول"),
+            fontWeight = FontWeight.Bold,
+            fontSize = 18.sp,
+        )
+        Text(
+            tr(
+                s,
+                "These lessons closed as needs-review, not mastery. Open one and try it again.",
+                "الدروس دي اتقفلت «محتاج مراجعة»، مش إتقان. افتح واحد وحاول فيه تاني.",
+            ),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        queue.forEach { l ->
+            val title = if (s.arabic) l.s("title_ar").ifEmpty { l.s("title") } else l.s("title")
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Column(Modifier.weight(1f)) {
+                    if (s.arabic && l.s("title_ar").isNotEmpty())
+                        Text(title, style = MaterialTheme.typography.titleMedium)
+                    else Ltr { Text(title, style = MaterialTheme.typography.titleMedium) }
+                    Text(
+                        lessonLevelLine(s.arabic, l),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                OutlinedButton(
+                    onClick = { go("lesson", l.s("id")) },
+                    enabled = !s.busy,
+                    modifier = Modifier.heightIn(min = 44.dp),
+                ) { Text(tr(s, "Retry", "عيد المحاولة")) }
+            }
+        }
+    }
 }
 
 @Composable
@@ -213,48 +289,8 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
             tr(s, "No incomplete lessons right now.", "مفيش دروس لسه مفتوحة دلوقتي."),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-    val needsReview = NeedsReviewQueue.from(items)
-    if (needsReview.isNotEmpty())
-        Panel {
-            Text(
-                tr(s, "Needs review — retry these", "محتاج مراجعة — عيد دول"),
-                fontWeight = FontWeight.Bold,
-                fontSize = 18.sp,
-            )
-            Text(
-                tr(
-                    s,
-                    "These lessons closed as needs-review, not mastery. Open one and try it again.",
-                    "الدروس دي اتقفلت «محتاج مراجعة»، مش إتقان. افتح واحد وحاول فيه تاني.",
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            needsReview.forEach { l ->
-                val title = if (s.arabic) l.s("title_ar").ifEmpty { l.s("title") } else l.s("title")
-                Row(
-                    Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        if (s.arabic && l.s("title_ar").isNotEmpty())
-                            Text(title, style = MaterialTheme.typography.titleMedium)
-                        else Ltr { Text(title, style = MaterialTheme.typography.titleMedium) }
-                        Text(
-                            "${l.s("cefr")} · ${l.optInt("minutes")} " + tr(s, "min", "دقيقة"),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    OutlinedButton(
-                        onClick = { go("lesson", l.s("id")) },
-                        enabled = !s.busy,
-                        modifier = Modifier.heightIn(min = 44.dp),
-                    ) { Text(tr(s, "Retry", "عيد المحاولة")) }
-                }
-            }
-        }
+    val visible = visibleLessons(items, pathPicked, path)
+    NeedsReviewPanel(s, NeedsReviewQueue.from(visible), go)
     if (showVocabulary) OutlinedButton(onClick = { go("vocab", "") }, enabled = !s.busy, modifier = Modifier.fillMaxWidth().heightIn(min=48.dp)) {
         Text(tr(s, "Vocabulary & spaced review", "المفردات والمراجعة المتباعدة"))
     }
@@ -281,7 +317,6 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
     bandPaths.forEach { p ->
         Ltr { Text(if (p.optBoolean("progress_unavailable")) p.s("title") else "${p.s("title")}: ${p.optInt("completed_modules")}/${p.a("modules").length()} modules completed") }
     }
-    val visible = items.objects().filter { path.isEmpty() || it.s("path")==path }
     visible.map { it.s("module_title") }.distinct().forEachIndexed { index, module ->
         val lessons = visible.filter { it.s("module_title")==module }
         val done = lessons.count { it.optBoolean("completed") }
@@ -297,14 +332,15 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
         }
         lessons.forEach { l ->
             Column(Modifier.fillMaxWidth().padding(vertical=6.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
-                Text(if(l.optBoolean("module_final"))tr(s,"MODULE REVIEW","مراجعة الوحدة")else "${l.s("cefr")} · ${l.optInt("minutes")} "+tr(s,"min","دقيقة"),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
+                Text(lessonLevelLine(s.arabic,l),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
                 val title=if(s.arabic)l.s("title_ar").ifEmpty{l.s("title")}else l.s("title")
                 Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
                     Column(Modifier.weight(1f)){if(s.arabic&&l.s("title_ar").isNotEmpty())Text(title,style=MaterialTheme.typography.titleMedium)else Ltr { Text(title,style=MaterialTheme.typography.titleMedium) }}
-                    if (!l.optBoolean("progress_unavailable"))
-                        Text(when {l.s("completion_state")=="needs_review"->tr(s,"Needs review — not mastery","محتاج مراجعة — مش إتقان");l.optBoolean("completed")->tr(s,"Completed and saved","مكتمل ومحفوظ");l.optBoolean("module_final")->tr(s,"Review, not certification","مراجعة مش شهادة");else->tr(s,"Not completed yet","لسه ما اكتملش")},style=MaterialTheme.typography.bodySmall)
+                    if (!l.optBoolean("progress_unavailable") && moduleRowOffersOpen(l))
+                        Text(when {l.optBoolean("completed")->tr(s,"Completed and saved","مكتمل ومحفوظ");l.optBoolean("module_final")->tr(s,"Review, not certification","مراجعة مش شهادة");else->tr(s,"Not completed yet","لسه ما اكتملش")},style=MaterialTheme.typography.bodySmall)
                 }
-                OutlinedButton(onClick={go("lesson",l.s("id"))},enabled=!s.busy,modifier=Modifier.fillMaxWidth().heightIn(min=44.dp)){Text(tr(s,"Open lesson","افتح الدرس"))}
+                if (moduleRowOffersOpen(l))
+                    OutlinedButton(onClick={go("lesson",l.s("id"))},enabled=!s.busy,modifier=Modifier.fillMaxWidth().heightIn(min=44.dp)){Text(tr(s,"Open lesson","افتح الدرس"))}
             }
         }
     }
