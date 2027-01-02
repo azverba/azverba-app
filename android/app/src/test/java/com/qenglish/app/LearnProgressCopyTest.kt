@@ -204,7 +204,8 @@ class LearnProgressCopyTest {
         // The repository's data calls go to the test server too, so "did the screen ask again" is a
         // question this test can answer.
         set("wire", wire)
-        val paths = java.util.Collections.synchronizedList(mutableListOf<String>())
+        // CopyOnWrite: the mock server adds from its own thread while assertions iterate.
+        val paths = java.util.concurrent.CopyOnWriteArrayList<String>()
         server.dispatcher =
             object : Dispatcher() {
                 override fun dispatch(r: RecordedRequest): MockResponse {
@@ -287,7 +288,10 @@ class LearnProgressCopyTest {
     @Test
     fun successfulProgressLoadOpensALessonWithoutTheFailureNotice() {
         val fixtures = JSONObject(javaClass.getResource("/fixtures042.json")!!.readText())
-        val calls = java.util.Collections.synchronizedList(mutableListOf<String>())
+        // CopyOnWrite: count iterates while the mock server adds from its own thread; a
+        // synchronizedList only locks single operations, so that iteration raced and threw
+        // ConcurrentModificationException on the merged main run.
+        val calls = java.util.concurrent.CopyOnWriteArrayList<String>()
         server.dispatcher =
             object : Dispatcher() {
                 override fun dispatch(r: RecordedRequest): MockResponse {
