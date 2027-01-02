@@ -1,21 +1,27 @@
-"""The live AI check is advisory unless the commit touches the backend.
+"""The live AI check is classified pass / fail / unverified before anything is softened.
 
 The live AI check grades one real provider call against the build production is serving, not
 against the commit it is attached to, and it spends a daily allowance the app itself draws on. On
 1 January 2027 it turned a commit red for a 503 from the provider that the commit could not have
 caused and its author could not fix. The group's decision was to narrow the gate to that one
-external dependency: a red live AI check is reported loudly and does not fail the gate when the
-commit changed nothing under backend/, and stays required when it did.
+external dependency - and then to narrow it again: only a provider outage (5xx, 429, timeout, a
+dropped connection) is unverified and advisory, and only on a commit that touches neither the
+backend nor the AI check itself. A 4xx that is not 429 is our configuration, a 200 with the wrong
+content is a wrong answer, and both are fail and block on every commit. A log with no recognised
+signature is unknown and blocks too. The precedence is the tree-repeat classifier's, lifted to the
+whole run: fail anywhere wins, then unknown, and only an all-unverified run is unverified.
 
-These cases pin the four paths, plus the reading underneath them:
+These cases pin the paths, plus the readings underneath them:
 
-  * untouched backend, red AI check: passes, prints a ::warning::, and still deploys;
-  * touched backend, red AI check: fails, nothing deploys;
-  * unreadable changed-file list, red AI check: fails closed, treated as required;
+  * untouched backend, unverified AI check: passes, prints a ::warning::, names the counts and
+    "published without AI confirmation" in the verdict line, and still deploys;
+  * untouched backend, fail or unknown AI check: fails, nothing deploys;
+  * touched backend, unverified AI check: fails, nothing deploys;
+  * unreadable changed-file list, unverified AI check: fails closed, treated as required;
   * every other red check: still fails, whatever the backend answer is.
 
-The changed-file reading is tested directly too, including the shapes that must come back as
-"cannot tell" rather than as a quiet "nothing under backend/".
+The classifier and the changed-file reading are tested directly too, including the shapes that
+must come back as "cannot tell" rather than as a quiet "nothing under backend/".
 
 Nothing here reaches GitHub or Render: the reads are replaced and the hook is a local stub.
 """
@@ -102,18 +108,25 @@ def _checks(red=None, ai_conclusion="failure"):
     return checks
 
 
-def _run_main(monkeypatch, checks, touched):
+def _run_main(monkeypatch, checks, touched, ai_kind="unverified"):
     monkeypatch.setattr(gate, "run_local_checks", lambda: None)
     monkeypatch.setattr(gate, "runs_for_commit", _green_runs)
     monkeypatch.setattr(gate, "checks_for_commit", lambda: checks)
     monkeypatch.setattr(gate, "backend_touched", lambda: touched)
+    monkeypatch.setattr(
+        gate,
+        "ai_check_classification",
+        lambda check, run: (gate.AI_LIVE_CHECK, ai_kind, f"classified {ai_kind} for the test"),
+    )
     # The repeat rule walks GitHub history of its own; it has its own file and its own cases, so
     # these cases keep their subject and stay off the network.
     monkeypatch.setattr(gate, "repeat_of_a_red_ancestor", lambda: ("", ""))
     return gate.main()
 
 
-def test_an_untouched_backend_with_a_red_ai_check_passes_with_a_warning(monkeypatch, capsys, hook):
+def test_an_untouched_backend_with_an_unverified_ai_check_passes_with_a_warning(
+    monkeypatch, capsys, hook
+):
     monkeypatch.setenv(gate.DEPLOY_HOOK_ENV, hook.url)
     monkeypatch.setattr(gate, "main_head_sha", lambda: gate.SHA)
     assert _run_main(monkeypatch, _checks(), touched=False) == 0
@@ -122,12 +135,31 @@ def test_an_untouched_backend_with_a_red_ai_check_passes_with_a_warning(monkeypa
     assert "::warning::" in out
     assert gate.AI_LIVE_CHECK in out
     assert "advisory" in out
-    # The verdict line must not call a red check green: it names the advisory instead.
+    # The verdict line must not call a red check green: it names the advisory instead, carries the
+    # classified counts, and says in so many words that this published without AI confirmation.
     assert f"1 advisory ({gate.AI_LIVE_CHECK})" in out
+    assert "AI check pass=0 fail=0 unverified=1" in out
+    assert "published without AI confirmation" in out
     assert f"{len(_checks())} checks green" not in out
     # The point of the rule: the commit is not held back, so it deploys.
     assert len(hook.hits) == 1
     assert "deploy requested" in out
+
+
+@pytest.mark.parametrize("ai_kind", ["fail", "unknown"])
+def test_an_untouched_backend_with_a_blocking_ai_check_fails(monkeypatch, capsys, hook, ai_kind):
+    # The narrowing this slice adds: a wrong answer, our own configuration error, or a failure the
+    # gate cannot classify blocks even when the commit touched nothing under backend/. Only a
+    # provider outage is ever advisory.
+    monkeypatch.setenv(gate.DEPLOY_HOOK_ENV, hook.url)
+    monkeypatch.setattr(gate, "main_head_sha", lambda: gate.SHA)
+    assert _run_main(monkeypatch, _checks(), touched=False, ai_kind=ai_kind) == 1
+    out = capsys.readouterr().out
+    assert "PRODUCTION GATE: FAILED" in out
+    assert f"AI classification: {ai_kind}" in out
+    assert "AI check pass=0 fail=1 unverified=0" in out
+    assert "::warning::" not in out
+    assert hook.hits == []
 
 
 def test_a_clean_commit_still_reports_every_check_green(monkeypatch, capsys, hook):
@@ -140,6 +172,8 @@ def test_a_clean_commit_still_reports_every_check_green(monkeypatch, capsys, hoo
     out = capsys.readouterr().out
     assert f"{len(checks)} checks green on {gate.SHA}" in out
     assert "advisory" not in out
+    assert "AI check pass=1 fail=0 unverified=0" in out
+    assert "without AI confirmation" not in out
 
 
 def test_a_touched_backend_with_a_red_ai_check_fails(monkeypatch, capsys, hook):
@@ -235,3 +269,95 @@ def test_the_reader_reads_the_commit_itself(monkeypatch):
     monkeypatch.setattr(gate, "read_or_none", read)
     gate.backend_touched()
     assert seen == [f"/repos/{gate.REPO}/commits/{gate.SHA}"]
+
+
+# --------------------------------------------------------------------------------------------
+# The classifier itself, on the shapes the live workflow actually prints.
+# --------------------------------------------------------------------------------------------
+
+PROVIDER_503 = """
+FAILED backend/tests/e2e/test_production_ai.py::test_interview_grading_returns_a_score
+E       AssertionError: 503 {"detail": "provider unavailable"}
+E       assert 503 == 200
+"""
+QUOTA_429 = """
+::warning::The AI provider refused this run for quota (429). Waiting 120s and trying once more.
+::error::Quota, not code: the AI provider refused these checks twice (429).
+E       assert 429 == 200
+"""
+DEAD_KEY_401 = """
+E       AssertionError: 401 {"detail": "invalid api key"}
+E       assert 401 == 200
+"""
+WRONG_CONTENT_200 = """
+E       AssertionError: the answer was not graded: {'answers_graded': 0}
+E       assert 0 == 1
+"""
+
+
+@pytest.mark.parametrize(
+    "log,kind",
+    [
+        (PROVIDER_503, "unverified"),
+        (QUOTA_429, "unverified"),
+        ("requests.exceptions.ReadTimeout: HTTPSConnectionPool: Read timed out.", "unverified"),
+        ("requests.exceptions.ConnectionError: Connection aborted.", "unverified"),
+        (DEAD_KEY_401, "fail"),
+        ("E assert 422 in (200, 201)", "fail"),
+        (WRONG_CONTENT_200, "fail"),
+        ("E AssertionError: no feedback stored: the model call or its parsing failed", "fail"),
+        ("::error::No live check passed. The suite skipped or never started.", "fail"),
+        # Precedence inside one log: the refusal direction wins wherever it appears.
+        (QUOTA_429 + DEAD_KEY_401, "fail"),
+        (PROVIDER_503 + WRONG_CONTENT_200, "fail"),
+        (DEAD_KEY_401 + PROVIDER_503, "fail"),
+        # An assertion this list does not know is fail, never unverified.
+        ("FAILED test_x.py::test_y\nE AssertionError: something new broke", "fail"),
+        ("the job was cancelled by the runner", "unknown"),
+        ("", "unknown"),
+        (None, "unknown"),
+    ],
+)
+def test_the_ai_classifier_reads_the_log_shapes(log, kind):
+    assert gate.classify_ai_failure(log)[0] == kind
+
+
+def _ai_jobs(monkeypatch, logs):
+    jobs = [
+        {"id": index, "name": f"job {index}", "conclusion": "failure", "status": "completed"}
+        for index in logs
+    ]
+    monkeypatch.setattr(gate, "get_pages", lambda path, key, max_pages=5: jobs)
+    monkeypatch.setattr(
+        gate,
+        "fetch_text_or_none",
+        lambda path: logs.get(int(path.rstrip("/logs").rsplit("/", 1)[1])),
+    )
+    check = {
+        "name": gate.AI_LIVE_CHECK,
+        "details_url": "https://example.invalid/actions/runs/424242/job/1",
+    }
+    return gate.ai_check_classification(check, {"id": 424242})
+
+
+def test_an_all_unverified_ai_run_is_unverified(monkeypatch):
+    assert _ai_jobs(monkeypatch, {1: PROVIDER_503, 2: QUOTA_429})[1] == "unverified"
+
+
+def test_a_fail_anywhere_in_the_ai_run_wins_over_an_outage(monkeypatch):
+    # The mixed run PR #16 taught: one job losing the provider beside another asserting a wrong
+    # answer must not read as an outage, whichever order GitHub lists them in.
+    assert _ai_jobs(monkeypatch, {1: PROVIDER_503, 2: WRONG_CONTENT_200})[1] == "fail"
+    assert _ai_jobs(monkeypatch, {1: WRONG_CONTENT_200, 2: PROVIDER_503})[1] == "fail"
+
+
+def test_an_unknown_anywhere_in_the_ai_run_blocks_the_outage_reading(monkeypatch):
+    assert _ai_jobs(monkeypatch, {1: PROVIDER_503, 2: "cancelled, no signature"})[1] == "unknown"
+    assert _ai_jobs(monkeypatch, {1: PROVIDER_503, 2: None})[1] == "unknown"
+
+
+def test_touching_the_ai_workflow_itself_counts_as_touched(monkeypatch):
+    monkeypatch.setattr(
+        gate, "read_or_none", lambda path: _commit([".github/workflows/ai-e2e.yml"])
+    )
+    assert gate.backend_touched() is True

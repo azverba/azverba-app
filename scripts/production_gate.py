@@ -68,7 +68,8 @@ What this gate is measuring, and what it deliberately is not:
   * the residual, stated plainly: a scripted grader proves our handling of a shape we chose. It will
     not notice the real model drifting away from that shape. Only the live check does.
 
-The live AI check: advisory unless the commit touches the backend.
+The live AI check: classified pass / fail / unverified, advisory only for a provider outage on a
+commit that touches neither the backend nor the AI check itself.
 
 This is a deliberate narrowing of the gate to the one external dependency, and it is written down
 here rather than left to be inferred from the code:
@@ -77,13 +78,26 @@ here rather than left to be inferred from the code:
     tests the build production is serving at that moment, not the commit it is attached to: the
     workflow says so in its own annotation, and the gate reads that build's name in the log. So a
     red one is a statement about production and the provider, not about the commit being judged;
-  * when the commit changed nothing under backend/, a red live AI check is reported here as a loud
-    warning - a ::warning:: annotation and a plain line - and does not fail this gate. Nothing in an
-    Android-only or workflow-only commit can change what the provider answers, and the provider's
-    allowance is shared with the app itself, so failing such a commit on this check would stop a
-    deploy for a reason the commit cannot fix and its author cannot see;
-  * when the commit did change anything under backend/, which includes the AI modules, the live AI
-    check stays required exactly as before: a red one fails this gate and nothing deploys;
+  * a red live AI check is classified from its own job log before anything is softened. "fail" is
+    ours: any 4xx other than 429 (a dead key, a wrong model, a malformed request), a 200 whose
+    content does not match what the check asserts, a skipped or absent live check, or any other
+    assertion the log shows. "unverified" is the provider not answering at all: a 5xx, a 429 quota
+    refusal, a timeout, or a dropped connection. A log with no signature this gate recognises, or
+    no readable log, is "unknown". The precedence is the one the tree-repeat classifier uses,
+    lifted to the whole run: a fail signature anywhere wins, then unknown, and only a run whose
+    every failing job is unverified counts as unverified. Fail and unknown both block, exactly as
+    a red check always has; the signature list cannot become a softener;
+  * only an unverified result, and only when the commit changed nothing under backend/ and did not
+    touch the AI check's own workflow, is reported here as a loud warning - a ::warning::
+    annotation and a plain line - and does not fail this gate. Nothing in an Android-only commit
+    can change what the provider answers, and the provider's allowance is shared with the app
+    itself, so failing such a commit on a provider outage would stop a deploy for a reason the
+    commit cannot fix and its author cannot see. The verdict line then carries the counts
+    (pass/fail/unverified) and says in so many words that the commit was published without AI
+    confirmation, so the warning travels with the sentence people copy;
+  * when the commit did change anything under backend/, which includes the AI modules, or touched
+    the AI workflow, the live AI check stays required exactly as before: any red one, unverified
+    included, fails this gate and nothing deploys;
   * "changed anything under backend/" is read from the commit's own changed files against its
     parent, through the GitHub API, never guessed. When that list cannot be read, when the commit
     has no parent to compare against, or when the list comes back at the API's 300-file cap, the
@@ -156,10 +170,12 @@ EXPECTED_GATES = ["gate (CI)", "gate (Android)", "gate (emulator)", "gate (accep
 ALLOWED_SKIPS = {"AI gate (free checks + interview grade)"}
 
 # The live AI check: the one required check that grades an external dependency, and the only check
-# whose failure can be advisory. It is advisory when the commit changed nothing under BACKEND_PREFIX
-# and required when it did; see the module docstring for the rule and its reasons.
+# whose failure can be advisory. It is advisory only when its failure classifies unverified (the
+# provider did not answer) and the commit changed nothing under BACKEND_PREFIX and did not touch
+# the AI check's own workflow; see the module docstring for the rule and its reasons.
 AI_LIVE_CHECK = "AI gate (free checks + interview grade)"
 BACKEND_PREFIX = "backend/"
+AI_TOUCH_PREFIXES = (BACKEND_PREFIX, ".github/workflows/ai-e2e.yml")
 # GitHub's commit endpoint returns at most 300 changed files. At the cap the list may be cut short,
 # and a cut-short list could hide a backend file, so it is treated as unreadable rather than trusted.
 CHANGED_FILES_CAP = 300
@@ -274,7 +290,7 @@ def read_or_none(path: str):
 
 
 def backend_touched() -> bool | None:
-    """Did this commit change anything under backend/? None when that cannot be told.
+    """Did this commit change the backend or the AI check itself? None when that cannot be told.
 
     The answer comes from the commit's own changed files against its parent, read from the GitHub
     commit endpoint: for a merge commit that is the diff against main's previous head, which is
@@ -304,7 +320,7 @@ def backend_touched() -> bool | None:
         filename = entry.get("filename")
         if not isinstance(filename, str):
             return None
-        if filename.startswith(BACKEND_PREFIX):
+        if filename.startswith(AI_TOUCH_PREFIXES):
             return True
     return False
 
@@ -659,6 +675,138 @@ def failing_check_classification(run: dict) -> tuple[str, str, str]:
     return found[0]
 
 
+# --------------------------------------------------------------------------------------------
+# The live AI check, classified pass / fail / unverified from its own log.
+#
+# The shapes are read from the log the AI workflow actually prints: pytest assertion lines carrying
+# the status the API answered ("assert 503 == 200"), the content assertions of
+# backend/tests/e2e/test_production_ai.py by their messages, run_live.sh's own quota and
+# no-live-check lines, and the requests exception names a timeout or a dropped connection leaves.
+# Anything else a red log shows - a bare assertion, a failure this list does not know - is not
+# unverified: it blocks. The list is a whitelist for the one softening, never a blacklist for
+# blocking, so a new failure shape fails closed until it is named here with a test.
+# --------------------------------------------------------------------------------------------
+
+# Ours, and blocking: a 4xx that is not the provider's quota refusal. A dead key (401), a wrong
+# model or route (404), a malformed request (400/422) are configuration we own, however the commit
+# being judged is shaped.
+AI_FAIL_STATUS = re.compile(
+    r"assert (4\d\d) (?:== 200|in \(200|< 500)|could not sign in the test account: (4\d\d)"
+    r"|returned (4\d\d):"
+)
+# A 200 whose content is wrong, in the words the live checks themselves assert with. Each of these
+# means the provider answered and the answer was not acceptable, which is a fail, not an outage.
+AI_FAIL_CONTENT = (
+    "no feedback stored",
+    "no corrected text came back",
+    "no scores came back",
+    "the rewrite lost the sample size",
+    "no verdict:",
+    "no correction came back",
+    "no list of what he did right",
+    "no list of what to fix",
+    "empty grading response",
+    "the answer was not graded",
+    "the turn came back ungraded",
+    "no corrections came back",
+    "the partner said nothing",
+    "empty conversation response",
+    "the lesson list came back empty",
+    "no lesson in the first forty carries a writing task",
+    "No live check passed",
+    "No live AI check ran",
+    "A live AI check was skipped",
+    "Production did not report a commit",
+    "not in main's history",
+    "Could not verify what is live",
+)
+# The provider not answering: a 5xx or the 429 quota refusal in the same status shapes,
+# run_live.sh's quota lines, and the exception names of a timeout or a dropped connection.
+AI_UNVERIFIED_STATUS = re.compile(
+    r"assert (429|5\d\d) (?:== 200|in \(200|< 500)|could not sign in the test account: (429|5\d\d)"
+    r"|returned (429|5\d\d):"
+)
+AI_UNVERIFIED_MARKERS = (
+    "Quota, not code",
+    "refused this run for quota",
+    "Too Many Requests",
+    "ReadTimeout",
+    "ConnectTimeout",
+    "Read timed out",
+    "ConnectionError",
+    "ConnectError",
+    "RemoteDisconnected",
+    "ConnectionResetError",
+    "Connection aborted",
+    "Failed to establish a new connection",
+)
+
+
+def classify_ai_failure(log: str | None) -> tuple[str, str]:
+    """Read a red live-AI job's log: "fail", "unverified", or "unknown", with the shape named.
+
+    The precedence inside one log is the refusal direction first, as classify_failure has it: a
+    fail signature anywhere in the log decides, even beside a provider outage, because a run that
+    both lost the provider and produced a wrong answer has produced a wrong answer. Only a log
+    whose every recognisable shape is the provider not answering is unverified. A log with an
+    assertion this list does not know is fail - it reached a verdict about something and the
+    verdict was no - and a log with no signature at all, or no log, is unknown. Both block.
+    """
+    if not log:
+        return "unknown", "the log of the failing AI job could not be read"
+    for match in AI_FAIL_STATUS.finditer(log):
+        code = next((group for group in match.groups() if group), "")
+        if code and code != "429":
+            return "fail", f"the API answered {code}, a configuration error this project owns"
+    for marker in AI_FAIL_CONTENT:
+        if marker in log:
+            return "fail", f"the live check asserted: {marker}"
+    match = AI_UNVERIFIED_STATUS.search(log)
+    if match:
+        code = next(group for group in match.groups() if group)
+        return "unverified", f"the provider did not answer usefully (the API answered {code})"
+    for marker in AI_UNVERIFIED_MARKERS:
+        if marker in log:
+            return "unverified", f"the provider did not answer ({marker})"
+    if test_failure_signature(log) or "AssertionError" in log:
+        return "fail", "the live check failed an assertion this gate does not read as an outage"
+    return "unknown", "no AI failure signature this gate recognises"
+
+
+def ai_check_classification(check: dict, run: dict | None) -> tuple[str, str, str]:
+    """The live AI check's classification across its whole run: (job, kind, detail).
+
+    Every failing job in the run is read, with the precedence classify_ai_failure applies inside
+    one log lifted to the run, as PR #16 lifted the tree-repeat precedence: a fail anywhere means
+    fail, else an unknown anywhere means unknown, and only when every failing job is unverified is
+    the answer unverified. One job losing the provider beside another job asserting a wrong answer
+    must not read as an outage. A run that cannot be named, or with no failing job to read, is
+    unknown, and unknown blocks.
+    """
+    run_id = run.get("id") if isinstance(run, dict) else None
+    if not run_id:
+        match = re.search(r"/actions/runs/(\d+)", check.get("details_url") or "")
+        run_id = int(match.group(1)) if match else None
+    if not run_id:
+        return AI_LIVE_CHECK, "unknown", "the AI check's workflow run could not be named"
+    jobs = get_pages(f"/repos/{REPO}/actions/runs/{run_id}/jobs", "jobs", max_pages=1)
+    found: list[tuple[str, str, str]] = []
+    for job in jobs:
+        if job.get("conclusion") not in ("failure", "timed_out", "cancelled"):
+            continue
+        name = str(job.get("name") or "unnamed job")
+        log = fetch_text_or_none(f"/repos/{REPO}/actions/jobs/{job.get('id')}/logs")
+        kind, detail = classify_ai_failure(log)
+        found.append((name, kind, detail))
+    if not found:
+        return AI_LIVE_CHECK, "unknown", "no failing job in the AI run could be read"
+    for deciding in ("fail", "unknown"):
+        for name, kind, detail in found:
+            if kind == deciding:
+                return name, kind, detail
+    return found[0]
+
+
 def repeat_of_a_red_ancestor() -> tuple[str, str]:
     """Is this commit's content a repeat of an ancestor that went red?
 
@@ -761,6 +909,9 @@ def main() -> int:
 
     problems: list[str] = rerun_problems(all_runs)
     advisories: list[str] = []
+    # The live AI check's classified result, for the verdict line's counts. None when the check did
+    # not run on this commit (skipped by design on a push), in which case no count is claimed.
+    ai_result: str | None = None
 
     for name in EXPECTED_WORKFLOWS:
         run = by_name[name]
@@ -788,6 +939,8 @@ def main() -> int:
             problems.append(f"check {name} never completed ({check.get('status')})")
             continue
         if conclusion == "success":
+            if name == AI_LIVE_CHECK:
+                ai_result = "pass"
             continue
         run_id = None
         match = re.search(r"/actions/runs/(\d+)", check.get("details_url") or "")
@@ -798,26 +951,39 @@ def main() -> int:
             print(f"check {name}: {conclusion}, allowed by ALLOWED_SKIPS because {run.get('name')} finished green")
             continue
         if name == AI_LIVE_CHECK and isinstance(conclusion, str):
-            # The live AI check grades the build production is serving and one external dependency,
-            # so on a commit that touches nothing under backend/ its red is reported and not
-            # enforced. A conclusion the gate cannot read - a missing one, a check that never
-            # completed - never reaches this branch and stays a problem below.
+            # The live AI check grades the build production is serving and one external dependency.
+            # Its red is classified from its own log first: only an unverified result - the
+            # provider did not answer - on a commit that touches neither the backend nor the AI
+            # check itself is reported and not enforced. A fail (our configuration, a wrong
+            # answer) and an unknown both block, on every commit. A conclusion the gate cannot
+            # read - a missing one, a check that never completed - never reaches this branch and
+            # stays a problem below.
+            job, kind, detail = ai_check_classification(check, run)
+            ai_result = kind
+            print(f"check {name}: {conclusion}, classified {kind} ({job}: {detail})")
             touched = backend_touched()
-            if touched is False:
+            if kind == "unverified" and touched is False:
                 print(
-                    f"::warning::check {name} concluded {conclusion}, but this commit changes "
-                    f"nothing under {BACKEND_PREFIX}, so the live AI check is advisory here and "
+                    f"::warning::check {name} concluded {conclusion} and is unverified - "
+                    f"{detail} - and this commit changes nothing under {BACKEND_PREFIX} and does "
+                    "not touch the AI check itself, so the live AI check is advisory here and "
                     "does not fail this gate. It graded the build production is serving, not this "
                     "commit, and it spends an allowance shared with the app. Every other check "
-                    "keeps its normal behaviour."
+                    "keeps its normal behaviour, and this commit is published without AI "
+                    "confirmation."
                 )
                 print(
-                    f"check {name}: {conclusion}, advisory because this commit changes nothing "
-                    f"under {BACKEND_PREFIX}"
+                    f"check {name}: {conclusion}, unverified and advisory because this commit "
+                    f"changes nothing under {BACKEND_PREFIX}"
                 )
                 advisories.append(name)
                 continue
-            if touched is None:
+            if kind != "unverified":
+                print(
+                    f"check {name}: classified {kind}, so it blocks on every commit; only a "
+                    "provider outage is ever advisory"
+                )
+            elif touched is None:
                 print(
                     f"check {name}: {conclusion}; this commit's changed files could not be read, "
                     "so the live AI check stays required rather than assumed harmless"
@@ -825,8 +991,12 @@ def main() -> int:
             else:
                 print(
                     f"check {name}: {conclusion}; this commit changes something under "
-                    f"{BACKEND_PREFIX}, so the live AI check is required"
+                    f"{BACKEND_PREFIX} or the AI check itself, so the live AI check is required"
                 )
+            problems.append(
+                f"check {name} concluded {conclusion} (AI classification: {kind} - {detail})"
+            )
+            continue
         problems.append(f"check {name} concluded {conclusion}")
 
     caveat = ""
@@ -839,10 +1009,24 @@ def main() -> int:
         if refusal:
             problems.append(refusal)
 
+    # The AI counts ride in the verdict line itself, in the three classified states. An unknown
+    # counts as fail there because that is what it did: it blocked. No count is claimed when the
+    # check did not run on this commit.
+    ai_counts = ""
+    if ai_result is not None:
+        counted = "fail" if ai_result == "unknown" else ai_result
+        ai_counts = (
+            f"; AI check pass={1 if counted == 'pass' else 0} "
+            f"fail={1 if counted == 'fail' else 0} "
+            f"unverified={1 if counted == 'unverified' else 0}"
+        )
+        if counted == "unverified":
+            ai_counts += " - published without AI confirmation"
+
     if problems:
         for problem in problems:
             print(f"::error::{problem}")
-        print("PRODUCTION GATE: FAILED")
+        print(f"PRODUCTION GATE: FAILED{ai_counts}")
         for problem in problems:
             print(f"  - {problem}")
         return 1
@@ -863,10 +1047,13 @@ def main() -> int:
     if advisories:
         print(
             f"PRODUCTION GATE: PASSED{suffix} - {len(checks) - len(advisories)} checks green, "
-            f"{len(advisories)} advisory ({', '.join(advisories)}) on {SHA}{repeat}"
+            f"{len(advisories)} advisory ({', '.join(advisories)}) on {SHA}{repeat}{ai_counts}"
         )
     else:
-        print(f"PRODUCTION GATE: PASSED{suffix} - {len(checks)} checks green on {SHA}{repeat}")
+        print(
+            f"PRODUCTION GATE: PASSED{suffix} - {len(checks)} checks green on {SHA}"
+            f"{repeat}{ai_counts}"
+        )
     return 0
 
 
