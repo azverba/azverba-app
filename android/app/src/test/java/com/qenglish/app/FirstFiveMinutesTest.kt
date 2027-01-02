@@ -157,6 +157,19 @@ class FirstFiveMinutesTest {
         }
         val todayCount = textOf("one-thing-count")
         assertTrue("Today must show the completion he just made: '$todayCount'", todayCount.contains("1 this week"))
+        // 7. The decision card: having finished as a guest, he is asked to save it by signing
+        //    in or to keep going as a guest. Continuing dismisses the card and loses nothing.
+        compose.waitUntil(20_000) {
+            idle()
+            compose.onAllNodesWithTag("guest-decision-sign-in").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("guest-decision-sign-in").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("guest-decision-continue").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue(
+            "continuing as a guest dismisses the decision card",
+            compose.onAllNodesWithTag("guest-decision-sign-in").fetchSemanticsNodes().isEmpty(),
+        )
         shot("5-today-after-finishing")
     }
 

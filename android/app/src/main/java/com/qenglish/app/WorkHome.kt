@@ -109,13 +109,15 @@ fun WorkHome(m:AppModel,s:AppState,go:(String,String)->Unit){
   color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.bodySmall)
  if(noPlan)Panel {Text(tr(s,"Find your starting point","اعرف نقطة بدايتك"),fontWeight=FontWeight.SemiBold);Text(tr(s,"Complete or resume your diagnostic to build your daily plan.","ابدأ أو كمل التقييم عشان تظهر خطتك اليومية."));Action(tr(s,"Start or resume assessment","ابدأ أو كمل التقييم"),!s.busy){go("assessment","")}}
  val planUnavailable=!planLoading&&plan==null&&!noPlan
- val decision=TodayBrief.decide(plan,analytics,noPlan,planUnavailable,signedOut=!s.signedIn)
+ val localFinished=localProgress?.a("activity")?.objects()?.sumOf{it.optInt("actions")}?:0
+ val decision=TodayBrief.decide(plan,analytics,noPlan,planUnavailable,signedOut=!s.signedIn,localFinished=localFinished)
  // The first five minutes: the one thing is the first thing on the screen, with the count under it,
  // and nothing else competes with it. The eight sections are the app's navigation, so they sit one
  // tap away behind "More for today" rather than in the learner's first view: he opens the app, sees
  // what to do, does it, and sees it counted, without choosing a section first.
  OneThingCard(s,OneThingPicker.pick(rec,analytics,catalog,s.arabic),analytics,go,localProgress)
  TodayDecisionCard(decision,s,planLoading,go)
+ if(!s.signedIn&&localFinished>0)GuestDecisionCard(s,localFinished,go)
  MistakeRecallCard(s,mistakes,go)
  WeekStrip(s,analytics)
  TextButton(onClick={more=!more},modifier=Modifier.fillMaxWidth().qeTag("more-for-today")){Text(if(more)tr(s,"Show less","اعرض أقل") else tr(s,"More for today","المزيد النهارده"))}
@@ -296,9 +298,7 @@ fun TodayDecisionCard(d:TodayDecision,s:AppState,loading:Boolean,go:(String,Stri
    Text(tr(s,"TODAY'S DECISION","قرار النهاردة"),fontSize=11.sp,fontWeight=FontWeight.Bold,letterSpacing=1.2.sp)
    Text(tr(s,"Reading today's plan…","بقرا خطة النهاردة…"),style=MaterialTheme.typography.titleMedium)
   }else{
-   val sentence=if(!s.signedIn)tr(s,
-     "Today's decision: no account needed, so open the section your next shift needs and everything you do stays on this phone.",
-     "قرار النهاردة: مفيش حساب مطلوب، افتح القسم اللي شغلك محتاجه وكل حاجة بتعملها بتفضل على الموبايل.")else d.sentence
+   val sentence=if(s.arabic&&d.sentenceAr.isNotEmpty())d.sentenceAr else d.sentence
    // The sentence is the one line of English the learner is here to read, so the card speaks the
    // sentence's language: an English sentence gets an English heading, English figures and an
    // English button, and an Arabic sentence gets an Arabic card. Half-translated chrome around the
@@ -485,6 +485,26 @@ fun WeekStrip(s:AppState,analytics:JSONObject?){
    }
    Ltr{Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){days.forEach{day->Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(3.dp)){Text(activityDate(day.s("date"),s.arabic,"EEEEE"),fontSize=10.sp,color=MaterialTheme.colorScheme.onSurfaceVariant);Surface(color=if(day.optInt("actions")>0)MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.background,shape=RoundedCornerShape(20.dp),border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)){Text(if(day.optInt("actions")>0)"✓" else "·",modifier=Modifier.padding(horizontal=9.dp,vertical=3.dp),fontSize=12.sp,color=MaterialTheme.colorScheme.primary)}}}}}
    if(all>0)Text(tr(s,"$done / $all units completed","$done / $all وحدة مكتملة"),fontSize=11.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
+  }
+ }
+}
+
+
+@Composable
+fun GuestDecisionCard(s:AppState,localFinished:Int,go:(String,String)->Unit){
+ var continued by rememberSaveable {mutableStateOf(false)}
+ if(continued)return
+ Panel(accent=true){
+  Text(tr(s,"SAVE YOUR PROGRESS?","تحفظ تقدمك؟"),fontSize=11.sp,fontWeight=FontWeight.Bold,letterSpacing=1.2.sp)
+  Text(
+   if(localFinished==1)tr(s,"You finished 1 lesson as a guest. Sign in and it syncs to your account, or keep going and it stays on this phone.","خلصت درس واحد كضيف. سجل دخول وهيتزامن مع حسابك، أو كمل وهيبقى على الموبايل ده.")
+   else tr(s,"You finished $localFinished lessons as a guest. Sign in and they sync to your account, or keep going and they stay on this phone.","خلصت $localFinished دروس كضيف. سجل دخول وهيتزامنوا مع حسابك، أو كمل وهيبقوا على الموبايل ده."),
+   style=MaterialTheme.typography.bodyMedium)
+  Button(onClick={go("sign-in","")},shape=RoundedCornerShape(14.dp),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).qeTag("guest-decision-sign-in")){
+   Text(tr(s,"Sign in to save it","سجل دخول عشان تحفظه"))
+  }
+  OutlinedButton(onClick={continued=true},shape=RoundedCornerShape(14.dp),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).qeTag("guest-decision-continue")){
+   Text(tr(s,"Keep going as a guest","كمل كضيف"))
   }
  }
 }
