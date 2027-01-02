@@ -78,6 +78,33 @@ class NeedsReviewPanelTest {
         assertEquals("lesson/retry-review", opened)
     }
 
+    /** The module row for a needs-review lesson points up at the panel; it is not a dead row. */
+    @Test
+    fun theModuleRowPointsAtThePanelWithoutOfferingRetryAgain() {
+        compose.setContent {
+            QEnglishTheme(dark = false, arabic = true) {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    Column(Modifier.padding(20.dp)) {
+                        ModuleLessonRow(
+                            AppState(ready = true, signedIn = true, arabic = true),
+                            lesson("retry-normal", "درس الجودة", moduleFinal = false),
+                        ) { _, _ -> }
+                    }
+                }
+            }
+        }
+        compose.onNodeWithText("درس الجودة").assertExists()
+        compose.onNodeWithText("محتاج مراجعة — عيدها من فوق").assertExists()
+        assertEquals(
+            0,
+            compose.onAllNodesWithText("افتح الدرس").fetchSemanticsNodes().size,
+        )
+        assertEquals(
+            0,
+            compose.onAllNodesWithText("عيد المحاولة").fetchSemanticsNodes().size,
+        )
+    }
+
     @Test
     fun anEmptyQueueDrawsNoPanel() {
         compose.setContent {

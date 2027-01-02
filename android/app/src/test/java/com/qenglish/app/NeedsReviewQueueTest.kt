@@ -100,4 +100,20 @@ class NeedsReviewQueueTest {
         assertTrue(moduleRowOffersOpen(lesson("done", "completed")))
         assertTrue(moduleRowOffersOpen(lesson("fresh", "none")))
     }
+
+    /** And the row is not dead: it points at the panel where the retry offer lives. */
+    @Test
+    fun theModuleRowPointsANeedsReviewLessonAtThePanel() {
+        assertEquals(
+            "Needs review — retry it above",
+            moduleRowStateLabel(arabic = false, lesson("retry", "needs_review")),
+        )
+        assertEquals(
+            "محتاج مراجعة — عيدها من فوق",
+            moduleRowStateLabel(arabic = true, lesson("retry", "needs_review")),
+        )
+        assertEquals("Completed and saved", moduleRowStateLabel(false, lesson("done", "completed")))
+        assertEquals("Not completed yet", moduleRowStateLabel(false, lesson("fresh", "none")))
+        assertEquals(null, moduleRowStateLabel(false, lesson("unknown", "needs_review", unavailable = true)))
+    }
 }

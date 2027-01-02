@@ -112,6 +112,45 @@ fun lessonLevelLine(arabic: Boolean, lesson: JSONObject): String =
 fun moduleRowOffersOpen(lesson: JSONObject): Boolean =
     lesson.s("completion_state") != "needs_review"
 
+/**
+ * What a module row says about a lesson's state. A needs-review row points at the panel above,
+ * where the retry offer lives, instead of sitting dead among rows that all carry a button.
+ */
+fun moduleRowStateLabel(arabic: Boolean, lesson: JSONObject): String? =
+    when {
+        lesson.optBoolean("progress_unavailable") -> null
+        lesson.s("completion_state") == "needs_review" ->
+            if (arabic) "محتاج مراجعة — عيدها من فوق" else "Needs review — retry it above"
+        lesson.optBoolean("completed") -> if (arabic) "مكتمل ومحفوظ" else "Completed and saved"
+        lesson.optBoolean("module_final") -> if (arabic) "مراجعة مش شهادة" else "Review, not certification"
+        else -> if (arabic) "لسه ما اكتملش" else "Not completed yet"
+    }
+
+/** One lesson row inside a module. The retry offer itself lives in the panel, not here. */
+@Composable
+fun ModuleLessonRow(s: AppState, l: JSONObject, go: (String, String) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(lessonLevelLine(s.arabic, l), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        val title = if (s.arabic) l.s("title_ar").ifEmpty { l.s("title") } else l.s("title")
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.weight(1f)) {
+                if (s.arabic && l.s("title_ar").isNotEmpty())
+                    Text(title, style = MaterialTheme.typography.titleMedium)
+                else Ltr { Text(title, style = MaterialTheme.typography.titleMedium) }
+            }
+            moduleRowStateLabel(s.arabic, l)?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        if (moduleRowOffersOpen(l))
+            OutlinedButton(
+                onClick = { go("lesson", l.s("id")) },
+                enabled = !s.busy,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp),
+            ) { Text(tr(s, "Open lesson", "افتح الدرس")) }
+    }
+}
+
 /** The needs-review panel: the single place a retry is offered. */
 @Composable
 fun NeedsReviewPanel(s: AppState, queue: List<JSONObject>, go: (String, String) -> Unit) {
@@ -330,19 +369,7 @@ fun Lessons(m: AppModel, s: AppState, go: (String, String) -> Unit, showVocabula
             Text(tr(s,"$done / ${lessons.size} complete","$done / ${lessons.size} مكتمل"),style=MaterialTheme.typography.bodySmall)
             LinearProgressIndicator(progress={done.toFloat()/lessons.size.coerceAtLeast(1)},modifier=Modifier.fillMaxWidth())
         }
-        lessons.forEach { l ->
-            Column(Modifier.fillMaxWidth().padding(vertical=6.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
-                Text(lessonLevelLine(s.arabic,l),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
-                val title=if(s.arabic)l.s("title_ar").ifEmpty{l.s("title")}else l.s("title")
-                Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
-                    Column(Modifier.weight(1f)){if(s.arabic&&l.s("title_ar").isNotEmpty())Text(title,style=MaterialTheme.typography.titleMedium)else Ltr { Text(title,style=MaterialTheme.typography.titleMedium) }}
-                    if (!l.optBoolean("progress_unavailable") && moduleRowOffersOpen(l))
-                        Text(when {l.optBoolean("completed")->tr(s,"Completed and saved","مكتمل ومحفوظ");l.optBoolean("module_final")->tr(s,"Review, not certification","مراجعة مش شهادة");else->tr(s,"Not completed yet","لسه ما اكتملش")},style=MaterialTheme.typography.bodySmall)
-                }
-                if (moduleRowOffersOpen(l))
-                    OutlinedButton(onClick={go("lesson",l.s("id"))},enabled=!s.busy,modifier=Modifier.fillMaxWidth().heightIn(min=44.dp)){Text(tr(s,"Open lesson","افتح الدرس"))}
-            }
-        }
+        lessons.forEach { l -> ModuleLessonRow(s, l, go) }
     }
     }
 }
